@@ -34,3 +34,9 @@ Siguiente paso. Medir hasta dónde llega el método de distorsión con las restr
 `python3 excess.py` minimiza una cota inferior del solapamiento forzoso de 22 clases. Para el núcleo de diez módulos divide el periodo 720 en clases y prueba un representante por traslación. A los doce restantes les cobra su intersección mínima con el núcleo por el teorema chino del resto. El resultado es 711641/7776000. Cualquier familia que omita alguna clase del cálculo puede completarse antes de acotar la unión.
 
 El cálculo de distorsión en desarrollo toma como entrada este descuento. Con la cota escalar sola, los primeros primos agotan el margen. La idea es mantener uniforme la distribución inicial y distorsionar solo a partir de 7. Siguiente paso. Certificar hasta dónde alcanza esta mejora y estudiar las familias en que cada módulo contiene como máximo un primo que supera un umbral fijo.
+
+### Núcleo ampliado y control de los supervivientes
+
+Se amplía el núcleo a 16 módulos de periodo 5040. La relajación de sus intersecciones con los restantes módulos admisibles 7-lisos hasta 10000 da una pérdida mínima de 2481631331/16003008000. Una segunda implementación en C++ con normalización afín reprodujo la cifra. El resultado mide una cota inferior, sin presuponer que se alcancen simultáneamente todos los mínimos.
+
+Para mejorar el tratamiento de los factores grandes, se comprimen también los puntos que sobreviven al núcleo. Esto descuenta parte de la pérdida en cada etapa posterior. El siguiente paso es comprobar por separado el caso sin primos mayores de 43 y el caso en que cada módulo contiene como máximo un primo mayor de 19.
