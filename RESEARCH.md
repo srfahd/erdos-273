@@ -1,0 +1,17 @@
+# Cuaderno de investigación · Erdős 273
+
+## 21 de diciembre de 2026 · Problema abierto
+
+¿Existe un sistema finito de congruencias que cubra todos los enteros, con módulos **distintos**, todos de la forma \(p-1\) para primos \(p\ge5\)? Un entero puede caer en varias clases.
+
+* [Enunciado de Bloom](https://www.erdosproblems.com/273), [foro](https://www.erdosproblems.com/forum/thread/273), [catálogo de Tao](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml), [Erdős Problem a Day](https://erdosproblemaday.com/problem/273).
+* Entre las entradas marcadas como decidibles, [506](https://github.com/rafalwronapl/erdos506-review-package-2026-08-16) y [848](https://github.com/Paulee314/erdos848) tienen soluciones anunciadas con formalizaciones. En 273 un único certificado finito bastaría para probar la existencia. Se desconoce una cota que permita decidir la inexistencia por agotamiento.
+* Los barridos en función del [mínimo común múltiplo](https://github.com/soto-kai/erdos273-lcm-bound) dejan infinitas posibilidades. [Eriksson](https://github.com/lluiseriksson/erdos-273-frontier) ensaya una obstrucción por distorsión. [Wang](https://github.com/haosenwang1018/erdos-273-shifted-prime-covering/tree/4f00780b9d5ee207602babbca60934fb30788cb3) publica dos certificados para variantes.
+
+### Reducción por paridad
+
+Sea \(K=\{k\ge 2:2k+1\text{ es primo}\}\). Una clase \(a\bmod 2k\) solo cubre la paridad \(b=a\bmod 2\). En la variable \(x=(n-b)/2\) induce \((a-b)/2\bmod k\). Recíprocamente, levantamos \(r\bmod k\) a \(2r+b\bmod 2k\). Se necesitan y bastan dos coberturas de los enteros con módulos de K, sin ningún módulo repetido entre ambas ni dentro de cada una.
+
+### Primer obstáculo y siguiente paso
+
+Las listas de Wang comparten 29 módulos. Reservar 2, 3 y 6 para una paridad, como sugiere el resumen, aún deja por cubrir una clase módulo 6 en esa paridad. Su ejemplo emplea 27 módulos adicionales que deberían quedar disponibles. Verificar los dos certificados por subdivisión exacta y buscar una forma de acotar simultáneamente las dos paridades.
