@@ -28,3 +28,9 @@ Las listas de Wang comparten 29 módulos. Reservar 2, 3 y 6 para una paridad, co
 El resultado confirma el solapamiento de 29 módulos. El modo `python3 verify.py archivo` valida directamente el problema original, con filas de dos enteros (residuo canónico y módulo).
 
 Siguiente paso. Medir hasta dónde llega el método de distorsión con las restricciones de primalidad y contrastarlo con construcciones que dejan huecos reparables.
+
+### Solapamiento exacto y cribado
+
+`python3 excess.py` minimiza una cota inferior del solapamiento forzoso de 22 clases. Para el núcleo de diez módulos divide el periodo 720 en clases y prueba un representante por traslación. A los doce restantes les cobra su intersección mínima con el núcleo por el teorema chino del resto. El resultado es 711641/7776000. Cualquier familia que omita alguna clase del cálculo puede completarse antes de acotar la unión.
+
+El cálculo de distorsión en desarrollo toma como entrada este descuento. Con la cota escalar sola, los primeros primos agotan el margen. La idea es mantener uniforme la distribución inicial y distorsionar solo a partir de 7. Siguiente paso. Certificar hasta dónde alcanza esta mejora y estudiar las familias en que cada módulo contiene como máximo un primo que supera un umbral fijo.
