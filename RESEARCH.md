@@ -58,3 +58,11 @@ El [certificado del bloqueo](barrier/weighted.md) fija una disposición normaliz
 ### Envío externo
 
 El 21 de diciembre de 2026 se envió el [manuscrito revisado](https://github.com/srfahd/erdos-273/blob/a52377bf319eb79530a94fe5c07888e2a81a8b74/PROOF.md) con código y certificado del bloqueo como resultado parcial, firmado por Fahd Afwallah con declaración de uso de IA y autorización de publicación. Erdős Problem a Day confirmó la recepción con identificador `8SCTEX`. El envío está en cola. [Dirección prevista si se publica](https://erdosproblemaday.com/submission/8sctex). Revisar cualquier objeción de los evaluadores antes de modificar el resultado enviado.
+
+## Segunda ronda · Intersecciones entre clases adicionales
+
+La disposición de la barrera deja 988 puntos libres de 5040 antes de añadir las clases extra. El cálculo exacto de `python3 -B -m experiments.forest` encuentra 114 pares con coste conjunto positivo. En particular, 96 y 108 pierden juntos al menos 1/864 más que las dos cotas individuales.
+
+Para un módulo m, el beneficio de la fase a sobre el complemento del núcleo es el número de puntos libres congruentes con a módulo mcd(m,5040) dividido por mcm(m,5040). Se carga la diferencia con el beneficio óptimo. Para m y n con mcd(m,n) divisor de 5040, se suma además la fracción de intersección libre, contando las posiciones compatibles y dividiendo por mcm(5040,m,n). Se elige un bosque por Kruskal, priorizando el mínimo conjunto por pareja. Cada punto libre tocado por k clases aporta a lo sumo k−1 aristas del bosque si k>0. Por tanto se pueden sumar los costes de las aristas con una sola penalización individual por vértice. Se minimiza sobre las fases por programación dinámica desde las hojas. La idea de usar un bosque para acotar uniones también figura en la [búsqueda de trureturing](https://github.com/the-omega-institute/trureturing/issues/9507).
+
+El descuento adicional certificado para esta disposición concreta es 25305643/5334336000, aproximadamente 0.004744. No se puede transferir directamente a todas las disposiciones. Siguiente paso. Acotar el coste de todas las potencias de los primos grandes mediante convoluciones condicionales sobre los factores pequeños.
