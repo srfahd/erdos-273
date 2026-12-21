@@ -40,3 +40,7 @@ El cálculo de distorsión en desarrollo toma como entrada este descuento. Con l
 Se amplía el núcleo a 16 módulos de periodo 5040. La relajación de sus intersecciones con los restantes módulos admisibles 7-lisos hasta 10000 da una pérdida mínima de 2481631331/16003008000. Una segunda implementación en C++ con normalización afín reprodujo la cifra. El resultado mide una cota inferior, sin presuponer que se alcancen simultáneamente todos los mínimos.
 
 Para mejorar el tratamiento de los factores grandes, se comprimen también los puntos que sobreviven al núcleo. Esto descuenta parte de la pérdida en cada etapa posterior. El siguiente paso es comprobar por separado el caso sin primos mayores de 43 y el caso en que cada módulo contiene como máximo un primo mayor de 19.
+
+### Certificados candidatos
+
+`python3 -B bounds.py smooth` arroja 0.999932290929 para módulos 43-lisos. `python3 -B bounds.py mixed` arroja 0.997094919885 para módulos con a lo sumo un primo distinto mayor que 19. Los dos valores son redondeos informativos y la decisión usa fracciones exactas. Siguiente paso. Revisar la demostración completa, volver a ejecutar ambos certificados y documentar el límite de la estimación al admitir todos los factores.

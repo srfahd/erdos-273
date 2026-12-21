@@ -1,8 +1,8 @@
 """Solapamiento obligatorio de las clases pequeñas en Erdős 273."""
 
-from math import gcd, isqrt, lcm
 from fractions import Fraction
 from functools import lru_cache
+from math import gcd, isqrt, lcm
 
 CORE = (4, 6, 10, 12, 16, 18, 30, 36, 40, 60, 28, 42, 70, 72, 112, 126)
 Q = lcm(*CORE)
