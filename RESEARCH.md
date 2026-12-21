@@ -15,3 +15,16 @@ Sea \(K=\{k\ge 2:2k+1\text{ es primo}\}\). Una clase \(a\bmod 2k\) solo cubre la
 ### Primer obstáculo y siguiente paso
 
 Las listas de Wang comparten 29 módulos. Reservar 2, 3 y 6 para una paridad, como sugiere el resumen, aún deja por cubrir una clase módulo 6 en esa paridad. Su ejemplo emplea 27 módulos adicionales que deberían quedar disponibles. Verificar los dos certificados por subdivisión exacta y buscar una forma de acotar simultáneamente las dos paridades.
+
+### Verificación de las familias de Wang
+
+`python3 verify.py --wang` descarga las dos listas del commit citado, comprueba los SHA-256 y verifica primalidad por división entera. Para decidir cobertura, elige el menor primo q del menor módulo activo y separa los enteros como x = j + q y. Si q divide el módulo m, solo queda una rama con módulo m/q. Si q no divide m, se invierte q módulo m en cada rama. Una clase de módulo 1 cierra la rama y una rama sin clases da un hueco. En cada paso disminuye la suma de módulos en cada rama. El argumento es exacto para todos los enteros, incluidos los negativos.
+
+| Clases | Periodo | Nodos verificados |
+|---:|---:|---:|
+| 30 | 166320 | 42 |
+| 1349 | 926269344000 | 260692 |
+
+El resultado confirma el solapamiento de 29 módulos. El modo `python3 verify.py archivo` valida directamente el problema original, con filas de dos enteros (residuo canónico y módulo).
+
+Siguiente paso. Medir hasta dónde llega el método de distorsión con las restricciones de primalidad y contrastarlo con construcciones que dejan huecos reparables.
