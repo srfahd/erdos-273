@@ -52,8 +52,8 @@ def masks():
                 yield mask, h
 
 
-def excess(values=None, target=Fraction(159, 1000)):
-    """Lower bound on overlap plus the optional compressed savings, capped at target."""
+def excess(values=None, target=Fraction(159, 1000), penalty=None):
+    """Lower bound on overlap plus savings less a nonincreasing penalty, capped at target."""
     pairs = list(masks())
     shells = []
     for d, t in (values or {}).items():
@@ -91,6 +91,8 @@ def excess(values=None, target=Fraction(159, 1000)):
         nonlocal best
         p = periods[i]
         bound = loss
+        if penalty is not None:
+            bound -= penalty(U * classes(Q, p)[0])
         for weight, parts in charges[i]:
             low = p
             for part in parts:
