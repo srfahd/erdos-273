@@ -120,6 +120,7 @@ def run(mixed):
         }
     prev = {2: F(1)}
     losses = defaultdict(F)
+    surcharge = F(0)
     h = power(2, len(primes) - 2)
     s = F(1, h)
     r = 4
@@ -131,7 +132,11 @@ def run(mixed):
         if not primes[q]:
             continue
         c = F(1) if q <= 7 else cs.get(q, F(11, 4) if q <= 31 else F(3))
-        s += stage(q, c, prev, 10**10, losses)
+        term = stage(q, c, prev, 10**10, losses)
+        s += term
+        if mixed and q >= 29:
+            r = c * max(F(2, q), F(1, 50))
+            surcharge += term * r / (1 - r)
         if not mixed or q <= 19:
             prev[q] = c
         if q <= 43 or q in (97, 199, 499, 743):
@@ -140,10 +145,20 @@ def run(mixed):
         t = tail(prev)
         print("tail", f"{float(t):.12f}", flush=True)
         s += t
+        surcharge += t * F(3, 47)
+        print("surcharge", f"{float(surcharge):.12f}", flush=True)
     discount = excess(losses, F(159, 1000) if mixed else F(1602, 10000))
     print("discount", discount, "upper", f"{float(s - discount):.12f}", flush=True)
-    if s - discount >= (F(998, 1000) if mixed else F(1)):
+    limit = F(1156095 if mixed else 1160133, 10**6)
+    required = F(159, 1000) if mixed else F(1602, 10000)
+    if (
+        s >= limit
+        or discount < required
+        or s - discount >= (F(998, 1000) if mixed else F(1))
+    ):
         raise ArithmeticError("Insufficient bound")
+    if s - discount + surcharge >= 1:
+        raise ArithmeticError("Insufficient mixed load bound")
     print("PASS", flush=True)
 
 
