@@ -4,7 +4,9 @@
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
-The [proof](PROOF.md) gives two necessary conditions.
+The [new theorem](TRIPLES.md) requires at least **67 distinct moduli**, each with **at least five distinct prime factors**, including three larger than 7. At least two of these 67 or more share their largest prime factor. The inequality in the theorem quantifies their combined contribution at that prime.
+
+The [previous proof](PROOF.md) gives two further necessary conditions.
 
 * The least common multiple of the moduli must have a prime factor at least **47**.
 * At least **three distinct moduli** must have the same largest prime factor, and each of those moduli must contain a second distinct prime factor of at least **23**. Section 7 gives the quantitative inequality.
@@ -13,7 +15,18 @@ The prime in the first assertion need not be the common prime in the second. A p
 
 ## Reproduce the proof
 
-Run from the root of this repository with Python 3.10 or later. These verifications use the standard library and require no network connection or GPU. The final comparisons are rational. Decimal output is for display.
+Run from the root of this repository with Python 3.10 or later. For the new theorem use a C++17 compiler supporting `__int128` and `-ftrapv`, such as Clang. Set `CXX` to the compiler executable if needed.
+
+```sh
+python3 -B -m triples.check
+python3 -B -m triples.replay
+```
+
+The [main verification](checks/triples.txt) evaluates all terms. A [second minimization](checks/triples-replay.txt) verifies the two discounts with a different factor sieve and a direct sort of the largest class costs. The two searches share the C++ tables.
+
+### Earlier results
+
+The following two commands only require Python. These verifications use the standard library and require no network connection or GPU. The final comparisons are rational. Decimal output is for display.
 
 ```sh
 python3 -B bounds.py
@@ -31,7 +44,7 @@ python3 -B replay.py
 
 ## Other checks
 
-The [research log](RESEARCH.md) is in Spanish. The earlier `excess.py` tests a smaller core. To check a proposed full construction, use `python3 verify.py FILE` with a canonical residue and modulus per line, separated by whitespace. The separate `python3 verify.py --wang` downloads two pinned data files from [Haosen Wang](https://github.com/haosenwang1018/erdos-273-shifted-prime-covering), checks their hashes and verifies the two half-covers. Their modulus sets intersect in 29 places.
+The [research log](RESEARCH.md) is in Spanish. The [grid experiment](experiments/grid/README.md) and [unrestricted tail estimates](experiments/tail/tail.md) are exploratory and play no role in the certificates. The earlier `excess.py` tests a smaller core. To check a proposed full construction, use `python3 verify.py FILE` with a canonical residue and modulus per line, separated by whitespace. The separate `python3 verify.py --wang` downloads two pinned data files from [Haosen Wang](https://github.com/haosenwang1018/erdos-273-shifted-prime-covering), checks their hashes and verifies the two half-covers. Their modulus sets intersect in 29 places.
 
 ## Attribution and review status
 
