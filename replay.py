@@ -74,7 +74,7 @@ def canon(m, prior, eligible):
             yield a
 
 
-def check(W, t):
+def check(W, t, charge=None):
     sh = []
     for b, u in W.items():
         if u:
@@ -87,6 +87,8 @@ def check(W, t):
         nodes += 1
         i = len(trail)
         left = lim - lost
+        if charge is not None:
+            left += charge(U)
         for w, g in groups[i]:
             v = L
             for m in g:
