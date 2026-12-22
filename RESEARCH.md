@@ -211,3 +211,9 @@ Siguiente paso concreto. Fijar primero el prefijo difícil indicado en el punto 
 ### Envío de la revisión del 22 de diciembre
 
 Erdős Problem a Day confirmó la recepción de **BZTQUU** para el 273 como actualización de 9KC6F5, en la categoría de resultado parcial. Se enviaron la [versión pública exacta](https://github.com/srfahd/erdos-273/tree/1288f02df69f2c27f2cdfe82d9478464b90e939e) y enlaces a los cuatro manuscritos de esa revisión. El resumen distingue los tres resultados para todas las disposiciones de la condición de 28 clases. Se firmó como Fahd Afwallah, se autorizó la publicación y se explicó el trabajo de Codex y sus subagentes. Está en cola de evaluación. [Enlace previsto en caso de publicarse](https://erdosproblemaday.com/submission/bztquu).
+
+## 22 de diciembre de 2026 · Los módulos 180 y 210
+
+Rama `feat/ramas-180-210` creada después de sincronizar desde `feat/divisores-condicionados`. Se repitió la búsqueda de repositorios en GitHub y se comprobaron el [enunciado formal](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean) y el catálogo. No se encontró una solución completa.
+
+Primer ensayo. Ambos módulos dividen 5040. En el prefijo difícil indicado arriba se pueden imponer sus dos clases y recalcular la máscara exacta en ese mismo periodo. Con los pagos hasta 79, después del bosque, el déficit aproximado de 0,00176 pasa a 0,000204 para el hijo (98,81) y 0,000377 para (74,81). Aún no basta. La siguiente idea es usar pesos en subconjuntos de cada fila, comprimir los subconjuntos por separado y sumar los pagos antes de tomar máximos. También se ensaya cobrar en el propio árbol los costes condicionados a cada fase de 180 y de 210. Para la vía sin restricción de cardinalidad se está midiendo la cola de todos los módulos por mayor primo y se intenta adelantar el punto de corte.
