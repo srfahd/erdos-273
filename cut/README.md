@@ -43,7 +43,7 @@ $$
 \left\lfloor \frac{100Q-dP_d}{Q}
 \sum_{m:\gcd(m,Q)=d}\lfloor H/m\rfloor\right\rfloor .
 $$
-Here the inner sum is restricted to that list. The same bound holds for an absent class since its charge is zero. On the [18 fixed phases](../weights/fit.cpp) at the original $t=0.184250$, this alone changes the signed deficit from $780816070226431$ to $-103839136604808$ in these units.
+Here the inner sum is restricted to that list. The same bound holds for an absent class since its charge is zero. On the [18 fixed phases](../weights/fit.cpp) at the original $t=0.184250$, this alone changes the signed deficit from $780816070226431$ to $-103839136604808$ in these units. This is the value in the recorded run. The [controlled comparison](review.md) also reproduces the reviewer's $-103839136606074$ by changing floating-point contraction in the payment proposals. Both values close the fixed example.
 
 ### Conditional union bound at depth 18
 
