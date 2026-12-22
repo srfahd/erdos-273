@@ -2,8 +2,11 @@
 // Input, one placement per line: 16 core residues, then "m r" pairs for
 // base classes (m divides 5040) and anchors (r modulo gcd(m, 5040), extra
 // digit zero). Output: 135 lines "index shell c0 ... c5", then a blank line.
+// With the argument 12 the rows are residues modulo 12 and the table is the
+// one of reduction/twelve/prices.py, with 108 shells.
 #include <cassert>
 #include <cstdio>
+#include <cstdlib>
 #include <iostream>
 #include <numeric>
 #include <sstream>
@@ -17,11 +20,14 @@ constexpr int core[16] = {4,  6,  10, 12, 16, 18, 30,  36,
 constexpr int steps[10][3] = {{2, 2, 32}, {2, 4, 32}, {2, 8, 32}, {3, 3, 27},
                               {5, 1, 25}, {7, 1, 49}, {2, 16, 32}, {3, 9, 27},
                               {5, 5, 25}, {7, 7, 49}};
-int main() {
+int main(int argc, char **argv) {
+  const int rows = argc > 1 ? atoi(argv[1]) : 6;
+  assert(rows == 6 || rows == 12);
   vector<int> index(B);
   vector<long long> shell(176401, 0);
   for (int x = 0; x < B; x++) {
-    index[x] = gcd(x / 2, 16) * gcd(x / 3, 9) * gcd(x, 25) * gcd(x, 49);
+    index[x] = gcd(x / (rows / 3), 48 / (rows / 2)) * gcd(x / 3, 9) *
+               gcd(x, 25) * gcd(x, 49);
     shell[index[x]]++;
   }
   string line;
@@ -54,6 +60,9 @@ int main() {
     }
     for (auto &s : steps) {
       int p = s[0], place = s[1], full = s[2], stride = 0;
+      // Twelve rows also hold the binary digit of place value 2.
+      if (rows == 12 && p == 2 && place == 2)
+        continue;
       while (stride % full != place)
         stride += B / full;
       for (int x = 0; x < B; x++) {
@@ -66,14 +75,14 @@ int main() {
           alive[(x + (long long)k * stride) % B] = k < count;
       }
     }
-    vector<long long> cnt(176401 * 6, 0);
+    vector<long long> cnt(176401 * rows, 0);
     for (int x = 0; x < B; x++)
-      cnt[index[x] * 6 + x % 6] += alive[x];
+      cnt[index[x] * rows + x % rows] += alive[x];
     for (int e = 1; e <= 176400; e++)
       if (shell[e]) {
         printf("%d %lld", e, shell[e]);
-        for (int j = 0; j < 6; j++)
-          printf(" %lld", cnt[e * 6 + j]);
+        for (int j = 0; j < rows; j++)
+          printf(" %lld", cnt[e * rows + j]);
         puts("");
       }
     puts("");

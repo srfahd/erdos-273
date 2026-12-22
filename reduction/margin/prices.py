@@ -32,10 +32,11 @@ def line(place):
     return " ".join(map(str, parts))
 
 
-def tables(places):
+def tables(places, rows=6):
     """Tablas de varias disposiciones en una sola ejecución."""
     text = "".join(line(p) + "\n" for p in places)
-    out = subprocess.run([build(HERE / "prices.cpp")], input=text, capture_output=True, text=True, check=True)
+    command = [build(HERE / "prices.cpp"), str(rows)]
+    out = subprocess.run(command, input=text, capture_output=True, text=True, check=True)
     blocks = out.stdout.split("\n\n")[: len(places)]
     result = []
     for block in blocks:
@@ -43,13 +44,13 @@ def tables(places):
         for row in block.strip().splitlines():
             e, shell, *counts = map(int, row.split())
             table[e] = (shell, tuple(counts))
-        assert len(table) == 135
+        assert len(table) == (135 if rows == 6 else 108)
         result.append(table)
     return result
 
 
-def table(place):
-    return tables([place])[0]
+def table(place, rows=6):
+    return tables([place], rows)[0]
 
 
 def dump(table):

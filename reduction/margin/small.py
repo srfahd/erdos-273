@@ -61,7 +61,8 @@ def catalogue():
     return tuple(out), total
 
 
-def bound(place, weights, parts=False):
+def bound(place, weights, parts=False, gains=None):
+    """Cota R. Con gains=m devuelve la masa libre que cubriría cada residuo de m."""
     rows = classes(Q, 6)
     anchors, base = place.anchors, place.base
 
@@ -104,6 +105,10 @@ def bound(place, weights, parts=False):
     @lru_cache(maxsize=None)
     def mass(s, c):
         return sum(w * measure(c & t) for w, t in table[s] if c & t)
+
+    if gains:
+        g = gcd(gains, Q)
+        return [F(mass(0, c & free), Q * root * WT * (gains // g)) for c in classes(Q, g)]
 
     def touch(m):
         return sum(1 << i for i, (u, _) in enumerate(anchors) if Q % gcd(u, m))

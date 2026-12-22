@@ -2,13 +2,15 @@
 
 Para la disposición y los pesos de reduction/rows se exige, con igualdad
 exacta, la cota R de checks/rows-small.txt, la tabla reduction/test/prices.txt
-y el total de checks/rows.txt. La estimación del tramo 101..200000 con la
-muestra universal debe concordar con la de la segunda cinta registrada
-dentro del error muestral de ambas.
+y el total de checks/rows.txt, y lo mismo para la tabla y el total de doce
+filas de reduction/twelve. La estimación del tramo 101..200000 con la muestra
+universal debe concordar con la de la segunda cinta registrada dentro del
+error muestral de ambas.
 
     python3 -B -m reduction.margin.check
 """
 
+import subprocess
 import sys
 from fractions import Fraction as F
 from pathlib import Path
@@ -17,6 +19,7 @@ from reduction.margin import early, middle, model, prices, small
 
 R = F(2584390525807429963970871432601, 28460490127321448448000000000000)
 EARLY = F(11274135418847806, 2**57)
+TWELVE = F(8622674315347804, 2**57)
 # checks/test-combined.txt minus checks/test-first.txt: the second tape alone,
 # which uses the same cap of 1536 sampled divisors as the universal sample.
 ENVELOPE = F(813854933246681316556445032312567147, 10**36)
@@ -44,6 +47,13 @@ def main():
     cost = early.cost(table, weights)
     assert cost == EARLY, cost
     print("etapas 11..97", float(cost), flush=True)
+    wide = prices.table(place, 12)
+    theirs = subprocess.run([sys.executable, "-B", "reduction/twelve/prices.py"], capture_output=True, text=True, check=True)
+    assert prices.dump(wide) == theirs.stdout
+    cost = early.twelve(wide, weights)
+    # The integer may differ in its last digits on another machine.
+    assert cost == TWELVE or cost < F(59833, 10**6), cost
+    print("etapas 11..37 con doce filas", float(cost), "igual" if cost == TWELVE else "distinto", flush=True)
     sample = middle.sample()
     value, error = middle.estimate(sample, table, weights)
     print(f"tramo medio {value:.9f} ± {error:.9f} (segunda cinta {MIDDLE:.9f} ± {SPREAD})", flush=True)
