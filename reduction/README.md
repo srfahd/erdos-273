@@ -2,6 +2,10 @@
 
 **Status.** The criterion below would exclude **all** finite covers if its inequalities could be certified. We have bounds on the infinite remainders and a calculation for one placement through 97. The family of finite inequalities is unresolved. Failure of an inequality would leave the original problem open.
 
+**Update.** [The conditional theorem](mixed/README.md) shows that the specific placement requires at least 10024 distinct moduli whose largest prime factor is between 101 and 200000 and which have two other distinct prime factors above 7. It combines [twelve rows](twelve/README.md) in the early stages and [a sharper tail](tail/phase.md) of 0.000481 above 200000. For the finite programs for that placement the new sufficient target is 0.013791, obtained by subtracting 0.000026 for truncation and 0.000481 for the prime tail from a remaining mass above 0.014298. The original, more demanding 0.011835 target is retained below for comparison.
+
+The [dual calculation](dual/README.md) gives a deterministic lower bound on the six-row program. The [statistical test](test/README.md) gives evidence for the original target under a random sampling model. The conditional theorem is independent of that test.
+
 ## The setting
 
 Use the measure from [the first note, §§1–3](../PROOF.md). Use multipliers $c_p=1$ through 7, then $1.48,1.49,1.52,1.47,1.61,1.59,1.57,1.60$ in order at the primes from 11 through 37, and $20/13$ thereafter. This calculation is independent of [the cutoff at four million](../DEGREE.md). There is **no maximum modulus**.

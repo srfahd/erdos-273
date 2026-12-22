@@ -4,7 +4,9 @@
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
-Two necessary conditions were added on 22 December.
+The [conditional theorem for 28 prescribed classes](reduction/mixed/README.md) gives an additional restriction on covers containing that placement. They would need at least **10024 moduli** with largest prime factor between 101 and 200000 and two other distinct prime factors above 7. The [randomized calculation](reduction/test/README.md) is a separate experiment on that placement.
+
+The following two necessary conditions hold for every proposed cover.
 
 * [At least **651 moduli** must exceed **4,000,000**](DEGREE.md). The argument allows arbitrary sizes for the 650 exceptions in the contradiction.
 * [For some prime $q\ge59$, at least $q$ moduli have largest prime factor $q$](SMOOTH.md). They have the same exact exponent at $q$, and one can choose $q$ whose congruences are simultaneously consistent upon reducing each modulo $m/q$.
