@@ -83,7 +83,7 @@ For a separate check of the charges, [replay.cpp](replay.cpp) sieves consecutive
     done
     cmp "$work/exceptions.cost" "$work/replay.cost"
 
-The [period check](cell.cpp) independently rebuilds the two tables of 135 entries. Continue in the same shell.
+The [period check](cell.cpp) independently rebuilds the 180 initial weights and 135 compressed rows. Continue in the same shell.
 
     c++ -std=c++17 -O3 -ftrapv reduction/pairs/cell.cpp -o "$work/cell"
     "$work/cell" > "$work/actual" 2> "$work/rows"

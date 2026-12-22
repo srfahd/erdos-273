@@ -1,0 +1,4 @@
+omitted 16496456
+primes 138602
+candidates 26102458 above_cutoff 1336346 excess 523121280833100
+excluded_through 1292213 sum 710395033374227 gap 79089223
