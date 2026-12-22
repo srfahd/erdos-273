@@ -193,8 +193,15 @@ void read(istream &in = cin) {
 // units of 1/(100H), already minimized separately for each included prime.
 I fee(const Family<6>::Cells &a, const Family<12>::Cells &b, int k = 1) {
   vector<I> best(six.stages.size(), LLONG_MAX);
+#ifdef DOZEN_PROBE
+  if (k != 2)
+    six.apply(a, 32, best);
+  if (k != 1)
+    twelve.apply(b, 32, best);
+#else
   six.apply(a, k, best);
   twelve.apply(b, k, best);
+#endif
   return accumulate(best.begin(), best.end(), 0LL);
 }
 } // namespace tariff

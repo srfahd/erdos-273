@@ -361,6 +361,12 @@ void explore(B V, int depth, int period) {
     if (depth >= firstDepth &&
         (prof[0][a] >= gap[0] || prof[1][a] >= gap[hmain]))
       continue;
+#ifdef EXAMPLE109
+    constexpr int fixed[R] = {0,  1,  1, 6,  2,  5,  15, 10,
+                              17, 27, 1, 35, 23, 22, 10, 11};
+    if (a != fixed[depth])
+      continue;
+#endif
     if (!canonical(depth, a))
       continue;
     auto &Z = sets(m)[a];

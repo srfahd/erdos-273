@@ -289,10 +289,12 @@ I test(B v, I cost, const vector<Layer> &ls, int use = 0) {
   else
 #endif
     cost += newFees(cells);
+#ifndef DOZEN_PROBE
   if (cost <= 0)
     return cost;
   if (cost <= forest(cost, 15))
     return 0;
+#endif
   return cost - forest(cost);
 }
 vector<Group> grp[3];
@@ -333,15 +335,14 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
   }
   I base = baseline(v);
 #ifdef DOZEN
-  vector<Layer> bestLayers;
-#endif
+  vector<vector<Layer>> policies;
   auto try_policy = [&](vector<Layer> ls) {
-    I value = test(v, base, ls);
-#ifdef DOZEN
-    if (value < best)
-      bestLayers = ls;
-#endif
-    best = min(best, value);
+    policies.push_back(std::move(ls));
+    return false;
+  };
+#else
+  auto try_policy = [&](vector<Layer> ls) {
+    best = min(best, test(v, base, ls));
     if (best <= 0) {
       results[nn][stage]++;
       return true;
@@ -349,6 +350,7 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
     stage++;
     return false;
   };
+#endif
   auto X = sets(6);
   if ((v & X[4]).none())
     swap(X[4], X[0]);
@@ -446,16 +448,46 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
     }
   }
 #ifdef DOZEN
-  assert(!bestLayers.empty());
-  for (int k : {1, 4}) {
-    best = min(best, test(v, base, bestLayers, k));
-    if (best <= 0) {
-      results[nn][stage]++;
-      break;
-    }
+#ifdef DOZEN_PROBE
+  for (int mode = 0; mode <= 3; mode++) {
+    I value = LLONG_MAX;
+    for (auto &ls : policies)
+      value = min(value, test(v, base, ls, mode));
+    cout << mode << " " << value << endl;
   }
-  if (best <= 0)
+  return true;
+#endif
+  // The previous successful policy is a hint only. Even on a hit,
+  // redetermine every charge and the forest for this specific mask.
+  static map<pair<I, I>, pair<int, int>> hints;
+  auto &hint = hints[{unweighted, app}];
+  int length = policies.size();
+  assert(length > 0 && length < 64);
+  auto attempt = [&](int i, int k) {
+    auto value = test(v, base, policies[i], k);
+    if (value <= 0) {
+      results[nn][i]++;
+      hint = {i, k};
+      return true;
+    }
+    best = min(best, value);
+    return false;
+  };
+  if (hint.first < length && attempt(hint.first, hint.second))
     return true;
+  int pick = 0;
+  for (int i = 0; i < length; i++) {
+    auto prev = best;
+    if (attempt(i, 0))
+      return true;
+    if (best < prev)
+      pick = i;
+  }
+  if (attempt(pick, 1) || attempt(pick, 4))
+    return true;
+  for (int i = 0; i < length; i++)
+    if (i != pick && attempt(i, 1))
+      return true;
 #endif
   limits[nn] = max(limits[nn], best);
   failed[nn]++;
@@ -466,6 +498,10 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
   swp(nn + 1);
   for (int j = 0; j < bmod[nn]; j++)
     if (openAddr[nn][j]) {
+#ifdef EXAMPLE109
+      if (j != (nn ? 3 : 155))
+        continue;
+#endif
       chosen[nn] = j;
       if (!walk(v & ~sets(bmod[nn])[j], nn + 1)) {
         ok = false;
@@ -477,6 +513,7 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
   depth = nn;
   return ok;
 }
+#ifndef DOZEN_PROBE
 int main(int argc, char **argv) {
   assert(argc == 3);
   read();
@@ -508,7 +545,11 @@ int main(int argc, char **argv) {
     }
     assert(n > 0 && amount > 0 && a >= 0 && b >= 0 && a <= 100 && b <= 100);
     if (!walk(v, 0, n, amount, a, b)) {
-      cout << line << " " << chosen[0] << " " << chosen[1] << endl;
+      cout << line << " " << chosen[0] << " " << chosen[1]
+#ifdef EXAMPLE109
+           << " " << limits[2]
+#endif
+           << endl;
     }
   }
   assert(src.eof() && visits[0] == expected);
@@ -519,3 +560,4 @@ int main(int argc, char **argv) {
   }
   return failed[2] ? 1 : 0;
 }
+#endif
