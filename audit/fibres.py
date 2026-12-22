@@ -297,7 +297,7 @@ def main():
         hinge_bound(rng)
         path(rng)
     print(f"bisagra y camino: {100 * args.cases} casos cada uno")
-    print(f"lectura de fibras: {reading()} pares (t, u) admisibles")
+    print(f"lectura de fibras: {reading()} pares (t, u) examinados")
     print(f"perfiles: {profiles()} primos intermedios comprobados")
     print("PASS")
 

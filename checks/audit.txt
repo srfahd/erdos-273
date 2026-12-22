@@ -1,0 +1,119 @@
+== audit.compare --cases 20000
+un bloque: 20000 casos, 3818 igualdades con valor positivo
+dos bloques: 20000 casos, 95 igualdades con valor positivo
+control con coeficientes negativos: 3427 de 20000 fallan
+PASS
+   9 s
+== audit.measure --cases 1260
+sistemas 1260 desigualdades 107876 fallos 0
+comparaciones con pago positivo 1481 de 2160
+menor holgura relativa positiva 0.004058
+igualdades exactas 307
+control uniform: 193 de 1260 sistemas fallan
+control reverse: 222 de 1260 sistemas fallan
+control cap: 42 de 1260 sistemas fallan
+PASS
+   32 s
+== audit.exhaust 
+n=4: 23040 casos, 3188 igualdades positivas, ningún contraejemplo
+n=6: 640640 casos, 54174 igualdades positivas, ningún contraejemplo
+n=8: 2924544 casos, 294778 igualdades positivas, ningún contraejemplo
+n=9: 1290240 casos, 126446 igualdades positivas, ningún contraejemplo
+PASS
+   2 s
+== audit.compress --cases 600
+casos 600 con pago positivo 515 igualdades 60 fallos 0
+control reverse: 501 de 600 fallan
+control skip: 92 de 600 fallan
+control cap: 137 de 600 fallan
+PASS
+   31 s
+== audit.small --cases 2000
+bosques 2000 con igualdad 1220 recursiones exactas 538
+B(U): 2000 casos, 264 igualdades
+ejes: 2000 casos, incrementos 2000
+control: 301 de 9138 aristas con mcd que no divide a Q dan una intersección falsa
+PASS
+   30 s
+== audit.rows --cases 2100
+casos 2100 con pago positivo 1087 igualdades 145 fallos 0
+control sin comprimir: 275 de 2100 fallan
+control pago corto: 177 de 2100 fallan
+control sin presupuesto: 1101 de 2100 fallan
+PASS
+   12 s
+== audit.powers --cases 1200
+casos 1200 con pago positivo 761 igualdades 149 fallos 0
+control sin factor a: 322 de 1200 fallan
+control pago corto: 160 de 1200 fallan
+PASS
+   4 s
+== audit.fibres --cases 300
+cubrimientos 300 con escape forzado 139 familias leídas 1154
+control sin cobrar omisiones: 32 cubrimientos fallan
+control con holgura doble: 6 fibras fallan
+bisagra y camino: 30000 casos cada uno
+lectura de fibras: 103051687 pares (t, u) examinados
+perfiles: 269 primos intermedios comprobados
+PASS
+   12 s
+== audit.private 
+cubrimientos irredundantes 600, entre 5 y 14 clases, fallos 0
+PASS
+   0 s
+== audit.numbers 
+módulos 7-lisos admisibles hasta 10^24: 17656
+suma de inversos entre 1.066207491755 y 1.066207491755 < 1.066208
+momentos y cotas cúbicas: correctos
+tau(n) <= 4 n^(1/3): comprobado hasta 2·10^6 y primo a primo
+las 29 parejas de periodo pequeño: recuentos y desigualdades correctos
+ejemplo de SMOOTH.md y cotas de desbordamiento: correctos
+PASS
+   35 s
+== audit.stage --stages 6
+11: estados 11788 tarifa exacta 0.023671519397914 registrada 0.023671519398 diferencia 8.61e-14
+    capas 48: el programa queda entre 0 y 8.06e-14 por debajo
+13: estados 34344 tarifa exacta 0.020337667940274 registrada 0.020337667940 diferencia -2.74e-13
+    capas 48: el programa queda entre 0 y 3.36e-13 por debajo
+17: estados 84685 tarifa exacta 0.012646965833938 registrada 0.012646965834 diferencia 6.16e-14
+    capas 48: el programa queda entre 0 y 8.49e-13 por debajo
+19: estados 177927 tarifa exacta 0.008692588742094 registrada 0.008692588742 diferencia -9.40e-14
+    capas 48: el programa queda entre 0 y 1.77e-12 por debajo
+23: estados 340734 tarifa exacta 0.008293626410782 registrada 0.008293626412 diferencia 1.22e-12
+    capas 48: el programa queda entre 0 y 3.25e-12 por debajo
+29: estados 593971 tarifa exacta 0.005161241758449 registrada 0.005161241760 diferencia 1.55e-12
+    capas 48: el programa queda entre 0 y 5.19e-12 por debajo
+PASS
+   57 s
+== audit.crossing --stages 2
+modelo pequeño: 400 casos, 103 igualdades, fallos 0
+q=29: nodos 1246859 cruces 652888 deducción 8.906038821712e-07 diferencia máxima 1.2e-18
+q=31: nodos 2197420 cruces 1246859 deducción 1.978492113458e-06 diferencia máxima 1.6e-18
+PASS
+   70 s
+== audit.normal 
+(4, 6, 12, 18) paridad=0 órbitas 60 aceptadas 60
+(4, 6, 12, 18) paridad=1 órbitas 33 aceptadas 33
+(6, 4, 12, 16) paridad=0 órbitas 40 aceptadas 40
+(6, 4, 12, 16) paridad=1 órbitas 30 aceptadas 30
+(4, 16, 12, 6) paridad=0 órbitas 40 aceptadas 40
+(4, 16, 12, 6) paridad=1 órbitas 30 aceptadas 30
+(8, 4, 16, 6) paridad=0 órbitas 26 aceptadas 26
+(8, 4, 16, 6) paridad=1 órbitas 26 aceptadas 26
+(18, 6, 36, 4) paridad=0 órbitas 84 aceptadas 84
+(18, 6, 36, 4) paridad=1 órbitas 42 aceptadas 42
+(6, 18, 54, 4) paridad=0 órbitas 56 aceptadas 56
+(6, 18, 54, 4) paridad=1 órbitas 28 aceptadas 28
+(28, 42, 4, 6) paridad=0 órbitas 48 aceptadas 48
+(28, 42, 4, 6) paridad=1 órbitas 27 aceptadas 27
+(4, 6, 10, 12, 30) paridad=0 órbitas 240 aceptadas 240
+(4, 6, 10, 12, 30) paridad=1 órbitas 99 aceptadas 99
+(10, 30, 6, 4, 12) paridad=0 órbitas 240 aceptadas 240
+(10, 30, 6, 4, 12) paridad=1 órbitas 99 aceptadas 99
+(12, 18, 4, 6, 36) paridad=0 órbitas 760 aceptadas 760
+(12, 18, 4, 6, 36) paridad=1 órbitas 298 aceptadas 298
+control de la regla por paridades en el grupo simple: 9 núcleos fallan
+hojas 239360 mínimo exacto 0.312394382440 búsqueda 0.312394382440
+PASS
+   102 s
+PASS

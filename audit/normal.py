@@ -212,6 +212,8 @@ def check_orbits(core, quick):
                     continue
                 if missing:
                     raise SystemExit(f"{name}: {missing} órbitas sin representante en {mods}")
+                if wants_parity == parity and len(accepted(mods, rule)) != len(roots):
+                    raise SystemExit(f"{name}: más de un representante por órbita en {mods}")
             count = len(accepted(mods, rules[3 if parity else 0][1]))
             print(f"{mods} paridad={int(parity)} órbitas {len(roots)} aceptadas {count}")
     print(f"control de la regla por paridades en el grupo simple: {caught} núcleos fallan")
