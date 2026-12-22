@@ -27,7 +27,14 @@ vector<Edge> edges;
 int divs[Q + 1] = {};
 int counts[64][Q];
 int order[64], parentd[64], span[64], factors[64], D0 = 0;
+#ifdef WIDE
+#include "../cut/smooth.hpp"
+#endif
+
 void prepare() {
+#ifdef WIDE
+  extras(2, 0);
+#endif
   for (int d = Q; d > 0; d--)
     if (Q % d == 0) {
       int i = D0++;
@@ -279,6 +286,9 @@ I test(B v, I cost, const vector<Layer> &ls, int use = 0) {
           cells[j][k] += w * (T & rows[j][k]).count();
     }
   projectAll();
+#ifdef WIDE
+  cost -= outside();
+#endif
   for (auto &g : groups) {
     auto *y = counts[divs[g.d]];
     cost += g.coeff * (*max_element(y, y + g.d));

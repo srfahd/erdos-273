@@ -299,3 +299,9 @@ El siguiente paso concreto es permitir que los pagos y los pesos cambien juntos 
 ## Envío KHFUDZ
 
 Erdős Problem a Day confirmó **RECEIVED · KHFUDZ** para el 273. Se envió como resultado parcial y actualización de JVXE25, firmado como Fahd Afwallah, con autorización de publicación y declaración del trabajo de Codex (GPT-6) y sus subagentes. Se incluyeron el [manuscrito](https://github.com/srfahd/erdos-273/blob/3f3163f56fa776f489244713ba71ee89c77120d4/weights/README.md), la prueba del tramo intermedio, el registro de la comprobación y el [repositorio fijado](https://github.com/srfahd/erdos-273/tree/3f3163f56fa776f489244713ba71ee89c77120d4). La revisión adversarial interna se completó sin objeciones materiales pendientes. Falta el dictamen externo. [Página anunciada si se publica](https://erdosproblemaday.com/submission/khfudz).
+
+## 22 de diciembre de 2026 · Corte 113
+
+Desde `feat/pesos-109` al día con GitHub, nueva rama `feat/corte-113`. Consultados de nuevo los dos catálogos y GitHub, incluida la reserva [1125](https://github.com/1337isnot1337/solved-conjectures/issues/1125). No encontré una solución general corroborada. Reproducido exactamente el déficit 780816070226431/(100H) con la colección de 36 referencias.
+
+La cuenta por densidades para módulos con factores primos hasta 7 deja una carga de 0,0038987583 por encima de 10000. Para los 396 admisibles de ese tipo con 10000<m≤10^7 se puede restar la diferencia entre la densidad completa y el máximo ponderado proyectado a 5040. A t=0,184250 la prueba de 18 clases pasa con saldo 103839136604808/(100H) a favor. El refuerzo de pesos en solitario se había quedado en 0,000411386 de déficit. La nueva deducción por sí sola cierra 17 de las 23 raíces que quedaban. Voy a comprobar el coste conjunto de las fases restantes por independencia de los dígitos superiores y a elevar la exigencia del prefijo.
