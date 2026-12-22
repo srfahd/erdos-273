@@ -6,3 +6,5 @@ experiments/grid/experiment
 experiments/grid/prices6
 experiments/tail/state.h
 experiments/tail/actual
+reduction/rows/prices
+reduction/rows/grid

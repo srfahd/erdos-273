@@ -91,7 +91,7 @@ For any choice of at most 650 exceptional moduli, the base amount covers their f
 
 ## 4. Final comparison
 
-As in [the first note](PROOF.md), the sum of all 7-smooth admissible reciprocal moduli is at most 1.066208. It is recomputed by the verifier. An upper bound for the covered mass is therefore
+As in [the first note](PROOF.md), the sum of all 7-smooth admissible reciprocal moduli is at most 1.066208. The verifier recomputes this bound. A 7-smooth exception above $M$ can also be charged in the penalty, which only increases the upper estimate. An upper bound for the covered mass is therefore
 $$
 1.066208+\sum_b W_b
 -\left(B(U)+\sum_b W_b(1-u_b)-P(U)\right).
