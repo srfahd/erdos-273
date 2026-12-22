@@ -6,7 +6,9 @@
 
 ## Necessary conditions for every placement
 
-* [For some prime $q\ge71$, at least $q$ moduli have largest prime factor $q$](transport/README.md). They have the same exact exponent at $q$, and one can choose $q$ whose congruences are simultaneously consistent upon reducing each modulo $m/q$.
+* [At least **1,564 distinct moduli**](layers/README.md) exceed **40,000,000** and have a prime divisor at least 31. The calculation uses the number of divisors that can occur at the same time and counts the additional cost of each distinct large modulus once.
+* [At least **20 moduli**](six/README.md) have six or more distinct prime divisors and a prime divisor at least 31. This proof includes the infinite tail.
+* [For some prime $q\ge79$, at least $q$ moduli have largest prime factor $q$](adaptive/README.md). They have the same exact exponent at $q$, and one can choose $q$ whose congruences are simultaneously consistent upon reducing each modulo $m/q$.
 * [At least **301** moduli](sparse/coupled.md) have largest prime factor at least 31 and satisfy one of two conditions. Either at least four distinct primes above 7 divide the modulus, or exactly three do and 3 also divides it. Each such modulus has at least five distinct prime factors. The proof combines [the pair calculation](sparse/README.md) with the six-row estimate above.
 * [At least **651 moduli** must exceed **4,000,000**](DEGREE.md). The argument allows arbitrary sizes for the 650 exceptions in the contradiction.
 
@@ -14,7 +16,7 @@
 
 For all placements the [uniform estimate](reduction/pairs/README.md) gives at most **0.0076895643845486** for the nonexceptional classes with largest prime above 97 under the specified distortion measure. Here an exceptional modulus has largest prime factor at least 101 and at least three other distinct prime factors greater than 7. The estimate includes the infinite tail. See [two obstructions to extending the estimate](reduction/pairs/barrier/README.md).
 
-For a cover containing the specified 28 classes the same note proves a minimum of **347742** exceptional moduli, with no upper bound on the largest prime. The [previous conditional theorem](reduction/mixed/README.md) gives a different count with a bounded range for that prime. The [randomized calculation](reduction/test/README.md) is a separate experiment on that placement.
+For a cover containing the specified 28 classes the [increasing smooth part argument](reduction/pairs/activation.md) raises the earlier minimum of 347,742 to **1,292,214** exceptional moduli, with no upper bound on the largest prime. The [previous conditional theorem](reduction/mixed/README.md) gives a different count with a bounded range for that prime. The [randomized calculation](reduction/test/README.md) is a separate experiment on that placement.
 
 The [finite sufficient criterion](reduction/README.md) treats the unrestricted question separately. It includes proved bounds on the infinite tails and on stages through 97 for **one** placement of 28 classes. The intermediate stages and the other placements remain unresolved.
 
@@ -31,7 +33,16 @@ The prime in the first assertion need not be the common prime in the second. A p
 
 Run from the root of this repository with Python 3.10 or later. For the computations below use a C++17 compiler supporting `__int128` and `-ftrapv`, such as Clang. Set `CXX` to the compiler executable if needed.
 
-The new calculations each include a second minimization using the same stage tables.
+See the corresponding manuscripts for the commands that regenerate all tables. The [weighted core search](checks/adaptive.txt) and the [layer calculation](checks/layers.txt) both run a second search on their input data. The [direct checks](checks/layers-direct.txt) use a separate sieve for individual excesses and exact rational calculations on selected shells. The [six-factor certificate](checks/six.txt) uses the table in the six directory.
+
+~~~sh
+python3 -B -m adaptive.check
+python3 -B -m layers.check
+python3 -B -m layers.direct
+PYTHONPATH=. python3 -B six/check.py six/table
+~~~
+
+The following earlier calculations each include a second minimization using the same stage tables.
 
 ```sh
 python3 -B -m degree.check
