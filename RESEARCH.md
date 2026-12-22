@@ -181,3 +181,11 @@ Siguiente paso. Para q=101, conservar la ley exacta del número de divisores de 
 ### Envío de las cotas uniformes
 
 Erdős Problem a Day confirmó la recepción para el problema 273 con la referencia **9KC6F5**. Se indicó que amplía SJ444F, QQRX3N y UTZXCH, en la categoría de resultado parcial. El formulario enlaza la [revisión pública exacta](https://github.com/srfahd/erdos-273/tree/1d87831931cab15721b52caa6af63fe47cde248c), sparse/coupled.md, transport/README.md, reduction/pairs/README.md y reduction/pairs/barrier/README.md. Se firmó como Fahd Afwallah, se autorizó la publicación y se especificó la contribución de Codex y los subagentes. Se distinguió el mínimo de 347.742 para una disposición de las dos condiciones para todas ellas. Está en cola de evaluación. [Enlace previsto en caso de publicarse](https://erdosproblemaday.com/submission/9kc6f5).
+
+## 22 de diciembre de 2026 · Divisores condicionados
+
+Trabajo en `feat/divisores-condicionados` desde la rama de parejas sincronizada. La nueva consulta al catálogo y a GitHub no reveló un cierre. Se estudian dos reducciones. En el caso ilimitado, conservar la ley del número de divisores bajo condiciones de divisibilidad. En el caso de un límite M para los módulos, estimar conjuntamente las clases con cada mayor factor q sin imponer ninguna disposición.
+
+Primer ensayo numérico para M igual a 50 millones. Se sumó la carga exacta de cada estado par T hasta dos mil millones para las etapas de 31 a 127. Para lo que falta se usó el menor de los costes de los momentos primero y segundo tras restar esos estados. Para el segundo momento, si d(f) denota la probabilidad de divisibilidad y U(f) la suma de las potencias inversas de q admitidas, la identidad d(mcm(f,g)) = d(f)d(g)/d(mcd(f,g)) reduce el cálculo a una suma de cuadrados sobre divisores. Con los multiplicadores iniciales de transporte y sin separar cifras desde 31, el coste estimado sólo en esas etapas fue 0,02662. Está por encima del espacio que proporciona el certificado anterior. No es una cota certificada ni una obstrucción para otras medidas.
+
+Siguiente ensayo. Condicionar por la cantidad de factores presentes en la parte de T con primos superiores a siete y repartir el umbral entre grupos de divisores que pueden aparecer simultáneamente. También se busca mejorar el descuento por las clases del núcleo.
