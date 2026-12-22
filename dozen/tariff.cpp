@@ -1,4 +1,5 @@
-// Fixed tariffs for either six or twelve rows, first digits only.
+// Tariffs for six or twelve rows. Default: first digit. With POWERS:
+// the joint block of all later digits, conditional on the first.
 // The input gives a count and that many pairs of reference matrices,
 // in first-occurrence shell order. Each matrix is in hundredths and
 // has shape 32 x 6 or 24 x 12. References may be chosen arbitrarily.
@@ -198,13 +199,13 @@ bool composite(I n) {
 }
 struct Smooth {
   I t, w;
-  array<int, 4> count;
+  array<I, 4> count;
 };
 vector<Smooth> terms;
 int gid[841], ng, m;
 I denom[32];
 struct Problem {
-  I q, cred = 0;
+  I q, denom, cred = 0;
   int keys, low;
   vector<array<array<I, 2>, 32>> fixed;
   vector<Node> nodes;
@@ -243,7 +244,25 @@ void prepare(int rows, int last, I M, int J, int K, int steps) {
   assert(ng == (m == 6 ? 32 : 24));
   assert(0 < K && K <= J && J <= M && M <= 400000000000LL / m && last <= 37);
   for (int j = 4; j < size(ps) && ps[j] <= last; j++) {
-    int q = ps[j], a = as[j], D = 100 * q;
+    I q = ps[j];
+#ifdef POWERS
+    I a = bs[j];
+    I power = q;
+    while (power <= 100000000 / q)
+      power *= q;
+    I R = power * (q - 1), D = 100 * R;
+    auto capacity = [&](I n) {
+      I cap = power;
+      for (I e = q * q; e <= power && n <= 10000000000000000LL / e; e *= q)
+        if (composite(n * e + 1))
+          cap -= R * q / e;
+      assert(cap >= 0);
+      return cap;
+    };
+#else
+    I a = as[j], R = q, D = 100 * R;
+    auto capacity = [&](I n) -> I { return !composite(n * q + 1); };
+#endif
     terms.clear();
     build(0, j, 1, S, M);
     sort(terms.begin(), terms.end(),
@@ -251,8 +270,12 @@ void prepare(int rows, int last, I M, int J, int K, int steps) {
     vector<Smooth> small;
     for (auto &t : terms) {
       for (int k = 0; k < 4; k++)
-        t.count[k] = m % type[k] == 0 && gcd(t.t, I(m / type[k])) == 1 &&
-                     !composite(I(type[k]) * t.t * q + 1);
+        t.count[k] = m % type[k] == 0 && gcd(t.t, I(m / type[k])) == 1
+                         ? capacity(I(type[k]) * t.t)
+                         : 0;
+#ifdef POWERS
+      t.w = down(big(t.w) * as[j], 100 * q);
+#endif
       if (t.t <= K)
         small.push_back(t);
     }
@@ -269,12 +292,13 @@ void prepare(int rows, int last, I M, int J, int K, int steps) {
     }
     Problem pp;
     pp.q = q;
+    pp.denom = D;
     pp.keys = small.size();
     pp.low = 4 * pp.keys;
     pp.fixed.resize(pp.low + 4);
 
     for (auto &t : terms) {
-      auto L = [&](I n) { return max(0LL, a * n - (a - 100) * q); };
+      auto L = [&](I n) { return max(0LL, a * n - (a - 100) * R); };
       auto [u, v, w, x] = t.count;
       I due = L(u + v + w + x);
       if (!due)
@@ -293,13 +317,13 @@ void prepare(int rows, int last, I M, int J, int K, int steps) {
           if (t.t % small[id].t == 0)
             for (int k = 0; k < 4; k++)
               if (small[id].count[k]) {
-                nn.m.push_back({a, 4 * id + k});
-                t.count[k]--;
+                nn.m.push_back({a * small[id].count[k], 4 * id + k});
+                t.count[k] -= small[id].count[k];
               }
         for (int k = 0; k < 4; k++) {
           assert(t.count[k] >= 0);
           // Pool untracked labels for one state and type only. Each
-          // constituent receives the same share in every row.
+          // share is proportional to capacity in every row.
           if (t.count[k])
             nn.m.push_back({I(a) * t.count[k], 4 * pp.keys + k});
         }
@@ -325,9 +349,9 @@ void prepare(int rows, int last, I M, int J, int K, int steps) {
           if (t.t % small[id].t == 0)
             for (int k = 0; k < 4; k++)
               if (small[id].count[k]) {
-                t.count[k]--;
+                t.count[k] -= small[id].count[k];
                 for (int s = 0; s < 2; s++) {
-                  I pay = min(I(a), due2[s][k]);
+                  I pay = min(I(a) * small[id].count[k], due2[s][k]);
                   pp.fixed[4 * id + k][g][s] += up(big(t.w + 64) * pay, D);
                   due2[s][k] -= pay;
                 }
@@ -345,9 +369,13 @@ void prepare(int rows, int last, I M, int J, int K, int steps) {
 using Cells = array<Vec, 32>;
 
 I scale = 16003008000000000LL;
+#ifdef POWERS
+constexpr I F = 10000;
+#else
 constexpr I F = 1000000;
+#endif
 void emit(Problem &p, const Cells &cells) {
-  int D = 100 * p.q;
+  I D = p.denom;
   labels.clear();
   for (int r = 0; r < m; r++)
     labels.push_back(r);
@@ -385,7 +413,7 @@ void emit(Problem &p, const Cells &cells) {
   }
   auto rows = water(p.nodes, 4 * p.keys, D, fixed);
   vector<array<bool, 12>> seen(p.nodes.size());
-  // Convert the proposals to exact payments of 1/(100 q F) per unit.
+  // Convert the proposals to exact payments of 1/(D F) per unit.
   for (auto &row : rows) {
     int i = row.idx, r = row.row;
     auto &n = p.nodes[i];

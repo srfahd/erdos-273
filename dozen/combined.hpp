@@ -44,6 +44,19 @@ void loadReplacement() {
   assert(tariff::six.stages.size() == 8);
 }
 
+#ifdef POWERS
+tariff::Family<6> more6;
+tariff::Family<12> more12;
+void loadPowers(const char *file) {
+  ifstream f(file);
+  assert(f);
+  tariff::Numbers nums(f);
+  more6.read(nums);
+  more12.read(nums);
+  assert(more6.stages.size() == more12.stages.size());
+}
+#endif
+
 // test() starts with the old uniform credit already subtracted.
 // Undo it and take the new payment net of the new credit.
 I replaceFees(const vector<Layer> &ls, const vector<Cost> &cells, int k) {
@@ -72,6 +85,12 @@ I replaceFees(const vector<Layer> &ls, const vector<Cost> &cells, int k) {
                           : *max_element(u.begin(), u.end());
     }
     it->second = cost + tariff::fee(cells, z, k);
+#ifdef POWERS
+    vector<I> best(more6.stages.size(), LLONG_MAX);
+    more6.apply(cells, k, best);
+    more12.apply(z, k, best);
+    it->second += accumulate(best.begin(), best.end(), 0LL);
+#endif
   }
   return it->second;
 }

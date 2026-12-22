@@ -284,8 +284,13 @@ I test(B v, I cost, const vector<Layer> &ls, int use = 0) {
     cost += g.coeff * (*max_element(y, y + g.d));
   }
 #ifdef DOZEN
-  if (use)
+  if (use) {
+#ifdef POWERS
+    // Restore every omitted-state discount before replacing later digits.
+    cost += 100 * (base - credit) - baseline(v);
+#endif
     cost += replaceFees(ls, cells, use);
+  }
   else
 #endif
     cost += newFees(cells);
@@ -515,7 +520,12 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
 }
 #ifndef DOZEN_PROBE
 int main(int argc, char **argv) {
+#ifdef POWERS
+  assert(argc == 4);
+  loadPowers(argv[3]);
+#else
   assert(argc == 3);
+#endif
   read();
   readTransfers();
 #ifdef DOZEN
