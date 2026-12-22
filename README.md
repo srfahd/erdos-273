@@ -1,10 +1,17 @@
 # Large prime factors in shifted-prime covering systems
 
-**Erdős #273 · Partial result · Fahd Afwallah · 21 December 2026**
+**Erdős #273 · Partial results · Fahd Afwallah · Updated 22 December 2026**
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
-The [new theorem](TRIPLES.md) requires at least **67 distinct moduli**, each with **at least five distinct prime factors**, including three larger than 7. At least two of these 67 or more share their largest prime factor. The inequality in the theorem quantifies their combined contribution at that prime.
+Two necessary conditions were added on 22 December.
+
+* [At least **651 moduli** must exceed **4,000,000**](DEGREE.md). The argument allows arbitrary sizes for the 650 exceptions in the contradiction.
+* [For some prime $q\ge59$, at least $q$ moduli have largest prime factor $q$](SMOOTH.md). They have the same exact exponent at $q$, and one can choose $q$ whose congruences are simultaneously consistent upon reducing each modulo $m/q$.
+
+The [finite sufficient criterion](reduction/README.md) treats the unrestricted question separately. It includes proved bounds on the infinite tails and on stages through 97 for **one** placement of 28 classes. The intermediate stages and the other placements remain unresolved.
+
+The [earlier result](TRIPLES.md) requires at least **67 distinct moduli**, each with **at least five distinct prime factors**, including three larger than 7. At least two of these 67 or more share their largest prime factor. The inequality in the theorem quantifies their combined contribution at that prime.
 
 The [previous proof](PROOF.md) gives two further necessary conditions.
 
@@ -15,7 +22,20 @@ The prime in the first assertion need not be the common prime in the second. A p
 
 ## Reproduce the proof
 
-Run from the root of this repository with Python 3.10 or later. For the new theorem use a C++17 compiler supporting `__int128` and `-ftrapv`, such as Clang. Set `CXX` to the compiler executable if needed.
+Run from the root of this repository with Python 3.10 or later. For the computations below use a C++17 compiler supporting `__int128` and `-ftrapv`, such as Clang. Set `CXX` to the compiler executable if needed.
+
+The new calculations each include a second minimization using the same stage tables.
+
+```sh
+python3 -B -m degree.check
+python3 -B -m degree.replay
+python3 -B -m split.check
+python3 -B -m split.replay
+```
+
+[Large moduli](checks/degree.txt) · [Second search](checks/degree-replay.txt) · [Largest prime](checks/split.txt) · [Second search](checks/split-replay.txt)
+
+### The 67-modulus result
 
 ```sh
 python3 -B -m triples.check
