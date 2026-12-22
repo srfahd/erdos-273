@@ -161,4 +161,3 @@ with TemporaryDirectory() as td:
 upper = F(int(next(line for line in lines if line.startswith("97 ")).split()[1]), scale)
 assert 0 <= upper - answer < F(1, 10**10)
 print("q = 101, exact comparison within 10^-10", float(answer), float(upper))
-

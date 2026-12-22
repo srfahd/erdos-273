@@ -40,4 +40,3 @@ The finite stage tables are included as [first](first) and [second](second). For
 
     python3 -B sparse/replay.py
     python3 -B -m sparse.independent sparse/first
-

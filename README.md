@@ -4,12 +4,17 @@
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
-The [conditional theorem for 28 prescribed classes](reduction/mixed/README.md) gives an additional restriction on covers containing that placement. They would need at least **10024 moduli** with largest prime factor between 101 and 200000 and two other distinct prime factors above 7. The [randomized calculation](reduction/test/README.md) is a separate experiment on that placement.
+## Necessary conditions for every placement
 
-The following two necessary conditions hold for every proposed cover.
-
+* [For some prime $q\ge71$, at least $q$ moduli have largest prime factor $q$](transport/README.md). They have the same exact exponent at $q$, and one can choose $q$ whose congruences are simultaneously consistent upon reducing each modulo $m/q$.
+* [At least **301** moduli](sparse/coupled.md) have largest prime factor at least 31 and satisfy one of two conditions. Either at least four distinct primes above 7 divide the modulus, or exactly three do and 3 also divides it. Each such modulus has at least five distinct prime factors. The proof combines [the pair calculation](sparse/README.md) with the six-row estimate above.
 * [At least **651 moduli** must exceed **4,000,000**](DEGREE.md). The argument allows arbitrary sizes for the 650 exceptions in the contradiction.
-* [For some prime $q\ge59$, at least $q$ moduli have largest prime factor $q$](SMOOTH.md). They have the same exact exponent at $q$, and one can choose $q$ whose congruences are simultaneously consistent upon reducing each modulo $m/q$.
+
+## Products of two earlier primes
+
+For all placements the [uniform estimate](reduction/pairs/README.md) gives at most **0.0076895643845486** for the nonexceptional classes with largest prime above 97 under the specified distortion measure. Here an exceptional modulus has largest prime factor at least 101 and at least three other distinct prime factors greater than 7. The estimate includes the infinite tail. See [two obstructions to extending the estimate](reduction/pairs/barrier/README.md).
+
+For a cover containing the specified 28 classes the same note proves a minimum of **347742** exceptional moduli, with no upper bound on the largest prime. The [previous conditional theorem](reduction/mixed/README.md) gives a different count with a bounded range for that prime. The [randomized calculation](reduction/test/README.md) is a separate experiment on that placement.
 
 The [finite sufficient criterion](reduction/README.md) treats the unrestricted question separately. It includes proved bounds on the infinite tails and on stages through 97 for **one** placement of 28 classes. The intermediate stages and the other placements remain unresolved.
 
