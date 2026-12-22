@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from dozen.check import HERE as DOZEN
-from dozen.check import OLD, SPECS, build, prepare, regenerate
+from dozen.check import OLD, SPECS, SRC, build, prepare, regenerate, t
 from dozen.hinge import ROWS, STRONG
 
 HERE = Path(__file__).resolve().parent
@@ -37,7 +37,14 @@ def tables(tmp, data, extra, names):
         print("tariff", name, flush=True)
 
 
-def exterior(margin, basic):
+def exterior(tmp, margin, basic):
+    correction = Fraction()
+    if not basic:
+        binary = build(tmp, HERE / "local.cpp")
+        output = sp.check_output([binary], text=True)
+        assert output == (HERE.parent / "checks/weights-local.txt").read_text()
+        correction = 29 * Fraction(8, 4000000)
+        print(output.splitlines()[-1], "local cost", correction, flush=True)
     for row in ROWS if basic else STRONG:
         if row[0] != 109:
             continue
@@ -49,7 +56,7 @@ def exterior(margin, basic):
         print(out, end="", flush=True)
         v = tuple(map(int, out.splitlines()[-1].split()))
         assert len(v) == 11 and v[:6] == row
-        assert margin > Fraction(v[-1], 10**15)
+        assert margin > Fraction(v[-1], 10**15) + correction
 
 
 def verify(tmp, jobs, basic):
@@ -115,34 +122,72 @@ def verify(tmp, jobs, basic):
         list(pool.map(evaluate, range(jobs)))
 
 
+def probe(tmp, rebuild, stages, crossings):
+    more = (HERE / "stage113.txt").read_text()
+    edge = (HERE / "cross113.txt").read_text()
+    if rebuild:
+        for folder, source, argv, data, expected in [
+            (SRC, "stages", ["29"], None, more),
+            (SRC, "replay_pay", [], more, (HERE / "pay113.txt").read_text()),
+            (DOZEN, "cross", ["29"], None, edge),
+        ]:
+            binary = build(tmp, folder / (source + ".cpp"))
+            assert sp.check_output([binary, *argv], input=data, text=True) == expected
+    t.PRIMES += (101, 103, 107, 109, 113)
+    SPECS[113] = (184250, (), 41614828, 32)
+    return prepare(stages + more, crossings + edge, 113)
+
+
+def diagnostic(tmp):
+    fit = build(tmp, HERE / "fit.cpp")
+    for name in ("first/main", "first/extra", "third/fitted"):
+        print("diagnostic", name, flush=True)
+        with (tmp / name).open("rb") as f:
+            sp.run(
+                [fit, tmp / "second/late", "0" if name.endswith("extra") else "1100"],
+                stdin=f,
+                check=True,
+            )
+    print("Single-branch diagnostic only")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions")
     parser = argparse.ArgumentParser()
     parser.add_argument("--rebuild", action="store_true")
     parser.add_argument("--jobs", type=int, default=5)
-    parser.add_argument("--basic", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--basic", action="store_true")
+    mode.add_argument("--probe113", action="store_true")
     opts = parser.parse_args()
     assert opts.jobs > 0
     with TemporaryDirectory() as work:
         tmp = Path(work)
         stages = (DOZEN / "stages.txt").read_text()
         crossings = (DOZEN / "cross.txt").read_text()
-        if opts.rebuild:
+        if opts.rebuild and not opts.probe113:
             regenerate(tmp, stages, crossings)
         tasks = {"first": ["main", "extra"], "second": ["late"]}
         if not opts.basic:
             SPECS[109] = (183500, (), 468769697, 32)
             tasks["third"] = ["fitted"]
-        data, extra, margin = prepare(stages, crossings, 109)
+        if opts.probe113:
+            data, extra, margin = probe(tmp, opts.rebuild, stages, crossings)
+        else:
+            data, extra, margin = prepare(stages, crossings, 109)
         with ThreadPoolExecutor(min(opts.jobs, 3)) as pool:
             futures = [
                 pool.submit(tables, tmp / name, data, extra, names)
                 for name, names in tasks.items()
             ]
-            futures.append(pool.submit(exterior, margin, opts.basic))
+            if not opts.probe113:
+                futures.append(pool.submit(exterior, tmp, margin, opts.basic))
             for job in futures:
                 job.result()
+        if opts.probe113:
+            diagnostic(tmp)
+            return
         verify(tmp, opts.jobs, opts.basic)
         print("PASS")
 
