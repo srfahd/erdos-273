@@ -10,7 +10,7 @@ Take the one-level profile of the [tail calculation](tail.py) with $k=105$, $X=1
 $$
 0.000391614828-0.000079232326405.
 $$
-Indeed, the omissions, primes above $X$ and the hits on all other fibres have already been charged. At each such point take one active representative of valuation one for each of the $K_q$ least covered first digits of that valuation, breaking ties by the least modulus. These representatives give a family as defined above. All points assigned to a fixed centre satisfy $x\equiv a\pmod D$.
+Indeed, the omissions, primes above $X$ and the hits on all other fibres have already been charged. At each such point take one active representative of valuation one for each of the $K_q$ smallest first digits covered by active valuation-one classes, breaking ties by the least modulus. These representatives give a family as defined above. All points assigned to a fixed centre satisfy $x\equiv a\pmod D$.
 
 For $p\le113$ take the split multipliers $a_p,b_p$ of the prefix. For $127\le p\le700$ take $a_p=1/((1-\theta_p)(1-\operatorname{spare}(p,1)))$, $b_p=1$ as in the tail calculation. Above 700 use $a_p=2$, $b_p=1$, dominating both multipliers used there. By the [projection bound](../dozen/middle.md#omitted-classes), each centre receives mass at most
 $$
