@@ -6,8 +6,9 @@
 
 ## Necessary conditions for every placement
 
-* [At least **97 pairwise disjoint classes**](branches/README.md) have the same largest prime factor $97\le q<2^{36}$ and moduli below $10^{135}$. The family has more than $q/5$ members. After reducing each modulus to $m/q$ their congruences have a common solution outside all classes with smaller largest prime factor. The exponents of $q$ may differ.
-* [For some prime $q'\ge97$, at least $q'$ moduli have largest prime factor $q'$](SMOOTH.md#5-a-common-largest-prime-power) with the same exact exponent. This uses the private-point argument after excluding 89-smooth covers. The prime may differ from the bounded one above.
+* [At least **109 pairwise disjoint classes**](dozen/README.md) have a common largest prime factor $109\le q<4\cdot10^7$ and moduli below $10^{72}$. Each has exact valuation 1, 2 or 3 at $q$, and **at least 51** share the same valuation. The family has more than $q/5$ members. After reducing each modulus to $m/q$ their congruences have a common solution outside all classes with smaller largest prime factor.
+* The [second localization](dozen/middle.md) also guarantees a family of at least **107** with all those properties and tighter bounds $107\le q<10^7$ and $m<10^{62}$. The two families may differ.
+* [For some prime $q'\ge109$, at least $q'$ moduli have largest prime factor $q'$](SMOOTH.md#5-a-common-largest-prime-power) with the same exact exponent. This uses the private-point argument after excluding 107-smooth covers. The prime may differ from both bounded ones above.
 * [At least **1,564 distinct moduli**](layers/README.md) exceed **40,000,000** and have a prime divisor at least 31. The [joint tail estimate](branches/tail.md) puts this count inside $m<10^{360}$ and $P^+(m)<2^{60}$.
 * [At least **30 moduli**](four/README.md) have largest prime factor at least 31 and either four or more distinct prime factors above 7, or exactly three such factors and divisibility by 30. The same [finite bounds on size](branches/tail.md) hold. The [earlier result](six/README.md) required 20 moduli with at least six distinct prime factors including one above 29.
 * [At least **301** moduli](sparse/coupled.md) have largest prime factor at least 31 and satisfy one of two conditions. Either at least four distinct primes above 7 divide the modulus, or exactly three do and 3 also divides it. Each such modulus has at least five distinct prime factors. The proof combines [the pair calculation](sparse/README.md) with the six-row estimate above.
@@ -36,7 +37,16 @@ The prime in the first assertion need not be the common prime in the second. A p
 
 Run from the root of this repository with Python 3.10 or later. For the computations below use a C++17 compiler supporting `__int128` and `-ftrapv`, such as Clang. Set `CXX` to the compiler executable if needed.
 
-Start with the [branch calculation](branches/README.md), the [two finite ranges](branches/tail.md), and the [verification log](checks/branches.txt). The additional [pair table](four/README.md) and [variable-cutoff sieve](reduction/pairs/joint/README.md) have their own reproduction instructions.
+The [twelve-row argument](dozen/README.md) gives the two bounded families. The first command below also regenerates and checks the auxiliary tables. The last two commands reproduce the diagnostics on individual placements.
+
+~~~sh
+python3 -B -m dozen.check --limit 107 --rebuild
+python3 -B -m dozen.check --limit 103
+python3 -B -m dozen.check --limit 97
+python3 -B -m dozen.check --limit 109
+~~~
+
+For earlier bounds see the [branch calculation](branches/README.md), the [two finite ranges](branches/tail.md), and the [verification log](checks/branches.txt). The additional [pair table](four/README.md) and [variable-cutoff sieve](reduction/pairs/joint/README.md) have their own reproduction instructions.
 
 ~~~sh
 python3 -B -m branches.check
