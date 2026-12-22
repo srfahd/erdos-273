@@ -273,3 +273,7 @@ Las dos búsquedas de la versión final imprimieron PASS. En la hoja a 109, fija
 ## Envío JVXE25
 
 Erdős Problem a Day confirmó la recepción de **JVXE25** para el 273 como resultado parcial, actualización de ZFXBUS. Se enviaron los tres manuscritos de `dozen` y el [repositorio fijado en la versión revisada](https://github.com/srfahd/erdos-273/tree/51b60e9174479752ad66a65ab60424fdf22eb5bf). El resumen comunica ambas familias, el control hasta 107 y el obstáculo en 109, incluida la prueba de veinte clases. Se firmó como Fahd Afwallah, se autorizó la publicación y se explicó el trabajo de Codex y sus subagentes. Está en cola de revisión. [Página indicada por el sitio si se publica](https://erdosproblemaday.com/submission/jvxe25).
+
+## 22 de diciembre de 2026 · Pesos a 109
+
+Reproducido el déficit de 466708805741672/(100H) en el ejemplo de veinte clases. En la nueva consulta del foro, el catálogo y GitHub no he localizado una solución completa verificable. Ensayo pesos por capas con el bosque y una tarifa por filas para las potencias de exponente al menos dos. Esta última debe sustituir la cuenta anterior de esas potencias, incluido el descuento por clases omitidas. El paso siguiente es verificar todas las ramas hasta 109 y combinar el saldo con la carga de los primos superiores.
