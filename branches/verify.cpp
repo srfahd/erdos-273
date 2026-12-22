@@ -264,6 +264,9 @@ I newFees(const vector<Cost> &cells) {
 #ifdef DOZEN
 #include "../dozen/combined.hpp"
 #endif
+#ifdef CONDITIONAL
+#include "../cut/conditional.hpp"
+#endif
 I test(B v, I cost, const vector<Layer> &ls, int use = 0) {
   vector<Cost> cells(rows.size());
   int sum[6] = {};
@@ -310,7 +313,12 @@ I test(B v, I cost, const vector<Layer> &ls, int use = 0) {
   if (cost <= forest(cost, 15))
     return 0;
 #endif
-  return cost - forest(cost);
+  I gap = cost - forest(cost);
+#ifdef CONDITIONAL
+  if (depth == 2 && use == 32 && gap > 0 && conditional_phase::closes(cost))
+    return 0;
+#endif
+  return gap;
 }
 vector<Group> grp[3];
 vector<Edge> edg[3];
@@ -478,8 +486,16 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
   auto &hint = hints[{unweighted, app}];
   int length = policies.size();
   assert(length > 0 && length < 64);
+#ifdef CONDITIONAL
+  int retry = 0;
+  I retry_cost = LLONG_MAX;
+#endif
   auto attempt = [&](int i, int k) {
     auto value = test(v, base, policies[i], k);
+#ifdef CONDITIONAL
+    if (k == 1 && value < retry_cost)
+      retry = i, retry_cost = value;
+#endif
     if (value <= 0) {
       results[nn][i]++;
       hint = {i, k};
@@ -503,6 +519,10 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
   for (int i = 0; i < length; i++)
     if (i != pick && attempt(i, 1))
       return true;
+#ifdef CONDITIONAL
+  if (nn == 2 && attempt(retry, 32))
+    return true;
+#endif
 #endif
   limits[nn] = max(limits[nn], best);
   failed[nn]++;

@@ -59,20 +59,28 @@ def exterior(tmp, margin, basic):
         assert margin > Fraction(v[-1], 10**15) + correction
 
 
-def verify(tmp, jobs, basic):
+def verify(tmp, jobs, basic, wide=False):
     prefix = build(tmp, HERE / "prefix.cpp")
-    verifier = build(tmp, OLD / "verify.cpp", "-DDOZEN", "-DPOWERS")
-    example = build(tmp, HERE / "example.cpp")
-
+    flags = ["-DDOZEN", "-DPOWERS"]
+    if wide:
+        flags.append("-DWIDE")
+    verifier = build(tmp, OLD / "verify.cpp", *flags)
     main, extra, late = tmp / "first/main", tmp / "first/extra", tmp / "second/late"
-    # The diagnostic keeps the original threshold irrespective of the search.
-    with main.open("rb") as f:
-        head = f.readline().split()
-        head[1] = str(183100 * (int(head[0]) // 10**6)).encode()
-        sp.run([example], input=b" ".join(head) + b"\n" + f.read(), check=True)
-    inputs = [main, extra]
-    if not basic:
-        inputs.append(tmp / "third/fitted")
+    if wide:
+        assert not basic
+        (tmp / "retry").mkdir()
+        retry = build(tmp / "retry", OLD / "verify.cpp", *flags, "-DCONDITIONAL")
+        inputs = [(main, verifier), (tmp / "third/fitted", retry)]
+    else:
+        example = build(tmp, HERE / "example.cpp")
+        # The diagnostic keeps the original threshold irrespective of the search.
+        with main.open("rb") as f:
+            head = f.readline().split()
+            head[1] = str(183100 * (int(head[0]) // 10**6)).encode()
+            sp.run([example], input=b" ".join(head) + b"\n" + f.read(), check=True)
+        inputs = [(main, verifier), (extra, verifier)]
+        if not basic:
+            inputs.append((tmp / "third/fitted", verifier))
     leaves = tmp / "leaves"
     with main.open("rb") as f, leaves.open("wb") as out:
         r = sp.run([prefix, "0", "1"], stdin=f, stdout=out, stderr=sp.PIPE, check=True)
@@ -83,14 +91,14 @@ def verify(tmp, jobs, basic):
 
     def evaluate(i):
         batch = rows[i::jobs]
-        for fees in inputs:
+        for fees, binary in inputs:
             if not batch:
                 break
             path = tmp / f"part{i}"
             path.write_text("\n".join(batch) + "\n")
             with fees.open("rb") as f:
                 p = sp.run(
-                    [verifier, path, str(len(batch)), late],
+                    [binary, path, str(len(batch)), late],
                     check=False,
                     stdin=f,
                     text=True,
@@ -122,7 +130,7 @@ def verify(tmp, jobs, basic):
         list(pool.map(evaluate, range(jobs)))
 
 
-def probe(tmp, rebuild, stages, crossings):
+def probe(tmp, rebuild, stages, crossings, target=184250):
     more = (HERE / "stage113.txt").read_text()
     edge = (HERE / "cross113.txt").read_text()
     if rebuild:
@@ -134,7 +142,7 @@ def probe(tmp, rebuild, stages, crossings):
             binary = build(tmp, folder / (source + ".cpp"))
             assert sp.check_output([binary, *argv], input=data, text=True) == expected
     t.PRIMES += (101, 103, 107, 109, 113)
-    SPECS[113] = (184250, (), 41614828, 32)
+    SPECS[113] = (target, (), 41614828 + 10**6 * (target - 184250), 32)
     return prepare(stages + more, crossings + edge, 113)
 
 
