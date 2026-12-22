@@ -153,7 +153,7 @@ def run():
             flush=True,
         )
         t.TARGET = TARGET
-        assert raw < 1 + TARGET
+        assert raw < F(1171749650, 10**9) < 1 + TARGET
         data = t.encode(credit, tags, shells)
         leaves = sp.check_output(
             [compile_cpp("search")], input=data, text=True

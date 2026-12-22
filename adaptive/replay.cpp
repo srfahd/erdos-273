@@ -179,6 +179,9 @@ int *project(int d) {
   }
   return ccount[d];
 }
+#ifdef BRANCH_TRANSFERS
+#include "../branches/prefix.hpp"
+#endif
 void visit(B V, int depth, int period) {
   if (depth == 10 && split++ % pieces != bucket)
     return;
@@ -268,6 +271,10 @@ void visit(B V, int depth, int period) {
           gap[h] += opt;
         }
       }
+#ifdef BRANCH_TRANSFERS
+      if (depth >= 12)
+        strengthen(gap, cnt);
+#endif
     }
     gap[0] = min(gap[0], scalar);
     if (*min_element(gap.begin(), gap.begin() + count) <= 0)
@@ -303,6 +310,9 @@ void visit(B V, int depth, int period) {
 #ifndef REPLAY_LIBRARY
 int main(int argc, char **argv) {
   read();
+#ifdef BRANCH_TRANSFERS
+  readTransfers();
+#endif
   bucket = atoi(argv[1]);
   pieces = atoi(argv[2]);
   visit(~B(), 0, 1);

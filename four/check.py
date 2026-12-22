@@ -107,7 +107,7 @@ def check(stages, compile_cpp):
         float(raw),
         flush=True,
     )
-    assert raw < 1 + GOAL
+    assert raw < F(1171741159, 10**9) < 1 + GOAL
     t.TARGET = GOAL
     inp = t.encode(credit, tags, shells)
     leaves = sp.check_output([compile_cpp("search")], text=True, input=inp).splitlines()
