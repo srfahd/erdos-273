@@ -222,3 +222,7 @@ def exterior(tmp, margin):
             *row, *(upper(c) for c in costs), upper(sum(costs)), upper(corr), flush=True
         )
         assert F(upper(sum(costs)) + upper(corr), 10**15) < margin
+
+    from cut.centres import centres
+
+    centres(tmp, margin, outputs, pairs)

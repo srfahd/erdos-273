@@ -1,4 +1,4 @@
-"""Verify the uniform prefix through 113 and two profiles for all later primes."""
+"""Verify the uniform prefix through 113 and three profiles for all later primes."""
 
 import argparse
 import subprocess as sp
