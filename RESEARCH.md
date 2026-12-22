@@ -241,3 +241,11 @@ Siguiente paso concreto. Mantener el prefijo anterior y separar en el cálculo d
 ### Envío de las cotas conjuntas
 
 Erdős Problem a Day confirmó la recepción de **ZFXBUS** para el 273, en la categoría de resultado parcial y como actualización de BZTQUU. Se remitió la [versión exacta](https://github.com/srfahd/erdos-273/tree/1c643d9ccc2fa2efc92d6c4f292d06ae23475035) con los dos manuscritos de branches, el de four y el cálculo de reduction/pairs/joint. El resumen explica el grupo compatible de al menos 97 clases, el barrido de 180 y 210, las dos colas, las cotas para las cantidades de módulos y la limitación del ensayo siguiente. Se firmó como Fahd Afwallah, se autorizó la publicación y se describió la intervención de Codex y sus subagentes. Está en cola de revisión. [Página prevista si se publica](https://erdosproblemaday.com/submission/zfxbus).
+
+## 22 de diciembre de 2026 · Filas módulo 12 y estados más allá del corte
+
+Sincronizado el repositorio y creada la rama `feat/filas-doce`. Se repitió la búsqueda de trabajos en GitHub y en los catálogos. El [problema 273](https://www.erdosproblems.com/273) sigue sin una solución completa verificada en las fuentes consultadas. Reproduje el déficit 22822561807037/38102400000000000 de la rama con residuos 15 y 53.
+
+Al reservar dos cifras binarias y una ternaria aparecen cuatro tipos de cofactor según su máximo común divisor con 12. Una asignación fija sin optimizar empeora la estimación del caso difícil. Optimizar los pagos dentro de cada estado, conservando la dirección común de cada clase, sí permite resolver el ejemplo. También mejora mucho la versión optimizada de seis filas. Por ello se ensaya elegir el mejor de los dos métodos en cada primo, manteniendo la misma medida.
+
+Otra idea en comprobación. Se ordenan los factores primos de la variable de valoraciones. Si su producto sobrepasa el corte N, el primer producto que lo supera es fr, con f par a lo sumo N y r al menos el mayor primo de f. Estos sucesos son disjuntos y se conoce su probabilidad por las leyes geométricas. Se conserva el descuento de los divisores de f incluso fuera de la tabla y se comprueba por separado la compositividad de 1+frq. El siguiente paso es comprobar por una vía independiente las dos sumas y repetir la poda completa con los descuentos certificados.
