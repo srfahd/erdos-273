@@ -300,6 +300,7 @@ void visit(B V, int depth, int period) {
     visit(V & ~Z, depth + 1, lcm(m, period));
   }
 }
+#ifndef REPLAY_LIBRARY
 int main(int argc, char **argv) {
   read();
   bucket = atoi(argv[1]);
@@ -307,3 +308,4 @@ int main(int argc, char **argv) {
   visit(~B(), 0, 1);
   cerr << nodes << " " << leaves << endl;
 }
+#endif
