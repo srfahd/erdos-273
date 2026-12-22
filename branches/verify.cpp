@@ -254,7 +254,10 @@ I newFees(const vector<Cost> &cells) {
   seen.emplace(cells, cost);
   return cost;
 }
-I test(B v, I cost, const vector<Layer> &ls) {
+#ifdef DOZEN
+#include "../dozen/combined.hpp"
+#endif
+I test(B v, I cost, const vector<Layer> &ls, int use = 0) {
   vector<Cost> cells(rows.size());
   int sum[6] = {};
   fill_n(counts[0], Q, 0);
@@ -280,7 +283,12 @@ I test(B v, I cost, const vector<Layer> &ls) {
     auto *y = counts[divs[g.d]];
     cost += g.coeff * (*max_element(y, y + g.d));
   }
-  cost += newFees(cells);
+#ifdef DOZEN
+  if (use)
+    cost += replaceFees(ls, cells, use);
+  else
+#endif
+    cost += newFees(cells);
   if (cost <= 0)
     return cost;
   if (cost <= forest(cost, 15))
@@ -324,8 +332,16 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
     }
   }
   I base = baseline(v);
+#ifdef DOZEN
+  vector<Layer> bestLayers;
+#endif
   auto try_policy = [&](vector<Layer> ls) {
-    best = min(best, test(v, base, ls));
+    I value = test(v, base, ls);
+#ifdef DOZEN
+    if (value < best)
+      bestLayers = ls;
+#endif
+    best = min(best, value);
     if (best <= 0) {
       results[nn][stage]++;
       return true;
@@ -429,6 +445,18 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
         return true;
     }
   }
+#ifdef DOZEN
+  assert(!bestLayers.empty());
+  for (int k : {1, 4}) {
+    best = min(best, test(v, base, bestLayers, k));
+    if (best <= 0) {
+      results[nn][stage]++;
+      break;
+    }
+  }
+  if (best <= 0)
+    return true;
+#endif
   limits[nn] = max(limits[nn], best);
   failed[nn]++;
   if (nn == 2)
@@ -453,6 +481,9 @@ int main(int argc, char **argv) {
   assert(argc == 3);
   read();
   readTransfers();
+#ifdef DOZEN
+  loadReplacement();
+#endif
   prepare();
   for (int i = 0; i < 3; i++) {
     setGroups(R, i);
