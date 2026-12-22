@@ -230,7 +230,7 @@ LIMIT = F(11835, 10**6)
 LEVEL = 128
 
 
-def evaluate(table, scorepath):
+def evaluate(table, scorepath, batches=1):
     null = (LIMIT * S - table.error) / table.bound
     threshold = int(null * UNIT)
     assert 0 < threshold < UNIT
@@ -244,8 +244,8 @@ def evaluate(table, scorepath):
             count += 1
             total += y
             wealth = wealth * (UNIT + threshold - y) // UNIT
-    assert count == COUNT
-    point = F(table.error, S) + F(total * table.bound, COUNT * UNIT * S)
+    assert count == COUNT * batches
+    point = F(table.error, S) + F(total * table.bound, count * UNIT * S)
     print("trials", count, "total", total, "unit", UNIT)
     print("sample estimate including remainder", float(point))
     print("null threshold rounded down", threshold, "/", UNIT)
@@ -260,9 +260,11 @@ def main():
     import subprocess
 
     here = Path(__file__).resolve().parent
-    mode, source = sys.argv[1:]
+    mode, *sources = sys.argv[1:]
+    if len(sources) not in (1, 2):
+        raise ValueError("one or two tapes required")
     if mode == "new":
-        with open(source, "xb") as f:
+        with open(sources[-1], "xb") as f:
             f.write(os.urandom(COUNT * WIDTH))
     elif mode != "replay":
         raise ValueError("expected new or replay")
@@ -293,10 +295,11 @@ def main():
             check=True,
         )
         with open(path / "states", "w") as stream:
-            emit(table, source, COUNT, TARGET, WIDTH, stream)
+            for src, target in zip(sources, [TARGET, 1536]):
+                emit(table, src, COUNT, target, WIDTH, stream)
         with open(path / "states") as inp, open(path / "scores", "w") as out:
             subprocess.run([binary], stdin=inp, stdout=out, check=True)
-        evaluate(table, path / "scores")
+        evaluate(table, path / "scores", len(sources))
 
 
 if __name__ == "__main__":
