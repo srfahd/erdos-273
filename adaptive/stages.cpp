@@ -14,13 +14,13 @@ constexpr I H = 100000000;
 constexpr I CUT = 10000000000000000LL;
 constexpr int ps[] = {2,  3,  5,  7,  11, 13,  17,  19,  23, 29,
                       31, 37, 41, 43, 47, 53,  59,  61,  67, 71,
-                      73, 79, 83, 89, 97, 101, 103, 107, 109, 113};
+                      73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127};
 constexpr int as[] = {100, 100, 100, 100, 157, 162, 170, 174, 191, 193,
                       194, 212, 214, 234, 244, 268, 251, 260, 268, 268,
-                      268, 268, 268, 268, 268, 268, 268, 268, 268, 268};
+                      268, 268, 268, 268, 268, 268, 268, 268, 268, 268, 268};
 constexpr int bs[] = {100, 100, 100, 100, 158, 164, 157, 152, 166, 193,
                       194, 228, 246, 257, 260, 265, 200, 203, 240, 240,
-                      240, 240, 240, 240, 240, 240, 240, 240, 240, 240};
+                      240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240};
 constexpr I N = 400000000000LL;
 struct Cell {
   I n, w, h, x, y;
@@ -63,7 +63,7 @@ bool composite(I n) {
   return y != 1;
 }
 constexpr int K = 50;
-constexpr int LAST = 113;
+constexpr int LAST = 127;
 // Charge the first digit by a six-row policy. Here V is the filtered
 // even-divisor table, so r.n = 2*T and the second lookup uses 6*T.
 void transport(I p, I a, I R) {
@@ -201,7 +201,7 @@ void stage(int j) {
 }
 #ifndef STAGE_LIBRARY
 int main(int argc, char **argv) {
-  assert(argc == 2 && atoi(argv[1]) >= 4 && atoi(argv[1]) <= 29);
+  assert(argc == 2 && atoi(argv[1]) >= 4 && atoi(argv[1]) <= 30);
   stage(atoi(argv[1]));
 }
 #endif

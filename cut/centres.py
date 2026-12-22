@@ -91,7 +91,8 @@ def centres(tmp, margin, outputs, pairs):
     assert lines[0] == "291621 336" and len(lines) == 44
     correction = F()
     for line in lines[1:]:
-        q, E, cost, cap = map(int, line.split())
+        q, period, cost, cap = map(int, line.split())
+        assert 127 <= q < 3000 and period > 0 and period % 2 == 0
         assert 1 <= cap <= 2 and 0 < cost <= 2700000 * 10000
         correction += cap * F(10000, cost)
     print("packing", lines[0], len(lines) - 1, upper(correction), flush=True)
