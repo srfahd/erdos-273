@@ -6,15 +6,18 @@
 
 ## Necessary conditions for every placement
 
-* [At least **1,564 distinct moduli**](layers/README.md) exceed **40,000,000** and have a prime divisor at least 31. The calculation uses the number of divisors that can occur at the same time and counts the additional cost of each distinct large modulus once.
-* [At least **20 moduli**](six/README.md) have six or more distinct prime divisors and a prime divisor at least 31. This proof includes the infinite tail.
-* [For some prime $q\ge79$, at least $q$ moduli have largest prime factor $q$](adaptive/README.md). They have the same exact exponent at $q$, and one can choose $q$ whose congruences are simultaneously consistent upon reducing each modulo $m/q$.
+* [At least **97 pairwise disjoint classes**](branches/README.md) have the same largest prime factor $97\le q<2^{36}$ and moduli below $10^{135}$. The family has more than $q/5$ members. After reducing each modulus to $m/q$ their congruences have a common solution outside all classes with smaller largest prime factor. The exponents of $q$ may differ.
+* [For some prime $q'\ge97$, at least $q'$ moduli have largest prime factor $q'$](SMOOTH.md#5-a-common-largest-prime-power) with the same exact exponent. This uses the private-point argument after excluding 89-smooth covers. The prime may differ from the bounded one above.
+* [At least **1,564 distinct moduli**](layers/README.md) exceed **40,000,000** and have a prime divisor at least 31. The [joint tail estimate](branches/tail.md) puts this count inside $m<10^{360}$ and $P^+(m)<2^{60}$.
+* [At least **30 moduli**](four/README.md) have largest prime factor at least 31 and either four or more distinct prime factors above 7, or exactly three such factors and divisibility by 30. The same [finite bounds on size](branches/tail.md) hold. The [earlier result](six/README.md) required 20 moduli with at least six distinct prime factors including one above 29.
 * [At least **301** moduli](sparse/coupled.md) have largest prime factor at least 31 and satisfy one of two conditions. Either at least four distinct primes above 7 divide the modulus, or exactly three do and 3 also divides it. Each such modulus has at least five distinct prime factors. The proof combines [the pair calculation](sparse/README.md) with the six-row estimate above.
 * [At least **651 moduli** must exceed **4,000,000**](DEGREE.md). The argument allows arbitrary sizes for the 650 exceptions in the contradiction.
 
 ## Products of two earlier primes
 
 For all placements the [uniform estimate](reduction/pairs/README.md) gives at most **0.0076895643845486** for the nonexceptional classes with largest prime above 97 under the specified distortion measure. Here an exceptional modulus has largest prime factor at least 101 and at least three other distinct prime factors greater than 7. The estimate includes the infinite tail. See [two obstructions to extending the estimate](reduction/pairs/barrier/README.md).
+
+The [joint estimate for a variable prime cutoff](reduction/pairs/joint/README.md) charges all classes at primes above 200,000 less than **0.000418** in the stated measure for any placement. For the prescribed 28 classes it forces at least **1,057,449** exceptions already between 101 and 200,000. The profiles here differ from the one used in the proof for primes through 89.
 
 For a cover containing the specified 28 classes the [increasing smooth part argument](reduction/pairs/activation.md) raises the earlier minimum of 347,742 to **1,292,214** exceptional moduli, with no upper bound on the largest prime. The [previous conditional theorem](reduction/mixed/README.md) gives a different count with a bounded range for that prime. The [randomized calculation](reduction/test/README.md) is a separate experiment on that placement.
 
@@ -33,11 +36,19 @@ The prime in the first assertion need not be the common prime in the second. A p
 
 Run from the root of this repository with Python 3.10 or later. For the computations below use a C++17 compiler supporting `__int128` and `-ftrapv`, such as Clang. Set `CXX` to the compiler executable if needed.
 
+Start with the [branch calculation](branches/README.md), the [two finite ranges](branches/tail.md), and the [verification log](checks/branches.txt). The additional [pair table](four/README.md) and [variable-cutoff sieve](reduction/pairs/joint/README.md) have their own reproduction instructions.
+
+~~~sh
+python3 -B -m branches.check
+PYTHONPATH=. python3 -B four/check.py
+python3 -B -m layers.check
+python3 -B reduction/pairs/joint/check.py --direct
+~~~
+
 See the corresponding manuscripts for the commands that regenerate all tables. The [weighted core search](checks/adaptive.txt) and the [layer calculation](checks/layers.txt) both run a second search on their input data. The [direct checks](checks/layers-direct.txt) use a separate sieve for individual excesses and exact rational calculations on selected shells. The [six-factor certificate](checks/six.txt) uses the table in the six directory.
 
 ~~~sh
 python3 -B -m adaptive.check
-python3 -B -m layers.check
 python3 -B -m layers.direct
 PYTHONPATH=. python3 -B six/check.py six/table
 ~~~

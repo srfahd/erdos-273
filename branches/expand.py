@@ -1,4 +1,4 @@
-from .transfers import possible, gcd, isqrt, Counter
+from .transfers import Counter, gcd, isqrt, possible
 
 
 def expanded(stages, H, T=3000, last=37, K=500):

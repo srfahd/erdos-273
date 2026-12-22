@@ -1,8 +1,8 @@
 """Per-state capacities for transfers between original multi-index B labels."""
 
-from math import gcd, isqrt
 from collections import Counter
 from functools import lru_cache
+from math import gcd, isqrt
 
 
 @lru_cache(None)

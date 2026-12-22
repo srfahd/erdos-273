@@ -6,10 +6,10 @@ from math import gcd, isqrt, prod
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from high import errors, mult, primes, tail
+
 from adaptive import check as t
 from adaptive.replay import replay
-
-from high import errors, mult, primes, tail
 
 SRC = Path(t.__file__).resolve().parent
 BASE = Path(__file__).resolve().parent

@@ -4,8 +4,8 @@
 
 Assume that finitely many classes $r_m\bmod m$ with distinct moduli $m=p-1$, $p\ge5$ prime, cover the integers. Write $q=P^+(m)$, $e=\nu_q(m)$ and $f=m/q^e$.
 
-* **Compatible classes.** There is a prime $97\le q<2^{36}$ and a family of at least **97** classes, numbering strictly more than $q/5$, with this largest prime and $m<10^{135}$. They are pairwise disjoint, and the congruences $r_m\bmod(m/q)$ in this family have a common solution. The valuations $e$ may vary.
-* **Counts in a finite range.** Inside $31\le q<2^{60}$ and $m<10^{360}$ there must be at least **1,564** moduli with $m>40,000,000$. Inside the same range there must also be at least **30** moduli for which either at least four distinct primes above 7 divide $m$, or exactly three do and $30\mid m$. These counts may overlap.
+* **Compatible classes.** There is a prime $97\le q<2^{36}$ and a family of at least **97** classes, numbering strictly more than $q/5$, with this largest prime and $m<10^{135}$. They are pairwise disjoint, and the congruences $r_m\bmod(m/q)$ in this family have a common solution outside every class with a smaller largest prime factor. The valuations $e$ may vary.
+* **Counts in a finite range.** Inside $31\le q<2^{60}$ and $m<10^{360}$ there must be at least **1,564** moduli with $m>40,000,000$. Inside $31\le q<2^{60}$ and $m<10^{360}$, without the lower size cutoff, there must also be at least **30** moduli for which either at least four distinct primes above 7 divide $m$, or exactly three do and $30\mid m$. These counts may overlap.
 
 There is no restriction on the number, factorization or size of the moduli outside the indicated ranges. We use a different measure for each conclusion.
 
@@ -17,13 +17,14 @@ $$
 $$
 For $q>X$ distort against **all** moduli at that stage with multiplier 2. Use enough digits for the finite cover, extending the product with unused coordinates as necessary. The estimates below charge all omitted classes and all stages above $X$ together less than $661\cdot10^{-9}$.
 
-At an earlier point $x$, a class at $q$ is active when $x\equiv r_m\bmod f$, and then occupies one cylinder $r_m\bmod q^e$ of the new coordinate. Suppose for every $97\le q<X$ and $x$ the fraction $\alpha$ in the union of active cylinders for $m<L$ is at most
+At earlier coordinates $x$, a class at $q$ is active when $x\equiv r_m\bmod f$, and then occupies one cylinder $r_m\bmod q^e$ of the new coordinate. Let $\alpha_q(x)$ be the uniform fraction in the union of active cylinders for $m<L$. Let $E_q$ be the event of avoiding every class at smaller largest primes, including omitted classes. It is determined by the earlier coordinates alone. Write $\mu$ for the constructed measure. Then any cover satisfies the joint requirement
 $$
- 1-1/c_q=\max(96,q/5)/q .
+ \sum_{97\le q<X}\mathbb E_{\mu_{<q}}\big[1_{E_q}g_{c_q}(\alpha_q)\big]>115\cdot10^{-9}.
 $$
-Each such stage has zero loss pointwise by [the distortion comparison](../PROOF.md). At each final prefix test the weights before compression lie in $[0,1]$ pointwise. One may therefore charge the unweighted bounds on omitted classes and later losses once against the positive weighted mass left by the test. The raw cost through 89 plus the extra charge is below $1.179084224+0.000000661<1.179085$, contradicting a cover by the prefix certificate.
 
-Thus for some $q,x$ the strict reverse holds. Cylinders on the same coordinate are nested or disjoint. Retain one representative of each maximal cylinder. These classes are pairwise disjoint and $\sum q^{1-e}=q\alpha>\max(96,q/5)$ over them. Keep $x$ fixed on earlier coordinates and choose the $q$ coordinate uniformly. The expected number of these classes satisfied after reducing the moduli to $m/q$ is exactly that sum. Some point therefore satisfies at least 97 and more than $q/5$ of the reduced congruences, and CRT gives an integer representative. Normalization permutes prime-power trees compatibly with reduction, preserving disjointness and simultaneous satisfaction. The added 7-smooth classes do not enter this family.
+Indeed let $A$ be the event of avoiding all classes through 89. At each final prefix test the weights before compression lie in $[0,1]$ pointwise. The [prefix calculation](README.md) gives $\mu(A)\ge\mathbb E_\mu[W1_A]\ge1.179085-R$, where $R<1.179084224$. From $A$ remove the omitted classes and all classes with $q>X$. This costs less than $661\cdot10^{-9}$. Each remaining point of a cover has a first prime $q$ where it is covered, necessarily by a retained class at $97\le q<X$. Given the earlier coordinates, the mass on the retained union at $q$ equals $g_{c_q}(\alpha_q)$ by [the distortion comparison](../PROOF.md). The displayed sum counts these first hits, possibly including other points removed in the subtraction.
+
+Thus at some $q$ and some $x$ satisfying $E_q$ we have $\alpha=\alpha_q(x)>1-1/c_q=\max(96,q/5)/q$. Cylinders on the same coordinate are nested or disjoint. Retain one representative of each maximal cylinder. These classes are pairwise disjoint and $\sum q^{1-e}=q\alpha>\max(96,q/5)$ over them. Keep $x$ fixed on earlier coordinates and choose the $q$ coordinate uniformly. The expected number of these classes satisfied after reducing the moduli to $m/q$ is exactly that sum. Some point therefore satisfies at least 97 and more than $q/5$ of the reduced congruences, and CRT gives an integer representative. The earlier coordinates still satisfy $E_q$. Normalization permutes prime-power trees compatibly with reduction, preserving disjointness and simultaneous satisfaction. The added 7-smooth classes do not enter this family.
 
 ## 2. The two counts
 
