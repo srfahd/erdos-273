@@ -40,10 +40,18 @@ ROWS = (
 )
 
 
+STRONG = (
+    (109, 2500000000, 101, 6, 2, 112),
+    (109, 400000000, 100, 6, 1, 105),
+)
+
+
 def threshold(last, q, d, level):
     s = PRIMES[PRIMES.index(last) + 1]
     if d == 1:
         return max(F(level, q), F(1, 5))
+    if last == 109 and level == 112 and q == 113:
+        return 1 - F(7, q * q)
     return max(F(s - 1, q), 1 - F(q - level, q) ** 2, F(21, 100))
 
 
@@ -65,7 +73,11 @@ def charge(q, mom, table, d, theta, mult):
 
 
 def run(curve, counts, last, cutoff, exponent, j, d, level, direct=False):
-    assert last in (103, 107, 109) and 1 <= d <= 2 and 0 < level <= last
+    assert (
+        last in (103, 107, 109)
+        and 1 <= d <= 2
+        and 0 < level < PRIMES[PRIMES.index(last) + 1]
+    )
     assert START <= cutoff < LIMIT and LIMIT % cutoff == 0
     assert exponent > 0 and 2 <= j <= 20
     assert (S, GRID, C, K) == (10**30, 64, 2048, 36)
@@ -73,7 +85,9 @@ def run(curve, counts, last, cutoff, exponent, j, d, level, direct=False):
     assert tuple(p for p in range(128) if prime[p]) == PRIMES
     base = initial(curve, last)
     third, prod, powers = 13 * S, S, 0
-    for p in range(2, 1001):
+    special = (last, d, level) == (109, 2, 112)
+    bound = 1100 if special else 1000
+    for p in range(2, bound + 1):
         if not prime[p]:
             continue
         if p <= last:
@@ -81,8 +95,10 @@ def run(curve, counts, last, cutoff, exponent, j, d, level, direct=False):
         else:
             theta = threshold(last, p, d, level)
             gap = (1 - theta) / 2
-            if d == 2:
-                gap = min(gap, F(1, 2 * p))
+            if special and p == 113:
+                gap = (1 - theta) * F(11, 20)
+            elif d == 2:
+                gap = min(gap, F(2 if special and p > 139 else 1, 2 * p))
             mult = 1 / (1 - theta - gap)
             powers += charge(p, [S], cum_mass(base), d, theta, mult)
             # T_p has tails min(1,mult/p^i). Only the first can saturate.
@@ -102,16 +118,16 @@ def run(curve, counts, last, cutoff, exponent, j, d, level, direct=False):
     table = cum_mass(base)
     mom = [S] + [0] * K
     pay = 0
-    theta = threshold(last, 1001, d, level)
+    theta = threshold(last, bound + 1, d, level)
     assert theta == (F(1, 5) if d == 1 else F(21, 100))
     for p, m, t in intervals(prime, counts, cutoff, direct):
-        if m <= 1000:
+        if m <= bound:
             continue
-        if p <= 1000:
-            p = 1001
+        if p <= bound:
+            p = bound + 1
             t = prime.count(1, p, m + 1)
         if m <= cutoff:
-            a, b = 13, 10
+            a, b = (127, 100) if special else (13, 10)
             prod = rank(a, b, 1, 1, p, j, t, prod)
         else:
             assert p > cutoff
@@ -143,7 +159,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Enable assertions")
     args = [s for s in sys.argv[1:] if s != "--direct"]
-    rows = [tuple(map(int, args))] if args else ROWS
+    rows = [tuple(map(int, args))] if args else ROWS + STRONG
     outputs = {}
     with TemporaryDirectory() as work:
         for name in ("quotients", "smooth"):

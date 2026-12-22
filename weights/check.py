@@ -9,18 +9,21 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from dozen.check import HERE as DOZEN
-from dozen.check import OLD, build, prepare, regenerate
-from dozen.hinge import ROWS
+from dozen.check import OLD, SPECS, build, prepare, regenerate
+from dozen.hinge import ROWS, STRONG
 
 HERE = Path(__file__).resolve().parent
 
 
-def tables(tmp, data, extra, powers):
+def tables(tmp, data, extra, names):
+    powers = names == ["late"]
     tmp.mkdir()
     flags = ["-DPOWERS"] if powers else []
     gen = build(tmp, DOZEN / "tariff.cpp", *flags)
-    for name in ["late"] if powers else ["main", "extra"]:
-        refs = HERE / "extra.txt" if name == "extra" else DOZEN / "refs.txt"
+    for name in names:
+        refs = (
+            DOZEN / "refs.txt" if name in ("main", "late") else HERE / (name + ".txt")
+        )
         spec = (
             ["23", "20000000000", "20000", "700", "40"]
             if powers
@@ -34,8 +37,8 @@ def tables(tmp, data, extra, powers):
         print("tariff", name, flush=True)
 
 
-def exterior(margin):
-    for row in ROWS:
+def exterior(margin, basic):
+    for row in ROWS if basic else STRONG:
         if row[0] != 109:
             continue
         out = sp.check_output(
@@ -49,14 +52,20 @@ def exterior(margin):
         assert margin > Fraction(v[-1], 10**15)
 
 
-def verify(tmp, jobs):
+def verify(tmp, jobs, basic):
     prefix = build(tmp, HERE / "prefix.cpp")
     verifier = build(tmp, OLD / "verify.cpp", "-DDOZEN", "-DPOWERS")
     example = build(tmp, HERE / "example.cpp")
 
     main, extra, late = tmp / "first/main", tmp / "first/extra", tmp / "second/late"
+    # The diagnostic keeps the original threshold irrespective of the search.
     with main.open("rb") as f:
-        sp.run([example], stdin=f, check=True)
+        head = f.readline().split()
+        head[1] = str(183100 * (int(head[0]) // 10**6)).encode()
+        sp.run([example], input=b" ".join(head) + b"\n" + f.read(), check=True)
+    inputs = [main, extra]
+    if not basic:
+        inputs.append(tmp / "third/fitted")
     leaves = tmp / "leaves"
     with main.open("rb") as f, leaves.open("wb") as out:
         r = sp.run([prefix, "0", "1"], stdin=f, stdout=out, stderr=sp.PIPE, check=True)
@@ -67,7 +76,7 @@ def verify(tmp, jobs):
 
     def evaluate(i):
         batch = rows[i::jobs]
-        for fees in [main, extra]:
+        for fees in inputs:
             if not batch:
                 break
             path = tmp / f"part{i}"
@@ -112,6 +121,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--rebuild", action="store_true")
     parser.add_argument("--jobs", type=int, default=5)
+    parser.add_argument("--basic", action="store_true")
     opts = parser.parse_args()
     assert opts.jobs > 0
     with TemporaryDirectory() as work:
@@ -120,16 +130,20 @@ def main():
         crossings = (DOZEN / "cross.txt").read_text()
         if opts.rebuild:
             regenerate(tmp, stages, crossings)
+        tasks = {"first": ["main", "extra"], "second": ["late"]}
+        if not opts.basic:
+            SPECS[109] = (183500, (), 468769697, 32)
+            tasks["third"] = ["fitted"]
         data, extra, margin = prepare(stages, crossings, 109)
         with ThreadPoolExecutor(min(opts.jobs, 3)) as pool:
             futures = [
-                pool.submit(tables, tmp / name, data, extra, i == 1)
-                for i, name in enumerate(["first", "second"])
+                pool.submit(tables, tmp / name, data, extra, names)
+                for name, names in tasks.items()
             ]
-            futures.append(pool.submit(exterior, margin))
+            futures.append(pool.submit(exterior, margin, opts.basic))
             for job in futures:
                 job.result()
-        verify(tmp, opts.jobs)
+        verify(tmp, opts.jobs, opts.basic)
         print("PASS")
 
 

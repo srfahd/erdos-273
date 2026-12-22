@@ -277,3 +277,9 @@ Erdős Problem a Day confirmó la recepción de **JVXE25** para el 273 como resu
 ## 22 de diciembre de 2026 · Pesos a 109
 
 Reproducido el déficit de 466708805741672/(100H) en el ejemplo de veinte clases. En la nueva consulta del foro, el catálogo y GitHub no he localizado una solución completa verificable. Ensayo pesos por capas con el bosque y una tarifa por filas para las potencias de exponente al menos dos. Esta última debe sustituir la cuenta anterior de esas potencias, incluido el descuento por clases omitidas. El paso siguiente es verificar todas las ramas hasta 109 y combinar el saldo con la carga de los primos superiores.
+
+### Pesos, potencias y segunda prueba del prefijo
+
+Ocho capas bastan para invertir el signo de la prueba de veinte fases. El crédito neto ganado frente al objetivo original es 318941018884794/(100H). En la prueba universal, la simetría por paridades y el bosque condicionado en el siguiente módulo reducen las hojas de profundidad 16 a 929. Las 32 referencias iniciales con tarifas de potencias hasta 23 dejan dos ramas. Una sola matriz nueva sobre la fila de peso 94 las resuelve al repetir los dos subárboles completos.
+
+Aumenté el objetivo de 0,183100 a 0,183500. La nueva pasada por 53.824 nodos deja 1.427 raíces de profundidad 16. Quedaron ocho sin certificar en la primera ronda y seis en la segunda. Las 36 referencias adicionales de la búsqueda a 113 cierran las seis. El prefijo garantiza más de 0,000468769697 de masa y las dos cargas exteriores son a lo sumo 0,000380929113257 y 0,000379743356762. Los programas y certificados de ambas pasadas han dado PASS. La revisión interna comprobó por separado los pagos, el bosque, la normalización, la recuperación del descuento por potencias y los perfiles exteriores. Siguiente paso, precisar qué coste tiene concentrar todas las clases compatibles sobre cofactores de mínimo común múltiplo pequeño.
