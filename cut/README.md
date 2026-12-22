@@ -128,6 +128,6 @@ Run from the root with Python 3.10+ and a C++17 compiler supporting 128-bit inte
 
     python3 -B -m cut.check --rebuild
 
-Omitting `--rebuild` uses the recorded stages and crossings. Use `--jobs 2` to reduce concurrency during tariff generation and root testing. The [driver](check.py) checks the prefix, all three profiles, the periods and the separation bound. The [log](../checks/cut113.txt) ends in `PASS`. The stage generation is memory intensive. Keep assertions enabled.
+Omitting `--rebuild` uses the recorded stages and crossings. Use `--jobs 2` to reduce concurrency during tariff generation and root testing. The [driver](check.py) checks the prefix, all three profiles, the periods and the separation bound. The [log](../checks/cut113.txt) ends in `PASS`. The [separate rebuild](../checks/cut-stages.txt) checked levels 4 through 28 in parallel with level 29 and compared the regenerated data with the recorded inputs. The stage generation is memory intensive. Keep assertions enabled.
 
 The [scalar diagnostic](scalar.md) and a [fixed assignment at 181](rigidity.md) describe two limitations. In particular the bound on mass escaping through 113 is insufficient for either indicated relaxation. The proof still allows the large families found here to occur. It neither constructs a cover nor rules out all such families.
