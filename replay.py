@@ -74,7 +74,7 @@ def canon(m, prior, eligible):
             yield a
 
 
-def check(W, t, charge=None):
+def check(W, t, charge=None, leaf_test=None):
     sh = []
     for b, u in W.items():
         if u:
@@ -106,6 +106,8 @@ def check(W, t, charge=None):
             if left <= 0:
                 return
         if i == len(C):
+            if leaf_test is not None and leaf_test(U, left):
+                return
             raise ArithmeticError((trail, left))
         m = C[i]
         costs = [(x & U).bit_count() for x in steps[m][: gcd(m, lcm(*C[:i]))]]

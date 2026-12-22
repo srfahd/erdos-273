@@ -52,7 +52,7 @@ def masks():
                 yield mask, h
 
 
-def excess(values=None, target=Fraction(159, 1000), penalty=None):
+def excess(values=None, target=Fraction(159, 1000), penalty=None, leaf_bonus=None):
     """Lower bound on overlap plus savings less a nonincreasing penalty, capped at target."""
     pairs = list(masks())
     shells = []
@@ -107,7 +107,9 @@ def excess(values=None, target=Fraction(159, 1000), penalty=None):
             if bound >= best:
                 return
         if i == len(CORE):
-            best = bound
+            if leaf_bonus is not None:
+                bound += leaf_bonus(U)
+            best = min(best, bound)
             return
         n = periods[i + 1]
         m = CORE[i]
