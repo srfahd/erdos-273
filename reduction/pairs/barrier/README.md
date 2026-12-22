@@ -51,3 +51,15 @@ Run in this directory. The last two program arguments give the upper and lower p
     /tmp/ep273-barrier 750000000 1601 101 | cut -d' ' -f1-2 > /tmp/ep273-cost
     diff ../../../checks/barrier-primes.txt /tmp/ep273-cost
     python3 -c 'print(sum(int(x.split()[1]) for x in open("/tmp/ep273-cost")))'
+
+## A local diagnostic for the conditional law
+
+In the unrestricted version of [the divisor average](../high.md) take $q=101,e=1$ and fix $v$ and $x$. Write $j=B_{101v}(x)$. Instead of padding the list of divisors, take its actual size $D=\tau(Y)$ under the condition $v\mid Y$. The part of the bound that depends on this choice of length is $\mathbb E(j-35/D)_+$. For $j\ge1$ it equals
+$$
+ j-35\mathbb E(1/D)+\sum_{d\le35}\Pr(D=d)(35/d-j)_+ .
+$$
+For $j=0$ the expression with the positive part is zero. At each prime with valuation $i>0$ in $v$, the local factor of $D$ is $1+i+G$ with $\Pr(G\ge t)=p^{-t}$. The other valuations have the original laws. Multiply the reciprocal moments and convolve the factors for products up to 35. Truncating the local residual exponents before 38 leaves every probability through 35 exact. For the upper bound on the reciprocal moment add the full omitted mass at each prime before multiplying. The earlier comparison uses $2^{\Omega(v)+R'}$ with an unconditional copy of the total exponent $R'$.
+
+[conditional.py](conditional.py) evaluates both expressions with fractions. For example, at $v=143,x=60$ the interval for the conditional version is $[0.201534028512,0.201534028513]$ and the earlier version gives $[0.319499164697,0.319499164698]$. These [18 local comparisons](../../../checks/conditional.txt) do not estimate the sum over all arguments or all primes. They do not prove an improvement of the full bound through infinity.
+
+    python3 -B conditional.py
