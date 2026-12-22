@@ -1,6 +1,7 @@
 """Recompute the uniform certificate with adaptive weights, including the six-row policy."""
 
 import os
+from adaptive.replay import replay
 import subprocess
 from fractions import Fraction as F
 from math import gcd, lcm
@@ -164,17 +165,17 @@ def main():
             return exe
 
         stage = compile_cpp("stages")
-        raw, credit, tags, weights = tables(
-            "".join(
-                subprocess.check_output([stage, str(j)], text=True)
-                for j, q in enumerate(PRIMES, 4)
-                if q <= LIMIT
-            )
+        stages = "".join(
+            subprocess.check_output([stage, str(j)], text=True)
+            for j, q in enumerate(PRIMES, 4)
+            if q <= LIMIT
         )
+        raw, credit, tags, weights = tables(stages)
         data = encode(credit, tags, weights)
         leaves = subprocess.check_output(
             [compile_cpp("search")], text=True, input=data
         ).splitlines()
+        replay(compile_cpp, stages, data, leaves)
         finish(raw, leaves)
 
 
