@@ -17,13 +17,13 @@ Above 709 replace the second modulo-105 score by the maximum count for $3\nmid d
 The exceptional weight is the old weight using $a_p$, with an additional factor $b_p$ at each repeated prime. Use threshold $1/50000$. Above a million use the five largest ratios $a_p/p$ divided jointly by 2 for $k\ge5$. For three or four factors replace the primes in each multiplier range by the smallest distinct ones and truncate powers at 2. This preserves the numerator and lowers the denominator. Check every possible exponent assignment with denominator at least the maximum of a million and the reduced product times 6 or 2 respectively. The last range has more than five primes through 1000.
 
 Use the survivor savings through 409 only and add the forest bonus of [the split calculation](../SMOOTH.md). Let $w_m(U)$ include the greatest possible proportion of a class outside the core, as in [the earlier count test](../TRIPLES.md). For $\lambda=1/50000$ put
-$
+$$
 P_j(U)=j\lambda+\sum_{m\ \mathrm{exceptional}}(w_m(U)-\lambda)_+.
-$
+$$
 This bounds the total exceptional cost for at most $j$ such classes. The sum after the fixed term needs only the 474 candidates retained by the sieve. Each term is nonincreasing when the core grows. Use the prefix search with $P_{150}$ subtracted from the discount. The [calculation](../checks/sparse.txt) gives raw cost below $1.157821$ and discount net of $P_{150}$ at least $0.157900$. Since $P_{153}=P_{150}+3/50000$, the covered probability for at most 153 exceptions is below
-$
+$$
 1.157821-0.157900+3/50000=0.999981.
-$
+$$
 This contradicts a cover.
 
 Run from repository root.
