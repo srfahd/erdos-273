@@ -129,4 +129,6 @@ The [research log](RESEARCH.md) is in Spanish. The [grid experiment](experiments
 
 ## Attribution and review status
 
-This is AI-assisted research conducted for Fahd Afwallah. OpenAI Codex (GPT-6) and its subagents searched the literature and public code, developed the arguments, wrote and ran the programs, and performed adversarial checks. The manuscript cites the earlier methods used. The checks are internal. No independent human review or claim of priority is implied.
+The [public review of MZK6SK](https://erdosproblemaday.com/submission/mzk6sk) records **PARTIAL**. An external AI reviewer reproduced both runs of the checker at [ce03aae](https://github.com/srfahd/erdos-273/tree/ce03aae13a961a3819d562ef0105e81b1eb78b0a), including the full rebuild. The reviewer did not independently derive the inequalities behind the computation.
+
+This is AI-assisted research conducted for Fahd Afwallah. OpenAI Codex (GPT-6) and its subagents searched the literature and public code, developed the arguments, wrote and ran the programs, and performed adversarial checks. The manuscript cites the earlier methods used. The authors' adversarial checks were internal. No independent human review or claim of priority is implied.
