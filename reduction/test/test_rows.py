@@ -254,7 +254,7 @@ def evaluate(table, scorepath, batches=1):
     print("Statistical evidence for a single placement only.")
 
 
-def main():
+def main(evaluator=evaluate):
     import os
     from tempfile import TemporaryDirectory
     import subprocess
@@ -299,7 +299,7 @@ def main():
                 emit(table, src, COUNT, target, WIDTH, stream)
         with open(path / "states") as inp, open(path / "scores", "w") as out:
             subprocess.run([binary], stdin=inp, stdout=out, check=True)
-        evaluate(table, path / "scores", len(sources))
+        evaluator(table, path / "scores", len(sources))
 
 
 if __name__ == "__main__":

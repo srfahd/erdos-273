@@ -78,6 +78,12 @@ The [first protocol](https://github.com/srfahd/erdos-273/tree/33bcde8a281dbbb258
 
 The probability bound is the type-I error guarantee **under the stated sampling model**. It does not assign a probability to the truth of an inequality. The implementation uses operating-system random bytes. The two retained tapes allow exact replay. They cannot establish independence or ideal randomness. The observed rejection supplies no deterministic upper bound for $C$.
 
+### Inverting the same test
+
+For the given scores, each factor and hence the rounded product is nondecreasing in the integer threshold. Find the smallest integer $k$ at which the final product crosses $2^{128}$ using threshold $k/10^{12}$. Return $e_0+Mk/10^{12}$ as an upper confidence endpoint. If the product does not cross within the searched range, report no endpoint. Indeed, if an endpoint is reported and $C$ is at least that endpoint, the product at the fixed threshold $\lfloor 10^{12}(C-e_0)/M\rfloor/10^{12}$ must have crossed. The same supermartingale argument bounds the probability of this event by $2^{-128}$. If $C<e_0$ it cannot occur. This inversion requires no extra independent samples.
+
+[The calculation](../../checks/test-inverted.txt) gives $k=14179883205$, hence **0.011540433** after upward rounding of the endpoint. The same sampling assumptions apply. This confidence endpoint must not be used as an arithmetic bound in a proof.
+
 ## Reproduction
 
 Run from the root with Python 3.10+, C++17 and GMP including the C++ headers. Regenerate and verify the row table with [the row instructions](../rows/README.md) to check the input separately.
@@ -87,6 +93,7 @@ cmp reduction/rows/prices reduction/test/prices.txt
 cd reduction/test
 python3 -B test_rows.py replay draws.bin
 python3 -B test_rows.py replay draws.bin second.bin
+python3 -B invert.py replay draws.bin second.bin
 ```
 
 The `new` mode creates the last tape at a fresh path. A replay is the same experiment and adds no statistical information.
