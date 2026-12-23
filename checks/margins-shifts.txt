@@ -1,0 +1,10 @@
+127-15: 0 1 0 9 2 5 6 29 22 46 2 14 8 11 10 35 | 180:17 | 210:28 | 240:3 | 280:278 | 336:26 | 420:386 | 630:53 | 1008:47 | 96:15 | 108:35 | 100:14 | 196:6
+todos -0.30            etapas 0.117995 medio 0.007451 resto 0.000507 margen -0.021831
+todos -0.20            etapas 0.105104 medio 0.008565 resto 0.000507 margen -0.010054
+todos -0.10            etapas 0.097979 medio 0.009798 resto 0.000507 margen -0.004161
+todos +0.00            etapas 0.094693 medio 0.011157 resto 0.000507 margen -0.002234
+todos +0.10            etapas 0.094145 medio 0.012653 resto 0.000839 margen -0.003514
+todos +0.25            etapas 0.095925 medio 0.015173 resto 0.001690 margen -0.008664
+constante 1.30         etapas 0.107273 medio 0.008293 resto 0.000507 margen -0.011950
+constante 1.54         etapas 0.094794 medio 0.011387 resto 0.000579 margen -0.002636
+creciente 1.30 a 1.70  etapas 0.099728 medio 0.010016 resto 0.000570 margen -0.006190

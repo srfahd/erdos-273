@@ -58,7 +58,24 @@ def main():
     value, error = middle.estimate(sample, table, weights)
     print(f"tramo medio {value:.9f} ± {error:.9f} (segunda cinta {MIDDLE:.9f} ± {SPREAD})", flush=True)
     assert abs(value - MIDDLE) < 4 * (error**2 + SPREAD**2) ** 0.5 and error < 0.00005
+    multipliers(table, weights, sample, value)
     print("PASS")
+
+
+def multipliers(table, weights, sample, value):
+    """Los multiplicadores de 11 a 37 como argumento."""
+    default = early.DEFAULT
+    assert early.cost(table, weights, 19, default) == early.cost(table, weights, 19)
+    other = (160, 140, 152, 147, 161, 159, 157, 160)
+    assert early.cost(table, weights, 19, other) != early.cost(table, weights, 19)
+    assert middle.estimate(sample, table, weights, default)[0] == value
+    # Reweighting the default sample against a sample drawn with the others.
+    moved, spread = middle.estimate(sample, table, weights, other)
+    fresh = middle.sample(trials=1 << 18, seed=274, cs=other)
+    direct, wide = middle.estimate(fresh, table, weights, other)
+    print(f"multiplicadores {other}: reponderado {moved:.9f} ± {spread:.9f}, directo {direct:.9f} ± {wide:.9f}", flush=True)
+    assert abs(moved - direct) < 4 * (spread**2 + wide**2) ** 0.5
+    assert abs(moved - value) > 4 * spread
 
 
 if __name__ == "__main__":

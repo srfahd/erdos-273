@@ -3,6 +3,9 @@
     python3 -B -m reduction.margin.hard screen
     python3 -B -m reduction.margin.hard full NOMBRE...
     python3 -B -m reduction.margin.hard twelve REGISTRO
+    python3 -B -m reduction.margin.hard multipliers REGISTRO NOMBRE...
+    python3 -B -m reduction.margin.hard shifts REGISTRO NOMBRE
+    python3 -B -m reduction.margin.hard stages REGISTRO NOMBRE
 
 `screen` evalúa cada prefijo con solo sus clases fijadas y pesos unidad. El
 criterio con menos clases fijadas sigue siendo una prueba válida, ahora para
@@ -10,13 +13,16 @@ toda compleción del prefijo. `full` completa el prefijo de forma adversa,
 evalúa con pesos unidad, ajusta los pesos y evalúa de nuevo, siempre con las
 etapas 11..97 en seis filas. `twelve` relee las disposiciones de un registro
 de `full`, añade la del repositorio y da también el margen con doce filas en
-las etapas 11..37.
+las etapas 11..37. `multipliers` toma disposiciones de ese registro (o `repo`)
+y ajusta para cada una los ocho multiplicadores de 11 a 37 y los pesos.
+`shifts` evalúa una disposición con los ocho multiplicadores desplazados a la vez
+y `stages` la compara término a término con la del repositorio.
 """
 
 import sys
 import time
 
-from reduction.margin import early, middle, model, run, search, small
+from reduction.margin import early, middle, model, prices, run, search, small
 
 UNIT = (10000,) * 6
 
@@ -93,6 +99,76 @@ def twelve(sample, path):
         )
 
 
+def multipliers(sample, path, names):
+    """Ajusta multiplicadores y pesos de las disposiciones de un registro."""
+    found = {name: (place, weights) for name, place, weights in parse(path)}
+    found["repo"] = (model.BASELINE, UNIT)
+    for name in names:
+        start = time.time()
+        place, weights = found[name]
+        before = run.evaluate(place, weights, sample, twelve=True)
+        cs, value = search.tune_multipliers(place, weights, sample)
+        weights, value = search.tune(place, sample, start=weights, cs=cs)
+        cs, value = search.tune_multipliers(place, weights, sample, start=cs)
+        after = run.evaluate(place, weights, sample, twelve=True, cs=cs)
+        print(f"{name}: {time.time() - start:.0f} s", flush=True)
+        print(f"         {place.key()}", flush=True)
+        print(
+            f"         originales {early.DEFAULT}: margen {before['margin']:+.6f},"
+            f" con doce filas {before['margin12']:+.6f}",
+            flush=True,
+        )
+        print(
+            f"         ajustados  {cs}: margen {after['margin']:+.6f},"
+            f" con doce filas {after['margin12']:+.6f}, pesos {weights}",
+            flush=True,
+        )
+        print(
+            f"         R {after['R']:.6f} etapas {after['early']:.6f} medio {after['middle']:.6f}"
+            f" ±{after['spread']:.6f} resto {float(run.rest(cs)):.6f}",
+            flush=True,
+        )
+
+
+def shifts(sample, path, name):
+    """Margen con seis filas al desplazar juntos los ocho multiplicadores."""
+    place, weights = {n: (p, w) for n, p, w in parse(path)}[name]
+    base = early.DEFAULT
+    options = {f"todos {d / 100:+.2f}": tuple(c + d for c in base) for d in (-30, -20, -10, 0, 10, 25)}
+    options["constante 1.30"] = (130,) * 8
+    options["constante 1.54"] = (154,) * 8
+    options["creciente 1.30 a 1.70"] = (130, 135, 140, 145, 150, 160, 165, 170)
+    work = lambda cs: run.evaluate(place, weights, sample, cs=cs)
+    with run.ThreadPoolExecutor(9) as pool:
+        results = list(pool.map(work, options.values()))
+    print(f"{name}: {place.key()}")
+    for (label, cs), r in zip(options.items(), results):
+        print(
+            f"{label:22s} etapas {r['early']:.6f} medio {r['middle']:.6f}"
+            f" resto {float(run.rest(cs)):.6f} margen {r['margin']:+.6f}",
+            flush=True,
+        )
+
+
+def stages(sample, path, name):
+    """Compara término a término una disposición con la del repositorio."""
+    place, weights = {n: (p, w) for n, p, w in parse(path)}[name]
+    pairs = [(place, weights), (model.BASELINE, UNIT)]
+    tables = [prices.table(p) for p, _ in pairs]
+    with run.ThreadPoolExecutor(2) as pool:
+        costs = list(pool.map(lambda a: early.stages(a[0], a[1][1]), zip(tables, pairs)))
+    parts = [[float(x) for x in small.bound(p, w, parts=True)] for p, w in pairs]
+    print(f"{'':14s} {name:>9s}  {'repo':>9s}  razón")
+    for label, x, y in zip(["R", "masa libre", "máximos", "bosque"], *parts):
+        print(f"{label:14s} {x:.6f}   {y:.6f}  {x / y:.3f}")
+    for (q, x), (_, y) in zip(costs[0][0], costs[1][0]):
+        print(f"q = {q:<10d} {x / 2**57:.6f}   {y / 2**57:.6f}  {x / y:.3f}")
+    x, y = float(costs[0][1]), float(costs[1][1])
+    print(f"{'etapas 11..97':14s} {x:.6f}   {y:.6f}  {x / y:.3f}")
+    x, y = (middle.estimate(sample, t, w)[0] for t, (_, w) in zip(tables, pairs))
+    print(f"{'tramo medio':14s} {x:.6f}   {y:.6f}  {x / y:.3f}")
+
+
 def main():
     sample = middle.sample()
     small.catalogue()
@@ -101,6 +177,12 @@ def main():
         screen(sample)
     elif sys.argv[1] == "twelve":
         twelve(sample, sys.argv[2])
+    elif sys.argv[1] == "multipliers":
+        multipliers(sample, sys.argv[2], sys.argv[3:])
+    elif sys.argv[1] == "shifts":
+        shifts(sample, sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "stages":
+        stages(sample, sys.argv[2], sys.argv[3])
     else:
         full(sample, sys.argv[2:])
 

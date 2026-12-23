@@ -24,7 +24,7 @@ from math import gcd
 
 from reduction.margin import early, middle, prices, small
 from reduction.margin.model import ANCHORS, BASE, Q
-from reduction.margin.run import REST
+from reduction.margin.run import REST, rest
 
 JOBS = int(os.environ.get("EP273_JOBS", "10"))
 POOL = None
@@ -125,7 +125,7 @@ def alive(table):
     return [any(counts[r] for _, counts in table.values()) for r in range(6)]
 
 
-def tune(place, sample, last=23, start=None):
+def tune(place, sample, last=23, start=None, cs=None):
     """Pesos por filas que maximizan el objetivo, por ascenso coordenado."""
     table = prices.table(place)
     rows = alive(table)
@@ -133,9 +133,9 @@ def tune(place, sample, last=23, start=None):
 
     def value(candidates):
         known = bounds([(place, tuple(c)) for c in candidates])
-        costs = list(THREADS.map(lambda c: early.cost(table, tuple(c), last), candidates))
+        costs = list(THREADS.map(lambda c: early.cost(table, tuple(c), last, cs), candidates))
         return [
-            float(r - c - REST) - middle.estimate(sample, table, tuple(v))[0]
+            float(r - c - REST) - middle.estimate(sample, table, tuple(v), cs)[0]
             for r, c, v in zip(known, costs, candidates)
         ]
 
@@ -159,3 +159,44 @@ def tune(place, sample, last=23, start=None):
                 if got[k] > best + 1e-7:
                     best, w, moved = got[k], trial[k], True
     return tuple(w), best
+
+
+def tune_multipliers(place, weights, sample, start=None, last=37):
+    """Multiplicadores de 11 a 37 que maximizan el margen, por coordenadas.
+
+    El objetivo usa las etapas 11..last exactas. Las etapas posteriores solo
+    dependen de estos multiplicadores a través de las leyes de las
+    valoraciones, igual que el tramo medio, y se escalan con él. El margen
+    definitivo se calcula aparte con todas las etapas.
+    """
+    table = prices.table(place)
+    bound = small.bound(place, weights)
+    cs = list(start or early.DEFAULT)
+    rows, _ = early.stages(table, weights, 97, tuple(cs))
+    later = float(F(sum(v for q, v in rows if q > last), 2**57))
+    first = middle.estimate(sample, table, weights, tuple(cs))[0]
+
+    def value(candidates):
+        costs = list(THREADS.map(lambda c: early.cost(table, weights, last, tuple(c)), candidates))
+        out = []
+        for c, e in zip(candidates, costs):
+            m = middle.estimate(sample, table, weights, tuple(c))[0]
+            out.append(float(bound - e - rest(c)) - m - later * m / first)
+        return out
+
+    best = value([cs])[0]
+    for step in (8, 4, 2):
+        moved, sweeps = True, 0
+        while moved and sweeps < 3:
+            moved, sweeps = False, sweeps + 1
+            for i, p in enumerate(early.PRIMES):
+                trial = []
+                for delta in (-2 * step, -step, step, 2 * step):
+                    x = min(100 * p, max(100, cs[i] + delta))
+                    if x != cs[i] and x not in [t[i] for t in trial]:
+                        trial.append(cs[:i] + [x] + cs[i + 1 :])
+                got = value(trial)
+                k = max(range(len(trial)), key=lambda j: got[j])
+                if got[k] > best + 1e-7:
+                    best, cs, moved = got[k], trial[k], True
+    return tuple(cs), best

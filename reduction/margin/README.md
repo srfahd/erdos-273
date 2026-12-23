@@ -4,7 +4,7 @@
 
 **Status.** A numerical experiment on the [finite criterion](../README.md). The middle range is a statistical estimate and both searches are heuristic. Nothing here is a proof, an obstruction to the criterion, or evidence for a cover.
 
-**Result.** The [placement tested so far](../rows/README.md) is on the favourable side. On the prefixes that were hardest for the [cutoff searches](../../cut/next/README.md) the margin of the criterion is close to zero, and negative for three of the six that were completed. The worst one found is about $-0.0016$ at its best. The tested placement has $+0.0033$.
+**Result.** The [placement tested so far](../rows/README.md) is on the favourable side. On the prefixes that were hardest for the [cutoff searches](../../cut/next/README.md) the margin of the criterion is close to zero, and negative for three of the six that were completed. The worst one found is about $-0.0016$ at its best. The tested placement has $+0.0033$. Choosing the multipliers at 11 to 37 separately for each placement [does not change this](#multipliers). It gains at most $0.0013$, the worst prefix stays at $-0.0013$, and the tested placement rises to $+0.0036$.
 
 ## What is computed
 
@@ -78,9 +78,32 @@ The last two rows calibrate the search. On the same prefix it finds a completion
 
 Tuning mostly lowers one weight by about six per cent, which equalizes the largest row prices. Twelve rows gain less at these prefixes than at the tested placement. At 127-16 they cost more than six rows, and the six-row value is kept.
 
+## Multipliers
+
+The multipliers at the primes 11 to 37 were fixed once, for the tested placement. Each placement is refuted separately, so they may depend on it. Both stage programs now read them from the command line. The middle range needs no new sample. Only the laws of the exponents at these eight primes change, so each draw is multiplied by the likelihood ratio of the exponents it contains. [check.py](check.py) compares this reweighting with a sample drawn directly under other multipliers. The truncation and tail constants are not recomputed. Raising a multiplier from $c$ to $c'$ raises every probability of the valuations by at most $c'/c$, and the constant $0.000507$ is multiplied by these factors.
+
+`search.tune_multipliers` moves one multiplier at a time in steps of $0.08$, $0.04$ and $0.02$, alternating with the weights. The [log](../../checks/margins-multipliers.txt) gives the following margins, each with the better of six or twelve rows.
+
+| Placement | Recorded multipliers | Tuned | Tuned multipliers |
+|---|---:|---:|---|
+| 127-15 | $-0.001562$ | $-0.001315$ | $1.42,1.49,1.46,1.47,1.61,1.55,1.49,1.56$ |
+| 127-12 | $-0.000418$ | $-0.000011$ | $1.42,1.51,1.44,1.47,1.55,1.55,1.49,1.56$ |
+| 127-16 | $-0.000355$ | $+0.000908$ | $1.42,1.49,1.44,1.47,1.55,1.49,1.49,1.54$ |
+| Tested placement | $+0.003293$ | $+0.003643$ | $1.42,1.49,1.44,1.47,1.55,1.55,1.49,1.54$ |
+
+Tuning gains between $0.0002$ and $0.0013$. The largest gain, at 127-16, comes with a further adjustment of two weights. The worst prefix stays negative, 127-12 reaches zero and 127-16 becomes positive. The tested placement keeps its lead. Moving all eight multipliers together shows how little room there is. For 127-15 with six rows the [margin](../../checks/margins-shifts.txt) is
+
+| Shift of all eight | $-0.30$ | $-0.20$ | $-0.10$ | $0$ | $+0.10$ | $+0.25$ |
+|---|---:|---:|---:|---:|---:|---:|
+| Margin | $-0.0218$ | $-0.0101$ | $-0.0042$ | $-0.0022$ | $-0.0035$ | $-0.0087$ |
+
+Lower multipliers make the middle range cheaper and the stages 11 to 37 dearer, and the recorded values sit at the bottom of the resulting bowl.
+
+A [term by term comparison](../../checks/margins-stages.txt) locates the loss of 127-15. Its free mass is 3% above that of the tested placement and its middle range 2% above. Its stages cost 10% to 15% more at the primes 11 to 31, falling to 1% at 97.
+
 ## Reading the result
 
-For the parameters of the criterion as stated, with 28 fixed classes, the multipliers of [the criterion](../README.md) and six or twelve rows, there is no uniform slack. A deterministic bound for the middle range at the tested placement would leave the other placements open, and some of them need more than certification. The shortfall is small against $R\approx0.1$, between two and four per cent. The experiment did not test the natural ways to recover it: fixing more classes before bounding, multipliers chosen per placement, weights on finer rows, or a sharing rule in the middle range.
+For the parameters of the criterion as stated, with 28 fixed classes, the multipliers of [the criterion](../README.md) and six or twelve rows, there is no uniform slack. A deterministic bound for the middle range at the tested placement would leave the other placements open, and some of them need more than certification. The shortfall is small against $R\approx0.1$, between two and four per cent. Multipliers chosen per placement recover part of it, and not at the worst prefix. The experiment did not test the other natural ways: fixing more classes before bounding, weights on finer rows, a sharper payment rule in the stages 11 to 31 where the loss sits, or a sharing rule in the middle range.
 
 ## Limits
 
@@ -98,6 +121,9 @@ python3 -B -m reduction.margin.check
 python3 -B -m reduction.margin.hard screen
 python3 -B -m reduction.margin.hard full 127-15 127-12 127-11 127-16 97 109-18 base
 python3 -B -m reduction.margin.hard twelve checks/margins-full.txt
+python3 -B -m reduction.margin.hard multipliers checks/margins-full.txt 127-15 repo 127-12 127-16
+python3 -B -m reduction.margin.hard shifts checks/margins-full.txt 127-15
+python3 -B -m reduction.margin.hard stages checks/margins-full.txt 127-15
 ```
 
-The check takes about three minutes, the screen four and the full run half an hour on ten cores. `EP273_JOBS` sets the number of workers of the search.
+The check takes about four minutes, the screen four, the full run half an hour and the multipliers twenty minutes per placement on ten cores. `EP273_JOBS` sets the number of workers of the search.
