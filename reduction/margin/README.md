@@ -4,7 +4,7 @@
 
 **Status.** A numerical experiment on the [finite criterion](../README.md). The middle range is a statistical estimate and both searches are heuristic. Nothing here is a proof, an obstruction to the criterion, or evidence for a cover.
 
-**Result.** The [placement tested so far](../rows/README.md) is on the favourable side. On the prefixes that were hardest for the [cutoff searches](../../cut/next/README.md) the margin of the criterion is close to zero, and negative for three of the six that were completed. The worst one found is about $-0.0016$ at its best. The tested placement has $+0.0033$. Choosing the multipliers at 11 to 37 separately for each placement [does not change this](#multipliers). It gains at most $0.0013$, the worst prefix stays at $-0.0013$, and the tested placement rises to $+0.0036$.
+**Result.** The [placement tested so far](../rows/README.md) is on the favourable side. On the prefixes that were hardest for the [cutoff searches](../../cut/next/README.md) the margin of the criterion is close to zero, and negative for three of the six that were completed. The worst one found is about $-0.0016$ at its best. The tested placement has $+0.0033$. Choosing the multipliers at 11 to 37 separately for each placement [does not change this](#multipliers). It gains at most $0.0013$, the worst prefix stays at $-0.0013$, and the tested placement rises to $+0.0036$. [Fixing ten more classes](#more-fixed-classes) does: the worst prefix then has $+0.0020$ after an adversarial choice of those classes.
 
 ## What is computed
 
@@ -101,16 +101,34 @@ Lower multipliers make the middle range cheaper and the stages 11 to 37 dearer, 
 
 A [term by term comparison](../../checks/margins-stages.txt) locates the loss of 127-15. Its free mass is 3% above that of the tested placement and its middle range 2% above. Its stages cost 10% to 15% more at the primes 11 to 31, falling to 1% at 97.
 
+## More fixed classes
+
+The criterion fixes 28 classes and charges every other class by its maximum. Fixing a class instead uses its actual position, which can only help, at the price of more placements to treat. [small.py](small.py) now accepts further classes whose modulus divides the period 1058400. Over each residue modulo 5040 it keeps the set of free states of the four extra digits, so several fixed classes may share a digit. With the original 28 classes $R$ is unchanged as a fraction. [check.py](check.py) compares the free mass, and the gain of single residues of a new class, with a direct count on the whole period.
+
+The next ten admissible moduli inside the period are $150,270,378,400,432,490,540,600,672,700$, with reciprocal sum $0.026$. `hard deeper` adds them in this order to a completed placement. Each takes the residue that makes the margin smallest by the rule used before, and two passes of coordinate descent over the ten follow. The recorded multipliers are used, and the weights are tuned again at the end. This changed them only at 127-12, where it added $0.0014$. The [log](../../checks/margins-deeper.txt) gives these margins, each with the better of six or twelve rows.
+
+| Placement | 28 classes | 38 classes |
+|---|---:|---:|
+| 127-15 | $-0.001562$ | $+0.002267$ |
+| 127-12 | $-0.000418$ | $+0.003327$ |
+| 127-16 | $-0.000355$ | $+0.002883$ |
+| Tested placement | $+0.003293$ | $+0.005007$ |
+
+For 127-15 a further descent over all twenty classes other than 180 and 210 [changes five of them](../../checks/margins-harden.txt) and leaves $+0.002033$.
+
+The shortfall at 28 classes is therefore not an obstruction to the method. It also shows what the method becomes. Each added class has between 60 and 672 distinct residues, and a placement of 38 classes is one leaf of a very large tree. These numbers follow one adversarial path through it, chosen by a heuristic. A proof would have to branch adaptively and prune, as the cutoff searches do.
+
 ## Reading the result
 
-For the parameters of the criterion as stated, with 28 fixed classes, the multipliers of [the criterion](../README.md) and six or twelve rows, there is no uniform slack. A deterministic bound for the middle range at the tested placement would leave the other placements open, and some of them need more than certification. The shortfall is small against $R\approx0.1$, between two and four per cent. Multipliers chosen per placement recover part of it, and not at the worst prefix. The experiment did not test the other natural ways: fixing more classes before bounding, weights on finer rows, a sharper payment rule in the stages 11 to 31 where the loss sits, or a sharing rule in the middle range.
+For the parameters of the criterion as stated, with 28 fixed classes, the multipliers of [the criterion](../README.md) and six or twelve rows, there is no uniform slack. A deterministic bound for the middle range at the tested placement would leave the other placements open, and some of them need more than certification. The shortfall is small against $R\approx0.1$, between two and four per cent. Multipliers chosen per placement recover part of it, and not at the worst prefix. Ten more fixed classes recover all of it on the placements tried, so the criterion should be read as the leaf test of a search over small classes and not as one finite check. The experiment did not test weights on finer rows, a sharper payment rule in the stages 11 to 31 where the loss sits, or a sharing rule in the middle range.
 
 ## Limits
 
 * The middle range is an estimate with standard error near $0.00003$ and an upward bias from the cap.
 * The adversarial search and the weight search are heuristic. Each margin is valid for its placement and weights, up to the sampling error. It is neither the minimum over completions nor the maximum over weights.
 * The weights were tuned on the six-row stages through 19 only.
-* Seven of the 25 prefixes were completed.
+* Seven of the 25 prefixes were completed, and four placements were extended to 38 classes.
+* The ten extra classes were chosen after the first 28, which stayed fixed except in the one joint descent.
 
 ## Reproduction
 
@@ -124,6 +142,8 @@ python3 -B -m reduction.margin.hard twelve checks/margins-full.txt
 python3 -B -m reduction.margin.hard multipliers checks/margins-full.txt 127-15 repo 127-12 127-16
 python3 -B -m reduction.margin.hard shifts checks/margins-full.txt 127-15
 python3 -B -m reduction.margin.hard stages checks/margins-full.txt 127-15
+python3 -B -m reduction.margin.hard deeper checks/margins-full.txt 127-15 repo 127-12 127-16
+python3 -B -m reduction.margin.hard harden checks/margins-deeper.txt "127-15 38"
 ```
 
-The check takes about four minutes, the screen four, the full run half an hour and the multipliers twenty minutes per placement on ten cores. `EP273_JOBS` sets the number of workers of the search.
+The check takes about four minutes, the screen four, the full run half an hour, and the multipliers and the ten extra classes fifteen to twenty minutes per placement on ten cores. `EP273_JOBS` sets the number of workers of the search.

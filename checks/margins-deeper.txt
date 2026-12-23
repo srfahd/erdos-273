@@ -1,0 +1,66 @@
+127-15 28 R 0.104123 etapas 0.094693 medio 0.011157 ±0.000028 margen -0.002234 con doce filas -0.001562 pesos (10000, 0, 10000, 9400, 10000, 10000)
+         0 1 0 9 2 5 6 29 22 46 2 14 8 11 10 35 | 180:17 | 210:28 | 240:3 | 280:278 | 336:26 | 420:386 | 630:53 | 1008:47 | 96:15 | 108:35 | 100:14 | 196:6
+         150: residuo 9, objetivo parcial +0.035187
+         270: residuo 71, objetivo parcial +0.035461
+         378: residuo 107, objetivo parcial +0.036891
+         400: residuo 14, objetivo parcial +0.036893
+         432: residuo 263, objetivo parcial +0.037196
+         490: residuo 258, objetivo parcial +0.037196
+         540: residuo 125, objetivo parcial +0.037227
+         600: residuo 94, objetivo parcial +0.037403
+         672: residuo 74, objetivo parcial +0.037617
+         700: residuo 134, objetivo parcial +0.037618
+127-15: clases elegidas en 520 s
+127-15 38 R 0.106021 etapas 0.092702 medio 0.011061 ±0.000027 margen +0.001751 con doce filas +0.002267 pesos (10000, 0, 10000, 9400, 10000, 10000)
+         0 1 0 9 2 5 6 29 22 46 2 14 8 11 10 35 | 180:17 | 210:28 | 240:3 | 280:278 | 336:26 | 420:386 | 630:53 | 1008:47 | 96:15 | 108:35 | 100:14 | 196:6 | 150:9 | 270:71 | 378:107 | 400:14 | 432:119 | 490:258 | 540:125 | 600:94 | 672:74 | 700:134
+127-15: total 731 s
+repo 28  R 0.099159 etapas 0.085555 medio 0.010968 ±0.000027 margen +0.002129 con doce filas +0.003293 pesos (10000, 10000, 10000, 10000, 10000, 10000)
+         0 1 1 9 2 5 15 11 14 27 26 18 10 65 78 53 | 180:123 | 210:192 | 240:22 | 280:230 | 336:330 | 420:318 | 630:503 | 1008:954 | 96:10 | 108:17 | 100:19 | 196:14
+         150: residuo 9, objetivo parcial +0.036082
+         270: residuo 17, objetivo parcial +0.036347
+         378: residuo 107, objetivo parcial +0.037662
+         400: residuo 6, objetivo parcial +0.037853
+         432: residuo 29, objetivo parcial +0.038225
+         490: residuo 350, objetivo parcial +0.038314
+         540: residuo 3, objetivo parcial +0.038436
+         600: residuo 39, objetivo parcial +0.038481
+         672: residuo 426, objetivo parcial +0.038492
+         700: residuo 66, objetivo parcial +0.038602
+repo: clases elegidas en 580 s
+repo 38  R 0.099801 etapas 0.083788 medio 0.010853 ±0.000027 margen +0.004652 con doce filas +0.005007 pesos (10000, 10000, 10000, 10000, 10000, 10000)
+         0 1 1 9 2 5 15 11 14 27 26 18 10 65 78 53 | 180:123 | 210:192 | 240:22 | 280:230 | 336:330 | 420:318 | 630:503 | 1008:954 | 96:10 | 108:17 | 100:19 | 196:14 | 150:9 | 270:107 | 378:107 | 400:6 | 432:29 | 490:350 | 540:3 | 600:39 | 672:426 | 700:66
+repo: total 782 s
+127-12 28 R 0.098982 etapas 0.087962 medio 0.011104 ±0.000027 margen -0.000591 con doce filas -0.000418 pesos (0, 0, 9400, 10000, 10000, 10000)
+         0 1 1 6 2 3 5 9 27 17 3 35 43 46 42 65 | 180:135 | 210:53 | 240:14 | 280:83 | 336:26 | 420:353 | 630:23 | 1008:94 | 96:10 | 108:33 | 100:19 | 196:6
+         150: residuo 59, objetivo parcial +0.034198
+         270: residuo 15, objetivo parcial +0.034277
+         378: residuo 51, objetivo parcial +0.035416
+         400: residuo 30, objetivo parcial +0.035698
+         432: residuo 142, objetivo parcial +0.035835
+         490: residuo 103, objetivo parcial +0.035850
+         540: residuo 177, objetivo parcial +0.035915
+         600: residuo 89, objetivo parcial +0.035933
+         672: residuo 58, objetivo parcial +0.036013
+         700: residuo 139, objetivo parcial +0.036041
+127-12: clases elegidas en 280 s
+127-12 38 R 0.100432 etapas 0.087320 medio 0.011032 ±0.000027 margen +0.001574 con doce filas +0.001913 pesos (0, 0, 9400, 10000, 10000, 10000)
+         0 1 1 6 2 3 5 9 27 17 3 35 43 46 42 65 | 180:135 | 210:53 | 240:14 | 280:83 | 336:26 | 420:353 | 630:23 | 1008:94 | 96:10 | 108:33 | 100:19 | 196:6 | 150:59 | 270:15 | 378:51 | 400:30 | 432:142 | 490:103 | 540:177 | 600:89 | 672:58 | 700:139
+127-12 38 R 0.098881 etapas 0.084679 medio 0.010983 ±0.000027 margen +0.002712 con doce filas +0.003327 pesos (0, 0, 9000, 10000, 10000, 10000)
+         0 1 1 6 2 3 5 9 27 17 3 35 43 46 42 65 | 180:135 | 210:53 | 240:14 | 280:83 | 336:26 | 420:353 | 630:23 | 1008:94 | 96:10 | 108:33 | 100:19 | 196:6 | 150:59 | 270:15 | 378:51 | 400:30 | 432:142 | 490:103 | 540:177 | 600:89 | 672:58 | 700:139
+127-12: total 539 s
+127-16 28 R 0.096654 etapas 0.085645 medio 0.010858 ±0.000027 margen -0.000355 con doce filas -0.000355 pesos (0, 0, 10000, 9600, 10000, 9600)
+         0 1 1 6 2 3 5 9 27 17 2 28 63 46 106 94 | 180:63 | 210:23 | 240:47 | 280:3 | 336:122 | 420:53 | 630:83 | 1008:14 | 96:38 | 108:33 | 100:19 | 196:6
+         150: residuo 59, objetivo parcial +0.034589
+         270: residuo 15, objetivo parcial +0.034740
+         378: residuo 51, objetivo parcial +0.036020
+         400: residuo 139, objetivo parcial +0.036125
+         432: residuo 62, objetivo parcial +0.036165
+         490: residuo 103, objetivo parcial +0.036286
+         540: residuo 135, objetivo parcial +0.036389
+         600: residuo 89, objetivo parcial +0.036582
+         672: residuo 26, objetivo parcial +0.036591
+         700: residuo 19, objetivo parcial +0.036631
+127-16: clases elegidas en 455 s
+127-16 38 R 0.097248 etapas 0.083036 medio 0.010823 ±0.000027 margen +0.002883 con doce filas +0.002883 pesos (0, 0, 10000, 9600, 10000, 9600)
+         0 1 1 6 2 3 5 9 27 17 2 28 63 46 106 94 | 180:63 | 210:23 | 240:47 | 280:3 | 336:122 | 420:53 | 630:83 | 1008:14 | 96:38 | 108:33 | 100:19 | 196:6 | 150:59 | 270:105 | 378:51 | 400:39 | 432:62 | 490:253 | 540:135 | 600:89 | 672:26 | 700:19
+127-16: total 643 s

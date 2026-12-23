@@ -10,7 +10,7 @@ import os
 import subprocess
 from math import gcd
 
-from reduction.margin.model import CORE, HERE, Q, cache
+from reduction.margin.model import CORE, HERE, cache
 
 B = 1058400
 STEPS = [(2, 2, 32), (2, 4, 32), (2, 8, 32), (3, 3, 27), (5, 1, 25), (7, 1, 49), (2, 16, 32), (3, 9, 27), (5, 5, 25), (7, 7, 49)]
@@ -27,7 +27,7 @@ def build(source, *flags):
 
 def line(place):
     parts = list(place.core)
-    for m, r in place.base + place.anchors:
+    for m, r in place.full()[len(CORE) :]:
         parts += [m, r]
     return " ".join(map(str, parts))
 
@@ -59,17 +59,8 @@ def dump(table):
 
 def slow_table(place):
     alive = bytearray([1]) * B
-    for m, r in list(zip(CORE, place.core)) + list(place.base):
+    for m, r in place.full():
         alive[r::m] = bytes(len(range(r, B, m)))
-    for m, r in place.anchors:
-        g = gcd(m, Q)
-        p = m // g
-        b = 1
-        while Q % (b * p) == 0:
-            b *= p
-        for x in range(r, B, g):
-            if x // b % p == 0:
-                alive[x] = 0
     for p, place_value, full in STEPS:
         stride = next(i for i in range(0, B, B // full) if i % full == place_value)
         for x in range(B):

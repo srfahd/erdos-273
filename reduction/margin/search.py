@@ -23,7 +23,7 @@ from fractions import Fraction as F
 from math import gcd
 
 from reduction.margin import early, middle, prices, small
-from reduction.margin.model import ANCHORS, BASE, Q
+from reduction.margin.model import ANCHORS, BASE, PLACE, Q
 from reduction.margin.run import REST, rest
 
 JOBS = int(os.environ.get("EP273_JOBS", "10"))
@@ -46,37 +46,59 @@ def bounds(jobs):
     return pool().map(bound_of, jobs, chunksize=4)
 
 
-def scores(places, weights, sample, last, known=None):
+def scores(places, weights, sample, last, known=None, cs=None):
     """R - coste(11..last) - tramo medio - resto, para varias disposiciones."""
     known = known or bounds([(p, weights) for p in places])
     tables = prices.tables(places)
-    costs = list(THREADS.map(lambda t: early.cost(t, weights, last), tables))
+    costs = list(THREADS.map(lambda t: early.cost(t, weights, last, cs), tables))
     out = []
     for r, c, t in zip(known, costs, tables):
-        out.append(float(r - c - REST) - middle.estimate(sample, t, weights)[0])
+        out.append(float(r - c - rest(cs)) - middle.estimate(sample, t, weights, cs)[0])
     return out
 
 
-def residues(m):
-    return range(m if m in BASE else gcd(m, Q))
+def residues(place, m):
+    """Residuos de la clase m, uno por cada elección realmente distinta.
+
+    Un ancla lleva residuo módulo mcd(m, 5040). En las demás clases con
+    dígitos adicionales, los dígitos que ninguna clase fijada usa son
+    equivalentes entre sí y basta el menor.
+    """
+    if m in BASE:
+        return list(range(m))
+    if m in ANCHORS:
+        return list(range(gcd(m, Q)))
+    used = {}
+    for _, _, cond in place.extras():
+        for q, d in cond:
+            used.setdefault(q, set()).add(d)
+    out = []
+    for r in range(m):
+        for q in PLACE:
+            if m % (q * PLACE[q]) == 0:
+                d = r // PLACE[q] % q
+                spare = [x for x in range(q) if x not in used.get(q, ())]
+                if d not in used.get(q, ()) and d != spare[0]:
+                    break
+        else:
+            out.append(r)
+    return out
 
 
-def choose(place, m, weights, sample, last, keep=16):
+def choose(place, m, weights, sample, last, keep=16, cs=None):
     """Residuo de la clase m que minimiza el objetivo.
 
     Se calcula R para los residuos que cubren casi tanta masa libre como el
     mejor, se retienen los keep de menor R junto con el residuo actual y se
     evalúa el objetivo completo en ellos. Nunca empeora la elección actual.
     """
-    rest = type(place)(
-        place.core,
-        tuple(x for x in place.base if x[0] != m),
-        tuple(x for x in place.anchors if x[0] != m),
-    )
-    current = dict(place.base + place.anchors).get(m)
-    gain = small.bound(rest, weights, gains=m)
+    rest_of = place.without(m)
+    current = dict(place.base + place.anchors + place.more).get(m)
+    gain = small.bound(rest_of, weights, gains=m)
     floor = max(gain) * F(4, 5)
-    options = [rest.with_class(m, r) for r in residues(m) if gain[r] >= floor or r == current]
+    options = [rest_of.with_class(m, r) for r in residues(rest_of, m) if gain[r] >= floor]
+    if current is not None and place not in options:
+        options.append(place)
     values = bounds([(p, weights) for p in options])
     order = sorted(range(len(options)), key=lambda i: values[i])
     short, seen = [], {}
@@ -87,33 +109,33 @@ def choose(place, m, weights, sample, last, keep=16):
         if len(short) == keep:
             break
     if current is not None:
-        here = next(i for i, p in enumerate(options) if p == place)
+        here = options.index(place)
         if here not in short:
             short.append(here)
-    got = scores([options[i] for i in short], weights, sample, last, [values[i] for i in short])
+    got = scores([options[i] for i in short], weights, sample, last, [values[i] for i in short], cs)
     best = min(range(len(short)), key=lambda k: got[k])
     if current is not None and got[best] > got[short.index(here)] - 1e-9:
         return place, got[short.index(here)]
     return options[short[best]], got[best]
 
 
-def complete(place, weights, sample, last=23):
-    fixed = dict(place.base + place.anchors)
-    for m in BASE + ANCHORS:
+def complete(place, weights, sample, last=23, moduli=BASE + ANCHORS, cs=None):
+    fixed = dict(place.base + place.anchors + place.more)
+    for m in moduli:
         if m not in fixed:
-            place, value = choose(place, m, weights, sample, last)
+            place, value = choose(place, m, weights, sample, last, cs=cs)
     return place
 
 
-def refine(place, weights, sample, last=23, keep=(180, 210), passes=6):
+def refine(place, weights, sample, last=23, keep=(180, 210), passes=6, moduli=BASE + ANCHORS, cs=None):
     """Descenso por coordenadas sobre las clases no fijadas hasta estabilizar."""
     value = None
     for _ in range(passes):
         changed = False
-        for m in BASE + ANCHORS:
+        for m in moduli:
             if m in keep:
                 continue
-            new, value = choose(place, m, weights, sample, last)
+            new, value = choose(place, m, weights, sample, last, cs=cs)
             changed |= new != place
             place = new
         if not changed:

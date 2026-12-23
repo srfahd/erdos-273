@@ -41,6 +41,7 @@ def main():
     assert prices.table(other) == prices.slow_table(other)
     assert prices.table(place) == prices.slow_table(place)
     print("tabla rápida igual a la lenta", flush=True)
+    deeper()
     if "--fast" in sys.argv:
         print("PASS parcial")
         return
@@ -60,6 +61,33 @@ def main():
     assert abs(value - MIDDLE) < 4 * (error**2 + SPREAD**2) ** 0.5 and error < 0.00005
     multipliers(table, weights, sample, value)
     print("PASS")
+
+
+def deeper():
+    """Clases fijadas adicionales con un dígito más allá del periodo 5040."""
+    import random
+    from fractions import Fraction as F
+
+    rng = random.Random(273)
+    weights = (10000, 7000, 8700, 9784, 9570, 8708)
+    for seed in (1, 2, 3):
+        place = model.random_placement(seed)
+        for m in rng.sample(model.MORE, 5):
+            place = place.with_class(m, rng.randrange(m))
+        table = prices.table(place)
+        assert table == prices.slow_table(place)
+        # Exact weighted free mass on the period 1058400 against the regions of small.py.
+        direct = F(sum(c * w for _, counts in table.values() for c, w in zip(counts, weights)), prices.B * 10000)
+        value, left, paid, gain = small.bound(place, weights, parts=True)
+        assert left == direct, (left, direct)
+        # The gain of one more class is the free mass it removes, phase by phase.
+        for m in rng.sample([x for x in model.MORE if x not in dict(place.more)], 3):
+            gains = small.bound(place, weights, gains=m)
+            for r in rng.sample(range(m), 6):
+                wider = prices.table(place.with_class(m, r))
+                after = F(sum(c * w for _, counts in wider.values() for c, w in zip(counts, weights)), prices.B * 10000)
+                assert gains[r] == left - after, (m, r)
+    print("clases adicionales: masa libre y ganancias exactas", flush=True)
 
 
 def multipliers(table, weights, sample, value):

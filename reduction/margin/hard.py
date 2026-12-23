@@ -6,6 +6,8 @@
     python3 -B -m reduction.margin.hard multipliers REGISTRO NOMBRE...
     python3 -B -m reduction.margin.hard shifts REGISTRO NOMBRE
     python3 -B -m reduction.margin.hard stages REGISTRO NOMBRE
+    python3 -B -m reduction.margin.hard deeper REGISTRO NOMBRE...
+    python3 -B -m reduction.margin.hard harden REGISTRO NOMBRE...
 
 `screen` evalúa cada prefijo con solo sus clases fijadas y pesos unidad. El
 criterio con menos clases fijadas sigue siendo una prueba válida, ahora para
@@ -16,7 +18,10 @@ de `full`, añade la del repositorio y da también el margen con doce filas en
 las etapas 11..37. `multipliers` toma disposiciones de ese registro (o `repo`)
 y ajusta para cada una los ocho multiplicadores de 11 a 37 y los pesos.
 `shifts` evalúa una disposición con los ocho multiplicadores desplazados a la vez
-y `stages` la compara término a término con la del repositorio.
+y `stages` la compara término a término con la del repositorio. `deeper` fija
+además las diez clases siguientes del periodo 1058400, elegidas una a una
+para hacer pequeño el margen, y evalúa el resultado. `harden` parte de un
+registro de `deeper` y repite la elección de todas las clases salvo 180 y 210.
 """
 
 import sys
@@ -35,10 +40,11 @@ def prefixes():
     return items
 
 
-def show(name, place, weights, r):
+def show(name, place, weights, r, twelve=False):
+    extra = f" con doce filas {r['margin12']:+.6f}" if twelve else ""
     print(
         f"{name:8s} R {r['R']:.6f} etapas {r['early']:.6f} medio {r['middle']:.6f}"
-        f" ±{r['spread']:.6f} margen {r['margin']:+.6f} pesos {weights}",
+        f" ±{r['spread']:.6f} margen {r['margin']:+.6f}{extra} pesos {weights}",
         flush=True,
     )
     print(f"         {place.key()}", flush=True)
@@ -81,6 +87,7 @@ def parse(path):
             tuple(map(int, key[0].split())),
             tuple(x for x in pairs if x[0] in model.BASE),
             tuple(x for x in pairs if x[0] in model.ANCHORS),
+            tuple(x for x in pairs if x[0] not in model.BASE + model.ANCHORS),
         )
         yield name, place, weights
 
@@ -169,6 +176,42 @@ def stages(sample, path, name):
     print(f"{'tramo medio':14s} {x:.6f}   {y:.6f}  {x / y:.3f}")
 
 
+def deeper(sample, path, names, last=19):
+    """Fija además las diez clases de model.MORE, elegidas de forma adversa."""
+    found = {name: (place, weights) for name, place, weights in parse(path)}
+    found["repo"] = (model.BASELINE, UNIT)
+    for name in names:
+        start = time.time()
+        place, weights = found[name]
+        show(name + " 28", place, weights, run.evaluate(place, weights, sample, twelve=True), True)
+        for m in model.MORE:
+            place, value = search.choose(place, m, weights, sample, last)
+            print(f"         {m}: residuo {dict(place.more)[m]}, objetivo parcial {value:+.6f}", flush=True)
+        place, value = search.refine(place, weights, sample, last, keep=(), passes=2, moduli=model.MORE)
+        print(f"{name}: clases elegidas en {time.time() - start:.0f} s", flush=True)
+        show(name + " 38", place, weights, run.evaluate(place, weights, sample, twelve=True), True)
+        tuned, value = search.tune(place, sample, last, start=weights)
+        if tuned != weights:
+            show(name + " 38", place, tuned, run.evaluate(place, tuned, sample, twelve=True), True)
+        print(f"{name}: total {time.time() - start:.0f} s", flush=True)
+
+
+def harden(sample, path, names, last=19):
+    """Deja que todas las clases salvo 180 y 210 respondan a las añadidas."""
+    found = {name: (place, weights) for name, place, weights in parse(path)}
+    for name in names:
+        start = time.time()
+        place, weights = found[name]
+        everything = model.BASE + model.ANCHORS + model.MORE
+        place, value = search.refine(place, weights, sample, last, passes=2, moduli=everything)
+        print(f"{name}: descenso conjunto en {time.time() - start:.0f} s", flush=True)
+        show(name + " +", place, weights, run.evaluate(place, weights, sample, twelve=True), True)
+        tuned, value = search.tune(place, sample, last, start=weights)
+        if tuned != weights:
+            show(name + " +", place, tuned, run.evaluate(place, tuned, sample, twelve=True), True)
+        print(f"{name}: total {time.time() - start:.0f} s", flush=True)
+
+
 def main():
     sample = middle.sample()
     small.catalogue()
@@ -183,6 +226,10 @@ def main():
         shifts(sample, sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "stages":
         stages(sample, sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "deeper":
+        deeper(sample, sys.argv[2], sys.argv[3:])
+    elif sys.argv[1] == "harden":
+        harden(sample, sys.argv[2], sys.argv[3:])
     else:
         full(sample, sys.argv[2:])
 

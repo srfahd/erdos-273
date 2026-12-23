@@ -1,7 +1,7 @@
 // Price table of reduction/rows/table.py for an arbitrary placement.
 // Input, one placement per line: 16 core residues, then "m r" pairs for
-// base classes (m divides 5040) and anchors (r modulo gcd(m, 5040), extra
-// digit zero). Output: 135 lines "index shell c0 ... c5", then a blank line.
+// every other fixed class, with m dividing 1058400 and r its residue
+// modulo m. Output: 135 lines "index shell c0 ... c5", then a blank line.
 // With the argument 12 the rows are residues modulo 12 and the table is the
 // one of reduction/twelve/prices.py, with 108 shells.
 #include <cassert>
@@ -43,20 +43,9 @@ int main(int argc, char **argv) {
     }
     int m, r;
     while (in >> m >> r) {
-      int g = gcd(m, Q);
-      assert(0 <= r && r < g);
-      if (g == m) {
-        for (int x = r; x < B; x += m)
-          alive[x] = 0;
-        continue;
-      }
-      int p = m / g, b = 1;
-      assert(p == 2 || p == 3 || p == 5 || p == 7);
-      while (Q % (b * p) == 0)
-        b *= p;
-      for (int x = r; x < B; x += g)
-        if (x / b % p == 0)
-          alive[x] = 0;
+      assert(B % m == 0 && 0 <= r && r < m);
+      for (int x = r; x < B; x += m)
+        alive[x] = 0;
     }
     for (auto &s : steps) {
       int p = s[0], place = s[1], full = s[2], stride = 0;
