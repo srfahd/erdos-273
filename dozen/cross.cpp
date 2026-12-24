@@ -10,13 +10,13 @@ using Z = __int128;
 using I = long long;
 constexpr int p[] = {2,  3,  5,  7,   11,  13,  17,  19,  23, 29, 31,
                      37, 41, 43, 47,  53,  59,  61,  67,  71, 73, 79,
-                     83, 89, 97, 101, 103, 107, 109, 113, 127};
+                     83, 89, 97, 101, 103, 107, 109, 113, 127, 131};
 constexpr int a[] = {100, 100, 100, 100, 157, 162, 170, 174, 191, 193,
                      194, 212, 214, 234, 244, 268, 251, 260, 268, 268,
-                     268, 268, 268, 268, 268, 268, 268, 268, 268, 268, 268};
+                     268, 268, 268, 268, 268, 268, 268, 268, 268, 268, 268, 268};
 constexpr int b[] = {100, 100, 100, 100, 158, 164, 157, 152, 166, 193,
                      194, 228, 246, 257, 260, 265, 200, 203, 240, 240,
-                     240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240};
+                     240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240};
 constexpr I N = 400000000000;
 constexpr Z M = Z(1000000000000000000LL) * 1000000;
 int j;
@@ -25,7 +25,7 @@ using V = __uint128_t;
 // Binary powering in Montgomery form, scanning the exponent from the left.
 bool ok(U m) {
   for (int base : p)
-    if (m % base == 0)
+    if (base <= 127 && m % base == 0)
       return m == base;
   U inv = 1;
   for (int h = 0; h < 6; h++)
@@ -124,8 +124,8 @@ void scan(I n, int i, bool singular, Z m, Z h) {
 int main(int argc, char **argv) {
   assert(argc == 2);
   j = atoi(argv[1]);
-  assert(j >= 9 && j <= 30);
-  data1.reserve(j == 30 ? 490000000 : 450000000);
+  assert(j >= 9 && j <= 31);
+  data1.reserve(j == 31 ? 540000000 : j == 30 ? 490000000 : 450000000);
   build(2, 0);
   accumulate(0);
   scan(2, 0, true, M / 2, M / 2);

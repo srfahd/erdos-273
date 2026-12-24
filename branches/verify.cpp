@@ -496,14 +496,23 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
   int length = policies.size();
   assert(length > 0 && length < 64);
 #ifdef CONDITIONAL
+#ifdef RECTANGLES
+  vector<pair<I, int>> ranked;
+#else
   int retry = 0;
   I retry_cost = LLONG_MAX;
+#endif
 #endif
   auto attempt = [&](int i, int k) {
     auto value = test(v, base, policies[i], k);
 #ifdef CONDITIONAL
+#ifdef RECTANGLES
+    if (k == 1)
+      ranked.emplace_back(value, i);
+#else
     if (k == 1 && value < retry_cost)
       retry = i, retry_cost = value;
+#endif
 #endif
     if (value <= 0) {
       results[nn][i]++;
@@ -513,7 +522,11 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
     best = min(best, value);
     return false;
   };
+#ifdef RECTANGLES
+  if (nn < 2 && hint.first < length && attempt(hint.first, hint.second))
+#else
   if (hint.first < length && attempt(hint.first, hint.second))
+#endif
     return true;
   int pick = 0;
   for (int i = 0; i < length; i++) {
@@ -529,8 +542,19 @@ bool walk(B v, int nn, I unweighted = 0, I app = 0, int a = 0, int b = 0) {
     if (i != pick && attempt(i, 1))
       return true;
 #ifdef CONDITIONAL
+#ifdef RECTANGLES
+  if (nn == 2) {
+    // At the last depth the hint was skipped. Rank each policy once.
+    assert(ranked.size() == length);
+    sort(ranked.begin(), ranked.end());
+    for (int j = 0; j < min(8, length); ++j)
+      if (attempt(ranked[j].second, 32))
+        return true;
+  }
+#else
   if (nn == 2 && attempt(retry, 32))
     return true;
+#endif
 #endif
 #endif
   limits[nn] = max(limits[nn], best);

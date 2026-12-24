@@ -31,7 +31,11 @@ int selected[N];
 I jointSaving();
 #endif
 bool search(int level, I delta, I saving = 0) {
+#ifdef RECTANGLES
+  if (++nodes > 90000)
+#else
   if (++nodes > 40000)
+#endif
     return false;
   I remaining = delta - saving;
   int next = level < int(size(order)) ? order[level] : -1;
@@ -48,9 +52,23 @@ bool search(int level, I delta, I saving = 0) {
       continue;
     auto &g = groups[i];
     int a = axis[i], factor = g.m / g.d;
+#ifdef RECTANGLES
+    // At level seven also reduce mixed factors. The four cap
+    // values are coprime. A class fixes 1/gcd(cap[j], factor)
+    // of axis j, hence at most width[j] extra digits there.
+    if (a < 0 && level < 7)
+      continue;
+    int width[5];
+    if (a < 0) {
+      assert(scale % factor == 0);
+      for (int j = 1; j <= 4; j++)
+        width[j] = cap[j] / gcd(cap[j], factor);
+    }
+#else
     // Leave mixed factors at their original maxima.
     if (a < 0)
       continue;
+#endif
     I best = 0;
     if (i == next)
       costs.resize(g.d);
@@ -63,10 +81,31 @@ bool search(int level, I delta, I saving = 0) {
       if (i != next && w[r] * g.coeff <= best)
         break;
       I paid = 0;
+#ifdef RECTANGLES
+      // Enlarge the union of assigned slices separately on each
+      // axis to its capped sum. Intersect the remaining rectangle
+      // with this class. For a single axis the charge equals the
+      // increase in the enlarged union on assigning this phase.
+      for (int x = r; x < Q; x += g.d) {
+        if (a == 0) {
+          paid += residual[0][x];
+        } else if (a > 0) {
+          int left = max(0, cap[a] - occ[x][a]);
+          paid += residual[a][x] / cap[a] * min(cap[a] / factor, left);
+        } else if (residual[0][x]) {
+          int amount = counts[0][x];
+          for (int j = 1; j <= 4; j++)
+            amount *= min(cap[j] - occ[x][j], width[j]);
+          paid += amount;
+        }
+      }
+      paid *= unit;
+#else
       for (int x = r; x < Q; x += g.d)
         paid += residual[a][x];
       assert(paid % factor == 0);
       paid = paid / factor * unit;
+#endif
       best = max(best, paid);
       if (i == next)
         costs[r] = paid;
