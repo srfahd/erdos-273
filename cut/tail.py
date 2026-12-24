@@ -35,10 +35,8 @@ from weights.check import build
 
 def threshold(q, d, k, r, last=113):
     if last == 131:
-        assert q >= 137 and (d, k, r) == (2, 112, 137)
-        # Exclude the three short cofactor periods left by the constant level.
-        k = {139: 113, 311: 114, 541: 118}.get(q, k)
-        return max(F(136, q), 1 - F((q - k) ** 2, q * q), F(21, 100))
+        assert q >= 137 and (d, k, r) == (2, 133, 258)
+        return max(1 - F((q - k) ** 2, q * q), F(21, 100))
     if last == 127:
         assert q >= 131 and (d, k, r) == (2, 126, 239)
         if q == 131:
@@ -57,8 +55,8 @@ def spare(q, d, last=113):
     if last == 131:
         assert d == 2 and q >= 137
         return F(
-            49 if q == 137 else 35 if q == 139 else 25 if q < 155
-            else 18 if q < 200 else 8 if q < 300 else 2, 100
+            38 if q == 137 else 28 if q == 139 else 20 if q < 155
+            else 16 if q < 200 else 8 if q < 300 else 2, 100
         )
     if last == 127:
         assert d == 2 and q >= 131
@@ -136,7 +134,7 @@ def extra17(standard, screened, a, b, c, d):
 def run(curve, counts, d, level, r, cutoff, exponent, screen, *, last=113):
     assert last in (113, 127, 131)
     j = 6
-    assert 1 <= d <= 2 and 0 < level < 127
+    assert 1 <= d <= 2 and 0 < level < (137 if last == 131 else 127)
     assert START <= cutoff < LIMIT and LIMIT % cutoff == 0
     assert exponent > 0 and 2 <= j <= 20
     assert (S, GRID, C, K) == (10**30, 64, 2048, 36)
