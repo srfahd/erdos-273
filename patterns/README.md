@@ -69,3 +69,5 @@ python3 -B patterns/examples.py
 | Fixed | 23,914 | 0 |
 | Full | 2,300,860 | 2,313,439 |
 | Optional | 287,635 | 293,294 |
+
+For the representative with 1,042 gaps at the optimum, a separate [local formula](pack.md) computes the best possible coverage of each region by the remaining admissible 3-smooth classes, with no upper bound on the moduli.

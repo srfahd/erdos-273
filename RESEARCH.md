@@ -379,3 +379,7 @@ Con el [perfil de dos exponentes](cut/next/family.md), la [suma superior](checks
 ### Envío H6GZ2R
 
 El 24 de diciembre de 2026, Erdős Problem a Day confirmó la recepción del [resultado parcial](submissions/h6gz2r.md) con código H6GZ2R. La versión enviada es [9f52bad](https://github.com/srfahd/erdos-273/tree/9f52bad6182fe1ee00014d75ca40900c39e1da7b). Se pidió revisar las comparaciones de supervivientes y los argumentos de distorsión además de ejecutar los programas. Pendiente del dictamen externo. El [enlace facilitado para una eventual publicación](https://erdosproblemaday.com/submission/h6gz2r) puede no estar activo aún. El envío distingue la actualización de MZK6SK del nuevo cálculo independiente de 5040. No incluye resultados condicionados a las tablas externas de Perez.
+
+### Cálculo local sin cota de tamaño
+
+La [fórmula de solapamiento](patterns/pack.md) vale para cualquier selección finita de módulos admisibles con factores primos a lo sumo 3, mayores que 72, en el representante de la nota 25. Determina el óptimo en cada región por separado. Tras fijar los siete residuos, la independencia de los dígitos en 2 y 3 fuerza un producto de solapamiento. Las clases que usan los dos ejes se pueden encajar en los rectángulos disponibles. La revisión interna comprobó las capacidades y amplió la prueba a la región 5. El ejemplo mínimo con 96 y 108 da una pérdida exacta de 1/864 en la región 3. No se presupone que los óptimos de las distintas regiones puedan alcanzarse a la vez.
