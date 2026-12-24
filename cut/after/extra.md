@@ -49,3 +49,15 @@ c++ -std=c++17 -O3 -ftrapv cut/after/extra.cpp -o /tmp/ep273-extra
 ~~~
 
 Compare [the integer outputs](../../checks/extra.txt). For [127](../next/projected.md) the escape mass is therefore greater than $0.000191085903$. At 131, the [verified discount](README.md) of $0.186183$ gives more than $0.000161060055$ with this correction. The divisor calculation alone does not establish a placement discount.
+
+## A small direct comparison
+
+Run `python3 -B cut/after/extra-audit.py` from the repository root.
+The [driver](extra-audit.py) changes the cutoff in a temporary copy
+to $N=64$ and uses $Q=29$. The [second calculation](extra-audit.cpp)
+enumerates prime exponents directly, keeping the residue and the number
+of appended factors after the finite prefix. It makes no suffix tables.
+There are 20,749,234 eligible terms. The gcd test rejects 3,666,648.
+Downward arithmetic at scale $10^{28}$ gives
+$0.0256568608495703771732467713$, against $0.025656860849540321$
+from the suffix calculation. This is a check at reduced parameters only.
