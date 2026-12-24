@@ -80,3 +80,17 @@ The optional `--rebuild` also verifies the stored stages, payments
 and first crossings through 131. The integer `--target` is the desired
 discount in millionths. A positive nominal margin alone does not
 certify escape.
+
+### Direct checks on the final conditional step
+
+[rectaudit.cpp](rectaudit.cpp) tests 160 configurations of available
+widths for each of the 81 moduli, including the 13 with mixed factors.
+Use one positive grid weight and one unassigned modulus. Count multiples
+in the remaining coordinate slots directly, test the resulting gain,
+and then require failure for a gain one unit larger. The 12,960 comparisons
+check this step in isolation. The complete prefix run is separate.
+
+~~~sh
+c++ -std=c++17 -O3 -ftrapv -fsanitize=undefined -fno-sanitize-recover=all cut/after/rectaudit.cpp -o /tmp/ep273-rectaudit
+/tmp/ep273-rectaudit
+~~~

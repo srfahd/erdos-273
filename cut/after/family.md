@@ -44,6 +44,24 @@ Since $v\ge1$, this implies $a+b\le14$, proving the group and total bounds. For 
 
 The more frequent exponent occurs more than $q/10$ times. When neither group reaches 137, $21q/100< t+u\le272$ implies $q<1296$. Each group then exceeds $q/10$ by the bounds just proved, using 122 below 149 and 130 otherwise. Every group so considered has at least 122 members. By [enumeration](../../weights/README.md#4-the-intermediate-primes-and-a-common-period), a cofactor lcm of at most 14,414,400 would put the group on the [short-period list](../../checks/weights-local.txt), which allows at most 118 members for primes from 137 onwards.
 
+## A group with the same exponent
+
+At this same $q$ we can also use a different reduction. Let $n_2$ count **all** covered second digits on all branches left by the first digits. Keep a single valuation, choosing the larger of $t$ and $n_2$ and taking one class per distinct residue modulo $q^e$ at that valuation. These classes are disjoint. They agree after removing **the full power** $q^e$ because their earlier coordinates were active at the same point. For $e=2$ this gives agreement modulo $m/q^2$, which is weaker than agreement modulo $m/q$. The size cutoffs and avoidance of earlier classes are unchanged.
+
+The selected group has at least **137** members with only one possible exception. Indeed
+```math
+tq+n_2>q^2-(q-133)^2=266q-17689.
+```
+If $t\le136$ and $q\ge139$, then $n_2>130q-17689\ge381$. If $q=137$ and $t\le135$ then $n_2>258$. This leaves only
+```math
+q=137,\qquad t=136,\qquad 122\le n_2\le136.
+```
+Here the 136 first digits and all the $n_2$ second digits on the sole unused branch already give the family in the theorem, with agreement modulo $m/q$.
+
+In all cases the selected group has at least $\lfloor21q/100\rfloor$ members. Otherwise $t$ would be at most $\lfloor21q/100\rfloor-1$ and $n_2<q$, contradicting $t+n_2/q>21q/100$. Thus the same short-period exclusion applies to the selected group.
+
+## Replay
+
 Run the following command at the repository root to regenerate the list and verify the exterior budget.
 
     python3 -B -m cut.after.family
