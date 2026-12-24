@@ -123,3 +123,8 @@ if __name__ == "__main__":
             if 72 < 2**i * 3**j <= 10**6 and 2**i * 3 ** j not in (144, 216)
         )
     )
+
+    pool = list(choices(10**6))
+    assert len(pool) == 33
+    gain = sum((F(4, 5) if m % 3 else F(7, 8) if m % 4 else F(1)) / m for m in pool)
+    print("fixed eight, remaining density", F(244, 720) - gain)

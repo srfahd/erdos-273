@@ -80,3 +80,21 @@ The Chinese remainder theorem realizes every selected rectangle. All charged mix
 ## Examples
 
 Run `python3 -B patterns/pack.py` from the repository root. It constructs the placements for regions 0 through 3 in the three examples above and on a larger test set without the primality condition. It checks every intersection and projection by the Chinese remainder theorem. The formulas and the case of arbitrary sizes follow from the argument above.
+
+## Simultaneous optimum over all regions
+
+There is also a simple global answer when the extra classes can be assigned freely to any regions. We may additionally fix any subset of $10,22,28$ with **even** residues. Free now means avoiding the seven fixed classes and these additional fixed classes. Let $\lambda$ be the product starting at one, with factors $4/5$ if 10 is present, $10/11$ if 22 is present, and $6/7$ if 28 is present with residue 2 modulo 4.
+
+**Corollary.** For the same set of new moduli as in the theorem the maximum density covered on the free set equals
+```math
+\sum_{m}\frac1m-
+(1-\lambda)\sum_{j=0}\frac1m-
+\frac18\sum_{i=1}\frac1m .
+```
+The two restricted sums refer to the exponents in $m=2^i3^j$.
+
+A pure power of two assigned to $2\bmod 4$ keeps exactly a $\lambda$ fraction of its mass, by independence at 5, 11 and 7. A residue divisible by four hits no free points. For an odd residue, region 4 is unavailable. At $1\bmod4$, at most a third of the original mass is available in region 3 and a ninth in region 5. At $3\bmod4$ only region 5 is available. Thus the odd fraction is at most $4/9<48/77\le\lambda$. A class with $i=1$ fixes its region and uses both binary children modulo four. In an even region or in region 3 at least half the class is lost. In region 5 at least one eighth is lost to the class modulo 16. The sum in the display follows by the union bound.
+
+For equality put the pure powers of two in disjoint binary strips in $2\bmod4$, which has enough space since $\sum_{i\ge7}2^{-i}=1/64$. Put all $A$ classes with $j=1$ and all $C$ classes into region 3 using its construction, now with no $B$ classes there. Put all $B$ classes into region 5 using its construction, now with no $A$ or $C$ classes there. The three groups have disjoint regions of activity and attain all individual maxima. This optimizes the **sum over regions**. It does not attain the separate region maxima simultaneously.
+
+In particular, for the eight fixed residues of the representative including 10 even, the original gaps have density $244/720$. Take all 33 further admissible 3-smooth moduli through one million. The [example check](pack.py) gives the exact minimum remaining density $22788449393/77396705280$. Later classes involving new prime factors can still cover some of these points.
