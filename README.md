@@ -4,9 +4,13 @@
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
+## No 127-smooth cover
+
+The [projected survivor proof](cut/next/projected.md) excludes every finite cover whose moduli have prime factors at most **127**. Hence some prime $q\ge131$ is the largest prime factor of at least $q$ of the moduli with the same exact valuation.
+
 ## A 113-smooth obstruction and many required families
 
-The [new theorem](cut/README.md) rules out a cover using only moduli with prime factors at most **113**. For every hypothetical cover, there is a family of at least **127** pairwise disjoint classes with the same largest prime factor $127\le q<5\cdot10^{11}$. Their valuations at $q$ are 1 or 2, at least 125 of one valuation. A second family has at least **118** members all of valuation one, with $127\le q<10^9$. After dividing the moduli by the common prime in either family, the reduced congruences have a common point avoiding every class at smaller largest prime factors.
+The [earlier theorem](cut/README.md) rules out a cover using only moduli with prime factors at most **113**. For every hypothetical cover, there is a family of at least **127** pairwise disjoint classes with the same largest prime factor $127\le q<5\cdot10^{11}$. Their valuations at $q$ are 1 or 2, at least 125 of one valuation. A second family has at least **118** members all of valuation one, with $127\le q<10^9$. After dividing the moduli by the common prime in either family, the reduced congruences have a common point avoiding every class at smaller largest prime factors.
 
 For valuation one and $127\le q<10^{10}$ there must be many families of size $\max(106,1+\lfloor q/5\rfloor)$ with the same agreement and avoidance property. The intersections after reduction give at least [**2,130 distinct arithmetic progressions**](cut/centres.md) incomparable under inclusion. Another selection gives [**760 families**](cut/packing.md) each differing from any other in at least eleven original classes in each direction. Families may share members. The [example at 181](cut/rigidity.md) explains why upper bounds on digit probabilities alone leave an obstacle.
 
@@ -20,7 +24,7 @@ The [25 admissible divisors](patterns/README.md) leave at least **871** gaps in 
 * [A second family of at least **106**](weights/README.md) has $113\le q<4\cdot10^8$, all $m<10^{100}$, more than $q/5$ disjoint classes and valuation **exactly one** throughout. Both families have a common solution after reducing their moduli to $m/q$, outside all classes with smaller largest prime factor. In each family the largest group of a single valuation has cofactor lcm above **14,414,400**. The two primes and families may differ.
 * [At least **109 pairwise disjoint classes**](dozen/README.md) have a common largest prime factor $109\le q<4\cdot10^7$ and moduli below $10^{72}$. Each has exact valuation 1, 2 or 3 at $q$, and **at least 51** share the same valuation. The family has more than $q/5$ members. After reducing each modulus to $m/q$ their congruences have a common solution outside all classes with smaller largest prime factor.
 * The [second localization](dozen/middle.md) also guarantees a family of at least **107** with all those properties and tighter bounds $107\le q<10^7$ and $m<10^{62}$. The two families may differ.
-* [For some prime $q'\ge127$, at least $q'$ moduli have largest prime factor $q'$](SMOOTH.md#5-a-common-largest-prime-power) with the same exact exponent. This uses the private-point argument after excluding 113-smooth covers. The prime may differ from the bounded ones above.
+* [For some prime $q'\ge131$, at least $q'$ moduli have largest prime factor $q'$](SMOOTH.md#5-a-common-largest-prime-power) with the same exact exponent. This uses the private-point argument after excluding 127-smooth covers. The prime may differ from the bounded ones above.
 * [At least **1,564 distinct moduli**](layers/README.md) exceed **40,000,000** and have a prime divisor at least 31. The [joint tail estimate](branches/tail.md) puts this count inside $m<10^{360}$ and $P^+(m)<2^{60}$.
 * [At least **30 moduli**](four/README.md) have largest prime factor at least 31 and either four or more distinct prime factors above 7, or exactly three such factors and divisibility by 30. The same [finite bounds on size](branches/tail.md) hold. The [earlier result](six/README.md) required 20 moduli with at least six distinct prime factors including one above 29.
 * [At least **301** moduli](sparse/coupled.md) have largest prime factor at least 31 and satisfy one of two conditions. Either at least four distinct primes above 7 divide the modulus, or exactly three do and 3 also divides it. Each such modulus has at least five distinct prime factors. The proof combines [the pair calculation](sparse/README.md) with the six-row estimate above.
@@ -48,6 +52,10 @@ The prime in the first assertion need not be the common prime in the second. A p
 ## Reproduce the proof
 
 Run from the root of this repository with Python 3.10 or later. For the computations below use a C++17 compiler supporting `__int128` and `-ftrapv`, such as Clang. Set `CXX` to the compiler executable if needed.
+
+For the [proof through 127](cut/next/projected.md) and its independent sample check, see the commands in that note. The main command is
+
+    python3 -B -m cut.next.check --jobs 4 --rebuild
 
 Run the [proof through 113](cut/README.md) with the first command. The second checks individual placements at 127 as an experiment.
 

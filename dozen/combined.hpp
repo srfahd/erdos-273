@@ -57,18 +57,7 @@ void loadPowers(const char *file) {
 }
 #endif
 
-// test() starts with the old uniform credit already subtracted.
-// Undo it and take the new payment net of the new credit.
-I replaceFees(const vector<Layer> &ls, const vector<Cost> &cells, int k) {
-  vector<array<I, 12>> z(24);
-  for (auto &[w, Y] : ls)
-    if (w) {
-      B T = sortset(Y, inner12);
-      for (int j = 0; j < 24; j++)
-        for (int r = 0; r < 12; r++)
-          z[j][r] += w * (T & rows12[j][r]).count();
-    }
-
+I rowFees(const vector<Cost> &cells, const vector<array<I, 12>> &z, int k) {
   using Key = tuple<vector<Cost>, vector<array<I, 12>>, int>;
   static map<Key, I> cache;
   if (cache.size() >= 8192)
@@ -93,4 +82,18 @@ I replaceFees(const vector<Layer> &ls, const vector<Cost> &cells, int k) {
 #endif
   }
   return it->second;
+}
+
+// test() starts with the old uniform credit already subtracted.
+// Undo it and take the new payment net of the new credit.
+I replaceFees(const vector<Layer> &ls, const vector<Cost> &cells, int k) {
+  vector<array<I, 12>> z(24);
+  for (auto &[w, Y] : ls)
+    if (w) {
+      B T = sortset(Y, inner12);
+      for (int j = 0; j < 24; j++)
+        for (int r = 0; r < 12; r++)
+          z[j][r] += w * (T & rows12[j][r]).count();
+    }
+  return rowFees(cells, z, k);
 }

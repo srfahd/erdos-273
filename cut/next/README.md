@@ -1,5 +1,7 @@
 # Fixed placement experiment at 127
 
+**Update, 24 December 2026.** The [projected survivor proof](projected.md) now covers all placements through 127. The following diagnostic records the earlier failure without this correction.
+
 This [experiment](probe.py) is separate from the [theorem through 113](../README.md). Extend the stage and crossing data by one prime with the same marginal multipliers. Set the target to 0.185200. The resulting nominal escape is about 0.00001955652557 **if** every placement can meet this target.
 
 An exploratory prefix run had 8,147 roots. Retrying whole roots, first with the main table and then with the fitted table and conditional test, left 21. For each of these roots take the first pair of phases at 180 and 210 that failed in the second pass. These are the last two columns of the [21 inputs](phases.txt). The other columns are in the usual 16-modulus order.

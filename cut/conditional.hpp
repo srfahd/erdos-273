@@ -24,10 +24,16 @@ int available(int x, int a) {
 }
 // delta is the deficit before subtracting any forest, adjusted for
 // all assigned vertices by replacing maxima with incremental payments.
-bool search(int level, I delta) {
+#ifdef PROJECTED
+// A negative entry excludes a phase already proved by a separate forest.
+vector<I> discounts[N];
+int selected[N];
+I jointSaving();
+#endif
+bool search(int level, I delta, I saving = 0) {
   if (++nodes > 40000)
     return false;
-  I remaining = delta;
+  I remaining = delta - saving;
   int next = level < int(size(order)) ? order[level] : -1;
   vector<I> costs;
   for (int x = 0; x < Q; x++) {
@@ -50,6 +56,10 @@ bool search(int level, I delta) {
       costs.resize(g.d);
     auto *w = counts[divs[g.d]];
     for (int r : phases[i]) {
+#ifdef PROJECTED
+      if (!discounts[i].empty() && discounts[i][r] < 0)
+        continue;
+#endif
       if (i != next && w[r] * g.coeff <= best)
         break;
       I paid = 0;
@@ -66,6 +76,15 @@ bool search(int level, I delta) {
     if (remaining <= 0)
       return true;
   }
+#ifdef PROJECTED
+  if (level == 7) {
+    I combined = max(saving, jointSaving());
+    remaining -= combined - saving;
+    saving = combined;
+    if (remaining <= 0)
+      return true;
+  }
+#endif
   if (next < 0)
     return false;
   auto &g = groups[next];
@@ -75,9 +94,20 @@ bool search(int level, I delta) {
   for (int r = 0; r < g.d; r++) {
     if (best - costs[r] >= remaining)
       continue;
+    I nextSaving = saving;
+#ifdef PROJECTED
+    if (!discounts[next].empty()) {
+      if (discounts[next][r] < 0)
+        continue;
+      nextSaving = max(saving, discounts[next][r]);
+    }
+#endif
+#ifdef PROJECTED
+    selected[next] = r;
+#endif
     for (int x = r; x < Q; x += g.d)
       occ[x][a] += inc;
-    if (!search(level + 1, delta - (g.peak * g.coeff - costs[r])))
+    if (!search(level + 1, delta - (g.peak * g.coeff - costs[r]), nextSaving))
       return false;
     for (int x = r; x < Q; x += g.d)
       occ[x][a] -= inc;

@@ -266,6 +266,9 @@ I newFees(const vector<Cost> &cells) {
 #endif
 #ifdef CONDITIONAL
 #include "../cut/conditional.hpp"
+#ifdef PROJECTED
+#include "../cut/next/projected.hpp"
+#endif
 #endif
 I test(B v, I cost, const vector<Layer> &ls, int use = 0) {
   vector<Cost> cells(rows.size());
@@ -315,8 +318,14 @@ I test(B v, I cost, const vector<Layer> &ls, int use = 0) {
 #endif
   I gap = cost - forest(cost);
 #ifdef CONDITIONAL
-  if (depth == 2 && use == 32 && gap > 0 && conditional_phase::closes(cost))
-    return 0;
+  if (depth == 2 && use == 32 && gap > 0) {
+#ifdef PROJECTED
+    if (projected::improves(ls, cost))
+#else
+    if (conditional_phase::closes(cost))
+#endif
+      return 0;
+  }
 #endif
   return gap;
 }
