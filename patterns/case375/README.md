@@ -119,3 +119,11 @@ python3 -B "$CHECK" . --fast
 ~~~
 
 Omitting `--fast` selects the slower pure Python implementation. The optional `--tree` selects `odd22`, `odd28` or `both`. Use `--first` and `--last` for a half-open range of leaves, for example `--tree odd22 --first 31 --last 32` for the four outcomes on leaf 31. A full replay should match [the recorded output](replay.txt). This verifies the new weighted comparisons assuming the external bounds. For their separate checks and regeneration, see [Pérez's verification guide](https://github.com/sergiopereez/erdos-273/blob/ff658dfaf78d287990fbaa31e8f9812d2f5d7bf0/VERIFY.md) and the extracted appendices. The optimization used to find the test combinations is absent from the verification path.
+
+## Additional internal checks
+
+With the same compiled dependency, run the following command from this repository's root, passing the path to the released Note 25 directory.
+
+    python3 -B patterns/case375/audit.py /path/to/expanded/note-25
+
+The [audit](audit.py) checks all 34 certificates involving changes of domain and 16 ordinary controls. It chooses the last maximizing residue at each positive split, uses the [analytic union formula](../pack.md), and recomputes the high charges in a different coordinate system. It still uses the original low prices. The alternative margins are at least the certified margins and differ by less than $10^{-13}$. The comparison checks the same minimum at the reported precision. It does not rederive the released input bounds.
