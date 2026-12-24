@@ -13,11 +13,7 @@ For either projected prefix calculation, an additional deduction from the raw ch
 
 Use the notation of the [first crossings proof](../../dozen/README.md#2-first-crossings). At each prime $29\le q\le Q$, the independent valuation product $T$ on earlier primes satisfies
 ```math
-w_p(k)=\Pr(p^k\mid T)=
-\begin{cases}
-a_p/p & k=1,\\
-a_p b_p/p^k & k\ge 2.
-\end{cases}
+w_p(1)=\Pr(p\mid T)=a_p/p,\qquad w_p(k)=\Pr(p^k\mid T)=a_p b_p/p^k\quad(k\ge 2).
 ```
 Put $N=4\cdot10^{11}$ and $W=3\cdot5\cdot7\cdot11\cdot13\cdot17$. On the first digit the old list retained **every** even cofactor $d$ supported on earlier primes with $d/P^+(d)>N$. Delete those in the following sublist with $\gcd(1+qd,W)>1$. This is a proper factor test since $1+qd>W$.
 
@@ -33,11 +29,9 @@ the first moment drops by $(a_q/q)\Pr(d\mid T)$ for every deleted cofactor. The 
 
 [extra.cpp](extra.cpp) sums the positive terms by residue modulo $W$. Write $h_q(x)$ for the indicator of the gcd test. Immediately before processing $p$ in descending prime order, the two arrays represent lower bounds for
 ```math
-\begin{aligned}
-B(x)&=\sum_{q>p}\frac{a_q}{q} h_q(x),\\
-A(x)&=\sum_{q>p}\frac{a_q}{q}
+B(x)=\sum_{q>p}\frac{a_q}{q} h_q(x),\qquad
+A(x)=\sum_{q>p}\frac{a_q}{q}
    \sum_{s>1}\Pr(s\mid T) h_q(xs).
-\end{aligned}
 ```
 The range of $q$ is restricted to $29\le q\le Q$. The inner sum uses just the suffixes on primes strictly between $p$ and $q$ with the exponent bounds above. For each $1\le k\le5$ form
 $`w_p(k)(A+B)(xp^k)`$. Their sum is added to $A$ for the next iteration. Add the term for $q=p$ to $B$ if $p\ge29$.
