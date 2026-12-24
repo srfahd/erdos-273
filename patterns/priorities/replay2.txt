@@ -1,0 +1,7 @@
+cell and shape inequalities OK
+all 160 support masks and permitted permutations OK
+region 0 tested triples 339 running minimum at 10^15 62561326089
+region 1 tested triples 339 running minimum at 10^15 60254293920
+region 2 tested triples 339 running minimum at 10^15 59697078614
+region 5 tested triples 339 running minimum at 10^15 59697078614
+PASS for the finite relaxation 8136 tests

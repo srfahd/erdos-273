@@ -415,3 +415,9 @@ El formulario confirmó por separado el [envío NVJXNW](submissions/nvjxnw.md) c
 ### Divisores posteriores al primer cruce
 
 La [deducción adicional](cut/after/extra.md) elimina del primer momento una sublista de compuestos fuera del árbol de primeros cruces, sin alterar sus mínimos ni las tablas por filas. Se acumulan sufijos por residuos módulo 255255 y se distinguen los primos ya presentes en el prefijo. La prueba se contrastó con una segunda recurrencia y se repitió la cuenta entera con detección de desbordamientos. En 127 el margen ya acreditado sube a más de 0,000191085903. En 131 el descuento de 0,186183 daría más de 0,000161060055. El nuevo margen permite intentar una exigencia de 134 clases de una misma valoración.
+
+### Qué impide continuar directamente con 339
+
+La [comparación de configuraciones](patterns/priorities/README.md) sitúa 339 como primera candidata según un objetivo heurístico. Tras 36 y 72 hay 22 perfiles y cuatro parejas con el mínimo de 262 huecos. La comprobación racional encuentra una asignación de etiquetas integral compatible con las desigualdades de 96 celdas, las 160 máscaras y los 8.040 ensayos regionales de la malla más profunda. La [auditoría](patterns/priorities/audit.txt) recalculó los precios de conjuntos activos completos. El punto resiste incluso fijando los módulos puros indicados hasta 768. Es una obstrucción a esta relajación finita, no una cobertura.
+
+Siguiente intento local. Separar cada región por residuo módulo 4 y compartir entre ambas mitades los términos de valoración binaria uno. Las otras clases solo sirven a una mitad, en particular 28, 40, 60 y 88. Habría que demostrar las desigualdades conjuntas para esas mitades y volver a probar el punto racional.
