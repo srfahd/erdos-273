@@ -34,6 +34,11 @@ from weights.check import build
 
 
 def threshold(q, d, k, r, last=113):
+    if last == 131:
+        assert q >= 137 and (d, k, r) == (2, 112, 137)
+        # Exclude the three short cofactor periods left by the constant level.
+        k = {139: 113, 311: 114, 541: 118}.get(q, k)
+        return max(F(136, q), 1 - F((q - k) ** 2, q * q), F(21, 100))
     if last == 127:
         assert q >= 131 and (d, k, r) == (2, 126, 239)
         if q == 131:
@@ -49,6 +54,12 @@ def threshold(q, d, k, r, last=113):
 
 
 def spare(q, d, last=113):
+    if last == 131:
+        assert d == 2 and q >= 137
+        return F(
+            49 if q == 137 else 35 if q == 139 else 25 if q < 155
+            else 18 if q < 200 else 8 if q < 300 else 2, 100
+        )
     if last == 127:
         assert d == 2 and q >= 131
         return F(
@@ -123,7 +134,7 @@ def extra17(standard, screened, a, b, c, d):
 
 
 def run(curve, counts, d, level, r, cutoff, exponent, screen, *, last=113):
-    assert last in (113, 127)
+    assert last in (113, 127, 131)
     j = 6
     assert 1 <= d <= 2 and 0 < level < 127
     assert START <= cutoff < LIMIT and LIMIT % cutoff == 0
@@ -138,8 +149,10 @@ def run(curve, counts, d, level, r, cutoff, exponent, screen, *, last=113):
     for p in range(2, bound + 1):
         if not prime[p]:
             continue
-        if p <= last:
-            a, b, c, e = profile(last, p)
+        if p == 131 and last == 131:
+            a, b, c, e = 268, 100, 240, 100
+        elif p <= last:
+            a, b, c, e = profile(min(last, 127), p)
         else:
             theta = threshold(p, d, level, r, last)
             gap = (1 - theta) * spare(p, d, last)
