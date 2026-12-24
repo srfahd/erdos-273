@@ -4,6 +4,12 @@
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
+## No 131-smooth cover
+
+The [proof through 131](cut/after/README.md) excludes every finite cover whose moduli have prime factors at most **131**, with no bound on the sizes of those moduli. It uses a [conditional bound on four coordinates](cut/after/rectangles.md) and an [additional compositeness test](cut/after/extra.md). The latter increases the escape margin. Some prime $q\ge137$ must then be the largest prime factor of at least $q$ moduli with the same exact valuation.
+
+A [separate bounded conclusion](cut/after/family.md) forces **137 or more pairwise disjoint classes** with a common largest prime factor $137\le q<5\cdot10^{11}$ and all moduli below $10^{148}$. At least 134 share a valuation. Unless at least 137 do, the family has at least 258 members, at least 122 of each valuation. The classes reduced modulo $m/q$ agree at a point outside every earlier class.
+
 ## No 127-smooth cover
 
 The [projected survivor proof](cut/next/projected.md) excludes every finite cover whose moduli have prime factors at most **127**. Hence some prime $q\ge131$ is the largest prime factor of at least $q$ of the moduli with the same exact valuation.
@@ -22,7 +28,7 @@ The [25 admissible divisors](patterns/README.md) leave at least **871** gaps in 
 
 ## A conditional reduction of the 375 case
 
-The [local coverage formula](patterns/pack.md) is independent of outside computations. Combining direct counts with the numerical bounds and comparison inequalities of [Sergio Perez](https://github.com/sergiopereez/erdos-273/releases/tag/notes-1-25-v1) gives a [conditional exclusion](patterns/case375/README.md) of his remaining representative for 375. The three trees have 1,172 leaves and the new certificates pass all 1,191 tests. With the earlier reductions, this removes one entry from the list of 19. The full chain of external bounds has not been independently verified here.
+The [local coverage formula](patterns/pack.md) is independent of outside computations. Combining direct counts with the numerical bounds and comparison inequalities of [Sergio Perez](https://github.com/sergiopereez/erdos-273/releases/tag/notes-1-25-v1) gives a [conditional exclusion](patterns/case375/README.md) of his remaining representative for 375. The three trees have 1,172 leaves and the new certificates pass all 1,191 tests. With the earlier reductions, this removes one entry from the list of 19. The full chain of external bounds has not been independently verified here. A [diagnostic for 339](patterns/priorities/README.md) shows that the same finite inequalities allow an assignment even after fixing further classes.
 
 ## Necessary conditions for every placement
 
@@ -30,7 +36,7 @@ The [local coverage formula](patterns/pack.md) is independent of outside computa
 * [A second family of at least **106**](weights/README.md) has $113\le q<4\cdot10^8$, all $m<10^{100}$, more than $q/5$ disjoint classes and valuation **exactly one** throughout. Both families have a common solution after reducing their moduli to $m/q$, outside all classes with smaller largest prime factor. In each family the largest group of a single valuation has cofactor lcm above **14,414,400**. The two primes and families may differ.
 * [At least **109 pairwise disjoint classes**](dozen/README.md) have a common largest prime factor $109\le q<4\cdot10^7$ and moduli below $10^{72}$. Each has exact valuation 1, 2 or 3 at $q$, and **at least 51** share the same valuation. The family has more than $q/5$ members. After reducing each modulus to $m/q$ their congruences have a common solution outside all classes with smaller largest prime factor.
 * The [second localization](dozen/middle.md) also guarantees a family of at least **107** with all those properties and tighter bounds $107\le q<10^7$ and $m<10^{62}$. The two families may differ.
-* [For some prime $q'\ge131$, at least $q'$ moduli have largest prime factor $q'$](SMOOTH.md#5-a-common-largest-prime-power) with the same exact exponent. This uses the private-point argument after excluding 127-smooth covers. The prime may differ from the bounded ones above.
+* [For some prime $q'\ge137$, at least $q'$ moduli have largest prime factor $q'$](SMOOTH.md#5-a-common-largest-prime-power) with the same exact exponent. This uses the private-point argument after excluding 131-smooth covers. The prime may differ from the bounded ones above.
 * [At least **1,564 distinct moduli**](layers/README.md) exceed **40,000,000** and have a prime divisor at least 31. The [joint tail estimate](branches/tail.md) puts this count inside $m<10^{360}$ and $P^+(m)<2^{60}$.
 * [At least **30 moduli**](four/README.md) have largest prime factor at least 31 and either four or more distinct prime factors above 7, or exactly three such factors and divisibility by 30. The same [finite bounds on size](branches/tail.md) hold. The [earlier result](six/README.md) required 20 moduli with at least six distinct prime factors including one above 29.
 * [At least **301** moduli](sparse/coupled.md) have largest prime factor at least 31 and satisfy one of two conditions. Either at least four distinct primes above 7 divide the modulus, or exactly three do and 3 also divides it. Each such modulus has at least five distinct prime factors. The proof combines [the pair calculation](sparse/README.md) with the six-row estimate above.
@@ -38,7 +44,7 @@ The [local coverage formula](patterns/pack.md) is independent of outside computa
 
 ## Toward a bound for unrestricted prime factors
 
-For the 28 fixed classes labelled 127-15, the [row-dependent calculation](reduction/robust/README.md) certifies an escape mass above 0.01287 through 97. The subsequent positive estimated margin is a sampling result for that one placement. The deterministic estimate for 101 through 200,000 remains open.
+For the 28 fixed classes labelled 127-15, the [row-dependent calculation](reduction/robust/README.md) certifies an escape mass above 0.01287 through 97. The subsequent positive estimated margin is a sampling result for that one placement. The deterministic estimate for 101 through 200,000 remains open. Both [trial division through 997](reduction/robust/screen.md) and a [particular application of Jensen's inequality](reduction/robust/partition.md) exceed the available budget.
 
 ## Products of two earlier primes
 

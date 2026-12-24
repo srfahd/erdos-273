@@ -2,7 +2,7 @@
 
 **Fahd AfwAllah** · 24 December 2026 · [Attribution and review status](../../README.md#attribution-and-review-status)
 
-**Implication.** Suppose a finite system of distinct moduli $m=p-1$, $p\ge5$ prime, covers the integers. Assume its escape mass through 131 under the [projected measure](../next/projected.md) extended by $(a_{131},b_{131})=(2.68,2.40)$ is greater than $0.000161060055$.
+**Theorem.** Suppose a finite system of distinct moduli $m=p-1$, $p\ge5$ prime, covers the integers. Its [escape mass](README.md) through 131 under the [projected measure](../next/projected.md) extended by $(a_{131},b_{131})=(2.68,2.40)$ is greater than $0.000161060055$.
 
 Then it has a family of at least **137 pairwise disjoint classes** with all of these properties.
 
@@ -12,7 +12,7 @@ Then it has a family of at least **137 pairwise disjoint classes** with all of t
 * Either **137** or more share an exponent, or there are at least **122** of each exponent and at least **258** altogether.
 * For the more frequent valuation the lcm of the cofactors $m/q^e$ exceeds **14,414,400**. If neither group reaches 137, this holds for both groups.
 
-## Proof of the implication
+## Proof
 
 Use the [two-valuation proof](../next/family.md) with the stated extension to 131, retaining classes below $10^{148}$ for primes from 137 to $X=5\cdot10^{11}$. Use
 ```math

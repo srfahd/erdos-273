@@ -23,7 +23,7 @@ Let $X(T)$ count retained even divisors. In
 ```math
 g_{a_q}(X(T)/q)=a_qX(T)/q-\min\{a_qX(T)/q,a_q-1\}
 ```
-the first moment drops by $(a_q/q)\Pr(d\mid T)$ for every deleted cofactor. The previous deductions for the minimum still hold. Every even divisor of a finite node or a first crossing belongs to the old divisor-closed set $D$, which this change leaves intact. The scalar corrections on $T\le N$ and the row-state comparisons using cofactors at most $12\cdot2\cdot10^{10}$ are unchanged. Only the upper bound on the raw charge changes. There is no claim of independence between divisibility events for different $d$.
+the first moment drops by $(a_q/q)\Pr(d\mid T)$ for every deleted cofactor. The previous deductions for the minimum still hold. Every even divisor of a finite node or a first crossing belongs to the old divisor-closed set $D$, which this change leaves intact. The scalar corrections on $T\le N$ are unchanged. The original [six-row payments](../../adaptive/stages.cpp) in `transport` use $6t\le N$, and the [later row tariffs](../../dozen/rows.md) use cofactors at most $12M\le N$. Thus neither row comparison changes. Only the upper bound on the raw charge changes. There is no claim of independence between divisibility events for different $d$.
 
 ## Integer calculation
 
@@ -48,4 +48,4 @@ c++ -std=c++17 -O3 -ftrapv cut/after/extra.cpp -o /tmp/ep273-extra
 /tmp/ep273-extra 131
 ~~~
 
-Compare [the integer outputs](../../checks/extra.txt). For [127](../next/projected.md) the escape mass is therefore greater than $0.000191085903$. At 131, a verified discount of $0.186183$ would give more than $0.000161060055$ with this correction. The divisor calculation alone does not establish a placement discount.
+Compare [the integer outputs](../../checks/extra.txt). For [127](../next/projected.md) the escape mass is therefore greater than $0.000191085903$. At 131, the [verified discount](README.md) of $0.186183$ gives more than $0.000161060055$ with this correction. The divisor calculation alone does not establish a placement discount.
