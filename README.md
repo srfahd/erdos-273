@@ -36,6 +36,10 @@ The [local coverage formula](patterns/pack.md) is independent of outside computa
 * [At least **301** moduli](sparse/coupled.md) have largest prime factor at least 31 and satisfy one of two conditions. Either at least four distinct primes above 7 divide the modulus, or exactly three do and 3 also divides it. Each such modulus has at least five distinct prime factors. The proof combines [the pair calculation](sparse/README.md) with the six-row estimate above.
 * [At least **651 moduli** must exceed **4,000,000**](DEGREE.md). The argument allows arbitrary sizes for the 650 exceptions in the contradiction.
 
+## Toward a bound for unrestricted prime factors
+
+For the 28 fixed classes labelled 127-15, the [row-dependent calculation](reduction/robust/README.md) certifies an escape mass above 0.01287 through 97. The subsequent positive estimated margin is a sampling result for that one placement. The deterministic estimate for 101 through 200,000 remains open.
+
 ## Products of two earlier primes
 
 For all placements the [uniform estimate](reduction/pairs/README.md) gives at most **0.0076895643845486** for the nonexceptional classes with largest prime above 97 under the specified distortion measure. Here an exceptional modulus has largest prime factor at least 101 and at least three other distinct prime factors greater than 7. The estimate includes the infinite tail. See [two obstructions to extending the estimate](reduction/pairs/barrier/README.md).

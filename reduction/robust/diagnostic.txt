@@ -1,0 +1,7 @@
+127-15 trials 1048576 seed 12715 cap 1536 jobs 1
+101..200000 estimate 0.011119626 standard error 0.000027581
+Fixed charges 0.000507000
+Reference through 97 0.009430172 estimated margin -0.002196454
+Row-dependent through 97 0.012871432 estimated margin +0.001244806
+Change +0.003441260
+Statistical diagnostic for one placement only
