@@ -33,7 +33,13 @@ from weights.check import HERE as WEIGHTS
 from weights.check import build
 
 
-def threshold(q, d, k, r):
+def threshold(q, d, k, r, last=113):
+    if last == 127:
+        assert q >= 131 and (d, k, r) == (2, 126, 239)
+        if q == 131:
+            return 1 - F(23, q * q)
+        return max(1 - F((q - k) ** 2, q * q), F(21, 100))
+    assert last == 113
     if d == 1:
         return max(F(k, q), F(1, 5))
     assert 127 <= r <= 252
@@ -42,7 +48,18 @@ def threshold(q, d, k, r):
     )
 
 
-def spare(q, d):
+def spare(q, d, last=113):
+    if last == 127:
+        assert d == 2 and q >= 131
+        return F(
+            (
+                38
+                if q == 131
+                else 28 if q < 140 else 16 if q < 200 else 8 if q < 300 else 2
+            ),
+            100,
+        )
+    assert last == 113
     if d == 1:
         return F(
             39
@@ -105,8 +122,8 @@ def extra17(standard, screened, a, b, c, d):
     return [ceil(z, base) for z in v]
 
 
-def run(curve, counts, d, level, r, cutoff, exponent, screen):
-    last = 113
+def run(curve, counts, d, level, r, cutoff, exponent, screen, *, last=113):
+    assert last in (113, 127)
     j = 6
     assert 1 <= d <= 2 and 0 < level < 127
     assert START <= cutoff < LIMIT and LIMIT % cutoff == 0
@@ -124,8 +141,8 @@ def run(curve, counts, d, level, r, cutoff, exponent, screen):
         if p <= last:
             a, b, c, e = profile(last, p)
         else:
-            theta = threshold(p, d, level, r)
-            gap = (1 - theta) * spare(p, d)
+            theta = threshold(p, d, level, r, last)
+            gap = (1 - theta) * spare(p, d, last)
             mult = 1 / (1 - theta - gap)
             powers += charge(p, [S], cum_mass(base), d, theta, mult)
             # T_p has tails min(1,mult/p^i). Only the first can saturate.
@@ -149,7 +166,7 @@ def run(curve, counts, d, level, r, cutoff, exponent, screen):
     table = cum_mass(base)
     mom = [S] + [0] * K
     pay = 0
-    theta = threshold(bound + 1, d, level, r)
+    theta = threshold(bound + 1, d, level, r, last)
     assert theta == (F(1, 5) if d == 1 else F(21, 100))
     for p, m, t in intervals(prime, counts, cutoff, True):
         if m <= bound:

@@ -8,6 +8,8 @@
 
 The [projected survivor proof](cut/next/projected.md) excludes every finite cover whose moduli have prime factors at most **127**. Hence some prime $q\ge131$ is the largest prime factor of at least $q$ of the moduli with the same exact valuation.
 
+The [first-hit argument above 127](cut/next/family.md) also forces a family of at least **131 pairwise disjoint classes** with a common largest prime factor $131\le q<5\cdot 10^{11}$ and all moduli below $10^{160}$. Each valuation at $q$ is one or two. At least 127 coincide. Unless at least 131 coincide, there are at least 109 of each valuation and at least 239 in total. After dividing their moduli by $q$, these classes have a common point avoiding every class at smaller largest prime factors.
+
 ## A 113-smooth obstruction and many required families
 
 The [earlier theorem](cut/README.md) rules out a cover using only moduli with prime factors at most **113**. For every hypothetical cover, there is a family of at least **127** pairwise disjoint classes with the same largest prime factor $127\le q<5\cdot10^{11}$. Their valuations at $q$ are 1 or 2, at least 125 of one valuation. A second family has at least **118** members all of valuation one, with $127\le q<10^9$. After dividing the moduli by the common prime in either family, the reduced congruences have a common point avoiding every class at smaller largest prime factors.
@@ -53,9 +55,10 @@ The prime in the first assertion need not be the common prime in the second. A p
 
 Run from the root of this repository with Python 3.10 or later. For the computations below use a C++17 compiler supporting `__int128` and `-ftrapv`, such as Clang. Set `CXX` to the compiler executable if needed.
 
-For the [proof through 127](cut/next/projected.md) and its independent sample check, see the commands in that note. The main command is
+For the [proof through 127](cut/next/projected.md) and the [bounded family](cut/next/family.md), run
 
-    python3 -B -m cut.next.check --jobs 4 --rebuild
+    python3 -B -m cut.next.check --jobs 5 --rebuild
+    python3 -B -m cut.next.family
 
 Run the [proof through 113](cut/README.md) with the first command. The second checks individual placements at 127 as an experiment.
 

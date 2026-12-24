@@ -33,9 +33,9 @@ def inputs(tmp, rebuild):
         stages += stage
         crossings += cross
     t.PRIMES += (101, 103, 107, 109, 113, 127)
-    SPECS[127] = (185200, (), 19556525, 32)
+    SPECS[127] = (185235, (), 54556525, 32)
     data, extra, margin = prepare(stages, crossings, 127)
-    assert margin > Fraction(19556525, 10**12)
+    assert margin > Fraction(54556525, 10**12)
     return data, extra
 
 

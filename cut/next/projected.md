@@ -6,7 +6,7 @@
 moduli $m=p-1$, $p\ge5$ prime, all having largest prime factor at most
 127, cannot cover the integers. More generally, under the split measure
 below, for every placement the probability of avoiding all classes through
-127 exceeds **0.000019556525**.
+127 exceeds **0.000054556525**.
 
 Use the [normalization, weights and forest test](../../weights/README.md)
 and [additional small-modulus discount](../README.md) with the same
@@ -15,15 +15,17 @@ classes for missing admissible 7-smooth moduli through 10,000. The
 calculation gives a lower bound for escape even after this enlargement.
 The [first-crossing argument](../../dozen/README.md#2-first-crossings)
 gives $R<1.192397280889068$ and $\Delta=0.007216837414640780$. The
-verification below certifies the required discount $t=0.185200$ and hence
+verification below certifies the required discount $t=0.185235$ and hence
 ```math
-\Pr(\text{escape through }127) \ge 1+t-R+\Delta >0.000019556525.
+\Pr(\text{escape through }127) \ge 1+t-R+\Delta >0.000054556525.
 ```
 Applying the [private-point argument](../../SMOOTH.md#5-a-common-largest-prime-power)
 to a minimal subcover therefore forces at least $q$ classes at one largest
 prime factor $q\ge131$ and the same exact valuation, with a common point
 after division of their moduli by $q$. The existence of a finite cover
-with no restriction on prime factors remains open.
+with no restriction on prime factors remains open. The [bounded family
+argument](family.md) locates a group of at least 131 classes with one
+of two possible valuations each.
 
 ## A survivor correction when one projected phase is known
 
@@ -37,7 +39,7 @@ requires a hit at a later stage is outside $A$.
 
 Fix $d=\gcd(m,5040)$ and the phase $r\pmod d$ of $A$.
 We use moduli with $m/d=p^i>1$ a prime power. Put
-$E=\{x\bmod5040:x\equiv r\pmod d\}$. The class requires $E$ and one prescribed
+$`E=\{x\bmod5040:x\equiv r\pmod d\}`$. The class requires $E$ and one prescribed
 tuple of $i$ additional digits at $p$ above those of $5040$.
 In the row comparison with row modulus $h=6$ or $12$, compress these extra
 digits before the grid digits. For $x\in Y\cap E$, all but one tuple survive.
@@ -59,7 +61,7 @@ the last tuple. In this case use
 ```math
 c'_{g,s}=c_{g,s}-\left\lfloor(c_{g,s}-z_{g,s})/p^i\right\rfloor.
 ```
-Otherwise take $c'_{g,s}=c_{g,s}$, using inclusion. This gives an upper
+Otherwise take $`c'_{g,s}=c_{g,s}`$, using inclusion. This gives an upper
 bound at every retained state and respects the same row budget. All
 omitted states can keep their previous charges. The same calculation
 applies after conditioning on the first digit in the later powers test.
@@ -110,7 +112,7 @@ guaranteed saving. No two fee savings are added.
 From the repository root with Python 3.10+ and a C++17 compiler supporting
 signed 128-bit integers, assertions and signed-overflow trapping, run
 
-    python3 -B -m cut.next.check --jobs 2
+    python3 -B -m cut.next.check --jobs 5
 
 The recorded stage and crossing inputs are the same as in the
 [earlier checks](../README.md#4-verification-and-limitations) and the
@@ -135,16 +137,16 @@ matrix. The projected test uses up to 32 references at the original counts
 and two at the single-class counts, with four at the joint counts. The branch decisions use checked integer
 arithmetic. Counts may vary with the platform and order of testing.
 
-In a single batch the prefix visited 92,709 nodes and returned 8,147
-roots. The table gives the visits at depths 16, 17 and 18, with failures
+In the [five-batch run](../../checks/projected127.txt), the prefix visited
+93,782 nodes and returned 8,443 roots. The table gives the visits at depths 16, 17 and 18, with failures
 in parentheses. At depth 16 or 17 failure of a test leads to further
 branching. At depth 18 the whole root then goes to the next pass.
 
 | Pass | Core | After 180 | After 210 |
 |---|---:|---:|---:|
-| Main | 8,147 (434) | 4,725 (365) | 2,732 (124) |
-| Fitted | 124 (85) | 1,653 (381) | 10,514 (21) |
-| Combined with projected phases | 21 (21) | 600 (212) | 4,116 (0) |
+| Main | 8,443 (467) | 5,218 (400) | 3,129 (136) |
+| Fitted | 136 (96) | 1,886 (392) | 12,476 (23) |
+| Combined with projected phases | 23 (23) | 656 (226) | 4,254 (0) |
 
 The certificate requires zero unresolved roots. It does not depend on
 these intermediate counts.

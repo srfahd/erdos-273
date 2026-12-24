@@ -26,21 +26,24 @@
 113 268 240 0.002130706223 465783102347132 77
 127 268 240 0.001965786664 326950189821346 69
 raw 1.192397280889067 credit 105531295147910378 labels 697
-crossings 7216837414640780 margin 1.9556525573262266e-05
+crossings 7216837414640780 margin 5.455652557326227e-05
 tariff late
 tariff main
 tariff fitted
-nodes 92709 leaves 8147
-batch 3 pass 1 main 2036 106 1179 75 388 32
-batch 1 pass 1 main 2037 115 1370 97 702 27
-batch 0 pass 1 main 2037 106 1161 80 589 26
-batch 2 pass 1 main 2037 107 1041 111 1056 37
-batch 3 pass 2 fitted 32 18 241 43 330 4
-batch 3 pass 3 combined 4 4 132 39 583 0
-batch 1 pass 2 fitted 27 22 480 102 743 6
-batch 1 pass 3 combined 6 6 156 58 963 0
-batch 0 pass 2 fitted 26 16 355 81 4537 2
-batch 2 pass 2 fitted 37 29 577 140 3730 9
-batch 0 pass 3 combined 2 2 65 29 283 0
-batch 2 pass 3 combined 9 9 247 86 2272 0
+nodes 93782 leaves 8443
+batch 0 pass 1 main 1689 96 1193 70 751 21
+batch 1 pass 1 main 1689 86 964 73 403 28
+batch 2 pass 1 main 1689 92 942 91 593 30
+batch 4 pass 1 main 1688 94 1063 69 498 25
+batch 3 pass 1 main 1688 99 1056 97 884 32
+batch 0 pass 2 fitted 21 14 218 48 354 3
+batch 4 pass 2 fitted 25 18 376 70 2544 1
+batch 0 pass 3 combined 3 3 81 52 697 0
+batch 1 pass 2 fitted 28 20 370 82 2982 6
+batch 4 pass 3 combined 1 1 22 17 156 0
+batch 3 pass 2 fitted 32 24 543 83 1950 6
+batch 1 pass 3 combined 6 6 172 44 880 0
+batch 3 pass 3 combined 6 6 192 54 743 0
+batch 2 pass 2 fitted 30 20 379 109 4646 7
+batch 2 pass 3 combined 7 7 189 59 1778 0
 PASS prefix 127
