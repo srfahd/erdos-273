@@ -64,3 +64,7 @@ On this sample the middle estimate is $0.011119626$ with standard error $0.00002
 | Row-dependent multipliers and three prescribed terms | 0.012871432 | +0.001244806 |
 
 The earlier [sample](../../checks/margins-full.txt) gave $0.011157$ for the middle range. Substituting that value instead gives approximately $+0.001207$ here. The change between the two early bounds on a common sample is $+0.003441260$ to nine decimal places.
+
+## Two deterministic obstructions
+
+For this placement, the exact recorded early fraction minus the fixed charges leaves less than 0.012364431626 for the continuation. [Trial division through 997](screen.md) makes the six-row program too expensive even on a subset of the stages. A different [Jensen estimate separating divisors](partition.md) also exceeds the budget, even if it is tested only on certified primes. Both conclusions concern specified upper bounds. Neither gives a lower bound for the cost of the best possible argument.

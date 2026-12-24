@@ -425,3 +425,11 @@ Siguiente intento local. Separar cada región por residuo módulo 4 y compartir 
 ### Localización con el margen reforzado
 
 Para el corte en 131, el [nuevo cálculo exterior](cut/after/family.md) cuesta como máximo 0,000160461316557 e incluye el descarte de módulos a partir de 10 elevado a 148. Dos cálculos enteros concordaron. La conclusión, supuesta una masa superior a 0,000161060055 en el prefijo, exige 134 clases de una misma valoración. Si ninguna valoración llega a 137, hay al menos 122 de cada una y 258 entre ambas, y ambos mínimos comunes múltiplos de cofactores superan 14.414.400. Falta aún la salida de la tercera pasada de las 163 raíces para usar esta comparación sin hipótesis adicionales.
+
+### Dos obstáculos a la cota determinista de 127-15
+
+La [criba hasta 997](reduction/robust/screen.md) requiere en el programa de seis filas al menos 0,01242433291378781 solo hasta 541, frente a menos de 0,012364431626 disponibles según la fracción registrada para 127-15 y los cargos fijos de 0,000507. Se reprodujo el cálculo y se contrastaron las convoluciones. El obstáculo corresponde a una lista que admite algunos compuestos.
+
+La [separación por divisores](reduction/robust/partition.md) con ceros hasta dos elevado a Ω tampoco basta. Solo con candidatos cuya primalidad se certifica, el lado superior de Jensen exige al menos 0,01261237401796255 entre 101 y 1999. Ambos obstáculos persisten aun retirando el cargo de truncación de 0,000026. La revisión reprodujo el resultado entero y una segunda implementación verificó 101, 509 y 1009 con listas explícitas de divisores y otra aritmética. Son cotas inferiores sobre dos estimaciones superiores concretas. No son cotas inferiores para el problema de coberturas.
+
+Siguiente intento global. Incorporar en el bloque pequeño más primos, por ejemplo todos hasta 43, antes de promediar. Aislar el término d=1 y aplicar Jensen solo a los restantes, o usar el número exacto de divisores sin rellenar con ceros. Aún se necesita una cota dirigida para los divisores grandes y un argumento uniforme sobre las demás colocaciones.
