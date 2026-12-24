@@ -1,6 +1,6 @@
 # Large prime factors in shifted-prime covering systems
 
-**Erdős #273 · Partial results · Fahd Afwallah · Updated 22 December 2026**
+**Erdős #273 · Partial results · Fahd Afwallah · Updated 24 December 2026**
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
@@ -9,6 +9,10 @@
 The [new theorem](cut/README.md) rules out a cover using only moduli with prime factors at most **113**. For every hypothetical cover, there is a family of at least **127** pairwise disjoint classes with the same largest prime factor $127\le q<5\cdot10^{11}$. Their valuations at $q$ are 1 or 2, at least 125 of one valuation. A second family has at least **118** members all of valuation one, with $127\le q<10^9$. After dividing the moduli by the common prime in either family, the reduced congruences have a common point avoiding every class at smaller largest prime factors.
 
 For valuation one and $127\le q<10^{10}$ there must be many families of size $\max(106,1+\lfloor q/5\rfloor)$ with the same agreement and avoidance property. The intersections after reduction give at least [**2,130 distinct arithmetic progressions**](cut/centres.md) incomparable under inclusion. Another selection gives [**760 families**](cut/packing.md) each differing from any other in at least eleven original classes in each direction. Families may share members. The [example at 181](cut/rigidity.md) explains why upper bounds on digit probabilities alone leave an obstacle.
+
+## Sharp counts on a period of 5040
+
+The [25 admissible divisors](patterns/README.md) leave at least **871** gaps in 5040. Fewer than **900** gaps force all six moduli 4, 6, 10, 12, 16, 18 and one of three labelled intersection graphs. The sharp upper bound for positions covered exactly once is **3,577** with all 25 moduli and **3,783** allowing omissions.
 
 ## Necessary conditions for every placement
 
