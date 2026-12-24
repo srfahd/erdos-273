@@ -9,11 +9,11 @@ refinement of the conditional small-class bound.
 
 Fix a residue $x$ modulo $Q=5040$ and condition on it. The four extra
 coordinates at primes $2,3,5,7$ are independent uniform on sets of sizes
-$C_p=32,81,25,49$ respectively. For each of the 81 remaining small
-moduli let $d=\gcd(Q,m)$, $f=m/d$ and $f_p=\gcd(C_p,f)$.
-Here $f\mid\prod_p C_p$ and the sizes are pairwise coprime. A class
+$`C_p=32,81,25,49`$ respectively. For each of the 81 remaining small
+moduli let $d=\gcd(Q,m)$, $f=m/d$ and $`f_p=\gcd(C_p,f)`$.
+Here $`f\mid\prod_p C_p`$ and the sizes are pairwise coprime. A class
 of projected phase $r$ vanishes unless $x\equiv r\pmod d$.
-On a matching residue it selects a Cartesian product with $C_p/f_p$
+On a matching residue it selects a Cartesian product with $`C_p/f_p`$
 values on coordinate $p$, by CRT.
 
 The search assigns only classes whose extra factor $f$ is a prime
@@ -24,9 +24,9 @@ class that matches $x$ uses one coordinate. Let
  z_p=\min\left(1,\sum_{\substack{m\text{ assigned and matching}\\f>1,\ f=f_p}}1/f\right).
 ```
 Enlarge the union of the selected sets on coordinate $p$ to a set of
-size $C_p z_p$. This can be done separately for each $x$, since the
+size $`C_p z_p`$. This can be done separately for each $x$, since the
 sum of the original sizes bounds the union size. The enlarged union on
-the fibre has mass $1-\prod_p(1-z_p)$. Its complement is a rectangle.
+the fibre has mass $`1-\prod_p(1-z_p)`$. Its complement is a rectangle.
 Each further matching class, including one using several coordinates,
 meets this rectangle in mass at most
 ```math
@@ -39,14 +39,14 @@ each remaining class is kept fixed when summing over $x$.
 
 For a matching class using only coordinate $p$, the increment in the
 enlarged union mass on assigning it equals
-$\min\{1-z_p,1/f\}\prod_{s\ne p}(1-z_s)=D_m(x)$.
+$`\min\{1-z_p,1/f\}\prod_{s\ne p}(1-z_s)=D_m(x)`$.
 For $f=1$ the same conclusion follows from charging the entire
 remaining fibre. The increases telescope along a branch, even though
 the enlarged sets need not be nested. Previously charged maxima can
 therefore be replaced by these increments for the assigned classes.
 For the unassigned classes take the maximum over each projected phase
-of the sum of the weighted $D_m(x)$. Retaining the old maximum for a
-class also works since $D_m(x)\le 1/f$.
+of the sum of the weighted $`D_m(x)`$. Retaining the old maximum for a
+class also works since $`D_m(x)\le 1/f`$.
 
 ## Implementation and replay
 

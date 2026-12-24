@@ -1,0 +1,7 @@
+Pérez input tables 829189206450314 272896066954993 281437906704 160
+odd22 range 0 386 excluded leaves 386 certificates 405 minimum at scale 10^15 122621309
+odd28 range 0 280 excluded leaves 280 certificates 280 minimum at scale 10^15 615627742
+both range 0 506 excluded leaves 506 certificates 506 minimum at scale 10^15 243489858
+Total leaves 1172 certificates 1191 weighted tests 70064
+Smallest normalized margin, floored at scale 10^15 122621309
+PASS

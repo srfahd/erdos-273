@@ -79,7 +79,7 @@ The Chinese remainder theorem realizes every selected rectangle. All charged mix
 
 ## Examples
 
-Run `python3 -B patterns/pack.py` from the repository root. It constructs the placements for regions 0 through 3 in the three examples above and on a larger test set without the primality condition. It checks every intersection and projection by the Chinese remainder theorem. The formulas and the case of arbitrary sizes follow from the argument above.
+Run `python3 -B patterns/pack.py` from the repository root. It constructs the placements for regions 0 through 3 in the three examples above and on a larger test set without the primality condition. It checks every intersection and projection by the Chinese remainder theorem. The [other construction](odd.py), run with `python3 -B patterns/odd.py`, checks region 5 independently. It gives density $275018077/7739670528$ for the 33 admissible moduli. The formulas and the case of arbitrary sizes follow from the argument above.
 
 ## Simultaneous optimum over all regions
 

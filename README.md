@@ -20,6 +20,10 @@ For valuation one and $127\le q<10^{10}$ there must be many families of size $\m
 
 The [25 admissible divisors](patterns/README.md) leave at least **871** gaps in 5040. Fewer than **900** gaps force all six moduli 4, 6, 10, 12, 16, 18 and one of three labelled intersection graphs. The sharp upper bound for positions covered exactly once is **3,577** with all 25 moduli and **3,783** allowing omissions.
 
+## A conditional reduction of the 375 case
+
+The [local coverage formula](patterns/pack.md) is independent of outside computations. Combining direct counts with the numerical bounds and comparison inequalities of [Sergio Perez](https://github.com/sergiopereez/erdos-273/releases/tag/notes-1-25-v1) gives a [conditional exclusion](patterns/case375/README.md) of his remaining representative for 375. The three trees have 1,172 leaves and the new certificates pass all 1,191 tests. With the earlier reductions, this removes one entry from the list of 19. The full chain of external bounds has not been independently verified here.
+
 ## Necessary conditions for every placement
 
 * [At least **113 pairwise disjoint classes**](weights/README.md) have a common largest prime factor $113\le q<2.5\cdot10^9$ and moduli below $10^{101}$. Their valuations at $q$ are 1 or 2. At least **113** share a valuation unless $q=113$ and the family has at least **219** members, at least 107 of each valuation. In all cases at least 111 share a valuation. The family has more than $21q/100$ members.
