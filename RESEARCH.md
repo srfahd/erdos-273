@@ -411,3 +411,7 @@ Si el prefijo de 131 llega a cerrar, ya está verificado el [cálculo exterior p
 ### Envío NVJXNW
 
 El formulario confirmó por separado el [envío NVJXNW](submissions/nvjxnw.md) con la versión [72e40b4](https://github.com/srfahd/erdos-273/tree/72e40b47e5859b6fa856e5881fa90ada03a44ea0). Se presentaron la exclusión condicional de la configuración 375 y el teorema local independiente, con enlace a ZPCDYK y el archivo de verificaciones de Perez. Se pidió revisar el paso de las desigualdades de las notas a los nuevos dominios. La [futura dirección comunicada](https://erdosproblemaday.com/submission/nvjxnw) queda supeditada a la revisión y publicación. No se envió como solución completa.
+
+### Divisores posteriores al primer cruce
+
+La [deducción adicional](cut/after/extra.md) elimina del primer momento una sublista de compuestos fuera del árbol de primeros cruces, sin alterar sus mínimos ni las tablas por filas. Se acumulan sufijos por residuos módulo 255255 y se distinguen los primos ya presentes en el prefijo. La prueba se contrastó con una segunda recurrencia y se repitió la cuenta entera con detección de desbordamientos. En 127 el margen ya acreditado sube a más de 0,000191085903. En 131 el descuento de 0,186183 daría más de 0,000161060055. El nuevo margen permite intentar una exigencia de 134 clases de una misma valoración.
