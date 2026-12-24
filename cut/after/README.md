@@ -23,7 +23,7 @@ placements to be checked.
 The crossing traversal uses 512,149,315 nodes, including 445,917,283 leaves.
 The input to the compositeness test is at most
 $131\cdot127\cdot4\cdot10^{11}+1<2^{53}$ and the probability calculation
-uses at most $31+\lfloor\log_2(4\cdot10^{11})\rfloor+1<70$ floors per
+uses at most $31+\lfloor\log_2(4\cdot10^{11})\rfloor+1=70$ floors per
 path. The greatest power of 131 through $10^8$ is $131^3$ and
 $(13100+268)268\cdot30000\cdot131^3<2^{63}$. The
 [reverse replay](pay131.txt) checks the finite payments.

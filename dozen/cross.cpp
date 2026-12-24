@@ -131,7 +131,8 @@ int main(int argc, char **argv) {
   scan(2, 0, true, M / 2, M / 2);
   assert(idx == data1.size());
   // Every even outcome stops in exactly one finite state or at a crossing.
-  // At most j+floor(log2 N)+1 < 70 floors are used on any one path.
+  // At most j exclusions and floor(log2 N)+1 appended factors including
+  // a possible crossing. Thus j+floor(log2 N)+1 <= 70 floors suffice.
   Z err = M / 2 - inside - mass;
   assert(err >= 0 && err <= Z(idx) * 70);
   cout << p[j] << " " << idx << " " << bordercount << " " << I(err) << " "
