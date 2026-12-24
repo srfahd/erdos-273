@@ -443,3 +443,7 @@ Queda [excluida una cobertura con factores primos hasta 131](cut/after/README.md
 ### Contraste independiente y revisión adversarial
 
 La revisión del argumento conjunto no dejó objeciones pendientes tras corregir las dos precisiones anteriores. Se comprobaron por separado la compatibilidad de las deducciones, el recorrido de reintentos, los rectángulos y la extracción. El [control de cofactores](cut/after/extra-audit.py) a N igual a 64, con q igual a 29, enumera 20.749.234 candidatos directamente. Reproduje la diferencia de 300.561.732.467.713 en unidades de 10 elevado a −28, en el sentido conservador. La revisión interna no equivale a una verificación humana ni a una nueva derivación de todos los lemas previos.
+
+### Envío DSTHRB
+
+Se regeneraron y compararon los ficheros stage131, pay131 y cross131. El formulario confirmó [DSTHRB](submissions/dsthrb.md) para la versión [cfd1e0e](https://github.com/srfahd/erdos-273/tree/cfd1e0e137f2d4f04e35755805dd1e03588aad1f). Se presentó como actualización parcial de la cota y la localización de H6GZ2R. Conserva el resultado de 5.040 de ese envío y es independiente de NVJXNW. La [dirección anunciada](https://erdosproblemaday.com/submission/dsthrb) depende de que se publique la revisión. Los tres acuses del formulario acreditan la recepción. No se cuenta con un dictamen externo sobre estos resultados.
