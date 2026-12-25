@@ -91,3 +91,5 @@ do
   python3 -Bu probe.py "$NOTE25" "$trial"
 done
 ~~~
+
+A [rational example in (11,0)](../point110/README.md) gives a separate, rigorous explanation of one difficulty with this search. Keeping all 549 listed low assignments integral, it can accommodate an additional test by changing only the charges. The [smaller-domain argument](../domain110/README.md) excludes the family containing that example for all admissible charges. Its hypotheses on the six pure labels are additional to the trial choices above. It does not exclude the entire first run.
