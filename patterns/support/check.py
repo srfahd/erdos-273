@@ -175,9 +175,10 @@ def single():
         demand, add, norm = verify(cert, {10: 0}, True)
         size = 10**14
         w = [-(-r * size // norm) for r in add]
-        out = calculate(demand * size // norm, w, [0] * 13)
-        p, n, k = show([(name, out)], S * size)
-        assert p >= 311 and (n >= 57 if name == "numplain" else k >= 408855)
+        limit = 409139 if name == "periodplain" else 0
+        out = calculate(demand * size // norm, w, [0] * 13, limit)
+        p, n, k = show([(name, out)], S * size, limit)
+        assert p >= 311 and (n >= 57 if name == "numplain" else k >= 409139)
 
 
 if __name__ == "__main__":

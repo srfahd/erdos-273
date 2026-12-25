@@ -18,7 +18,7 @@ Here $z$ fixes parity and residue modulo 3, with compatibility required only on 
 For [configuration 339](../case339/README.md), replace the 671 supplied assignment rows by two new ones, using also the joint comparison of Note 16. Here the stronger conclusions are
 
 * The total active weight exceeds 56, so at least **57 distinct primes** are active. One is **at least 311**.
-* The period satisfies $L\ge 8.645\cdot 10^{124}$.
+* The period satisfies $L\ge 1.047\cdot 10^{125}$.
 
 The 339 bounds use only the five specified residues and the parity of 10. They are independent of the new restrictions on 22 through 72. We have not independently derived all the external estimates. Existence remains open.
 
@@ -57,7 +57,7 @@ Every prime in $R$ divides $L$. By Notes 8–9, $55440\mid L$ and this factor is
 
 We relax the items whose price per fee is at most $V_\infty/F$ into an unlimited supply at that ratio. Order the others by decreasing price per fee. Allowing fractions, take the best items first until the target is met. This minimizes fee by the same exchange argument. Round the answer up, valid since even the **sum of the actual integer log fees** dominates the fractional minimum. On 339 the `periodplain` certificate gives 408855. Across the 671 rows this gives 206099.
 
-For the latter rows we improve the lower bound to **207404** by retaining integrality on the ordered items. In `below_limit` start with budget 207403. At a node take the fractional upper bound on the price attainable with the remaining budget. If even that price falls short, reject the node. If the budget accommodates the entire remaining list, the remaining supply may be taken fractionally and the test is exact for this relaxation. Otherwise branch on including or excluding the **first** remaining item. Negative budgets fail. This accounts for every subset by induction on the list length, using integer cross products for the fractional comparisons. Every row fails the budget test.
+Retaining integrality on the ordered items raises the fee to at least **207404** across all 671 rows, and to at least **409139** in the separate 339 test with `periodplain`. In `below_limit` start with budget 207403 or 409138, respectively. At a node take the fractional upper bound on the price attainable with the remaining budget. If even that price falls short, reject the node. If the budget accommodates the entire remaining list, the remaining supply may be taken fractionally and the test is exact for this relaxation. Otherwise branch on including or excluding the **first** remaining item. Negative budgets fail. This accounts for every subset by induction on the list length, using integer cross products for the fractional comparisons. Every row fails the budget test.
 
 For each certified lower fee $k$, the checker verifies the decimal lower endpoint by raising it to power 1024 and comparing with $55440^{1024}2^k$. The output gives four significant digits rounded down.
 

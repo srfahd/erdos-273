@@ -44,11 +44,8 @@ The payment to bound is
 Use $\Pr(T=3t)=\Pr(T=t)/3$. Collecting the coefficients of $g(Z(t))$
 rewrites this as $\mathbb E[w(T)g(Z(T))]$, where
 ```math
-w(t)=
-\begin{cases}
-3\beta(t/3)&3\mid t,\\
-e(t)+e(3t)/3+e(9t)/6&3\nmid t.
-\end{cases}
+w(t)=3\beta(t/3)\quad(3\mid t),\qquad
+w(t)=e(t)+e(3t)/3+e(9t)/6\quad(3\nmid t).
 ```
 This is the collection of prices in [the activation argument](../pairs/activation.md).
 Thus $w$ depends only on the shell $\gcd(t,R)$ with

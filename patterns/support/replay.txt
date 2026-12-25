@@ -11,6 +11,6 @@ period >= 4726 * 10^121 gaps in units 1/ 1000000000000000000000000000000
 first possible prime 311 gap 93667971831401435781044792 at periodplain
 groups 56 gap 187347581941091164172025361 at periodplain
 fractional log fee 408855 at periodplain
-certified fee 408855
-period >= 8645 * 10^121 gaps in units 1/ 1000000000000000000000000000000
+certified fee 409139
+period >= 1047 * 10^122 gaps in units 1/ 1000000000000000000000000000000
 PASS
