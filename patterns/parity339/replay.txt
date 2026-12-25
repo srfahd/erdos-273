@@ -1,0 +1,5 @@
+Pairs {(11, 2): 18}
+(11, 2) [21, 21, 20, 0, 0, 4]
+66 rows 87 adaptive 11 margin floors at 10^15 [69731389027, 54315148095]
+96 rows 78 adaptive 9 margin floors at 10^15 [11718483690, 11577535478]
+PASS
