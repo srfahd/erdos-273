@@ -1,8 +1,24 @@
 # Large prime factors in shifted-prime covering systems
 
-**Erdős #273 · Partial results · Fahd Afwallah · Updated 24 December 2026**
+**Erdős #273 · Partial results · Fahd AfwAllah · Updated 25 December 2026**
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
+
+## New bounds conditional on the estimates of Sergio Pérez
+
+The [prime-by-prime calculation](patterns/support/README.md) requires an active largest prime factor **at least 173** and a period of at least $5.191\cdot10^{65}$. It uses the 671 supplied inequalities of Notes 7–8, and Note 9 for the period. The [external estimates](https://github.com/sergiopereez/erdos-273/releases/tag/notes-1-25-v1) have not all been independently derived here.
+
+For the starting arrangement with **339** positions covered exactly once by the first six classes modulo 720, we obtain the following necessary conditions under the inputs specified in each note.
+
+| Calculation | Conclusion |
+|---|---|
+| [Two new weighted tests](patterns/support/README.md) | At least 57 active primes, one at least 311. Period at least $1.047\cdot10^{125}$. |
+| [Seven compulsory classes](patterns/case339/README.md) and [adaptive parameters](patterns/adaptive339/README.md) | The classes at 22, 28, 30, 40, 42 and 60 must have the parity of 10. Both 36 and 72 are required. |
+| [Pairs at 36 and 72](patterns/case339/README.md#a-restriction-for-36-and-72-together) | 373 of 2592 pairs remain in eight groups for this calculation. |
+| [Binary split](patterns/binary339/README.md) | A family containing the earlier mode 3 example is excluded. Only low digits of six further pure moduli need to be fixed. |
+| [Exact overlap](patterns/case339/overlap.md) | The reciprocal sum is at least $64957/55440$. The sharp local count is elementary. |
+
+Configuration 339 remains open. The [finite relaxation](patterns/obstruction339/README.md) shows where the new tests still allow fractional assignments. The [research log](RESEARCH.md) records the hypotheses, failures and next step. The unconditional smoothness result below is independent of these inputs.
 
 ## No 131-smooth cover
 
@@ -43,6 +59,8 @@ The [local coverage formula](patterns/pack.md) is independent of outside computa
 * [At least **651 moduli** must exceed **4,000,000**](DEGREE.md). The argument allows arbitrary sizes for the 650 exceptions in the contradiction.
 
 ## Toward a bound for unrestricted prime factors
+
+[Grouping divisors with a common prefix](reduction/grouped/README.md) gives a uniform bound of 0.008577205049755126 on the payments from 101 through 251. For the specific 28 classes of placement 127-15 the weighted bound forces at least **1,036,560** additional moduli with at least four distinct prime factors above 7 and largest prime factor at least 257. This conclusion requires that exact placement.
 
 For the 28 fixed classes labelled 127-15, the [row-dependent calculation](reduction/robust/README.md) certifies an escape mass above 0.01287 through 97. The subsequent positive estimated margin is a sampling result for that one placement. The deterministic estimate for 101 through 200,000 remains open. Both [trial division through 997](reduction/robust/screen.md) and a [particular application of Jensen's inequality](reduction/robust/partition.md) exceed the available budget.
 
@@ -157,6 +175,8 @@ python3 -B replay.py
 The [research log](RESEARCH.md) is in Spanish. The [grid experiment](experiments/grid/README.md) and [unrestricted tail estimates](experiments/tail/tail.md) are exploratory and play no role in the certificates. The earlier `excess.py` tests a smaller core. To check a proposed full construction, use `python3 verify.py FILE` with a canonical residue and modulus per line, separated by whitespace. The separate `python3 verify.py --wang` downloads two pinned data files from [Haosen Wang](https://github.com/haosenwang1018/erdos-273-shifted-prime-covering), checks their hashes and verifies the two half-covers. Their modulus sets intersect in 29 places.
 
 ## Attribution and review status
+
+The public AI reviews of [DSTHRB](https://erdosproblemaday.com/submission/dsthrb), [H6GZ2R](https://erdosproblemaday.com/submission/h6gz2r) and [NVJXNW](https://erdosproblemaday.com/submission/nvjxnw) record **PARTIAL**. The requested explanations are in the [survivor comparison](cut/after/rectangles.md#why-both-estimates-can-be-used-in-the-same-inequality) and [domain transfer lemma](patterns/case375/README.md#domain-transfer-lemma).
 
 The [public review of MZK6SK](https://erdosproblemaday.com/submission/mzk6sk) records **PARTIAL**. An external AI reviewer reproduced both runs of the checker at [ce03aae](https://github.com/srfahd/erdos-273/tree/ce03aae13a961a3819d562ef0105e81b1eb78b0a), including the full rebuild. The reviewer did not independently derive the inequalities behind the computation.
 
