@@ -499,3 +499,33 @@ El paso siguiente es separar las cuatro asignaciones conjuntas de 28 y 40 módul
 ### Envío 8C4DXR
 
 El 25 de diciembre envié por el formulario un único [resultado parcial](submissions/8c4dxr.md) con la versión [fd9a685](https://github.com/srfahd/erdos-273/tree/fd9a6854873cfa2a9beb9519fddcd5ad1c230946), firmado como Fahd AfwAllah. Incluye la prueba elemental, las cotas condicionales, las limitaciones, los enlaces al código y la declaración de uso de IA. La página confirmó el identificador 8c4dxr y la entrada en cola. El [enlace de revisión](https://erdosproblemaday.com/submission/8c4dxr) está sujeto a publicación. La recepción no implica aceptación ni verificación.
+
+## 25 de diciembre de 2026 · Las ocho firmas residuales de 339
+
+Sigue abierta la pregunta de [Erdős 273](https://www.erdosproblems.com/273). La [página del problema](https://erdosproblemaday.com/problem/273) consultada de nuevo en este tramo no anuncia una solución completa. Las exclusiones siguientes son condicionales a las comparaciones de las notas 7, 8 y 16 y a los datos del [archivo de Pérez](https://github.com/sergiopereez/erdos-273/releases/tag/notes-1-25-v1). Las comprobaciones de nuestros certificados no vuelven a demostrar esos insumos. Trabajamos localmente.
+
+El punto de partida es la configuración 30 con 10 impar de Pérez, que tiene 339 posiciones simples módulo 720. Tras sumar una unidad, 10 es par y los residuos de 4, 6, 12, 16, 18 son 1, 1, 3, 2, 5. Una pareja designa los residuos de 36 y 72. Cada firma agrupa parejas mediante los perfiles comprimidos y los precios individuales puros. Las ocho firmas estaban dentro de una sola configuración de las 18 restantes.
+
+### Redistribución
+
+Cada suma ponderada se compara con todas las asignaciones admisibles de las demás clases. Las cargas altas permanecen variables en las 96 celdas bajo las cotas, relaciones de forma y restricciones de asignación. En cada rama pueden tomar valores diferentes. Los pesos se buscan con números en coma flotante. Las desigualdades estrictas se verifican con enteros o racionales, sin recurrir al estado de salida del optimizador.
+
+* [Los tres perfiles par-par](patterns/even339/README.md) con representantes (0,4), (0,6), (0,54) quedan descartados mediante 31 hojas. Son 162, 54 y 9 parejas. La [firma mixta (2,11)](patterns/mixed339/README.md) queda descartada en ocho hojas y contiene 36 parejas. El primer recuento baja de 373 a 112. La [tabla conjunta](patterns/residual339/README.md) enlaza los argumentos y el verificador.
+* Para las 112 parejas, [40 no puede cruzar 16](patterns/meet339/README.md). De haber cruce, donde aún falta cubrir la misma etiqueta tendría dirección 10 módulo 16 y conservaría su dirección módulo 5. Las ocho pruebas exactas, una por firma y paridad de 88, descartan esta posibilidad. No se altera el conjunto de módulos permitidos.
+* Para (0,11) una de las clases 108, 432, 576, 1152 debe tocar el [dominio impar](patterns/mandatory339/README.md). Además [60 vale 0 módulo 4](patterns/cut60/README.md). Una fila de anchura tres obliga a usar una mezcla diferente de precios. Un cálculo directo por franjas confirma la cota.
+* Para (11,2) son obligatorias las clases [66 y 96 pares](patterns/parity339/README.md) y [108 impar](patterns/odd108/README.md). [28 y 60 valen 0 módulo 4](patterns/cut339/README.md). Si una de ellas cruzara 16, conservaría tres columnas de cada dieciséis. En cada fila el rango binario dos se dividiría en dos partes iguales. La segunda comprobación volvió a calcular los precios de cada parte por separado.
+* Para (11,35) queda [descartado el modo 0](patterns/mode0/README.md) incluso al variar las cargas. La primera prueba abarca las 16 elecciones de mitad para 96, 108, 192, 256. La ampliación retira las restricciones de 256 y 486 con 80 comprobaciones adicionales. En total, 13.118 pruebas regionales y 96 máscaras. Se revisó la geometría por enumeración y los multiplicadores nuevos usando el incremento de la otra mitad. El ejemplo fraccionario anterior sigue siendo un punto válido de la relajación que se estudió entonces.
+
+### Qué falló y qué cambió
+
+La búsqueda con un único conjunto de parámetros por región y ajustes del precio del primo 5 dio déficits en las ocho raíces. Ensayar por separado las mitades de 28 y 40 tampoco bastaba al liberar las cargas. En las parejas par-par resultó útil conservar la deducción por cruces entre seis clases puras y ramificar sobre las asignaciones de 30, 42 y otras etiquetas. En la firma mixta (2,11) bastó ramificar por regiones sin deducción conjunta. Para el modo 0 resultó más eficaz fijar la geometría de 96, 108 y 192 antes de optimizar de nuevo. Un déficit en una búsqueda solo registra que esa búsqueda no halló un certificado.
+
+La semisuma que resuelve el cruce con 16 en (11,2) no se puede usar directamente en (0,11). Al quedar una fila de anchura tres, en cierto rango se activan dos de tres posiciones. El primer tanteo con pesos iguales en todas las filas no se ha usado como prueba. El argumento corregido usa una cota por monotonía y otra valoración exacta por franjas.
+
+La siguiente prueba combina, para (11,2), las asignaciones de 30, 42, 60 y 66 con la geometría de 108 y ambas mitades de 40. Para el resto hacen falta otras exclusiones. Fuera de la configuración 339 siguen pendientes otras configuraciones del problema.
+
+## 26 de diciembre de 2026 · Se excluye la firma (11,2)
+
+Para las 18 parejas de (11,2) el nuevo [árbol por mitades](patterns/halves339/README.md) incorpora simultáneamente las restricciones anteriores. Al retirar también 108, las 54 ternas posibles en el período 432 comparten los mismos perfiles para región completa y para cada mitad tras una sola permutación. Se permite que las cargas de las dos mitades sean diferentes, conservando el término común y las cotas por asignación. Con las dos mitades de 40 se obtienen 38 hojas, 4.034 pruebas regionales y 38 usos de cotas por asignación. El menor margen supera 0,000001632846. En la búsqueda hubo pequeños multiplicadores de signo incorrecto. Se descartaron antes de comprobar los certificados. La verificación entera y racional exige los signos correctos y la revisión independiente por la otra mitad reproduce los 38 márgenes.
+
+Se han descartado cinco de las ocho firmas. Quedan 94 de las 373 parejas de partida en (0,11), (11,0) y (11,35). En particular, 36, 40 y 72 deben ser disjuntas de 16 por separado, y al menos una de 36 y 72 debe tener paridad opuesta a 10. Esto es condicional a los mismos insumos. El siguiente paso es probar las cuatro combinaciones de mitades de 28 y 40 en (0,11), usando que 60 está en la mitad 0 y manteniendo libres 66, 96 y 108.

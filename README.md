@@ -1,6 +1,6 @@
 # Large prime factors in shifted-prime covering systems
 
-**Erdős #273 · Partial results · Fahd AfwAllah · Updated 25 December 2026**
+**Erdős #273 · Partial results · Fahd AfwAllah · Updated 26 December 2026**
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
@@ -14,11 +14,13 @@ For the starting arrangement with **339** positions covered exactly once by the 
 |---|---|
 | [Two new weighted tests](patterns/support/README.md) | At least 57 active primes, one at least 311. Period at least $1.047\cdot10^{125}$. |
 | [Seven compulsory classes](patterns/case339/README.md) and [adaptive parameters](patterns/adaptive339/README.md) | The classes at 22, 28, 30, 40, 42 and 60 must have the parity of 10. Both 36 and 72 are required. |
-| [Pairs at 36 and 72](patterns/case339/README.md#a-restriction-for-36-and-72-together) | 373 of 2592 pairs remain in eight groups for this calculation. |
+| [Eight residual profiles](patterns/residual339/README.md) | Five excluded. **94 of 2592** pairs at 36 and 72 remain in three profiles. At least one of the two has parity opposite to 10. |
+| [Intersections with 16](patterns/meet339/README.md) and [the exclusion of (11,2)](patterns/halves339/README.md) | The classes at 36, 40 and 72 must each be disjoint from the class at 16. |
+| [Mode 0](patterns/mode0/README.md) | A family in (11,35) is excluded even when 256, 486 and the high charges can change. |
 | [Binary split](patterns/binary339/README.md) | A family containing the earlier mode 3 example is excluded. Only low digits of six further pure moduli need to be fixed. |
 | [Exact overlap](patterns/case339/overlap.md) | The reciprocal sum is at least $64957/55440$. The sharp local count is elementary. |
 
-Configuration 339 remains open. The [finite relaxation](patterns/obstruction339/README.md) shows where the new tests still allow fractional assignments. The [research log](RESEARCH.md) records the hypotheses, failures and next step. The unconditional smoothness result below is independent of these inputs.
+Configuration 339 remains open. The [finite relaxation](patterns/obstruction339/README.md) explains the fractional obstruction to the earlier tests. The [research log](RESEARCH.md) records the hypotheses, failures and next step. The unconditional smoothness result below is independent of these inputs.
 
 ## No 131-smooth cover
 
