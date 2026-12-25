@@ -1,0 +1,10 @@
+Pairs [((0, 11), 36), ((11, 0), 54), ((11, 2), 18), ((11, 35), 4)] total 112
+pair (0, 11) 88 parity 0 leaves 1 rows 18 adaptive 0 margin floor at 10^15 93993290418
+pair (0, 11) 88 parity 1 leaves 1 rows 17 adaptive 0 margin floor at 10^15 33739466823
+pair (11, 0) 88 parity 0 leaves 1 rows 31 adaptive 4 margin floor at 10^15 277225835089
+pair (11, 0) 88 parity 1 leaves 1 rows 25 adaptive 1 margin floor at 10^15 62170795087
+pair (11, 2) 88 parity 0 leaves 1 rows 15 adaptive 0 margin floor at 10^15 929543762231
+pair (11, 2) 88 parity 1 leaves 1 rows 20 adaptive 0 margin floor at 10^15 572377534682
+pair (11, 35) 88 parity 0 leaves 1 rows 30 adaptive 3 margin floor at 10^15 75060558293
+pair (11, 35) 88 parity 1 leaves 1 rows 23 adaptive 0 margin floor at 10^15 63843321615
+PASS
