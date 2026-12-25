@@ -69,3 +69,25 @@ python3 -Bu check.py "$NOTE25" --fast
 ~~~
 
 This runs the initial restrictions, the previous pair tests, the new exclusions and their intermediate lemmas, plus the 96 masks for the mode 0 family. It uses [count.py](count.py) for the [arithmetic check](count.txt). A [second enumeration](independent.py) computes the pure list and the signatures independently, using only the standard library. The optional earlier mode 3 result is documented [separately](../binary339/README.md#replay). Omit `--fast` to compute the low prices in Python. The multipliers are proposed in floating point. The replay uses integer and rational arithmetic. In particular the remaining high charges can be redistributed subject to the supplied inequalities, separately in each branch. The other starting configurations are outside this calculation.
+
+## A diagnostic on the remaining representatives
+
+The optional [probe](probe.py) fixes the following additional **trial choices**, with $z=3s+j$ encoding parity and residue modulo 3. They are hypotheses for three experiments. The argument above does not force any of these choices.
+
+| Run | Pair | Residue at 108 | Regions at 30, 42, 60, 66 | Initial objective | After rounding |
+|---|---|---:|---|---:|---:|
+| 1 | (11,0) | 35 | 1, 2, 1, 2 | -1.109295 | -0.326727 |
+| 2 | (11,35) | 8 | 0, 1, 0, 1 | -0.810703 | -0.375503 |
+| 3 | (11,6) | 35 | 1, 2, 1, 2 | -1.052895 | -0.470133 |
+
+The halves at 28, 40 and 60 are 0, 1 and 0, respectively. We use 14 rounds of refinement, then fix one fractional placement at a time for 12 steps. In increasing order of modulus through 580, choose the first label with two or more positive options above the numerical tolerance, keep its largest component, and refine for up to six rounds. The objective uses units of a thousandth. These negative values are observations about a search. They do not prove feasibility or rule out a better test. The pilot did not enforce all of the joint pure corrections. [Output without timings](probe.txt) gives the runs on the original machine. Other solvers or platforms may choose different branches.
+
+Use the optional [search dependencies](../even339/README.md#replay) and the external integer accelerator. In this directory run
+
+~~~sh
+c++ -O3 -std=c++17 -fPIC -shared ../priorities/quick.cpp -o ../priorities/quick.so
+for trial in 1 2 3
+do
+  python3 -Bu probe.py "$NOTE25" "$trial"
+done
+~~~

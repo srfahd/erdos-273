@@ -1,0 +1,18 @@
+cell and shape inequalities OK
+all 160 support masks and permitted permutations OK
+increments OK
+integral listed assignments 549
+0 0 13 25306895428 (400, 306, 182, 5, 0)
+1 0 13 45791157868 (449, 306, 273, 5, 0)
+2 0 13 37934577013 (248, 310, 381, 5, 0)
+0 1 13 30398765885 (449, 306, 273, 5, 0)
+1 1 13 54382296731 (449, 306, 273, 5, 0)
+2 1 13 46530358321 (449, 306, 273, 5, 0)
+0 2 13 2706553794073 (248, 310, 300, 5, 0)
+1 2 13 1891808450989 (456, 187, 276, 5, 0)
+2 2 13 2559511608826 (248, 310, 300, 5, 0)
+5 2 13 56819734843 (200, 143, 182, 5, 0)
+minimum 25306895428 tests 130
+extra test (1,0) at (600,163,182,5,0), upper slack times 10^15 rounded up -1826168103060
+extra test with full remainder, upper slack times 10^15 rounded up -1339703159079
+PASS
