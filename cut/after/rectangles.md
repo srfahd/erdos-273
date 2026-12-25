@@ -48,6 +48,15 @@ For the unassigned classes take the maximum over each projected phase
 of the sum of the weighted $`D_m(x)`$. Retaining the old maximum for a
 class also works since $`D_m(x)\le 1/f`$.
 
+## Why both estimates can be used in the same inequality
+
+This supplies a short check of the interaction asked about in [review DSTHRB](https://erdosproblemaday.com/submission/dsthrb). Fix a completion of all phases and a layer $Y$. Let $B$ be the **actual** small-class union in that layer. The two quantities that enter the loss bound are the mass of $B$ and a nonnegative later-stage payment on $Y\setminus B$.
+
+1. For the first quantity fix a base residue. A union of one-coordinate sets can be enlarged on each coordinate to its capped sum of lengths. The complement of their union is the product of the remaining sets. Intersecting it with a new class takes at most the smaller of the two lengths in each coordinate. This gives the product bound above. For each further one-coordinate assignment the product is the exact increase of the numerical upper bound, since only that coordinate's remaining length changes. Summing these increases telescopes. Use the union bound inside the last rectangle for all unassigned classes.
+2. For the second quantity use $Y\setminus B\subseteq Y\setminus A$ for each actual small class $A$ restricted to the layer. The common digit sorts preserve each inclusion line by line. Thus the conditional payment on the true survivors is bounded above by each of the [single-class estimates](../next/projected.md#several-projected-phases) and hence by their minimum. This remains true when the minimum is taken separately for each state.
+
+For this **same completion** the sum of the two upper bounds dominates the sum of the two losses. Averaging over the base residues and layers preserves the comparison. Replacing the survivors in step 2 by the complement of the enlarged union would go in the wrong direction. The implementation uses that enlargement only in step 1.
+
 ## Implementation and replay
 
 In [conditional.hpp](../conditional.hpp), the option `RECTANGLES` caps

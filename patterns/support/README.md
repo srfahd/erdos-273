@@ -26,13 +26,13 @@ For comparison, [Note 8](https://github.com/sergiopereez/erdos-273/blob/ff658dfa
 
 ## The necessary price inequality
 
-Use $S=10^{16}$. The 671 rows of `combined.txt` and `low.txt` are indexed by the same frame and leaf. In each row use the integer target $d$ from Note 7 plus the increment of Note 8 § 2, the 96 integer coefficients $w_i$ and 13 multipliers $u_h$. The maximum coefficient is $w_*$. These quantities are all in units of $1/S$. In each high stage through 8200 use the Note 7 principal, middle or outer bounds and the gains through 61. **Subtract the joint deduction of Note 8 § 3 once** at primes 151 through 313. This preserves the dependence of the first powers on the same divisor set. Write the resulting price as
+Use $S=10^{16}$. The 671 rows of `combined.txt` and `low.txt` are indexed by the same frame and leaf. In each row use the integer target $d$ from Note 7 plus the increment of Note 8 § 2, the 96 integer coefficients $w_i$ and 13 multipliers $u_h$. The maximum coefficient is $w_{\max}$. These quantities are all in units of $1/S$. In each high stage through 8200 use the Note 7 principal, middle or outer bounds and the gains through 61. **Subtract the joint deduction of Note 8 § 3 once** at primes 151 through 313. This preserves the dependence of the first powers on the same divisor set. Write the resulting price as
 
 ```math
-V_q=\sum_i w_i(K_{q,i}-J_{q,i})+w_*\epsilon_q-\sum_h u_h L_{q,h}.
+V_q=\sum_i w_i(K_{q,i}-J_{q,i})+w_{\max}\epsilon_q-\sum_h u_h L_{q,h}.
 ```
 
-In integer units put $D=Sd-404294946339w_*$ and $V_\infty=4\cdot10^{12}w_*$. Let $R$ be the set of active primes and $\omega_q=\min(1,(8200/(q-1))^{3/2})$. The row reached by the original assignments satisfies
+In integer units put $D=Sd-404294946339w_{\max}$ and $V_\infty=4\cdot10^{12}w_{\max}$. Let $R$ be the set of active primes and $\omega_q=\min(1,(8200/(q-1))^{3/2})$. The row reached by the original assignments satisfies
 
 ```math
 D\le \sum_{q\in R,\ q\le8200}V_q+V_\infty\sum_{q\in R,\ q>8200}\omega_q.

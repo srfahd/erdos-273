@@ -41,7 +41,7 @@ The three new compressed files in this directory contain the certificates for $`
 
 ## A joint bound on 96, 108 and 192
 
-Let $P=\operatorname{lcm}(144,96,108,192)=1728$. Later distortion steps at primes $\ge 5$ preserve the mass of each fixed pair of binary and ternary coordinates. Consequently, any union of these three classes can be charged by counting the positions it meets in the free set modulo $P$. The checker enumerates all residue choices in each region and finds the following exact maxima for every nonempty subset.
+Let $P=\operatorname{lcm}(144,96,108,192)=1728$. Before the steps at primes $\ge 5$, the binary and ternary coordinates are uniform. Charge the union of the three pure classes at this point by counting the positions it meets in the free set modulo $P$. The checker enumerates all residue choices in each region and finds the following exact maxima for every nonempty subset.
 
 | Region | 96 | 108 | 192 | 96, 108 | 96, 192 | 108, 192 | All three |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -70,6 +70,28 @@ The first split occurs on leaves 1, 31, 35, 45, 49, 113, 115, 116, 117, 120, 121
 All choices of residues attaining the indicated maxima are included. At each depth the checker verifies equality of the compressed profiles on a $64\times 27$ grid and of every listed individual pure price across the whole family. Thus it can use one representative for the subsequent inequalities. Only these prices and profiles need agree. For example, the multiplicities at residues modulo 48 may differ when the maximizing classes at 192 differ. Only odd regions change, preserving the symmetry of the even regions used in the original split.
 
 Here is why the same tests apply to the reduced free set. In the comparison of Note 7 § 3, compress each binary row of the new set to an initial segment, then sort the ternary rows in each column. The resulting profile is `rows.profiles` on the new domain. Refinements to higher binary and ternary exponents subdivide each square uniformly, so the occupied fractions are determined by the two ranks truncated at 6 and 3. In particular any further subdivision of the highest binary or ternary rank stays within the first column or row. The low-price calculation uses these fractions at its full precision. For the high charges, the supplied 96 cells truncate the two ranks at 4 and 2. On each such coarse cell use the **largest** occupied fraction among its finer rank pairs, as in `rows.Checker`. This is a pointwise upper bound on the multiplier of a nonnegative charge. The conditional charges and their joint inequalities remain unchanged, since they are defined on the reference ranks before multiplication by the free-set profile.
+
+## Domain transfer lemma
+
+This expands the step queried in [review NVJXNW](https://erdosproblemaday.com/submission/nvjxnw). Suppose a region has an arbitrary free subset depending only on the first $I$ binary and $J$ ternary digits with $I\ge4,J\ge2$. Remove any classes already used to define this subset, requiring that each removed class be disjoint from the subset. Suppose the remaining classes cover the subset. Then the same weighted comparison on the remaining labels holds with the new demand, pure prices, low profiles and upper high profile. The high cell budgets, shape inequalities and assignment bounds are unchanged, provided they are applied to the original reference charges **before weighting by this profile**.
+
+**Proof.** Start with the uniform joint law on the binary and ternary coordinates. At each subsequent step charge any lost conditional mass on its original prefix, as in Note 16 § 6. The demand is thus the initial fraction of all points in the chosen subset. A pure class contributes at most its maximum free count modulo the gcd divided by the lcm. In the rank comparison, compression along one line replaces the occupied positions by an initial interval of the same length and the address conditions by initial intervals of their respective lengths. This is the same increasing-differences comparison as in Notes 7 and 16, with the free indicator as one more argument multiplying a nonnegative increasing cost. It makes no assumption that the indicator came from five classes. Compressing first along the binary direction and then the ternary direction gives the sorted widths. Subdivision replaces each square by equal copies, so low prices can be recomputed at any required precision.
+
+On a coarse high cell the compressed indicator can have several occupied fractions on its finer rank pairs. Conditional on the exact ranks, later activation depends on the ranks, and the residual digit choices contribute the corresponding occupied fraction. Bound this multiplier pointwise by the largest of the fractions. The charge it multiplies is nonnegative. Integration now uses the same conditional reference charge as before. In particular no independence between that charge and the fine rank pair was used. The common terms and assignment inequalities hold before multiplication, so only their coefficients in the weighted sum change.
+
+For example, the representative in this note has 120 free points in region 3 modulo 1728. Removing the class $21\bmod96$ leaves 102. The sorted widths in the nine ternary rows congruent to 0 modulo 3 are $(14,14,14,14,14,14,6,6,6)$. All four maximizing choices give these widths. The next pure maximum at 192 is nine. This small example can be replayed directly.
+
+~~~python
+head = {4: 0, 6: 1, 12: 3, 16: 3, 18: 5, 36: 17, 72: 9}
+U = [x for x in range(1728) if x % 6 == 3 and
+     all(x % m != a for m, a in head.items())]
+assert len(U) == 120
+for a in (21, 45, 69, 93):
+    V = [x for x in U if x % 96 != a]
+    counts = [sum(x % 27 == j for x in V) for j in range(0, 27, 3)]
+    assert sorted(counts) == [6] * 3 + [14] * 6
+    assert max(sum(x % 192 == j for x in V) for j in range(192)) == 9
+~~~
 
 ## Verifying a weighted test
 
