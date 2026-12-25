@@ -1,22 +1,35 @@
+def odd(mask):
+    return 32 - (mask >= 64), 27 - (mask // 16 % 4 == 3)
+
+
 def shape(mask):
-    assert 0 <= mask < 16
+    assert 0 <= mask < 128 and (mask < 64 or mask % 16 < 8)
+    code, mask = divmod(mask, 16)
     u, v, w, t = ((mask >> i) & 1 for i in range(4))
+    if code & 4:
+        t = 2
     # half of 96, 108, 192, 256
     W = (
         (64 - (t == 0), 64 - (t == 0) - 4 * (w == 0), 64 - (t == 0) - 8 * (u == 0)),
         (48 - (t == 1), 48 - (t == 1) - 4 * (w == 1), 48 - (t == 1) - 8 * (u == 1)),
     )
-    H = ((81, 78, 80 - 9 * (v == 0)), (81, 78, 80 - 9 * (v == 1)))
+    # The location of 486 is region 2, 0, 1, or odd.
+    z = (2, 0, 1, 5)[code % 4]
+    H = tuple(
+        (81 - (z == 0), 78 - (z == 1), 81 - (z == 2) - 9 * (v == s)) for s in (0, 1)
+    )
     return W, H
 
 
 def domain(mask, rows):
     W, H = shape(mask)
 
+    w, h = odd(mask)
+
     def keep(x):
         z = x % 3
         if x % 2:
-            return z == 2 and x % 8 == 7 and x % 9 == 8
+            return x % 8 == 7 and x % 256 // 8 < w and x % 9 == 8 and x % 243 // 9 < h
         s = x // 2 % 2
         k = x % 256 // 4
         if s:
@@ -44,6 +57,6 @@ def bound(mask, rows, g, X, halves):
                     rect(W[d][z], H[d][z], a, b) for d in ((s,) if s < 2 else (0, 1))
                 ]
                 prices.append(rows.up((max(values) if a > 1 else sum(values)) / m))
-            prices.extend([0, 0, rows.up(rect(32, 27, a, b) / m)])
+            prices.extend([0, 0, rows.up(rect(*odd(mask), a, b) / m)])
             assert all(x >= y for x, y in zip(prices, B.V[m]))
             B.V[m] = tuple(prices)

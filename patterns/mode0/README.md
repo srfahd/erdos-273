@@ -71,3 +71,45 @@ python3 -B combine.py /tmp/mode0-new
 python3 -B geometry.py
 python3 -Bu audit.py "$NOTE25" --fast --compact
 ~~~
+
+## Removing the conditions on 256 and 486
+
+**Stronger conditional result.** We can omit both 256 and 486 from the hypotheses table. In particular we need only 36 and 72 odd, 10 even, 30 in region 0, 42, 162 and 192 in region 1, and 66, 96 and 108 in region 2, whenever the indicated classes occur. The initial five classes and the external inputs are unchanged.
+
+Continue removing 256 and 486 when constructing the free domain. If absent, insert a representative arbitrarily. Encode the location of 256 by two bits $u,t$ with $(u,t)=(0,0),(1,0),(0,1)$ for half 0, half 1 or odd, respectively. Encode the location of 486 by $r=0,1,2,3$ for region 2, region 0, region 1 or odd, respectively. Use the mask
+
+```math
+ u_{96}+2u_{108}+4u_{192}+8u+16r+64t .
+```
+
+This gives 96 masks including the 16 already checked. For odd 256 we retain its column in both even halves, setting $I_{256}=0$ in both, and reduce the odd rectangle by one column. The odd rectangle loses at most one row for odd 486. Even an odd class that misses the rectangle permits discarding a row or column in this way. Thus its size is
+
+```math
+ (32-t)\times(27-\mathbf{1}_{r=3}) .
+```
+
+The even row counts in the three regions, respectively, become
+
+```math
+ 81-\mathbf{1}_{r=1},\quad 78-\mathbf{1}_{r=2},\quad 81-\mathbf{1}_{r=0}-9 I_{108}.
+```
+
+In fact 486 can remove at most one row in the relevant region. In region 1 it can overlap a removal from 162. Discard excess rows and choose the region 2 rows nested as before. All prices are recomputed for the new rectangles.
+
+The [extra check](extend.py) uses the base multipliers for 74 of the new masks, with the half 1 multipliers used for odd 256. Six masks require [additional multipliers](extra.json.gz) for this replay. The [80 margins](extended.txt) are all positive, the least at mask 57 exceeding $0.000002311732744$. To verify the extension run
+
+~~~sh
+python3 -Bu extend.py "$NOTE25" --fast --compact
+~~~
+
+As above, both flags are optional. To regenerate the additional multipliers after building the optional search dependencies run
+
+~~~sh
+for m in 25 29 37 41 45 61
+do
+    python3 -Bu search.py "$NOTE25" /tmp/mode0-new "$m" --fast
+done
+python3 -B combine_extra.py /tmp/mode0-new
+~~~
+
+The independent [geometry check](allgeo.py) now checks all 96 masks, including 131,072 binary and 236,196 ternary choices. See [the counts](allgeo.txt). Run it with `python3 -B allgeo.py`. The [second check of the charges](audit.py) also includes the six new lists of multipliers.

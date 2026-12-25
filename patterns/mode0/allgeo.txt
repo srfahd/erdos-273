@@ -1,0 +1,5 @@
+odd 648
+binary 131072
+ternary 236196
+masks 96
+PASS

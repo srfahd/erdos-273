@@ -1,6 +1,6 @@
 """Cross-check D1 coordinates and explicit mod-12 assignments. Uses released low pricing."""
 
-import json, gzip, sys
+import sys
 from pathlib import Path
 
 src = Path(__file__).resolve().parent
@@ -9,8 +9,10 @@ import check as w
 from rows import MASS, F, SCALE as S, CELLS as T
 from collections import Counter
 
-certs = json.load(gzip.open(src / "cert.json.gz"))
-for mask, cert in enumerate(certs):
+import extend
+
+for mask in [*range(16), *extend.near]:
+    cert = extend.certificate(mask)
     w.setup(mask)
     result = w.verify(cert)
     C = [Counter() for _ in range(6)]
