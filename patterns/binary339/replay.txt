@@ -1,11 +1,11 @@
-listed labels 542 fixed assignments 5
-p 287
-H 118
-d0 74
-d1 97
-demand floor at 10^15 70461184746412
-listed floor at 10^15 40685541018518
-remainder floor at 10^15 81842167572
-high floor at 10^15 29678947715161
-margin floor at 10^15 14853845160
+listed labels 544 fixed assignments 5
+p 337
+H 81
+d0 61
+d1 99
+demand floor at 10^15 71308307602185
+listed floor at 10^15 41453167855226
+remainder floor at 10^15 82372313252
+high floor at 10^15 29767710527239
+margin floor at 10^15 5056906467
 PASS

@@ -43,34 +43,55 @@ assert E0 == 0 and E == 281437906704
 assert sum(K0) == 829189206450314 and sum(K1) == 272896066954993
 rem = low.remainders()
 g = rows.enumerate_labels()
-head = {4: 1, 6: 1, 12: 3, 16: 2, 18: 5}
-fixed = {
-    36: 11,
-    72: 35,
-    96: 14,
-    108: 8,
-    162: 4,
-    192: 10,
-    486: 20,
-    256: 6,
-    576: 26,
-    768: 38,
-}
-n = 2**8 * 3**5
-for m, u in fixed.items():
-    assert 0 <= u < m and n % m == 0
+# A canonical period with the required sorted row widths.  The addresses
+# in the statement concern only the specified low digits.
+for m in (36, 72, 96, 108, 162, 192, 256, 486):
     del g[0][0][m]
-U = rows.Domain(
-    [x for x in range(n) if all(x % m != r for m, r in (head | fixed).items())], 8, 5
+n = 2**8 * 3**5
+W = ((64, 64, 64), (47, 43, 39))
+H = ((81, 78, 71), (81, 78, 80))
+BINS = (
+    [x for x in range(256) if x % 4 == 0],
+    [x for x in range(256) if x % 4 == 2 and x % 16 != 2],
 )
+
+
+def keep(x):
+    z = x % 3
+    if x % 2:
+        return z == 2 and x % 8 == 7 and x % 9 == 8
+    s = x // 2 % 2
+    return x % 256 in BINS[s][: W[s][z]] and x % 243 // 3 < H[s][z]
+
+
+U = rows.Domain([x for x in range(n) if keep(x)], 8, 5)
 X = Check(U, g)
 Z = (0, 1, 2, 3, 5)
-assert X.ms == [8991, 8346, 7476, 0, 0, 864]
+assert X.ms == [8991, 8346, 7664, 0, 0, 864]
 halves = [
     Check(rows.Domain([x for x in U if x // 2 % 2 == s], 8, 5), g) for s in range(2)
 ]
-assert [v.ms[:3] for v in halves] == [[5184, 4992, 4544], [3807, 3354, 2932]]
+assert [v.ms[:3] for v in halves] == [[5184, 4992, 4544], [3807, 3354, 3120]]
 assert all(all(not f for f in B.f[2][:3]) for B in halves)
+
+
+# Upper bounds for arbitrary sets of binary and ternary digits of the
+# indicated sizes. The canonical addresses never determine pure prices.
+def rect(w, h, a, b):
+    return min(F(1), F(w * 2**a, 256)) * min(F(1), F(h * 3**b, 243))
+
+
+for m, (a, b, *_) in g[0][0].items():
+    assert m == 2**a * 3**b
+    for s, B in enumerate(halves + [X]):
+        prices = []
+        for z in range(3):
+            values = [rect(W[d][z], H[d][z], a, b) for d in ((s,) if s < 2 else (0, 1))]
+            prices.append(rows.up((max(values) if a > 1 else sum(values)) / m))
+        prices.extend([0, 0, rows.up(rect(32, 27, a, b) / m)])
+        assert all(x >= y for x, y in zip(prices, B.V[m]))
+        B.V[m] = tuple(prices)
+
 pairs = {}
 
 
