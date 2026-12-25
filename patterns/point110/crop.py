@@ -1,11 +1,11 @@
 """One reduced-domain comparison on the supplied rational point."""
 
-from check import rows, Pair, Check, F, S, D, N, mass
+from check import read_point, rows, Pair, Check, F, S, D, N, mass
 from pathlib import Path
-import math, json, low
+import math, low
 
 here = Path(__file__).resolve().parent
-pt = json.loads((here / "point.json").read_text())
+pt = read_point()
 head = {4: 1, 6: 1, 12: 3, 16: 2, 18: 5, 36: 11, 72: 0, 108: 35}
 g = rows.enumerate_labels()
 for m in (36, 72, 108):

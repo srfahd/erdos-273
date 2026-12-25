@@ -95,13 +95,17 @@ def high(C, x, e):
     print("all 160 support masks and permitted permutations OK", flush=True)
 
 
+def read_point():
+    data = json.loads((here / "point.json").read_text())
+    if "--redistribute" in sys.argv:
+        extra = json.loads((here / "charges.json").read_text())
+        assert set(extra) == {"x", "dv", "e"}
+        data.update(extra)
+    return data
+
+
 def run():
-    file = (
-        Path(sys.argv[2])
-        if len(sys.argv) > 2 and sys.argv[2] != "--fast"
-        else here / "point.json"
-    )
-    data = json.loads(file.read_text())
+    data = read_point()
     head = {4: 1, 6: 1, 12: 3, 16: 2, 18: 5, 36: 11, 72: 0, 108: 35}
     for m in (36, 72, 108):
         del g[0][0][m]
@@ -238,9 +242,10 @@ def run():
             worst = min(worst, v)
             total += len(scores)
             if (z, h) == (1, 0):
-                # An upper bound, since this extra setting should fail for this point.
+                # Upper price for the original point and lower price after redistribution.
                 v = pair[5].prices(z, {5: 600, 7: 163, 11: 182}, 0, order)
-                price = F(sum(v[m] * weights[m] for m in order), S * N)
+                subtract = int("--redistribute" in sys.argv)
+                price = F(sum((v[m] - subtract) * weights[m] for m in order), S * N)
                 tail = (
                     sum(
                         q * w * y
@@ -252,6 +257,15 @@ def run():
                 )
                 extra = pure + price + tail - demand
     print("minimum", int(worst * 10**15), "tests", total)
+    assert worst > 0 and total == 130
+    if "--redistribute" in sys.argv:
+        print(
+            "extra test (1,0), lower slack times 10^15 rounded down",
+            extra * 10**15 // 1,
+        )
+        assert extra > 0
+        print("PASS")
+        return
     print(
         "extra test (1,0) at (600,163,182,5,0), upper slack times 10^15 rounded up",
         -((-extra * 10**15) // 1),
@@ -268,7 +282,6 @@ def run():
         -((-(extra + remaining) * 10**15) // 1),
     )
     assert extra + remaining < 0
-    assert worst > 0 and total == 130
     print("PASS")
 
 

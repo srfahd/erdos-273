@@ -1,0 +1,4 @@
+Raw slack upper bound, ceiling x 10^15 -1737341222576
+Entire omitted low remainder, ceiling x 10^15 454600054842
+Resulting deficit, floor x 10^15 1282741167735
+PASS

@@ -60,3 +60,18 @@ In units of $10^{-15}$ the upper price without this remainder falls short of dem
 ~~~sh
 python3 -B crop.py "$NOTE25" --fast
 ~~~
+
+## Redistributing the charges after the extra test
+
+Keep all 549 assignments, the domain and the 13 original choices. Replace only `x`, `dv` and `e` with [a second set of rational charges](charges.json). The checker requires exactly these three keys, so no change of a low assignment or cap is possible. It verifies all the same shape, cell, mask, increment and budget inequalities.
+
+For the additional test in region 1, half 0 at $(600,163,182)/1000$, use the lower estimate of the listed price as in the original 130 tests. Omit the unlisted low remainder. The [replay](redistribute.txt) gives lower bounds of $936088351$ on the minimum slack in the first 130 tests and $950371242$ on the extra slack, at scale $10^{15}$ rounded down. Thus **the same assignments survive all 131 tests after the high charges change**.
+
+The smaller rectangle in region 0, half 1 still rules out these particular charges. Its [new deficit](recrop.txt) is at least $0.001282741167735$ even after allowing the full unlisted remainder. Excluding every possible redistribution requires a further argument.
+
+~~~sh
+python3 -Bu check.py "$NOTE25" --fast --redistribute
+python3 -Bu crop.py "$NOTE25" --fast --redistribute
+~~~
+
+The [reduced-domain calculation](../domain110/README.md) now gives that further argument. It excludes the family containing both examples for arbitrary admissible high charges and leaves the placement at 66 free as well.
