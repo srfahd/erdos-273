@@ -1,0 +1,4 @@
+Matching domains 54
+Half at 40 0 leaves 21 tests 2259 masks 20 margin floor at 10^15 26618785965
+Half at 40 1 leaves 17 tests 1775 masks 18 margin floor at 10^15 1632846270
+PASS
