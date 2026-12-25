@@ -559,3 +559,9 @@ El próximo paso concreto es separar primero los ocho casos de mitades de 28, 40
 ### Envío NPAFCJ
 
 El 26 de diciembre envié por el formulario un único [resultado parcial](submissions/npafcj.md), firmado como Fahd AfwAllah, con la [revisión 796b018](https://github.com/srfahd/erdos-273/tree/796b0187bd1bd4d75d382ad78fb12dea43da7a8e). El envío incluye las seis exclusiones, los tres representantes, los dos ejemplos racionales y la familia descartada con redistribución, además de las hipótesis, los enlaces y la declaración de uso de IA. La página confirmó la recepción con identificador `npafcj` y la entrada en cola. La [futura página de revisión](https://erdosproblemaday.com/submission/npafcj) depende de que se publique. No consta todavía un veredicto.
+
+### Ampliación posterior al envío
+
+Los [seis certificados](patterns/domain110/README.md) permiten retirar también la hipótesis de que 60 esté en la mitad 0. Su región sigue fijada. Para 66 en las regiones 2 y 5 sirven las dos listas anteriores maximizando sobre ambas mitades de 60. Para 66 en las regiones 0 y 1 se añaden sendas listas para la mitad 1. Son 482 comparaciones regionales y seis usos de máscaras. El mínimo no cambia. La revisión independiente comprobó los ocho cruces con ambas parametrizaciones de los incrementos. Se deja esta ampliación en la rama pública, separada del envío en cola.
+
+Quedan abiertas las dos firmas. La siguiente prueba puede limitarse a las otras tres combinaciones de mitades de 28 y 40 en la familia estudiada, con la región de 60 fija y su mitad libre, antes de variar las regiones de 30, 42 y 60 y la geometría de los seis puros.

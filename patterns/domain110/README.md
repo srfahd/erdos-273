@@ -15,8 +15,7 @@ Start with translated residues 1, 1, 3, 2 and 5 at 4, 6, 12, 16 and 18 and an ev
 | Region 0 in half 0 | 192 |
 | Region 0 in half 1 | 96, 768 |
 | Region 0 | 162, 486 |
-| Region 1 | 30 |
-| Region 1 in half 0 | 60 |
+| Region 1 | 30, 60 |
 | Region 2 | 42 |
 
 In particular the [two rational examples](../point110/README.md) obey these restrictions. The present test does not use either example's charges. It does not fix a placement at 66, 70, 88 or any of the hundreds of remaining low labels.
@@ -43,9 +42,9 @@ Any proposed covering must still cover these selected positions without the four
 Use the [same weighted estimates](../halves339/README.md#combining-the-tests) with high charges shared across the whole and half tests of a leaf. The checker adds prices across the tests before maximizing over every remaining low assignment and uses the assignment inequalities, cell budgets and shape restrictions on the high prices.
 
 
-To allow every assignment at 66, insert it if absent and split on its region. An odd class outside region 5 has no effect after removal of the starting classes and can be moved to region 5. This leaves four choices. No charge is transferred between the four certificates. Each separately gives a strict deficit even after the remaining charges are maximized.
+To allow every assignment at 66, insert it if absent and split on its region. An odd class outside region 5 has no effect after removal of the starting classes and can be moved to region 5. This leaves four choices. If 66 is in region 0 or 1, check each half at 60 separately. For regions 2 and 5 a single certificate per region permits either half at 60. Each gives a strict deficit even after the remaining charges are maximized.
 
-The four certificates use 359 region tests and four assignment bounds in total. The minimum normalized margin, at region 2 for 66, exceeds $0.000007578352$.
+The [version submitted for review](../../submissions/npafcj.md) assumed half 0 at 60. This extension drops that assumption while retaining its region. The six certificates use 482 region tests and six assignment bounds in total. The minimum normalized margin, at region 2 for 66, exceeds $0.000007578352$.
 
 ## Replay
 
@@ -63,6 +62,10 @@ for z in 0 1 2 5
 do
     python3 -Bu search.py "$NOTE25" "/tmp/region$z.json.gz" "$z"
 done
+for z in 0 1
+do
+    python3 -Bu search.py "$NOTE25" "/tmp/region$z-half1.json.gz" "$z" 1
+done
 ~~~
 
-The search uses floating point. The proof uses the checked integer multipliers and exact prices in [region 0](region0.json.gz), [region 1](region1.json.gz), [region 2](region2.json.gz) and [region 5](region5.json.gz).
+The search uses floating point. The proof uses the checked integer multipliers and exact prices in [region 0](region0.json.gz), [region 1](region1.json.gz), [region 2](region2.json.gz) and [region 5](region5.json.gz). The two additional lists are [region 0 with half 1](region0-half1.json.gz) and [region 1 with half 1](region1-half1.json.gz).

@@ -16,7 +16,7 @@ For the starting arrangement with **339** positions covered exactly once by the 
 | [Seven compulsory classes](patterns/case339/README.md) and [adaptive parameters](patterns/adaptive339/README.md) | The classes at 22, 28, 30, 40, 42 and 60 must have the parity of 10. Both 36 and 72 are required. |
 | [Eight residual profiles](patterns/residual339/README.md) | Six excluded. **58 of 2592** pairs at 36 and 72 remain in two profiles, with [three representatives](patterns/residual339/README.md#reduction-to-three-representatives). The class at 36 must have parity opposite to 10. |
 | [Intersections with 16](patterns/meet339/README.md) and the exclusions of [(11,2)](patterns/halves339/README.md) and [(0,11)](patterns/enclosed339/README.md) | The classes at 36, 40 and 72 must each be disjoint from the class at 16. |
-| [Two charge vectors](patterns/point110/README.md) and [a smaller domain](patterns/domain110/README.md) | A family in (11,0) is excluded for all admissible charges, with the placement at 66 free. |
+| [Two charge vectors](patterns/point110/README.md) and [a smaller domain](patterns/domain110/README.md) | A family in (11,0) is excluded for all admissible charges, with the placement at 66 and the half of 60 free. |
 | [Mode 0](patterns/mode0/README.md) | A family in (11,35) is excluded even when 256, 486 and the high charges can change. |
 | [Binary split](patterns/binary339/README.md) | A family containing the earlier mode 3 example is excluded. Only low digits of six further pure moduli need to be fixed. |
 | [Exact overlap](patterns/case339/overlap.md) | The reciprocal sum is at least $64957/55440$. The sharp local count is elementary. |

@@ -51,8 +51,10 @@ h.Child = Child
 a = h.Full()
 z = int(sys.argv[2])
 assert z in (0, 1, 2, 5)
+side = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+assert side in (0, 1)
 a.fix({30: 1, 42: 2, 60: 1, 66: z})
-for m, k, u in ((28, 0, 1), (40, 0, 0), (60, 1, 1)):
+for m, k, u in ((28, 0, 1), (40, 0, 0), (60, 1, 1 - side)):
     a.opt.changeColBounds(a.os[k][m], u, u)
 a.opt.setOptionValue("presolve", "off")
 a.opt.setOptionValue("simplex_dual_edge_weight_strategy", 2)

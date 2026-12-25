@@ -1,5 +1,7 @@
-66 region 0 tests 108 masks 0 margin floor at 10^15 8941216641
-66 region 1 tests 79 masks 1 margin floor at 10^15 47918126605
-66 region 2 tests 100 masks 2 margin floor at 10^15 7578352866
-66 region 5 tests 72 masks 1 margin floor at 10^15 86516516574
+66 region 0 60 half 0 tests 108 masks 0 margin floor at 10^15 8941216641
+66 region 1 60 half 0 tests 79 masks 1 margin floor at 10^15 47918126605
+66 region 2 60 half free tests 100 masks 2 margin floor at 10^15 7578352866
+66 region 5 60 half free tests 72 masks 1 margin floor at 10^15 86516516574
+66 region 0 60 half 1 tests 62 masks 0 margin floor at 10^15 13737701646
+66 region 1 60 half 1 tests 61 masks 2 margin floor at 10^15 311622822526
 PASS

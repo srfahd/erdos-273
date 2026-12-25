@@ -68,7 +68,7 @@ Prepare `NOTE25` according to the [archive instructions](../case375/README.md#re
 python3 -Bu check.py "$NOTE25" --fast
 ~~~
 
-This runs the initial restrictions, the previous pair tests, the new exclusions and their intermediate lemmas, plus the 96 masks for the mode 0 family. It uses [count.py](count.py) for the [arithmetic check](count.txt). A [second enumeration](independent.py) computes the pure list and the signatures independently, using only the standard library. The optional earlier mode 3 result is documented [separately](../binary339/README.md#replay). Omit `--fast` to compute the low prices in Python. The multipliers are proposed in floating point. The replay uses integer and rational arithmetic. In particular the remaining high charges can be redistributed subject to the supplied inequalities, separately in each branch. The other starting configurations are outside this calculation.
+This runs the initial restrictions, the previous pair tests, the new exclusions and their intermediate lemmas, plus the 96 masks for the mode 0 family. It uses [count.py](count.py) for the [arithmetic check](count.txt). A [second enumeration](independent.py) computes the pure list and the signatures independently, using only the standard library. The optional earlier mode 3 result is documented [separately](../binary339/README.md#two-audit-paths). Omit `--fast` to compute the low prices in Python. The multipliers are proposed in floating point. The replay uses integer and rational arithmetic. In particular the remaining high charges can be redistributed subject to the supplied inequalities, separately in each branch. The other starting configurations are outside this calculation.
 
 ## A diagnostic on the remaining representatives
 

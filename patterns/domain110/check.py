@@ -20,14 +20,19 @@ def run():
     shape.original_prices(rows, Check, g, X, B)
     assert X.ms == [6682, 8991, 8991, 0, 0, 1152]
     assert [q.ms[:3] for q in B] == [[3756, 5184, 5184], [2926, 3807, 3807]]
-    for z in (0, 1, 2, 5):
-        cert = json.load(gzip.open(here / f"region{z}.json.gz"))
+    for z, side in ((0, 0), (1, 0), (2, None), (5, None), (0, 1), (1, 1)):
+        suffix = "-half1" if side == 1 else ""
+        cert = json.load(gzip.open(here / f"region{z}{suffix}.json.gz"))
         f = {30: 1, 42: 2, 60: 1, 66: z}
-        b = {28: 0, 40: 1, 60: 0}
+        b = {28: 0, 40: 1}
+        if side is not None:
+            b[60] = side
         v = prev.verify(cert, f, b, data=(X, *B), forced=(30, 42, 60))
         print(
             "66 region",
             z,
+            "60 half",
+            side if side is not None else "free",
             "tests",
             sum(r[0] == "p" for r, t in cert),
             "masks",
