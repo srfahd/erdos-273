@@ -1,0 +1,355 @@
+"""Optional floating-point search for the mixed (2,11) certificates.
+Requires priorities/quick.so, NumPy, highspy and the external integer accelerator.
+Run search.py NOTE25 /absolute/path/to/output.json.gz. The proof uses check.py only.
+"""
+
+import csv, math, sys, json, time, gzip
+from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent))
+out = Path(sys.argv[2]).resolve()
+from priorities.screen import Integral, Root, T, rows, rem, S, np, lib, Walk
+
+start = time.time()
+P = (96, 192, 768, 256)
+Q = (162, 486)
+
+
+class Search(Root):
+    rate = Integral.rate
+
+    def __init__(self, mode, limit):
+        # 4 starts the tree, 5 restarts with a prescribed 42 and other labels.
+
+        g = rows.enumerate_labels()
+        domain = [
+            x
+            for x in range(144)
+            if all(
+                x % m != b
+                for m, b in {4: 1, 6: 1, 12: 3, 16: 2, 18: 5, 36: 2, 72: 11}.items()
+            )
+        ]
+        for m in (36, 72):
+            del g[0][0][m]
+        Walk.__init__(self, domain, g, False, 1000.0, {10: 0})
+        self.Za = [0, 1, 2, 5]
+        for m in self.labels:
+            if len(self.lv[m]) > 2:
+                self.opt.changeColBounds(self.lv[m][3], 0.0, 0.0)
+        self.opt.setOptionValue("simplex_dual_edge_weight_strategy", 2)
+        A, B, *_ = np.max(self.dep[5], axis=0)
+        self.low_idx = np.array([[a, b] for a in range(1, A + 1) for b in range(B + 1)])
+        self.hi_idx = np.array([[a, b] for a, b, *_ in T])
+        self.f = {10: 0, 22: 0, 28: 0, 40: 0, 88: limit}
+        self.fix(self.f)
+        for m in (30, 42, 60):
+            self.opt.changeColBounds(self.lv[m][5], 0.0, 0.0)
+        self.fwt = {
+            z: np.array(rows.tailweights(self.X.f[z], 0, 0, 0), float) for z in self.Za
+        }
+
+        self.k1 = self.low_idx[:, 0]
+        self.k2 = self.hi_idx[:, 0]
+        self.two = {}
+        for z in self.Za:
+            for a in range(1, 4):
+                mask = (
+                    (self.k1 == a if a < 3 else self.k1 >= a)
+                    if z < 3
+                    else (self.k1 >= 1)
+                )
+                self.two[z, a] = self.wts[5, z] * mask
+        self.bmark = np.array([0 if m in [28, 40, 88] else 1 for m in self.set])
+        self.rates = {}
+        self.record = defaultdict(set)
+        self.opt.setOptionValue("primal_feasibility_tolerance", 1e-7)
+        self.opt.setOptionValue("dual_feasibility_tolerance", 1e-7)
+
+    def veval(self, param, args, wt):
+        a1, a2, a3, *b = self.inp(*param)
+        lib.price(a1, wt.ctypes.data, a3, args.ctypes.data, *b)
+        return self.out
+
+    def params0(self, z):
+        a = []
+        for i, j, k, p, t in {
+            (248, 306, 286, 5, 0),
+            (248, 306, 286, 5, 1),
+            (449, 306, 286, 5, 0),
+            (248, 163, 286, 5, 1),
+            (449, 306, 273, 5, 0),
+            (456, 329, 274, 5, 0),
+            (248, 310, 275, 7, 0),
+            (248, 309, 291, 5, 1),
+            (0, 0, 0, 5, 0),
+            (0, 0, 99, 5, 0),
+            (248, 163, 182, 5, 0),
+            (248, 306, 182, 5, 0),
+        }:
+            a.append((z, i, j, k, p, t, 0, 0, 0))
+        return sorted(set(a))
+
+    @lru_cache(None)
+    def highval(self, z, a, b, c, x, y, d):
+        idx = self.k2
+        out = np.array(
+            [self.rate(a, b, c), self.rate(a, b + y, c), self.rate(a + d, b + y, c + x)]
+        )
+        return self.fwt[z] * out[np.minimum(idx, 3) - 1, np.arange(96) % 8]
+
+    def cost(self, params, args):
+        z, a, b, c, p, t, x, y, d = params
+        if not x + y + d:
+            return self.eval(params[:6], args)
+        ans = self.veval(params[:6], args, self.two[z, 1]).copy()
+        ans += self.veval((z, a, b + y, c, p, t), args, self.two[z, 2])
+        ans += self.veval((z, a + d, b + y, c + x, p, t), args, self.two[z, 3])
+        return ans
+
+    @lru_cache(None)
+    def twobase(self, z, a, b, c, x, y, d):
+        row, need = self.lowbase(z, a + d, b + y, c + x)
+        rr = row.copy()
+        ww = self.highval(z, a, b, c, x, y, d)
+        for h in self.ps:
+            rr[self.ys[z][h]] = ww[h]
+            rr[self.cs[z // 3][self.z0[h]]] = 0
+        for h in self.ps:
+            rr[self.cs[z // 3][self.z0[h]]] += self.r0[h] * ww[h]
+        return rr, need
+
+    def addtwo(self, params, args):
+        z, a, b, c, p, t, x, y, d = params
+        row, need = self.twobase(z, a, b, c, x, y, d)
+        rr = row.copy()
+        args = np.array(sorted(args, key=lambda k: self.bmark[k]), dtype=np.int32)
+        rr.update(zip(self.mcols[z], self.cost(params, args)))
+        self.con(("TWO", *params, tuple(self.set[k] for k in args)), rr, lower=need)
+        self.record[z].add(tuple(params))
+
+    def fastsep(self, z, args, U=2, refine=False):
+        args = np.array(sorted(args, key=lambda k: self.bmark[k]), dtype=np.int32)
+        totals = self.x[self.mcols[z]]
+        hcost = np.zeros(96)
+        for i in self.ps:
+            hcost[i] = (
+                self.x[self.ys[z][i]] + self.r0[i] * self.x[self.cs[z // 3][self.z0[i]]]
+            )
+        base = self.x[0] - self.X.ms[z] * self.units / self.X.mod
+        base += sum(
+            v[z] * self.units / S * self.x[self.index[z][m]]
+            for m, v in self.X.V.items()
+        )
+        remain = [
+            (float(v) * self.units * self.x[self.index[z][m]], m[1])
+            for m, v in rem.items()
+        ]
+        scores = {}
+
+        def price(pt):
+            if pt in scores:
+                return scores[pt]
+            z, a, b, c, p, t, x, y, d = pt
+            if (
+                (x + y + d > 0 and p != 5)
+                or x > 90
+                or y > 142
+                or min(a, b, c, x, y, d) < 0
+                or b + y > 857
+                or c + x > 909
+                or d > 200
+                or a + d > 800
+            ):
+                return 1e9
+            low = self.cost(pt, args) @ totals
+            hi = self.highval(z, a, b, c, x, y, d) @ hcost
+            rems = sum(
+                v
+                * math.prod(
+                    1000.0 / (1000 - d)
+                    for r, d in zip([5, 7, 11], [a + d, b + y, c + x])
+                    if g % r == 0
+                )
+                for v, g in remain
+            )
+            scores[pt] = base + low + hi + rems
+            return scores[pt]
+
+        options = list(self.record[z])
+        if z < 3:
+            for i, j, k, p, t in [
+                (248, 306, 286, 5, 0),
+                (248, 306, 286, 5, 1),
+                (449, 306, 286, 5, 0),
+                (248, 163, 286, 5, 1),
+                (456, 329, 274, 5, 0),
+                (248, 310, 275, 5, 0),
+                (248, 309, 291, 5, 1),
+                (248, 310, 275, 5, 0),
+                (248, 193, 300, 5, 1),
+                (248, 163, 380, 5, 1),
+                (248, 163, 286, 5, 0),
+                (449, 306, 273, 5, 0),
+            ]:
+                for x, y, d in (
+                    [
+                        (0, 0, 0),
+                        (90, 0, 0),
+                        (0, 142, 0),
+                        (90, 142, 0),
+                        (0, 0, 200),
+                        (0, 142, 200),
+                        (90, 142, 200),
+                    ]
+                    if self.f[88] == 0
+                    else [(0, 0, 0), (0, 142, 0), (0, 0, 200), (0, 142, 200)]
+                ):
+                    options.append((z, i - d, j - y, k - x, p, t, x, y, d))
+        best = min(options, key=price)
+        if refine and z < 3:
+            for size in [35, 12, 4, 1]:
+                for k in (
+                    [1, 2, 3, 6, 7, 8, 2, 3]
+                    if self.f[88] == 0
+                    else [1, 2, 3, 7, 8, 2, 3]
+                ):
+                    u = list(best)
+                    for mult in [-3, -2, -1, 1, 2, 3]:
+                        v = u.copy()
+                        v[k] += mult * size
+                        if price(tuple(v)) < price(best):
+                            best = tuple(v)
+        seen = set()
+        for p0 in sorted(scores, key=scores.get):
+            if scores[p0] >= -1e-5 or len(seen) >= U:
+                break
+            key = p0[4:]
+            if key in seen:
+                continue
+            self.addtwo(p0, args)
+            seen.add(key)
+        return float(scores[best]), best
+
+    def init(self):
+        order = np.arange(len(self.set), dtype=np.int32)
+        for z in self.Za:
+            for a in self.params0(z):
+                if not a[-1]:
+                    self.addtwo(a, order)
+        self.total = 0
+        self.opened = 0
+
+    def more(self, ite):
+        for j in range(ite + 1):
+            val = self.primal()
+            if val > 0.00005 or j == ite:
+                break
+            h = self.highsep()
+            if j == 0:
+                self.acc = self.x.copy()
+            self.acc = 0.55 * self.acc + 0.45 * self.x
+            metrics = []
+            for z in self.Za:
+                args = np.argsort(-self.x[self.mcols[z]], kind="stable").astype(
+                    np.int32
+                )
+                opts = self.fastsep(z, args, U=2, refine=(j >= 5 and j % 4 == 1))
+                metrics.append(float(opts[0]))
+                if j % 3 == 2:
+                    args = np.argsort(-self.acc[self.mcols[z]], kind="stable").astype(
+                        np.int32
+                    )
+                    self.fastsep(z, args)
+            if j >= 6 and not h and min(metrics) >= -1e-5:
+                break
+        return val
+
+
+def cert(a):
+    M = 10**14
+    rows0 = []
+    shape = []
+    weights = []
+    for k, v in zip(a.keys, a.dual):
+        if abs(v) < 1e-10:
+            continue
+        if k[0] == "TWO":
+            rows0.append(
+                [
+                    [*[int(i) for i in k[1:-1]], [int(a.ids[m]) for m in k[-1]]],
+                    round(v * M),
+                ]
+            )
+        if k[0] == "H":
+            z, d = k[1:]
+            sign = min(a.mu[i] for i, v in a.X.forms[d])
+            shape.append([int(z), int(d), round(v * sign * M)])
+        if k[0] == "W":
+            h, perm = k[1:]
+            weights.append([int(h), [int(x) for x in perm], round(-v * M)])
+    return [
+        [record for record in group if record[-1] > 0]
+        for group in (rows0, shape, weights)
+    ]
+
+
+def tree(h, hist, n, depth):
+    val = h.more(n)
+    frac = {
+        m: {z: round(float(h.x[k]), 3) for z, k in h.lv[m].items() if h.x[k] > 1e-5}
+        for m in sorted(h.X.labels)
+        if m <= 195 and max(h.x[k] for k in h.lv[m].values()) < 0.99999
+    }
+    print(
+        "node",
+        hist,
+        round(val, 6),
+        len(h.keys),
+        round(time.time() - start, 1),
+        str(frac)[:170] if val < 0 else "",
+        flush=True,
+    )
+    if val > 0:
+        return cert(h)
+    if len(hist) == depth:
+        return "open"
+    cand = [m for m in (30, 42, 60, 66, 108, 96, 162) if m not in hist]
+    m = next((m for m in cand if m in frac), cand[0])
+    if not hist:
+        m = 30
+    choices = [0, 1, 2] + ([] if m in (30, 42, 60) else [5])
+    if not any(z in (0, 1) for z in hist.values()):
+        choices.remove(1)
+    t = {}
+    for z in choices:
+        h.opt.changeColBounds(h.lv[m][z], 1.0, 1.0)
+        t[z] = tree(h, {**hist, m: z}, 6, depth)
+        h.opt.changeColBounds(h.lv[m][z], 0.0, 1.0)
+    return [m, t]
+
+
+def simplify(node):
+    if node == "open":
+        raise ValueError("unclosed case")
+    if len(node) == 3:
+        for record, t in node[0]:
+            record.pop(8)
+    else:
+        for child in node[1].values():
+            simplify(child)
+
+
+if __name__ == "__main__":
+    trees = []
+    for cap in (0, 3):
+        h = Search(0, cap)
+        h.init()
+        result = tree(h, {}, 30, 3 if cap == 0 else 2)
+        simplify(result)
+        trees.append(result)
+    with gzip.open(out, "wt") as f:
+        json.dump(trees, f, separators=(",", ":"))

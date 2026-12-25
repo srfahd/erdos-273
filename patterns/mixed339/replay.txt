@@ -1,0 +1,4 @@
+Pairs 36
+88 parity 0 leaves 4 rows 154 adaptive 22 margin floor at 10^15 42130130303
+88 parity 1 leaves 4 rows 177 adaptive 17 margin floor at 10^15 43860619857
+PASS
