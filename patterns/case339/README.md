@@ -59,3 +59,35 @@ c++ -O3 -std=c++17 -fPIC -shared ../priorities/quick.cpp -o ../priorities/quick.
 python3 -Bu hunt.py "$NOTE25" /tmp/new-roots339
 ~~~
 
+
+## A restriction for 36 and 72 together
+
+**If 36 and 72 both have the parity of 10, each of them must avoid the class at 16.** This statement uses the preceding tests and the [adaptive proof for 22](../adaptive339/README.md). Together they fix the parity of 10, 22, 28, 30, 40, 42 and 60. The proof for 22 leaves both 36 and 72 arbitrary.
+
+For each of the 760 pairs, remove both classes from the free domain and the list of pure moduli. Recompute the sorted ternary widths in each region and the individual prices of all remaining pure moduli on the new domain. The [change of domain](../case375/README.md#recomputing-the-free-set) applies, here without any refinement beyond 144. All remaining inputs to the weighted comparisons depend on the pair only through these profiles and prices. As in Note 7 § 17, permutations within one parity preserve the necessary inequalities. They transport every region-specific assignment, keeping each parity-wide one. This remains true for the seven parity constraints. In this calculation no specific region has been prescribed.
+
+The [pair checker](pairs.py) recomputes 15 distinct signatures under these permutations. A pair with both entries even fails the disjointness conclusion precisely when the first entry is 2 modulo 4 or the second is 2 modulo 8, by the two gcds with 16. Seven entire signatures have this property. With the new domain, use the same pricing as in the seven initial tests, maximizing each of 30, 42 and 60 over the three even regions.
+
+| Representative | Pairs | Floor of normalized margin times $10^{15}$ |
+|---|---:|---:|
+| (0, 2) | 54 | 214549103443 |
+| (0, 18) | 27 | 105651003954 |
+| (0, 42) | 18 | 103877671633 |
+| (2, 0) | 162 | 101156104289 |
+| (2, 8) | 54 | 90533245369 |
+| (2, 10) | 54 | 91727611529 |
+| (2, 26) | 18 | 333703180783 |
+
+This rules out **387** of the 760. The **373 remaining pairs** give eight signatures for this calculation. They have representatives (0, 4), (0, 6), (0, 11), (0, 54), (2, 11), (11, 0), (11, 2) and (11, 35). The last one is treated in part by the [binary split](../binary339/README.md). Equivalence here describes only the inputs to these weighted tests. More detailed placements may distinguish pairs within one signature.
+
+Run the following command and compare [pair-replay.txt](pair-replay.txt).
+
+~~~sh
+python3 -B pairs.py "$NOTE25" --fast
+~~~
+
+For the optional search use the dependencies above. The last two arguments select a residue and modulus for sharding the 15 signatures.
+
+~~~sh
+python3 -Bu search_pairs.py "$NOTE25" /tmp/new-pairs339 0 1
+~~~

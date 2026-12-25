@@ -36,7 +36,7 @@ def price(z, i, j, k, p, t, order):
     return a, rows.tailweights(X.f[z], i, j, k)
 
 
-def verify(cert, fixed, output=False):
+def verify(cert, fixed, output=False, even_specific=()):
     # All demand and price terms below have a common scale S.
     weights = [[F(0)] * 96 for _ in range(6)]
     add = [F(0)] * 96
@@ -90,6 +90,9 @@ def verify(cert, fixed, output=False):
     listed = 0
     for m, y in fees.items():
         scores = {z: y[z] for z in Z} if m % 3 == 0 else {0: sum(y[:3]), 3: sum(y[3:])}
+        if m in even_specific:
+            assert m % 3 == 0
+            scores = {z: scores[z] for z in range(3)}
         scores[6] = 0
         listed += scores[fixed[m]] if m in fixed else max(scores.values())
     if output:
