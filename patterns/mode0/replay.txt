@@ -1,0 +1,17 @@
+mask 0 records 344 region tests 115 margin floor at 10^15 759673281509
+mask 1 records 419 region tests 178 margin floor at 10^15 284898368284
+mask 2 records 361 region tests 95 margin floor at 10^15 920008048194
+mask 3 records 385 region tests 132 margin floor at 10^15 651978970393
+mask 4 records 370 region tests 107 margin floor at 10^15 537138468105
+mask 5 records 471 region tests 222 margin floor at 10^15 177261033363
+mask 6 records 379 region tests 100 margin floor at 10^15 514831184679
+mask 7 records 364 region tests 112 margin floor at 10^15 516044715414
+mask 8 records 358 region tests 118 margin floor at 10^15 603238467564
+mask 9 records 427 region tests 186 margin floor at 10^15 97051826890
+mask 10 records 364 region tests 99 margin floor at 10^15 801030659331
+mask 11 records 371 region tests 120 margin floor at 10^15 515303560303
+mask 12 records 380 region tests 116 margin floor at 10^15 397877232390
+mask 13 records 568 region tests 335 margin floor at 10^15 3687005990
+mask 14 records 350 region tests 93 margin floor at 10^15 575240503412
+mask 15 records 352 region tests 97 margin floor at 10^15 401030919378
+PASS

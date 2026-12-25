@@ -1,0 +1,3 @@
+odd 648
+binary 65536
+ternary 39366
