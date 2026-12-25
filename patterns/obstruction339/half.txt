@@ -1,0 +1,15 @@
+cell and shape inequalities OK
+all 160 support masks and permitted permutations OK
+constant 0 0 19 233606524108
+constant 0 1 19 89095263963
+constant 1 0 17 108875739881
+constant 1 1 17 82670011205
+constant 2 0 15 76293935358
+constant 2 1 15 89385451767
+half-adaptive 0 0 326 1552307062 (456, 330, 283, 0, 90, 0, 0)
+half-adaptive 0 1 326 74108976054 (456, 309, 291, 0, 90, 0, 0)
+half-adaptive 1 0 812 65513364553 (248, 307, 291, 0, 90, 0, 0)
+half-adaptive 1 1 812 82662036836 (248, 307, 291, 0, 0, 0, 0)
+half-adaptive 2 0 758 76293935277 (200, 306, 286, 0, 0, 0, 0)
+half-adaptive 2 1 758 89385451708 (248, 309, 290, 0, 0, 0, 1)
+PASS

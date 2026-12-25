@@ -1,0 +1,5 @@
+cell and shape inequalities OK
+all 160 support masks and permitted permutations OK
+half 1 tests 7 margin 203999774254 allowing remainder 24918389055
+half 0 tests 15 margin 326016874738 allowing remainder 143874919643
+PASS
