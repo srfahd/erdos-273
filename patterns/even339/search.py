@@ -13,6 +13,8 @@ from priorities.screen import Walk, T, rows, np
 
 
 class Search(Parent):
+    branch_depth = 5
+
     def __init__(self, mode, limit):
 
         self.mode = mode
@@ -110,7 +112,7 @@ class Search(Parent):
         )
         if val > 0.00005:
             return cert(self)
-        if len(path) >= 5 or self.total > 65:
+        if len(path) >= self.branch_depth or self.total > 65:
             self.opened += 1
             return "open"
         candidates = [

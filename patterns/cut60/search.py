@@ -9,6 +9,8 @@ from cut339.search import Search as Parent, out
 
 
 class Search(Parent):
+    branch_depth = 4
+
     def shallow_weight(self, z):
         return 2 if z == 0 else 1
 
