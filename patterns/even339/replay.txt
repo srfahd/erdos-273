@@ -1,0 +1,8 @@
+Pairs [(4, 162), (6, 54), (54, 9)] total 225
+72 4 88 parity 0 leaves 3 rows 149 adaptive 22 margin floor at 10^15 7382632343
+72 4 88 parity 1 leaves 3 rows 187 adaptive 22 margin floor at 10^15 5173933406
+72 6 88 parity 0 leaves 10 rows 413 adaptive 121 margin floor at 10^15 211584652
+72 6 88 parity 1 leaves 13 rows 596 adaptive 113 margin floor at 10^15 2084518737
+72 54 88 parity 0 leaves 1 rows 69 adaptive 19 margin floor at 10^15 831031774
+72 54 88 parity 1 leaves 1 rows 57 adaptive 7 margin floor at 10^15 5528592770
+PASS
