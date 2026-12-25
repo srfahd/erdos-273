@@ -190,10 +190,11 @@ class Full(Fast):
                     out.append((key, amt))
         return out
 
-    def search(self, side, fixed):
+    def setup(self, side, fixed, *, even96=True):
         self.fix(fixed)
         self.opt.changeColBounds(self.lv[66][5], 0.0, 0.0)
-        self.opt.changeColBounds(self.lv[96][5], 0.0, 0.0)
+        if even96:
+            self.opt.changeColBounds(self.lv[96][5], 0.0, 0.0)
         for z in ze:
             self.con(
                 ("force60", z), {self.os[z][60]: 1.0, self.lv[60][z]: -1.0}, lower=0.0
@@ -235,21 +236,26 @@ class Full(Fast):
                 if key[0] == "W":
                     self.high(key[1], tuple(key[2]))
 
+    def refine(self, path, steps):
+        for j in range(steps + 1):
+            before = len(self.keys)
+            v = self.primal()
+            if v > 0.00005 or j == steps:
+                break
+            self.highsep()
+            self.cheap(True)
+            if before == len(self.keys):
+                break
+        print(path, j, len(self.keys), v, round(time.time() - self.tim, 3), flush=True)
+        return v
+
+    def search(self, side, fixed):
+        self.setup(side, fixed)
+
         def branch(path):
             branch_order = (30, 42, 60, 66, 96)
             steps = 22 if 66 in path else 12
-            for j in range(steps + 1):
-                before = len(self.keys)
-                v = self.primal()
-                if v > 0.00005 or j == steps:
-                    break
-                self.highsep()
-                self.cheap(True)
-                if before == len(self.keys):
-                    break
-            print(
-                path, j, len(self.keys), v, round(time.time() - self.tim, 3), flush=True
-            )
+            v = self.refine(path, steps)
             if v > 0.00005:
                 return self.dump()
             if all(m in path for m in branch_order):

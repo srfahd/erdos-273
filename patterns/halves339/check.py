@@ -49,11 +49,12 @@ assert X.ms == [63, 63, 60, 0, 0, 8]
 pairs = {}
 
 
-def test(z, s, i, j, k, p, t, order):
+def test(z, s, i, j, k, p, t, order, *, data=None):
+    whole, *parts = data if data is not None else (X, *halves)
     assert z in (0, 1, 2, 5) and p in (5, 7, 11) and t in (0, 1)
     assert 0 <= i <= 800 and 0 <= 7 * j <= 6000 and 0 <= 11 * k <= 10000
     assert s in (0, 1, 2) and (z != 5 or s == 2)
-    B = X if s == 2 else halves[s]
+    B = whole if s == 2 else parts[s]
     if (B, p) not in pairs:
         pairs[B, p] = Pair(B.U, g, p)
     pair = pairs[B, p]
@@ -61,16 +62,17 @@ def test(z, s, i, j, k, p, t, order):
     caps = (i, j, k)
     v = pair.prices(z, dict(zip((5, 7, 11), caps)), t, order)
     v.update({m: y[z] for m, y in B.V.items()})
-    assert set(v) == X.labels
+    assert set(v) == whole.labels
     weights = rows.tailweights(B.f[z], *caps)
     rates = {
         b: math.prod(F(1000, 1000 - h) for q, h in zip((5, 7, 11), caps) if b % q == 0)
         for b in low.RAD
     }
-    return F(B.ms[z], n), v, weights, rates
+    return F(B.ms[z], B.mod), v, weights, rates
 
 
-def verify(cert, region, binary):
+def verify(cert, region, binary, *, data=None, forced=(30, 42, 60, 66, 96)):
+    whole = X if data is None else data[0]
     masks = []
     weights = [[F(0)] * 96 for _ in range(6)]
     delta = defaultdict(F)
@@ -102,7 +104,7 @@ def verify(cert, region, binary):
         if tag == "p":
             assert v > 0
             z, s = args[:2]
-            d, price, w, r = test(*args)
+            d, price, w, r = test(*args, data=data)
             demand += v * d
             for m, u in price.items():
                 listed[z, s, m] += v * u
@@ -122,8 +124,8 @@ def verify(cert, region, binary):
                 rates[z, s, b] += v * r[b]
         elif tag == "H":
             z, j = args
-            assert v >= 0 and z in Z and 0 <= j < len(X.forms)
-            for i, sign in X.forms[j]:
+            assert v >= 0 and z in Z and 0 <= j < len(whole.forms)
+            for i, sign in whole.forms[j]:
                 weights[z][i] += v * sign / mu[i]
         elif tag in ("d0", "d1"):
             z, i, j = args
@@ -149,7 +151,7 @@ def verify(cert, region, binary):
         options = [(z,) for z in Z] if specific else [(0, 1, 2), (3, 5)]
         sides = (0, 1)
         if values is listed:
-            if m in (30, 42, 60, 66, 96):
+            if m in forced:
                 options = [(0,), (1,), (2,)]
             if m in (10, 22, 28, 40):
                 options = [(0, 1, 2)]
@@ -175,7 +177,7 @@ def verify(cert, region, binary):
             for s in sides
         )
 
-    costs = {m: charge(listed, m, not m % 3, m % 4 != 0) for m in X.labels}
+    costs = {m: charge(listed, m, not m % 3, m % 4 != 0) for m in whole.labels}
     fee = F(sum(costs.values()), S)
     tail = sum(rem[j, b] * charge(rates, b, j, False) for j, b in rem)
     # First maximize over the specific coefficients. Then use the common cells.

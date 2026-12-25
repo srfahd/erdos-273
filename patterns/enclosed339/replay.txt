@@ -1,0 +1,6 @@
+Matching domains 36
+Halves at 28 and 40 0 0 leaves 4 tests 424 masks 4 margin floor at 10^15 25896204939
+Halves at 28 and 40 0 1 leaves 11 tests 1068 masks 15 margin floor at 10^15 4125219934
+Halves at 28 and 40 1 0 leaves 6 tests 731 masks 11 margin floor at 10^15 6025983631
+Halves at 28 and 40 1 1 leaves 6 tests 686 masks 9 margin floor at 10^15 3006604491
+PASS
