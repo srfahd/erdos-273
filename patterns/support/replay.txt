@@ -1,0 +1,16 @@
+first possible prime 173 gap 2249517775402405365251138689 at (20, 0)
+groups 33 gap 6272216673171588125660419378 at (20, 0)
+fractional log fee 206099 at (20, 0)
+certified fee 207404
+period >= 5191 * 10^62 gaps in units 1/ 100000000000000000000000000000000
+first possible prime 311 gap 67891964937599831915313869 at numplain
+groups 57 gap 23579161225141133475382929 at numplain
+fractional log fee 407963 at numplain
+certified fee 407963
+period >= 4726 * 10^121 gaps in units 1/ 1000000000000000000000000000000
+first possible prime 311 gap 93667971831401435781044792 at periodplain
+groups 56 gap 187347581941091164172025361 at periodplain
+fractional log fee 408855 at periodplain
+certified fee 408855
+period >= 8645 * 10^121 gaps in units 1/ 1000000000000000000000000000000
+PASS
