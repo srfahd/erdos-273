@@ -56,7 +56,7 @@ For the low terms, the markers that change caps are present in every relevant as
 
 ## Joint price for six pure moduli
 
-Use $P=\{96,192,768,256\}$ and $Q=\{162,486\}$. In each even region the initial free set has mass $M=7/48$. Seven of the eight binary addresses of even parity are free at each ternary position. Restrict attention to the members assigned to the region, including 256 across all three even regions if its residue is even.
+Use $`P=\{96,192,768,256\}`$ and $`Q=\{162,486\}`$. In each even region the initial free set has mass $M=7/48$. Seven of the eight binary addresses of even parity are free at each ternary position. Restrict attention to the members assigned to the region, including 256 across all three even regions if its residue is even.
 
 A member of $P$ restricts only the binary coordinate within the region. Set $X$ equal to the sum of $1/m$ for those present, with $1/(3m)$ in place of $1/m$ for 256. The actual covered mass $X'$ on the free set is at most $X\le M$. A member of $Q$ restricts only the ternary coordinate, covering a fraction $6/n$ of the ternary positions there. The fraction in their union is at most the sum $Y$ of these fractions, which is below one. Independence gives the upper price
 ```math
