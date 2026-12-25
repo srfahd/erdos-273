@@ -23,6 +23,7 @@ stages = [
     "odd108/check.py",
     "cut339/check.py",
     "halves339/check.py",
+    "enclosed339/check.py",
     "residual339/count.py",
     "mode0/check.py",
     "mode0/extend.py",
@@ -35,4 +36,6 @@ for stage in stages:
     if stage.startswith("mode0/"):
         args.append("--compact")
     subprocess.run(args, check=True)
+for script in ("independent.py", "relabel.py"):
+    subprocess.run([sys.executable, "-B", str(here / script)], check=True)
 print("All stages passed")

@@ -1,10 +1,10 @@
 (0, 4) 162 excluded
 (0, 6) 54 excluded
-(0, 11) 36 retained
+(0, 11) 36 excluded
 (0, 54) 9 excluded
 (2, 11) 36 excluded
 (11, 0) 54 retained
 (11, 2) 18 excluded
 (11, 35) 4 retained
-Pairs 373 remaining 94
+Pairs 373 remaining 58
 PASS

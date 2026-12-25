@@ -32,7 +32,7 @@ def run():
     }
     remaining = set()
     for k in sorted(split):
-        removed = k in ((0, 4), (0, 6), (0, 54), (2, 11), (11, 2))
+        removed = k in ((0, 4), (0, 6), (0, 54), (2, 11), (11, 2), (0, 11))
         if not removed:
             remaining.update(split[k])
         print(k, len(split[k]), "excluded" if removed else "retained")
@@ -44,7 +44,7 @@ def run():
     }
     assert split[11, 2] == set(product(A, range(2, 72, 8)))
     assert split[11, 35] == {(a, b) for a, b in product(A, B) if b % 36 != a}
-    assert len(remaining) == 94
+    assert len(remaining) == 58
     print("Pairs", sum(map(len, split.values())), "remaining", len(remaining))
     print("PASS")
 
