@@ -49,9 +49,9 @@ def classify():
 
 
 class Verify(av.Verify):
-    def __init__(self, mode):
+    def __init__(self, mode, groups=g):
         U = domain(*mode)
-        self.X = prev.Check(U, g)
+        self.X = prev.Check(U, groups)
         for z in range(3):
             for m in (96, 192, 768, 256, 162, 486):
                 # The joint price uses the larger free domain of adaptive339.
@@ -62,7 +62,7 @@ class Verify(av.Verify):
                     else F(7, 8 * m) if m in (162, 486) else F(1, m)
                 )
                 assert self.X.V[m][z] == prev.upper(price)
-        self.pairs = {p: prev.Pair(U, g, p) for p in (5, 7, 11)}
+        self.pairs = {p: prev.Pair(U, groups, p) for p in (5, 7, 11)}
         self.l = sorted(self.pairs[5].labels)
         self.zms = list(prev.rem)
         self.obs = self.l + list(self.X.V) + self.zms
