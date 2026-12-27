@@ -1,14 +1,22 @@
 # Large prime factors in shifted-prime covering systems
 
-**Erdős #273 · Partial results · Fahd AfwAllah · Updated 26 December 2026**
+**Erdős #273 · Partial results · Fahd AfwAllah · Updated 28 December 2026**
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
+
+## Latest results
+
+* **An odd gap in case 389.** Suppose the residues at 4, 6, 12, 16, 18 are 0, 1, 2, 2, 0 respectively, and the residue at 10 is odd. Under the specified comparison and cell estimates, deleting the classes at 28 and 40 leaves some odd integer uncovered. In particular at least one of the two moduli occurs with an odd residue. The [even-36 proof](patterns/choice389/README.md) checks all 1296 pairs with 72. The [odd-36 proof](patterns/odd389/README.md) leaves 72 free. An absent 36 can be inserted. The two calculations use 33 leaves and 1547 regional tests.
+* **A finite minimum of 79 templates.** For [Pérez's list of 176 targets](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt), [rank comparison](patterns/transport79/README.md) reduces the 81 sufficient profiles to 79 for specified whole-region tests. A matching lower bound holds even when pure prices are ignored. This is a minimum within the defined transfer rules. It does not exclude any target.
+* **Case 339 and the response to [NPAFCJ](https://erdosproblemaday.com/submission/npafcj).** The [new derivation](patterns/rederive339/README.md) includes one price by hand, a new standard-library implementation of all 38 leaves for (11,2) and seven replacement certificates. This step now uses no assignment discounts. The [geometric appendix](patterns/rederive339/geometry.md) checks the narrow row and the sharing of high charges. The underlying high cell bounds remain hypotheses.
+
+[Sergio Pérez's 27 December update](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/README.md) uses our earlier reduction and gives a conditional exclusion of the three remaining representatives of 339. We [reproduced the five new stages](patterns/review339/README.md) and checked the even-pair geometry separately. The elimination of the remaining representatives is credited to Pérez. The public [review of CQ112C](https://erdosproblemaday.com/submission/cq112c) covered other parts of that submission. We have not independently derived the full chain of external estimates for arbitrary primes.
 
 ## New bounds conditional on the estimates of Sergio Pérez
 
 The [prime-by-prime calculation](patterns/support/README.md) requires an active largest prime factor **at least 173** and a period of at least $5.191\cdot10^{65}$. It uses the 671 supplied inequalities of Notes 7–8, and Note 9 for the period. The [external estimates](https://github.com/sergiopereez/erdos-273/releases/tag/notes-1-25-v1) have not all been independently derived here.
 
-For the starting arrangement with **339** positions covered exactly once by the first six classes modulo 720, we obtain the following necessary conditions under the inputs specified in each note.
+The table below gives intermediate results on configuration 339 preceding the later conditional exclusion. Each note specifies its own inputs.
 
 | Calculation | Conclusion |
 |---|---|
@@ -21,7 +29,7 @@ For the starting arrangement with **339** positions covered exactly once by the 
 | [Binary split](patterns/binary339/README.md) | A family containing the earlier mode 3 example is excluded. Only low digits of six further pure moduli need to be fixed. |
 | [Exact overlap](patterns/case339/overlap.md) | The reciprocal sum is at least $64957/55440$. The sharp local count is elementary. |
 
-Configuration 339 remains open. The [finite relaxation](patterns/obstruction339/README.md) explains the fractional obstruction to the earlier tests. The [research log](RESEARCH.md) records the hypotheses, failures and next step. The unconditional smoothness result below is independent of these inputs.
+Additional calculations address [the family at (11,0)](patterns/broad110/README.md), [the corresponding family at (11,6)](patterns/domain116/README.md), [a separate pilot at (11,6)](patterns/probe116/README.md) and [private points in all three representatives](patterns/meetodd/README.md). The [finite relaxation](patterns/obstruction339/README.md) explains the fractional obstruction to the earlier tests. The [research log](RESEARCH.md) records the hypotheses, failures and next step. The unconditional smoothness result below is independent of these inputs.
 
 ## No 131-smooth cover
 
