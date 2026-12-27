@@ -33,7 +33,7 @@ The domain of a test is the indicated set of mass $M$. A compatible class must a
 2. Larger 11-smooth moduli.
 3. Moduli whose largest prime is at least 13.
 
-On each point of the domain in the first two coordinates construct a subprobability avoiding the 517 compatible listed classes as in Section 3. For each later prime $\ell\ge13$, in increasing order, take the conditional uniform fraction $x$ of its coordinate forbidden by the active classes with this largest prime. Give that set mass $h_\ell(x)=\gamma_\ell(x-\delta_\ell)_+$ and its complement the rest, uniformly on both pieces. Here $\gamma_\ell=1/(1-\delta_\ell)$ and $0\le\delta_\ell\le1-1/\ell$. For $x=0,1$ use uniform mass. No density ratio exceeds $\gamma_\ell$, since both masses are bounded by that factor times their uniform fractions. Earlier marginals are preserved.
+On each point of the domain in the first two coordinates construct a subprobability avoiding the 517 compatible listed classes as in Section 3. For each later prime $\ell\ge13$, in increasing order, take the conditional uniform fraction $x$ of its coordinate forbidden by the active classes with this largest prime. Give that set mass $`h_\ell(x)=\gamma_\ell(x-\delta_\ell)_+`$ and its complement the rest, uniformly on both pieces. Here $`\gamma_\ell=1/(1-\delta_\ell)`$ and $0\le\delta_\ell\le1-1/\ell$. For $x=0,1$ use uniform mass. No density ratio exceeds $\gamma_\ell$, since both masses are bounded by that factor times their uniform fractions. Earlier marginals are preserved.
 
 If the starting set is covered, the measure still present is supported on the union of the pure, unlisted and later classes. By the union bound,
 

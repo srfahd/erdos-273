@@ -1,5 +1,6 @@
 Template and target counts 79 176
 Pure labels 33
+No witnesses require a parity swap
 Width changes [(((7, 5, 3), (7, 6, 2)), 2), (((7, 5, 3), (7, 7, 1)), 1), (((8, 6, 4), (8, 8, 2)), 1)]
 Relaxed hits per candidate [(0, 63), (1, 113)]
 PASS

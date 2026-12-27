@@ -14,11 +14,12 @@ if not __debug__:
 def classes(cases, targets):
     with open(cases) as h:
         records = {int(r["once"]): r for r in csv.DictReader(h)}
-    data = []
+    data, entries, parities = [], [], []
     for line in Path(targets).read_text().splitlines():
         t, gap, s, u, v = line.split()
         assert t == "target"
         g, s, u, v = map(int, (gap, s, u, v))
+        entries.append((g, s, u, v))
         r = records[s]
         off = 1 - int(r["a6"])
         left = [
@@ -32,6 +33,7 @@ def classes(cases, targets):
         ]
         assert len(left) == g
         parity = (off + int(r["a10"])) % 2
+        parities.append(parity)
         data.append(
             tuple(
                 frozenset(x % 144 for x in left if (x % 2 != parity) * 3 + x % 3 == j)
@@ -39,7 +41,7 @@ def classes(cases, targets):
             )
         )
     assert len(data) == 176
-    return data
+    return data, entries, parities
 
 
 @cache
@@ -133,7 +135,7 @@ for n in range(4, 10**6 + 1, 2):
 
 
 def run():
-    data = classes(*sys.argv[1:3])
+    data, entries, parities = classes(*sys.argv[1:3])
     cases = [tuple(diagram(r) for r in p) for p in data]
     seen = set()
     panel = set()
@@ -143,6 +145,9 @@ def run():
             continue
         row = [int(x) for x in re.findall("[0-9]+", line.rsplit(" ", 1)[0])]
         i, j = row[0], row[5]
+        assert len(row) == 11 and 0 <= j < 176
+        assert tuple(row[1:5]) == entries[i] and tuple(row[6:10]) == entries[j]
+        assert parities[i] == parities[j]
         key, mask = line.split()[-2:]
         assert (
             i not in seen
@@ -160,11 +165,13 @@ def run():
             assert flow(diagram(P), diagram(V))
             assert all(a <= b for a, b in zip(pure(V), pure(P)))
             if diagram(P) != diagram(V):
+                assert pure(V) == pure(P)
                 swaps[diagram(P), diagram(V)] += 1
     assert seen == set(range(176))
     hist = Counter(sum(ok(t, cases[k]) for k in panel) for t in cases)
     print("Template and target counts", len(panel), len(seen))
     print("Pure labels", len(labels))
+    print("No witnesses require a parity swap")
     print("Width changes", sorted(swaps.items()))
     print("Relaxed hits per candidate", sorted(hist.items()))
     assert len(panel) == 79 and max(hist) == 1

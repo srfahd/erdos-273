@@ -85,3 +85,11 @@ python3 -B grid.py "$NOTE25/cases.csv" "$UPDATE/profiles/targets176.txt" transpo
 ~~~
 
 Compare [audit.txt](audit.txt) and [grid.txt](grid.txt). Both calculations are internal cross-checks.
+
+## Four optional column removals and a limitation
+
+There is a limited extension when at a given test we set aside some of 96, 192, 256, 768 in a region and remove their positions before compression. Use the same price on the other pure labels as on the original region. Work with 256 binary columns and 243 ternary rows. Each of the three original widths is now multiplied by 16 and repeated 27 times. The chosen labels all have ternary valuation at most one. Deduct from **every positive width** the sum $c$ of the corresponding costs $8,4,1,1$. This gives a selectable set, since the total possible deletion in each row is at most $c\le14$ and even a single original column gives 16 available columns. For a selected label that does not act in the region one can still discard those extra columns. When prices are set to zero locally we use only the selected remainder of that region.
+
+For equal widths the two calculations are identical. In all four changed regions the largest width is unchanged, and the two other positive widths differ by transferring columns from the shorter to the longer. Subtracting $c$ preserves this relation. The top 27 rows are identical and the last 54 belong to the same ternary rank. Concavity of the truncated lengths therefore proves the same rank comparison at every refined threshold. This applies to the actual total losses before pricing. It allows just the uniform column deduction described here.
+
+A direct extension to whole-row deletions can fail. For $41\to44$, reserve 486 and remove a single widest row on each side. Deleting the widest row gives a diagram selectable after any single row deletion, since sorting the remaining widths can only increase the list entrywise. Both guaranteed diagrams have $27\cdot288-128=7648$ points, so equality of size leaves no slack for further trimming. The upper set of ternary rank at least two contains $26\cdot128+96=3424$ points in the template but $27\cdot128=3456$ on the target side. This violates the required inequality. It does not settle what a stronger comparison could do with 486.
