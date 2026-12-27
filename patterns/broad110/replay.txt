@@ -1,0 +1,5 @@
+halves 0 0 leaves 6 tests 665 masks 8 margin floor at 10^15 13221986146
+halves 0 1 leaves 14 tests 1472 masks 16 margin floor at 10^15 8248226358
+halves 1 0 leaves 9 tests 863 masks 11 margin floor at 10^15 128171522
+halves 1 1 leaves 4 tests 369 masks 1 margin floor at 10^15 33366622641
+PASS
