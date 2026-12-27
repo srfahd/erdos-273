@@ -1,0 +1,3 @@
+Witnesses 176 templates 79 no parity changes
+Challenges served under relaxation [(0, 63), (1, 113)]
+PASS
