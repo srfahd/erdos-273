@@ -603,3 +603,7 @@ Bajo esa misma hipótesis, los huecos están en dos clases como máximo módulo 
 La revisión adversarial interna cubrió las hipótesis, la correspondencia de las ramas, los signos, la aritmética, el argumento de recolocación y los dos recuentos de plantillas. El problema general permanece abierto. No se usó Runpod.
 
 **Bloqueo y siguiente paso.** En 389 con pareja (6,10), manteniendo 22 impar y 30 y 42 en regiones impares diferentes, el [ensayo reproducible](patterns/choice389/README.md#remaining-placements) dio −0,00436549, −0,00180901 y −0,00131873 para los tres patrones de paridad restantes. Son diagnósticos numéricos. La siguiente prueba debe separar las dos mitades de cada región impar, empezando con 28 impar y 40 par. Probar las reservas uniformes 96, 192, 256 y 768 y dejar libre el reparto alto. La comparación de plantillas no permite transferir automáticamente una eliminación de filas de 486.
+
+### Preparación de la revisión externa
+
+El 27 de diciembre a las 23:29 UTC se intentó el envío único por el formulario como resultado parcial, firmado por Fahd AfwAllah. El servidor devolvió HTTP 400 por el cupo diario. No generó identificador ni confirmó entrada en cola. Quedan guardados [el texto, la declaración y los nueve enlaces](submissions/389-79.md) de la [revisión pública 3393daa](https://github.com/srfahd/erdos-273/tree/3393daaed07a55b4be76a359221616b094d23c5b). Se pidió autorización aparte para la alternativa por correo ofrecida en la respuesta.
