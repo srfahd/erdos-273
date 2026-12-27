@@ -1,0 +1,38 @@
+half of 40 0 fixed assignments {28: 0, 40: 0, 30: 0, 42: 1, 22: 0, 60: 0, 66: 1, 70: 0, 88: 0}
+sizes [[12, 12, 0, 0, 0, 0], [12, 12, 0, 6, 0, 5]]
+iteration 0 rows 5785 objective -0.002851715251504574
+iteration 5 rows 6419 objective -0.0005454241622847544
+iteration 10 rows 6802 objective -0.0002902110701291061
+iteration 20 rows 7320 objective -0.00017046737026694327
+iteration 30 rows 7730 objective -0.00014029155287851602
+iteration 40 rows 8109 objective -0.00012490843295903523
+60 assignments [1.0, -0.0, 0.0, 0.0, 0.0] half 0 [0.014618, 0.0, 0.0]
+88 assignments [1.0, -0.0] half 0 [0.373645]
+96 assignments [0.0, 0.0, 0.0, 0.0, 1.0] half 0 [0.0, 0.0, 0.0]
+100 assignments [1.0, 0.0] half 0 [0.857617]
+108 assignments [0.0, 0.0, 0.0, 1.0, 0.0] half 0 [0.0, 0.0, 0.0]
+112 assignments [0.576365, 0.423635] half 0 [0.576365]
+162 assignments [0.0, 1.0, 0.0, 0.0, 0.0] half 0 []
+192 assignments [0.0, 0.0, 0.0, 1.0, 0.0] half 0 [0.0, 0.0, 0.0]
+256 assignments [0.0, 1.0] half 0 [0.0]
+486 assignments [0.0, 1.0, 0.0, 0.0, 0.0] half 0 []
+768 assignments [0.0, 0.0, 0.0, 1.0, 0.0] half 0 [0.0, 0.0, 0.0]
+half of 40 1 fixed assignments {28: 0, 40: 0, 30: 0, 42: 1, 22: 0, 60: 0, 66: 1, 70: 0, 88: 0}
+sizes [[12, 12, 0, 0, 0, 0], [12, 12, 0, 6, 0, 5]]
+iteration 0 rows 5785 objective -0.0028517152515045675
+iteration 5 rows 6439 objective -0.0006267756832673436
+iteration 10 rows 6842 objective -0.0003543275031451316
+iteration 20 rows 7342 objective -0.0002669146822728164
+iteration 30 rows 7790 objective -0.00023673960522289545
+iteration 40 rows 8161 objective -0.00022199282505718575
+60 assignments [1.0, -0.0, 0.0, 0.0, 0.0] half 0 [0.412211, 0.0, 0.0]
+88 assignments [1.0, -0.0] half 0 [0.943697]
+96 assignments [0.0, 0.0, 0.0, 0.0, 1.0] half 0 [0.0, 0.0, 0.0]
+100 assignments [1.0, 0.0] half 0 [0.021644]
+108 assignments [0.0, 0.0, 0.0, 0.0, 1.0] half 0 [0.0, 0.0, 0.0]
+112 assignments [0.538437, 0.461563] half 0 [0.538065]
+162 assignments [0.0, 1.0, 0.0, 0.0, 0.0] half 0 []
+192 assignments [0.0, 0.0, 0.0, 1.0, 0.0] half 0 [0.0, -0.0, 0.0]
+256 assignments [0.0, 1.0] half 0 [0.0]
+486 assignments [0.0, 1.0, 0.0, 0.0, 0.0] half 0 []
+768 assignments [0.0, 0.0, 0.0, 1.0, 0.0] half 0 [0.0, 0.0, 0.0]
