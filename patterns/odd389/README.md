@@ -44,6 +44,18 @@ Under this additional supposition, **10, 70 and 280 are all present with odd res
 
 Consequently $h,a_{70},a_{280}$ are pairwise distinct modulo 70 and all three avoid $a_{10}$ modulo 10. Equality of one of the classes with the gap address would cover the gap. Equality between the two class addresses modulo 70 would make 280 redundant in $D$, and agreement with 10 would give containment. The private-point conclusion for $D$ does not assert privateness in the original cover.
 
+### Five additional labels
+
+Still suppose neither 28 nor 40 has an odd private point. The gaps in $D$ lie in $h$ modulo 280 and avoid residue 1 modulo 3 by the fixed class at 6. Thus at most two classes modulo 840 contain gaps. Consider the five labels
+
+```math
+ 30,\quad42,\quad60,\quad210,\quad420.
+```
+
+All divide 840 and their successors are prime. No two of these labels can be removed from $D$ without changing its union, counting absence as a free removal. Otherwise we could reassign them to cover both possible gap classes and obtain a cover still lacking 28 and 40. Hence at least four of the five occur. If one is absent, each of the other four has a private point in $D$.
+
+Even when all five occur, **at least three have private points in $D$**. Suppose three distinct labels lack a private point. Two belong to the same divisibility chain in the partition $30\mid60\mid420$ and $42\mid210$. If their classes are disjoint, both can be removed together since each is covered entirely by other classes outside the pair. Otherwise one class is contained in the other. First remove the third label, which is redundant. Then remove the contained class while keeping the containing class. In either case two labels have become available, a contradiction.
+
 ## Reproduction
 
 Set NOTE25 and UPDATE as in [the eight-pair replay](../choice389/README.md#replay). In addition to those checks, run here
