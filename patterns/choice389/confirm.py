@@ -76,7 +76,7 @@ def request(row, D):
     return D[z][0], (a, b, c), p, t, tuple(seq)
 
 
-def check(D, fixed, cert, B, prices):
+def check(D, fixed, cert, B, prices, *, placements=None):
     required, units = Q(0), 0
     F, R, X = Counter(), Counter(), Counter()
     for k, mul in cert:
@@ -108,11 +108,16 @@ def check(D, fixed, cert, B, prices):
             return max(C[n, z] for z in range(6))
         return max(sum(C[n, z] for z in zs) for zs in (range(3), range(3, 6)))
 
-    cost = sum(F[10, z] + F[28, 3 + z] + F[40, 3 + z] for z in range(3))
-    cost += sum(F[n, z] for n, z in fixed.items())
-    cost += sum(
-        charge(F, n, n % 3 == 0)
-        for n in (set(listed) | set(D[0][1])) - {10, 28, 40} - set(fixed)
+    # A tuple lists every region in which that class can contribute.
+    # An empty tuple means the label is absent on the tested domain.
+    if placements is None:
+        placements = {10: (0, 1), 28: (3, 5), 40: (3, 5)}
+    allowed = {**placements, **{n: (z,) for n, z in fixed.items()}}
+    labels = set(listed) | set(D[0][1])
+    assert not set(fixed).intersection(placements) and allowed.keys() <= labels
+    cost = sum(
+        sum(F[n, z] for z in allowed[n]) if n in allowed else charge(F, n, n % 3 == 0)
+        for n in labels
     )
     rem = sum(t * charge(R, g, j) for (j, g), t in tail.items())
     assert units > 0

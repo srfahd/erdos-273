@@ -607,3 +607,9 @@ La revisión adversarial interna cubrió las hipótesis, la correspondencia de l
 ### Preparación de la revisión externa
 
 El 27 de diciembre a las 23:29 UTC se intentó el envío único por el formulario como resultado parcial, firmado por Fahd AfwAllah. El servidor devolvió HTTP 400 por el cupo diario. No generó identificador ni confirmó entrada en cola. Quedan guardados [el texto, la declaración y los nueve enlaces](submissions/389-79.md) de la [revisión pública 3393daa](https://github.com/srfahd/erdos-273/tree/3393daaed07a55b4be76a359221616b094d23c5b). Se pidió autorización aparte para la alternativa por correo ofrecida en la respuesta.
+
+### 28 de diciembre · Punto privado de 40 en 389
+
+Bajo las hipótesis de [odd389](patterns/odd389/README.md), las [16 hojas nuevas](patterns/drop40/README.md) descartan que falte 40 en 1240 de las 1296 parejas con 36 par. Como borrar una clase sin punto privado conserva una cubierta, 40 tiene un punto privado en la cubierta completa. Esto fuerza que sea disjunta de 4 y de 10. Cubre cuatro filas de la lista de 389 en [la actualización del 27 de diciembre de Pérez](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt) sin eliminar ninguna de ellas.
+
+Los dos cálculos exactos y la revisión adversarial de la transferencia coinciden en el signo de las 16 hojas. El mínimo a escala 10^15 es 2828445593 al redondear las cotas hacia fuera y 2828445594 con coeficientes altos racionales. No se ha deducido la obligación de 40 en las otras 56 parejas o con 36 impar. Se sigue con la localización de los puntos privados y con el recuento de residuos impares tras retirar 28 y 40. No hubo envío externo.
