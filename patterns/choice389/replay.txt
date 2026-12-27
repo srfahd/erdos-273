@@ -1,0 +1,9 @@
+pair 6 10 leaves 3 tests 135 shapes 221 margin floor at 10^15 113550616580
+pair 6 66 leaves 3 tests 84 shapes 260 margin floor at 10^15 72170944077
+pair 10 34 leaves 3 tests 122 shapes 269 margin floor at 10^15 204853022935
+pair 10 6 leaves 3 tests 113 shapes 282 margin floor at 10^15 38057028680
+pair 10 3 leaves 1 tests 67 shapes 134 margin floor at 10^15 12294776384
+pair 6 3 leaves 4 tests 171 shapes 325 margin floor at 10^15 121301447348
+pair 6 22 leaves 3 tests 125 shapes 228 margin floor at 10^15 1844915023
+pair 6 30 leaves 3 tests 128 shapes 220 margin floor at 10^15 27196468777
+PASS
