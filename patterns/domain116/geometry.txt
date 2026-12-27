@@ -1,0 +1,4 @@
+Half 1 choices, minima 32768 [47, 38, 6]
+Half 0 choices, minimum 16 60
+Ternary choices, minima 2187 [77, 50]
+PASS

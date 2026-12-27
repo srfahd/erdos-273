@@ -1,0 +1,5 @@
+Halves 0 0 leaves 14 allocations 216
+Halves 0 1 leaves 9 allocations 216
+Halves 1 0 leaves 9 allocations 216
+Halves 1 1 leaves 2 allocations 216
+PASS
