@@ -1,0 +1,15 @@
+trial {22: 0, 28: 0, 40: 0, 30: 0, 42: 1} iteration 0 rows 3579 objective -0.010780666062340934
+trial {22: 0, 28: 0, 40: 0, 30: 0, 42: 1} iteration 10 rows 3819 objective -0.00487202277997756
+trial {22: 0, 28: 0, 40: 0, 30: 0, 42: 1} iteration 20 rows 4059 objective -0.004573445163547766
+trial {22: 0, 28: 0, 40: 0, 30: 0, 42: 1} iteration 40 rows 4510 objective -0.004427473681718487
+trial {22: 0, 28: 0, 40: 0, 30: 0, 42: 1} iteration 80 rows 5342 objective -0.004365490177848379
+trial {22: 0, 28: 3, 40: 0, 30: 0, 42: 1} iteration 0 rows 3579 objective -0.0120754340295013
+trial {22: 0, 28: 3, 40: 0, 30: 0, 42: 1} iteration 10 rows 3819 objective -0.0025273574531988812
+trial {22: 0, 28: 3, 40: 0, 30: 0, 42: 1} iteration 20 rows 4059 objective -0.002052377241170789
+trial {22: 0, 28: 3, 40: 0, 30: 0, 42: 1} iteration 40 rows 4539 objective -0.00187865967334071
+trial {22: 0, 28: 3, 40: 0, 30: 0, 42: 1} iteration 80 rows 5498 objective -0.0018090144422058033
+trial {22: 0, 28: 0, 40: 3, 30: 0, 42: 1} iteration 0 rows 3579 objective -0.009243163867026625
+trial {22: 0, 28: 0, 40: 3, 30: 0, 42: 1} iteration 10 rows 3819 objective -0.0018427650602589624
+trial {22: 0, 28: 0, 40: 3, 30: 0, 42: 1} iteration 20 rows 4059 objective -0.0015272680673739357
+trial {22: 0, 28: 0, 40: 3, 30: 0, 42: 1} iteration 40 rows 4539 objective -0.0013758539540257766
+trial {22: 0, 28: 0, 40: 3, 30: 0, 42: 1} iteration 80 rows 5400 objective -0.0013187251301734133

@@ -45,6 +45,8 @@ def revised(note, update):
 def domain(a, b):
     # Stay on the original grid. Only relabel comparison regions.
     H = {4: 0, 6: 1, 12: 2, 16: 2, 18: 0, 36: a, 72: b}
+    if b is None:
+        del H[72]
     U = [x for x in range(144) if all(x % m != r for m, r in H.items())]
     tags = (3, 5, 4, 1, 2, 0)
     out = {}
@@ -57,12 +59,12 @@ def domain(a, b):
             )
         )
         fees = {}
-        for m in pure + [108]:
+        for m in pure + ([72, 108] if b is None else [108]):
             v = max(Counter(x % gcd(m, 144) for x in V).values(), default=0)
             fees[m] = up(Q(v, lcm(m, 144)))
         out[z] = w, fees
     assert {z for z in out if out[z][0]} == {0, 1, 3, 5}
-    if not b % 2:
+    if b is not None and not b % 2:
         assert out[0] == out[1]
     return out
 
@@ -74,7 +76,7 @@ def request(row, D):
     return D[z][0], (a, b, c), p, t, tuple(seq)
 
 
-def check(D, r, cert, B, prices):
+def check(D, fixed, cert, B, prices):
     required, units = Q(0), 0
     F, R, X = Counter(), Counter(), Counter()
     for k, mul in cert:
@@ -107,9 +109,10 @@ def check(D, r, cert, B, prices):
         return max(sum(C[n, z] for z in zs) for zs in (range(3), range(3, 6)))
 
     cost = sum(F[10, z] + F[28, 3 + z] + F[40, 3 + z] for z in range(3))
-    cost += F[30, r] if r >= 0 else charge(F, 30, 1)
+    cost += sum(F[n, z] for n, z in fixed.items())
     cost += sum(
-        charge(F, n, n % 3 == 0) for n in (set(listed) | {108}) - {10, 28, 40, 30}
+        charge(F, n, n % 3 == 0)
+        for n in (set(listed) | set(D[0][1])) - {10, 28, 40} - set(fixed)
     )
     rem = sum(t * charge(R, g, j) for (j, g), t in tail.items())
     assert units > 0
@@ -153,7 +156,7 @@ def run():
         prices = dict(zip(jobs, pool.map(task, jobs, chunksize=4)))
     for a, b, D, r, cert in rows:
         B = alt if (a, b) in ((6, 3), (6, 22), (6, 30)) else original
-        print(a, b, r, check(D, r, cert, B, prices), flush=True)
+        print(a, b, r, check(D, {} if r < 0 else {30: r}, cert, B, prices), flush=True)
 
 
 if __name__ == "__main__":

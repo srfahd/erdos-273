@@ -134,14 +134,14 @@ class Full(Fast):
         return ans
 
 
-def search(i, j):
+def search(i, j, trial=None):
     global C, U
     head = {4: 0, 6: 1, 12: 2, 16: 2, 18: 0, 36: i, 72: j}
     points = [x for x in range(144) if all(x % m != r for m, r in head.items())]
     U = rows.Domain(sorted(map(relabel, points)), 4, 2)
     C = jf.FastCheck(U, g)
     a = Full()
-    a.fix({28: 3, 40: 3})
+    a.fix(trial or {28: 3, 40: 3})
     for z in a.live:
         o = np.arange(len(a.set), dtype=np.int32)
         for c in [
@@ -154,6 +154,30 @@ def search(i, j):
             (0, 143, 91),
         ]:
             a.add(z, c, o)
+    if trial:
+        for iteration in range(81):
+            before = len(a.keys)
+            v = a.primal()
+            if iteration in (0, 10, 20, 40, 80) or v > 0:
+                print(
+                    "trial",
+                    trial,
+                    "iteration",
+                    iteration,
+                    "rows",
+                    before,
+                    "objective",
+                    v / 1000,
+                    flush=True,
+                )
+            if v > 0 or iteration == 80:
+                break
+            for z in a.live:
+                a.sep(z)
+            if before == len(a.keys):
+                print("no new row", iteration, "objective", v / 1000, flush=True)
+                break
+        return
     if (i, j) == (10, 3):
         for k in range(80):
             v = a.primal()
@@ -187,6 +211,12 @@ def search(i, j):
 
 original = [(6, 10), (6, 66), (10, 34), (10, 6), (10, 3)]
 extended = [(6, 3), (6, 22), (6, 30)]
+if "--probe" in sys.argv:
+    screen.K, screen.E = prices.table(update, screen)
+    for x, y in ((0, 0), (3, 0), (0, 3)):
+        search(6, 10, {22: 0, 28: x, 40: y, 30: 0, 42: 1})
+    sys.exit(0)
+
 trees = {}
 for i, j in original + extended:
     if (i, j) == extended[0]:

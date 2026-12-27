@@ -83,3 +83,15 @@ For the first command omit `--fast` for pure Python. Omitting its UPDATE argumen
 ~~~sh
 python3 -Bu search.py "$NOTE25" /tmp/new-389.json.gz "$UPDATE"
 ~~~
+
+## Remaining placements
+
+The [odd-36 calculation](../odd389/README.md) strengthens the gap result by removing only 28 and 40 even when 36 is odd. It still leaves three parity choices when both 28 and 40 occur.
+
+The [probe](probe.txt) fixes the pair at (6,10), gives 10 and 22 odd residues, and assigns 30 and 42 to different live odd regions. It runs the ordinary ridge-four comparison for each of the three remaining choices. In the transformed coordinates of the output the original odd parity is tag 0 and the original even parity is tag 3. After 80 iterations the three objectives are about −0.00436549, −0.00180901 and −0.00131873. These are floating-point diagnostics only. They neither exhibit covers nor rule out other certificates. With the optional search dependencies installed run
+
+~~~sh
+python3 -Bu search.py "$NOTE25" /tmp/unused-389.json.gz "$UPDATE" --probe
+~~~
+
+This mode writes only to the terminal.

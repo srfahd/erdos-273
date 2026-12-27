@@ -1,0 +1,11 @@
+path 00 tests 67 shapes 123 margin floor at 10^15 10240513830
+path 010 tests 53 shapes 126 margin floor at 10^15 36081057992
+path 011 tests 78 shapes 129 margin floor at 10^15 1101228754
+path 013 tests 53 shapes 141 margin floor at 10^15 618718063705
+path 015 tests 59 shapes 118 margin floor at 10^15 312027623374
+path 03 tests 70 shapes 124 margin floor at 10^15 622541241679
+path 05 tests 65 shapes 123 margin floor at 10^15 20133886574
+path 1 tests 60 shapes 88 margin floor at 10^15 59249792373
+path 3 tests 51 shapes 98 margin floor at 10^15 4844947256059
+path 5 tests 46 shapes 97 margin floor at 10^15 3524881970996
+PASS
