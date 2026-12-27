@@ -1,0 +1,3 @@
+CRT permutations, even 72, grouped by normalized residue {0: 36, 54: 18}
+Only slot 0 divisors 4 and 12 differ. Upper counts 12 verified on all geometries.
+PASS

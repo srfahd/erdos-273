@@ -1,0 +1,4 @@
+additional masks [(5, 384), (5, 640), (5, 768), (5, 896), (5, 928)] direct placements checked 425416
+TOTAL 7 361 302 122 1503869451
+additional masks [(5, 130), (5, 134)] direct placements checked 1144
+TOTAL 12 645 644 422 10183362979

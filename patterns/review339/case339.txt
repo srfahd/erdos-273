@@ -1,0 +1,74 @@
+PASS update digests and 26 December archive
+PASS dependencies recorded in closure 38
+PASS profiles check.py cover 176 81 [(387, 3), (389, 4), (390, 3), (395, 11), (401, 3), (405, 11), (407, 12), (423, 12), (427, 11), (429, 11)]
+PASS six check.py Minima [(4, 8), (5, 5)]
+PASS Erdos-273-36-parity-Sergio-Perez check.py all incidence implications passed
+PASS Erdos-273-376-all-Sergio-Perez logic.py exactly one intersecting pair among 4,10,18 and A4 private counts [144, 160, 180]
+PASS Erdos-273-six-disjoint-Sergio-Perez check.py 382 33 5 11 15 17 23 29 35 41 47 51 53 59 65 71
+PASS Erdos-273-eight-classes-182-Sergio-Perez check.py Both placements equivalent. All three cells indispensable modulo 72.
+PASS Erdos-273-seven-29-45-Sergio-Perez check.py 390 removed [((6, 9), 92), ((10, 3), 156), ((10, 5), 18), ((10, 9), 18)] remaining [((6, 0, 238), 8), ((6, 1, 240), 18), ((10, 0, 238), 8), ((22, 0, 238), 8), ((30, 0, 238), 8), ((30, 1, 240
+PASS Erdos-273-ten-graphs-Sergio-Perez check.py 390 with even 36 [((6, 9), 92), ((10, 3), 156), ((10, 5), 18), ((10, 6), 24), ((10, 9), 18)] remaining 52
+PASS Erdos-273-36-or-60-Sergio-Perez ten36.py 429 45156 1562 360 (28, 39, 47, 3)
+PASS Erdos-273-no30-seven-disjoint gap.py MAX 14240 14240 per 55440 178/693 178/693
+PASS Erdos-273-no30-fixed-seven plan.py MAX 14 14000 55440 25/99 z0 (0, 21, 29, 6, 18, 0, 6, -1)
+PASS audit geometry.py Checked geometry and tree coverage. Weighted arithmetic is a separate check.
+PASS Erdos-273-339-exclusion-Sergio-Perez audit_cases.py PASS
+PASS Erdos-273-339-exclusion-Sergio-Perez audit_domain.py Mask and overlap comparisons 3840
+PASS Erdos-273-339-exclusion-Sergio-Perez audit_inputs.py Input fingerprints verified 26
+PASS Erdos-273-382-pair-15-Sergio-Perez audit_inputs.py Input fingerprints verified 26
+PASS Erdos-273-382-pair-15-Sergio-Perez transport.py effective pairs by stage 300 120 96 72 normalized [(5, 24), (11, 24), (15, 8), (27, 8), (33, 8)]
+PASS Erdos-273-382-pair-15-Sergio-Perez audit.py depths 14 9 masks 128 profiles, clipped low, signed high 192 60 105
+PASS Erdos-273-382-30-60-Sergio-Perez audit_inputs.py Input fingerprints verified 30
+PASS Erdos-273-382-30-60-Sergio-Perez transport.py normalized 72 33 necessary local placements after five exclusions [((0, 0), 24), ((5, 0), 120), ((5, 5), 40)]
+PASS Erdos-273-382-pair-33-Sergio-Perez audit_inputs.py Input fingerprints verified 36
+PASS Erdos-273-382-pair-33-Sergio-Perez transport.py effective pairs by stage 300 120 96 72 normalized [(5, 24), (11, 24), (15, 8), (27, 8), (33, 8)]
+PASS Erdos-273-382-pairs-5-11-Sergio-Perez audit_inputs.py Input fingerprints verified 47
+PASS Erdos-273-382-pairs-5-11-Sergio-Perez transport.py effective pairs by stage 300 120 96 72 normalized [(5, 24), (11, 24), (15, 8), (27, 8), (33, 8)]
+PASS Erdos-273-382-last-pair-Sergio-Perez audit_inputs.py Input fingerprints verified 48
+PASS Erdos-273-382-last-pair-Sergio-Perez transport.py effective pairs by stage 300 120 96 72 normalized [(5, 24), (11, 24), (15, 8), (27, 8), (33, 8)]
+PASS Erdos-273-382-last-pair-Sergio-Perez selfcheck27.py among 1800 raw placements, not covered by the support comparison 0
+PASS Erdos-273-387-three-Sergio-Perez audit_inputs.py Input fingerprints verified 48
+PASS Erdos-273-387-private-Sergio-Perez audit_inputs.py Input fingerprints verified 48
+PASS Erdos-273-387-401-three-Sergio-Perez audit_inputs.py Input fingerprints verified 48
+PASS Erdos-273-387-even-40-Sergio-Perez audit_inputs.py Input fingerprints verified 48
+PASS Erdos-273-389-odd-30-Sergio-Perez frontier.py Even pairs 170 targets 6
+PASS Erdos-273-eight-two-thirds-Sergio-Perez frontier.py OVERALL 210-240 399-459 24-81 0-24 0-1 0-0 0-0 0-0 0-0
+PASS Erdos-273-eight-two-thirds-Sergio-Perez audit_count.py Max zero 240 min once 399
+PASS Erdos-273-no36-opposite-Sergio-Perez orbit36.py mixed 6 840 {'423_3_0': 120, '423_5_0': 120, '427_3_0': 120, '427_5_0': 180, '429_3_0': 120, '429_5_0': 180}
+PASS Erdos-273-387-private-lifts-Sergio-Perez audit.py Replacement periods checked
+PASS Erdos-273-401-cubes-Sergio-Perez audit_inputs.py Input fingerprints verified 48
+PASS Erdos-273-401-cubes-Sergio-Perez transfers.py Replacement periods checked
+PASS Erdos-273-401-cubes-Sergio-Perez cubes.py Columns 5 valid row triples 1048 minimum 23
+PASS Erdos-273-even-610-Sergio-Perez audit.py 2048 physical profiles passed
+PASS reassignment and small thresholds
+PASS Erdos-273-reassignment-Sergio-Perez forward.py Forward check 1000000 62496122 0 1
+PASS projected gaps and arithmetic supplements
+PASS Erdos-273-720-gaps-Sergio-Perez check.py Deleted 13 pure 875927511874371 lower x 10^12 480212167289648 required 481
+PASS Erdos-273-720-gaps-Sergio-Perez independent.py Independent lower floor at scale 10^12 480212167289648 required 481
+PASS Erdos-273-modulus-36-necessary-Sergio-Perez orbit36.py mixed 6 840 {'423_3_0': 120, '423_5_0': 120, '427_3_0': 120, '427_5_0': 180, '429_3_0': 120, '429_5_0': 180}
+PASS Erdos-273-modulus-36-necessary-Sergio-Perez period36.py total 4806
+PASS Erdos-273-390-odd-30-Sergio-Perez frontier.py Even pairs 170 targets 7
+PASS Erdos-273-390-odd-30-Sergio-Perez disjoint.py 429 18 5/9
+PASS Erdos-273-387-even-28-Sergio-Perez audit_inputs.py Input fingerprints verified 51
+PASS Erdos-273-387-lift-40-Sergio-Perez audit_inputs.py Input fingerprints verified 51
+PASS Erdos-273-step-396-Sergio-Perez check.py dense 405 396 5/132 10
+PASS Erdos-273-step-396-Sergio-Perez audit.py Independent audit passed all 86,400 choices.
+PASS Erdos-273-720-gaps-plus-Sergio-Perez stronger.py Deleted 13 lower floor at 1e12 484532776521034 required 485
+PASS Erdos-273-395-pass-176-Sergio-Perez frontier.py Starts 4
+PASS Erdos-273-ten-27-40-Sergio-Perez frontier.py weighted starts {'390_29_3': 24}
+PASS Erdos-273-ten-27-40-Sergio-Perez audit180.py {387: 488, 389: 489, 390: 488, 395: 488, 401: 488, 405: 488, 407: 486, 423: 497, 427: 490, 429: 500}
+PASS Erdos-273-390-disjoint-30-36-Sergio-Perez frontier.py Intersecting private placements 48 targets 2
+PASS Erdos-273-390-disjoint-30-36-Sergio-Perez disjoint.py Disjoint by covered positions [(485, 24), (489, 24), (493, 40)]
+PASS Erdos-273-five-disjoint-Sergio-Perez frontier.py Placements 208 targets 6
+PASS Erdos-273-five-disjoint-Sergio-Perez disjoint.py 429 disjoint sizes and counts [(420, 16)] other []
+PASS Erdos-273-339-even-108-twelve-Sergio-Perez audit_rows.py additional masks [(5, 130), (5, 134)] direct placements checked 1144
+PASS Erdos-273-339-even-108-twelve-Sergio-Perez replay_new.py TOTAL 12 645 644 422 10183362979
+PASS Erdos-273-339-odd-72-Sergio-Perez audit_rows.py additional masks [(5, 384), (5, 640), (5, 768), (5, 896), (5, 928)] direct placements checked 425416
+PASS Erdos-273-339-odd-72-Sergio-Perez replay_new.py TOTAL 7 361 302 122 1503869451
+Replaying 339-three-restrictions using selected-masks-5
+PASS Erdos-273-339-three-restrictions-Sergio-Perez verify.py pure masks [(0, 16), (1, 16), (1, 20), (1, 48), (1, 80), (2, 16), (2, 37), (2, 55), (2, 124), (2, 126), (5, 4096), (5, 7168)]
+Replaying 339-zero-28 using selected-masks-5
+PASS Erdos-273-339-zero-28-Sergio-Perez verify.py leaves 105 {'active 28': 1427, 'coupons': 0, 'shapes': 2457, 'splits': 50, 'terms': 5754, 'three columns': 4714} minimum 1202028426
+Replaying 339-exclusion using fine-quota
+PASS Erdos-273-339-exclusion-Sergio-Perez verify.py leaves 236 {'contains 108': 1677, 'coupons': 0, 'shapes': 5991, 'splits': 103, 'terms': 12802} minimum 206327556
+Done case339 earlier exclusions, infinite remainders and price schedules are separate inputs.
