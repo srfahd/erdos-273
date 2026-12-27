@@ -1,0 +1,13 @@
+cut60 pairs 36
+ordinary active fraction 1/2 occurrences 144
+special active fraction 1/2 occurrences 36
+special active fraction 2/3 occurrences 36
+domain110 upper fractions by binary rank, then ternary rank
+0 whole 6682 0 209/864 17/32 0 25/27 1 0 25/27 1 0 25/27 1
+0 half0 3756 0 0 0 0 161/432 7/8 0 173/216 1 0 25/27 1
+0 half1 2926 0 0 0 0 25/144 3/16 0 25/27 1 0 25/27 1
+1 whole 8991 0 47/64 47/64 0 1 1 0 1 1 0 1 1
+1 half0 5184 0 0 0 0 1 1 0 1 1 0 1 1
+1 half1 3807 0 0 0 0 15/32 15/32 0 1 1 0 1 1
+5 whole 1152 0 0 0 0 0 1 0 0 1 0 0 1
+PASS

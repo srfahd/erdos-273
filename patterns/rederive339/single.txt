@@ -1,0 +1,11 @@
+price at 126, scaled by 10^16 16884657553021
+weight 100000000000001 tests 149
+demand normalized x 10^18, enclosing integers 68634542831350818 68634542831350819
+listed normalized x 10^18, enclosing integers 40558341195079347 40558341195079348
+remainder normalized x 10^18, enclosing integers 74453442549194 74453442549195
+cells normalized x 10^18, enclosing integers 27987549612955743 27987549612955744
+error normalized x 10^18, enclosing integers 12565734496229 12565734496230
+margin normalized x 10^18, enclosing integers 1632846270303 1632846270304
+{40: 1, 30: 0, 42: 1, 60: 0, 66: 1} 1632846270
+positive before replacement 1 of 1
+final tests 149 minimum without assignments 1632846270
