@@ -112,6 +112,8 @@ def check(D, fixed, cert, B, prices, *, placements=None):
     # An empty tuple means the label is absent on the tested domain.
     if placements is None:
         placements = {10: (0, 1), 28: (3, 5), 40: (3, 5)}
+    assert all(n % 3 == 0 and z in (0, 1, 3, 5) for n, z in fixed.items())
+
     allowed = {**placements, **{n: (z,) for n, z in fixed.items()}}
     labels = set(listed) | set(D[0][1])
     assert not set(fixed).intersection(placements) and allowed.keys() <= labels
