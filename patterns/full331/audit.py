@@ -51,7 +51,7 @@ def avg(rows):
     return sum(k * v for k, v in Counter(rows).items()) / len(rows)
 
 
-def audit(z, l, u, key, caps, n):
+def audit(z, l, u, key, caps, n, align112=False):
     high, pure = Counter(), Counter()
     mixed = check.bands(z, l, u, key, caps[0], n=n)
     s, h, p, j = map(int, key)
@@ -104,11 +104,20 @@ def audit(z, l, u, key, caps, n):
             return len(labels)
 
         tagged = [
-            [entry(x, caps, z, banned(q)) for q, x in zip(quarters, row)]
+            [
+                entry(
+                    (a, b + Q(align112 and q == 0 and lift == 0, 7), c),
+                    caps,
+                    z,
+                    banned(q),
+                )
+                for q, (a, b, c) in zip(quarters, row)
+                for lift in range(2)
+            ]
             for row in rows
         ]
         for bits in tagged[0][0]:
-            data = [sorted([r[bits] for r in row] * 2, reverse=True) for row in tagged]
+            data = [sorted([r[bits] for r in row], reverse=True) for row in tagged]
             for t in range(1 if bits is None else l, 5):
                 width = 2 ** (4 - max(t, l))
                 start = 0 if bits is None else width // 2
@@ -120,7 +129,9 @@ def audit(z, l, u, key, caps, n):
                 else:
                     high[t, bits, False] = max(high[t, bits, False], remaining[-1])
                     high[t, bits, True] = max(high[t, bits, True], avg(remaining[:-27]))
-    assert check.weights(z, l, u, key, caps, n, keep70=True, boost=True) == (high, pure)
+    assert check.weights(
+        z, l, u, key, caps, n, keep70=True, boost=True, align112=align112
+    ) == (high, pure)
 
 
 def run():

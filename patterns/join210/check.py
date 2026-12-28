@@ -124,7 +124,17 @@ def request(cut, k, key, omit40=None, shared40=False, shorten=None):
 
 @cache
 def weights(
-    z, l, u, key, caps, n, keep70=False, omit40=None, shorten=None, boost=False
+    z,
+    l,
+    u,
+    key,
+    caps,
+    n,
+    keep70=False,
+    omit40=None,
+    shorten=None,
+    boost=False,
+    align112=False,
 ):
     assert 77 <= n <= 81
     s, h, p, j = map(int, key[:4])
@@ -143,6 +153,8 @@ def weights(
             + 200 * (z == j and y == X and not (z == 0 and shorten))
         )
         b = (q % 2 == 0) + z * (1 + (y % 3 == 0))
+        if align112 and q == 0:
+            b += 1
         c = 1 + z
         # A, B and C scale 1-H by p*(1000-cap). G uses b+2/7.
         A = max(1000, min(d * 5, 5000 - 5 * a))
@@ -261,6 +273,9 @@ def low(
             assert parity352 in ("L", "S")
             return r % 2 == int(parity352 == "S")
         if m == 112 and parity112 is not None:
+            if parity112 in ("E", "F"):
+                assert key[0] == "1"
+                return r == 0 if parity112 == "E" else r % 4 == 2
             assert parity112 in ("L", "S")
             return r % 2 == int(parity112 == "S")
         if m == 28:
@@ -315,6 +330,7 @@ def check(
     large256=False,
     parity352=None,
     parity448=None,
+    extra44=False,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
@@ -364,6 +380,7 @@ def check(
                     omit40,
                     shorten,
                     boost,
+                    align112=parity112 == "E",
                 )
             if (
                 not shorten
@@ -374,6 +391,14 @@ def check(
                 and inside(int(key[0]), l, u)
             ):
                 excess = 48 + 40 * (key[0] == key[2])
+                if extra44 and key[:4] == "1110" and l < 3:
+                    assert (
+                        len(shape[0]) == 81
+                        and keep70
+                        and omit40 is None
+                        and not shared40
+                    )
+                    excess *= 2
                 demand += v * Q(
                     excess * (len(shape[0]) - 72), 24 * 81 * (1000 - req[1][0])
                 )

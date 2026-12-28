@@ -1,0 +1,7 @@
+tests 155 original -4457855630 improved 72223360562
+88 and 352 pairs 1386 distinct joint charges 1
+four-address combinations 399168
+positive before correction 374220
+positive after correction 399168
+minimum 72223360562
+PASS
