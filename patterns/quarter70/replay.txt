@@ -1,0 +1,11 @@
+r000.gz tests 106 terms 551 margin 25303297905
+r001.gz tests 92 terms 539 margin 20411671234
+r010.gz tests 135 terms 594 margin 11884520132
+r011.gz tests 97 terms 570 margin 18899375572
+r100.gz tests 132 terms 615 margin 2694228781
+s10e.gz tests 133 terms 605 margin 2008014244
+s10s.gz tests 109 terms 583 margin 8605799137
+p110.gz tests 149 terms 619 margin 737934996
+s11e.gz tests 132 terms 618 margin 3942886610
+s11s.gz tests 104 terms 581 margin 2681635213
+PASS
