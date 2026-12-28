@@ -61,3 +61,12 @@ python3 -Bu replay.py "$NOTE25" "$UPDATE"
 ```
 
 Append `--fast --paired` to use the [integer accelerators](../digit210/README.md#exact-checks). Append `--cross` together with those two flags to compare every virtual price against the Python calculation, including each individual increment in the order.
+
+The independent checks [at 270](direct.py) and [at 150](direct150.py) implement the shorter supports directly. For 270 use 45 of the 54 outer rows. For 150 change only the interpolated target count at rank one. Both compare the resulting prices with the mixture, allowing at most one unit at scale $10^{16}$ for rounding the endpoints separately. The [first check](direct.txt) covers 80 requests and the [second](direct150.txt) covers ten.
+
+~~~sh
+python3 -Bu direct.py --fast
+python3 -Bu direct150.py --fast
+~~~
+
+For [the later W comparisons](../extend355/vertical.md) the script takes the option `--vertical` and uses only H0, G270 and G150, with the shorter argument given there.

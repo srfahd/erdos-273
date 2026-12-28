@@ -15,7 +15,13 @@ from trim162.confirm import A, J, mixed, histogram, experiment
 from row270.sieve import strips
 
 
-def files(branch):
+def files(branch, vertical=False):
+    if vertical:
+        paths = sorted((here / "W" / branch).glob("*.gz"))
+        assert {p.stem for p in paths} == {
+            f"{g}-1010Y-ES{q}" for g in ("333W", "555W") for q in "LS"
+        }
+        return paths
     paths = sorted((here / branch).glob("*.gz"))
     assert {p.stem for p in paths} == {
         f"{grid}-1010Y-E{p}{q}"
@@ -68,7 +74,7 @@ def virtual(req, branch):
     return prices
 
 
-def corrected(req, flag, branch, pos):
+def corrected(req, flag, branch, pos, vertical=False):
     ordinary = core.compute_price((req, flag))
     z, l, u = pos
     if z != 0 or branch in ("H0", "H1"):
@@ -76,25 +82,27 @@ def corrected(req, flag, branch, pos):
     assert not flag and branch in ("G270", "G150")
     if branch == "G150" and req[1][0] > 448:
         return ordinary
-    n = 6 if branch == "G270" else 2 if l >= 2 and u % 2 else 4
+    n = 6 if branch == "G270" else 2 if not vertical and l >= 2 and u % 2 else 4
     other = virtual(req, branch)
     assert ordinary.keys() == other.keys()
     return {m: ((n - 1) * v + other[m] + n - 1) // n for m, v in ordinary.items()}
 
 
 def run():
-    assert set(sys.argv[3:]) <= {"--fast", "--paired", "--cross"}
+    assert set(sys.argv[3:]) <= {"--fast", "--paired", "--cross", "--vertical"}
+    vertical = "--vertical" in sys.argv
     if "--cross" in sys.argv:
         assert "--fast" in sys.argv
     verifier.start(*map(Path, sys.argv[1:3]))
-    for grid in ("313T", "353T"):
+    for grid in (("333W", "555W") if vertical else ("313T", "353T")):
         shapes(grid)
     widths = set()
     tests = special = 0
     margins = {}
-    for branch in ("H0", "H1", "G270", "G150"):
+    branches = ("H0", "G270", "G150") if vertical else ("H0", "H1", "G270", "G150")
+    for branch in branches:
         ninth = int(branch[1]) if branch[0] == "H" else None
-        for p in files(branch):
+        for p in files(branch, vertical):
             cert = json.load(gzip.open(p))
             cut, key, flags = decode(p)
             assert key == "1010Y" and flags[0] == "E"
@@ -110,7 +118,7 @@ def run():
                 if z < 2:
                     n = len(req[0][0])
                     widths.add((z, l, u, key[:4], req[1], n, True))
-                costs = corrected(req, flag, branch, (z, l, u))
+                costs = corrected(req, flag, branch, (z, l, u), vertical)
                 if (req, flag) in jobs:
                     assert jobs[req, flag] == costs
                 jobs[req, flag] = costs
@@ -131,7 +139,7 @@ def run():
             print(branch, p.stem, count, margin, flush=True)
             margins[branch, p.stem] = margin
             tests += count
-    assert len(margins) == 24
+    assert len(margins) == (12 if vertical else 24)
     print("tests", tests, "special", special, "minimum", min(margins.values()))
     print("virtual prices", virtual.cache_info().misses, "widths", len(widths))
     for job in sorted(widths):
