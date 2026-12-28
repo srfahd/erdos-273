@@ -57,4 +57,3 @@ PYTHON
 ~~~
 
 Different solver versions may select different bases. Only the exact checks are needed for the proof.
-
