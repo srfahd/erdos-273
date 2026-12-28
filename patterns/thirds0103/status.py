@@ -17,6 +17,7 @@ stages = (
     "strong250",
     "thirds0103",
     "digit210",
+    "join210",
 )
 
 

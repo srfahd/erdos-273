@@ -1,0 +1,4 @@
+files 14 {'H': 1977, 'eq': 1567, 'D': 3500, 'p': 1269}
+tests using the double target 428
+sets of widths 645
+PASS

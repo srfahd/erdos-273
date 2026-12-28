@@ -95,6 +95,9 @@ elif args.word == "0100103":
             ("digit210", "replay", "check", "2 --fast"),
             ("digit210", "audit", "audit", None),
             ("digit210", "exchange", "exchange", None),
+            ("join210", "replay", "check", "2 --fast"),
+            ("join210", "audit", "audit", None),
+            ("join210", "restore", "restore", "--fast"),
             ("thirds0103", "replay", "check", "1 --fast"),
             ("close210", "transfer", "transfer", "1 --fast"),
         ]

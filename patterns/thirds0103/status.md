@@ -20,6 +20,7 @@ All three classes at 150, 210 and 250 have private points. If 750 is absent or e
 
 * The [joint ternary comparison](README.md) treats all relative thirds of 126, 180 and 198, with 378 and 396 unrestricted. It assumes the stated binary orientation and placements of 180, 198, 240 and 270.
 * The [digit comparison](../digit210/README.md) applies in all orientations of `333T`. The residues at 70 and 210 agree modulo 5 and differ modulo 7. The [exchange with 30](../digit210/exchange.md) then forces at least two residues modulo 7 among its private points.
+* The [shared digit comparison](../join210/README.md) forces 70 to have a private point in $R_0$ too. In particular 30 cannot have the common digit. When 420 is absent, the private points of 70 and 210 together occupy all six lifts modulo 420 of their three classes modulo 210 in the two regions.
 
 The comparisons overlap. The [inventory](status.txt) counts archived certificates and tests, including alternative proofs. Those counts do not measure the fraction of cases settled. The [transfer calculation](../close210/README.md#trying-the-same-certificates-in-f1) and the [whole-region obstruction](../quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving) explain two limitations of the method.
 
