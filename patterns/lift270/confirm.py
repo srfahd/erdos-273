@@ -167,17 +167,23 @@ def combined(l, u, key, d, e):
     return rates, charges
 
 
-def low(cut, key, L, R, in_one=None):
+def low(cut, key, L, R, in_one=None, small88=False):
     side, half, fifth = map(int, key[:3])
     spec = {30: 0, 42: 1, 60: 1, 66: 0, 126: 1, 150: 0, 198: 0, 270: 0}
     assert key[4] == "J"
     even = {10, 22, 28, 40, 70, 88, 100, 250} | set(spec)
+    if small88:
+        assert key[3:] == "JJ"
+        spec.update({66: 1, 198: 1})
+        even.discard(88)
     if cut.endswith("D"):
         even.add(256)
 
     def admitted(m, r):
         if m == 28:
             return r % 4 == 0
+        if small88 and m == 88:
+            return r % 2 == 1
         if m == 88 and key[3] != "J":
             return r % 8 == 2 * {"E": 0, "1": 1, "3": 3}[key[3]]
         if m == 40:
@@ -212,7 +218,7 @@ def low(cut, key, L, R, in_one=None):
     )
 
 
-def check(cut, key, cert, prices, B, rates_at=combined, in_one=None):
+def check(cut, key, cert, prices, B, rates_at=combined, in_one=None, small88=False):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
     weight, demand = 0, Q()
@@ -300,7 +306,7 @@ def check(cut, key, cert, prices, B, rates_at=combined, in_one=None):
             slope = max(slope, slopes[z, i])
         X[z, i] += slope
         X[z, base(i, a=i[0] - 1)] -= slope
-    gap = demand - low(cut, key, L, R, in_one) - sum(high_total(X, *B))
+    gap = demand - low(cut, key, L, R, in_one, small88) - sum(high_total(X, *B))
     assert weight > 0 and gap > 0, (key, gap)
     return gap * 10**15 // weight
 

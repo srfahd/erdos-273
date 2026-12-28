@@ -1,0 +1,11 @@
+regional 130210 deferred 862 grids 21
+extensions 27584 deferred 70 grids 8
+orientations 1120 normalized 280
+stage files tests minimum1 minimum2
+regions1103 140 5311 957516431 957516432
+rows1103 143 9299 1459540052 1459540053
+quarters1103 32 2597 209951000 209951001
+total 315 17207
+excluded 0101103
+remaining 4 0100000 0100100 0100103 0101100
+PASS

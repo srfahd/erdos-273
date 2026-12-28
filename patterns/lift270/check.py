@@ -136,11 +136,11 @@ def factors(name, z, l, u, a, b, short, row378=False):
     return mixed, pure, high
 
 
-def replay(name, cert, K, E, grid, *, row378=None):
+def replay(name, cert, K, E, grid, *, row378=None, small88=False):
     cut, name = name.split("-")
 
     def allowed(m, z, residue):
-        if m == 88 and name[3] == "E":
+        if m == 88 and not small88 and name[3] == "E":
             return residue == 0
         if m == 378 and row378 is not None:
             return (z == 1) == row378
@@ -189,9 +189,10 @@ def replay(name, cert, K, E, grid, *, row378=None):
         assert min(listed.values()) >= 0
         return demand, listed, adjusted, tail
 
-    key = name[:3] + "0" + name[3:]
+    key = name[:3] + ("1IJ" if small88 else "0" + name[3:])
     return verify(
-        cert, key, K, E, grid, pricer=price, allowed_address=allowed, free256=cut[-1] not in "DT"
+        cert, key, K, E, grid, pricer=price, allowed_address=allowed,
+        free256=cut[-1] not in "DT", small88=small88
     )
 
 
