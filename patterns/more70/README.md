@@ -40,3 +40,5 @@ python3 -Bu check.py "$NOTE25" "$UPDATE" 3
 python3 -Bu check.py "$NOTE25" "$UPDATE" 3 --rows
 python3 -Bu cross.py shared
 ~~~
+
+The [exchanges with 30 and 60](exchange.md) give further restrictions on private points when 420 is outside region 0.
