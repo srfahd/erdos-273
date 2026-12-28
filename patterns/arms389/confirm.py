@@ -40,11 +40,13 @@ from trim162.confirm import (
 
 
 @cache
-def geometry(case, z, l, u):
+def geometry(case, z, l, u, child=None):
     s, at, alpha, beta, r, *extra = case
     assert (s, at) in [(0, 5), (1, 3), (1, 5)] and r in [-1, 0, 1, 2, 3, 5]
     assert 0 <= u < 2 ** (l - 1) and z in (0, 1, 3, 5)
     j = 5 if r in (0, 1) else 4
+    if child is not None:
+        assert z < 2 and j == 4 and child in (0, 1)
     if z < 2:
         assert 1 <= l <= 4 and (l < 4 or u % 4 == 2 * (1 - s))
         widths = [256 // 2**l] * (3 ** (j - 1) - (z == r))
@@ -68,6 +70,8 @@ def geometry(case, z, l, u):
             widths = [full - arm] * (n - thin)
         widths = sorted(widths * 3 ** (j - 4), reverse=True)
     assert widths == sorted(widths, reverse=True)
+    if child is not None:
+        widths = widths[: 9 * (1 + child)]
     fees = {}
     for m in rest:
         if m == 162 or (m == 486 and j == 5):
@@ -86,7 +90,7 @@ def blocks(z, depth, q):
 
 def check(case, cert, B):
     side, at, alpha, beta, r486, *extra = case
-    assert len(extra) <= 1 and (not extra or extra[0] in (3, 7, 8, 12, -8, -12))
+    assert len(extra) <= 1 and (not extra or extra[0] in (3, 7, 8, 12, -8, -12, -88))
     cut = 1 + (r486 in (0, 1))
 
     held = required(side)
@@ -96,6 +100,23 @@ def check(case, cert, B):
 
     X, D = Counter(), Counter()
     slopes = {}
+    U = Counter()
+
+    def assign(z, l, u, i, a):
+        if not a:
+            return
+        if l == 1:
+            X[group(z, i)] += a
+            return
+        assert i[0] >= l
+        d0 = 1 if z < 2 else 2
+        X[group(z, base(i, a=d0))] += a
+        for depth in range(d0 + 1, i[0] + 1):
+            cell = group(z, base(i, a=depth))
+            for h, group_digits in blocks(z, depth, q).items():
+                if any(e % 2 ** (l - 1) == u for e in group_digits):
+                    D[cell, h] += a
+
     tests, demand, weight = 0, Q(), 0
     q = 2 * (1 - side)
     rates = Counter()
@@ -104,10 +125,15 @@ def check(case, cert, B):
     }
     assert set(held) <= set(all_prices)
     for k, v in cert:
-        assert type(v) == int and (k[0] == "eq" or v > 0)
+        assert type(v) == int and (k[0] in ("eq", "t") or v > 0)
         tag, z = k[:2]
         assert type(z) == int and z in (0, 1, 2, 3, 5)
-        if tag == "eq":
+        if tag == "t":
+            _, z, l, u, j = k
+            assert z < 2 and 0 <= j < 96 and cells[j][1] == 2 and cells[j][0] >= l
+            assert 1 <= l <= 4 and 0 <= u < 2 ** (l - 1) and (l < 4 or u % 4 == q)
+            U[z, l, u, cells[j], 2] = -v * mass(cells[j])
+        elif tag == "eq":
             _, z, j = k
             assert type(j) == int and (24 if z < 2 else 48) <= j < 96 and z != 2
             key = group(z, cells[j])
@@ -129,19 +155,25 @@ def check(case, cert, B):
             D[group(z, lo), h] -= v * mass(hi)
         else:
             assert tag == "p"
-            _, z, l, u, a, b, c, order = k
+            _, z, l, u, *part, a, b, c, order = k
+            assert len(part) <= 1
+            h = part[0] if part else None
             assert all(type(x) == int for x in k[1:-1])
             caps = a, b, c
             assert all(0 <= p * x <= 1000 * (p - 1) for p, x in zip(P, caps))
             assert all(type(m) == int for m in order) and sorted(order) == sorted(mixed)
-            shape, fees = geometry(case, z, l, u)
-            digits = set(range(u, 8, 2 ** (l - 1)))
-            grid = location(z, l, u)
+            shape, fees = geometry(case, z, l, u, h)
+            grid = {
+                x
+                for x in range(144)
+                if x % 48 in location(z, l, u)
+                and (h is None or int(x % 9 // 3 > 0) == h)
+            }
             prices = experiment(caps, 5, 0)(order, activities(shape))
             # For each listed modulus compute the combined price for the
             # same reduced residue in every test where it is compatible.
             for m, price in (fees | prices).items():
-                for residue in {x % gcd(48, m) for x in grid}:
+                for residue in {x % gcd(144, m) for x in grid}:
                     all_prices[m][residue] += v * price
             tests += 1
             weight += v
@@ -149,7 +181,7 @@ def check(case, cert, B):
             gamma = [Q(1000, 1000 - x) for x in caps]
             for j, g in tail:
                 rate = v * prod(y for p, y in zip(P, gamma) if not g % p)
-                for r in {x % (16 * 3**j) for x in grid}:
+                for r in {x % (16 * 9**j) for x in grid}:
                     rates[j, g, r] += rate
             for i in cells:
                 r = prod(
@@ -158,17 +190,15 @@ def check(case, cert, B):
                 )
                 F = (refined_profile if z >= 3 else high_profile)(shape)
                 a = v * mass(i) * r * F[i[:2]]
-                if l == 1:
-                    X[group(z, i)] += a
-                elif a:
-                    assert i[0] >= l
-                    d0 = 1 if z < 2 else 2
-                    X[group(z, base(i, a=d0))] += a
-                    for depth in range(d0 + 1, i[0] + 1):
-                        cell = group(z, base(i, a=depth))
-                        for h, group_digits in blocks(z, depth, q).items():
-                            if digits & group_digits:
-                                D[cell, h] += a
+                if h is not None and i[1] == 2 and a:
+                    assign(z, l, u, base(i, b=1), a)
+                    U[z, l, u, i, h] += a
+                else:
+                    assign(z, l, u, i, a)
+    for z, l, u, i in {k[:4] for k in U}:
+        slope = max(U[z, l, u, i, b] for b in (0, 1, 2))
+        assign(z, l, u, i, slope)
+        assign(z, l, u, base(i, b=1), -slope)
     for z, i in {cell for cell, h in D} | set(slopes):
         slope = max(D[(z, i), h] for h in blocks(z, i[0], q))
         if (z, i) in slopes:
@@ -177,12 +207,14 @@ def check(case, cert, B):
         X[z, base(i, a=i[0] - 1)] -= slope
     high = sum(high_total(X, *B))
     max_tail = sum(
-        t * max(rates[j, g, r] for r in range(16 * 3**j)) for (j, g), t in tail.items()
+        t * max(rates[j, g, r] for r in range(16 * 9**j)) for (j, g), t in tail.items()
     )
 
     def price(m, f):
         if m == 352 and extra:
             tag = extra[0]
+            if tag == -88:
+                return max(f[j] for j in range(0, 16, 2) if j != 8)
             if tag in (3, 7):
                 return max(f[tag], f[tag + 8])
             return f[tag] if tag > 0 else max(f[j] for j in range(16) if j != -tag)
@@ -193,7 +225,15 @@ def check(case, cert, B):
             return max(f[3], f[5])
         if m in held:
             return f[held[m][1]]
-        return max(f[r] for r in range(gcd(m, 48)))
+
+        def allowed(r):
+            if m == 180 and r % 6 == 0:
+                return r % 9 == 0
+            if m == 126 and r % 6 == 4:
+                return r % 9 == 1
+            return True
+
+        return max(f[r] for r in range(gcd(m, 144)) if allowed(r))
 
     pure_total = Q(sum(price(m, f) for m, f in all_prices.items() if m in rest), S)
     mix_total = Q(sum(price(m, f) for m, f in all_prices.items() if m in mixed), S)

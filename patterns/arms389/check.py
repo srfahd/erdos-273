@@ -136,7 +136,10 @@ def charge(listed, rates, side, grid, z486, a352):
 
     def cost(m, a):
         return sum(
-            listed[z, l, u, m]
+            listed[z, l, u, m, -1]
+            + sum(
+                listed[z, l, u, m, h] for h in (0, 1) if m % 9 or h == int(a % 9 >= 3)
+            )
             for l, u in grid
             for z in (0, 1, 3, 5)
             if (a - 2 * u - z // 3) % gcd(m, 2**l) == 0 and (m % 3 or a % 3 == z % 3)
@@ -144,9 +147,15 @@ def charge(listed, rates, side, grid, z486, a352):
 
     def tail(j, b):
         return max(
-            sum(rates[z, l, h % (1 << (l - 1)), b] for l in range(1, 5) for z in A)
+            sum(
+                rates[z, l, h % (1 << (l - 1)), b, r]
+                for l in range(1, 5)
+                for z in A
+                for r in ((-1, d) if j else (-1, 0, 1))
+            )
             for A in ([(z,) for z in Z] if j else [(0, 1), (3, 5)])
             for h in range(8)
+            for d in (0, 1)
         )
 
     M = grid[1, 0].labels
@@ -157,7 +166,9 @@ def charge(listed, rates, side, grid, z486, a352):
             if m in required
             else max(
                 cost(m, b)
-                for b in range(gcd(m, 48))
+                for b in range(gcd(m, 144))
+                if (m != 180 or b % 6 != 0 or b % 9 == 0)
+                and (m != 126 or b % 6 != 4 or b % 9 == 1)
                 if (
                     m != 486
                     or z486 == -1
@@ -170,9 +181,13 @@ def charge(listed, rates, side, grid, z486, a352):
                     m != 352
                     or not a352
                     or (
-                        b % 8 == a352
-                        if a352 in (3, 7)
-                        else (b == abs(a352)) == (a352 > 0)
+                        (b % 2 == 0 and b != 8)
+                        if a352 == -88
+                        else (
+                            b % 8 == a352
+                            if a352 in (3, 7)
+                            else (b == abs(a352)) == (a352 > 0)
+                        )
                     )
                 )
             )
@@ -183,7 +198,7 @@ def charge(listed, rates, side, grid, z486, a352):
 
 
 def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
-    assert a352 in (0, 3, 7, 8, 12, -8, -12)
+    assert a352 in (0, 3, 7, 8, 12, -8, -12, -88)
     grid = gridof(s, z162, alpha, beta, z486)
     split = 2 * (1 - s)
     odd = (3, 5) if beta not in (0, 44) else (3,)
@@ -198,42 +213,95 @@ def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
     def add(z, i, h, value):
         D[z if T[i][1] else 3 * (z // 3), i, h] += value
 
+    sub = {}
+    quota = defaultdict(F)
+    limit = {}
+
+    def part(z, l, u, h):
+        assert z in (0, 1) and z486 not in (0, 1) and h in (0, 1)
+        if (z, l, u, h) not in sub:
+            points = [
+                x
+                for x in grid[l, u].U
+                if x % 2 == 0 and x % 3 == z and (x % 9 >= 3) == h
+            ]
+            assert len(points) == (1 + h) * 9 * (256 // 2**l)
+            data = Check(rows.Domain(points, 8, 4), grid[l, u].groups)
+            for m, prices0 in data.V.items():
+                n = min(256 // 2**l, 256 // gcd(m, 256)) * min(
+                    9 * (1 + h), 81 // gcd(m, 81)
+                )
+                fee = -((-n * S) // lcm(m, 20736))
+                assert fee >= prices0[z]
+                data.V[m] = tuple(c if i != z else fee for i, c in enumerate(prices0))
+            sub[z, l, u, h] = data
+        return sub[z, l, u, h]
+
+    def high_part(z, l, u, i, y):
+        if l == 1:
+            X[z][i] += y
+            return
+        assert T[i][0] >= l
+        amount = mu[i] * y
+        if z >= 3:
+            j0 = 24 + i % 24
+            X[z][j0] += amount / mu[j0]
+            for j in range(j0 + 24, i + 1, 24):
+                add(z, j, u, amount / mu[j])
+            return
+        X[z][i % 24] += amount / mu[i % 24]
+        for j in range(i % 24 + 24, i + 1, 24):
+            for h in subtree(l, u, T[j][0], split):
+                add(z, j, h, amount / mu[j])
+
     for (tag, z, *args), v in cert:
         assert type(v) == int and type(z) == int and z in Z
         assert all(type(a) == int for a in (args[:-1] if tag == "p" else args))
         if tag == "p":
-            l, u, a, b, c, order = args
+            l, u, *choice, a, b, c, order = args
+            assert choice in ([], [0], [1])
+            child = choice[0] if choice else -1
             assert (
                 z in (0, 1, 3, 5)
                 and v > 0
                 and (l, u) in grid
                 and (l == 1 or z < 2 or (z in odd and l == 3 and u in (1, 3)))
             )
-            d, price, w, r = test(z, 2, a, b, c, 5, 0, order, data=[grid[l, u]])
+            d, price, w, r = test(
+                z,
+                2,
+                a,
+                b,
+                c,
+                5,
+                0,
+                order,
+                data=[grid[l, u] if child < 0 else part(z, l, u, child)],
+            )
             demand += v * d
             norm += v
             for m, y in price.items():
-                listed[z, l, u, m] += v * y
+                listed[z, l, u, m, child] += v * y
             for m, y in r.items():
-                rates[z, l, u, m] += v * y
+                rates[z, l, u, m, child] += v * y
             for i, y in enumerate(w):
                 if not y:
                     continue
-                if l == 1:
-                    X[z][i] += v * y
-                    continue
-                assert T[i][0] >= l
-                amount = v * mu[i] * y
-                if z >= 3:
-                    j0 = 24 + i % 24
-                    X[z][j0] += amount / mu[j0]
-                    for j in range(j0 + 24, i + 1, 24):
-                        add(z, j, u, amount / mu[j])
-                    continue
-                X[z][i % 24] += amount / mu[i % 24]
-                for j in range(i % 24 + 24, i + 1, 24):
-                    for h in subtree(l, u, T[j][0], split):
-                        add(z, j, h, amount / mu[j])
+                if child >= 0 and T[i][1] == 2:
+                    quota[z, l, u, i, child] += v * y
+                    high_part(z, l, u, i - 8, v * y * mu[i] / mu[i - 8])
+                else:
+                    high_part(z, l, u, i, v * y)
+        elif tag == "t":
+            l, u, i = args
+            assert (
+                z < 2
+                and (l, u) in grid
+                and 0 <= i < 96
+                and T[i][0] >= l
+                and T[i][1] == 2
+            )
+            limit[z, l, u, i] = -v
         elif tag == "H":
             (j,) = args
             assert v >= 0 and 0 <= j < len(grid[1, 0].forms)
@@ -257,6 +325,11 @@ def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
                 and (T[i][1] or z % 3 == 0)
             )
             bounds[z, i] = -v
+    for key in set(limit) | {k[:4] for k in quota}:
+        z, l, u, i = key
+        t = max(quota[key + (0,)], quota[key + (1,)], limit.get(key, 0))
+        high_part(z, l, u, i, t)
+        high_part(z, l, u, i - 8, -t * mu[i] / mu[i - 8])
     for i in range(24, 96):
         for z in (0, 1, *odd):
             if z >= 3 and i < 48 or z % 3 and not T[i][1]:
