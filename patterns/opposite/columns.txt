@@ -1,0 +1,3 @@
+131072 vertical configurations
+80 grids
+PASS

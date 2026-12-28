@@ -1,0 +1,143 @@
+"""Disjoint count of exclusions on 108, 162, 486, 96, 192, 256."""
+
+from collections import Counter
+from itertools import product
+from pathlib import Path
+import sys
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+from more70.check import grids
+
+locations = (0, 1, 3, 5)
+ranges = [locations] * 5 + [(0, 3)]
+stages = {
+    "by112": "350O 351O 530O 531O 330W 550W 330U 550U 335V 331V 555V 551V 553V 353V 355V 533V 535V 350D 351D 353D 355D 530D 531D 533D 535D 350T 351T 530T 531T 533T".split(),
+    "zero192": "330O 331O 333O 335O 550O 551O 553O 555O".split(),
+    "large192": "353O 355O 533O 535O".split(),
+    "large256": "330O 331O 335O 551O 550O 553O 353O 355O 533O 535O".split(),
+}
+
+
+def grid(x, y, z, d, e, t):
+    if y < 2:
+        return str(y) + (str(z) if z < 2 else "S")
+    if x < 2:
+        return "LSX"
+    if x != y:
+        return f"{x}{y}X"
+    prefix = f"{x}{y}{z}"
+    if not z:
+        return prefix
+    return prefix + ("B" if d != 8 - x else "O" if e != d else "T" if t else "D")
+
+
+def first(x, y, z, d, e, t):
+    if y == 0 and z < 2:
+        return "00/01"
+    if y >= 3:
+        if x == y and d != 8 - x:
+            return "same"
+        if x >= 3 and x != y and d < 2:
+            return "small96"
+        if x < 2:
+            return "LSX"
+        if d == x:
+            return "opposite"
+    else:
+        if x < 2 or d < 2:
+            return "large108"
+        if d == x or e != d or z == 0:
+            return "smallpair"
+        if y == 0:
+            return "smallpair"
+        if t == 0:
+            return "smallpair"
+        return None
+    assert x in (3, 5) and d == 8 - x
+    prefix = f"{x}{y}{z}"
+    for folder, cuts in stages.items():
+        for cut in cuts:
+            if cut[:3] != prefix:
+                continue
+            if folder == "zero192" and e != 0:
+                continue
+            if folder == "large192" and e >= 3:
+                continue
+            if folder == "large256" and t != 0:
+                continue
+            if {
+                "O": e != d,
+                "U": e == x,
+                "W": e == 1 and t == 3,
+                "V": e == x and t == 3,
+                "D": e == d and t == 0,
+                "T": e == d and t == 3,
+            }[cut[3]]:
+                return folder + "-" + cut[3]
+    return None
+
+
+def records():
+    for g in ("35", "53"):
+        assert (root / "opposite" / g / "replay.txt").read_text().splitlines()[
+            -1
+        ] == "PASS"
+    for folder, cuts in {**stages, "smallpair": ["33", "35", "53", "55"]}.items():
+        assert len(set(cuts)) == len(cuts)
+        for cut in cuts:
+            for name in ("replay", "audit"):
+                lines = (root / folder / cut / (name + ".txt")).read_text().splitlines()
+                assert lines[-1] == "PASS"
+                if name == "replay":
+                    assert {
+                        line.split()[0] for line in lines if line and line[0].isdigit()
+                    } == {p.stem for p in (root / folder / cut).glob("*.gz")}
+    counts = grids()
+    counts.update({"333T": 1, "555T": 1})
+    raw = list(product(*ranges))
+    assert Counter(grid(*a) for a in raw) == counts
+    result = {a: first(*a) for a in raw}
+    counts = Counter(result.values())
+    for name, n in zip(
+        ("00/01", "same", "small96", "LSX", "large108", "opposite", "smallpair"),
+        (256, 192, 128, 512, 576, 64, 186),
+    ):
+        assert counts[name] == n
+    return result
+
+
+def run():
+    data = records()
+    alive = [a for a, r in data.items() if not r]
+    assert all(
+        x + d == 8 and x in (3, 5) and e != 0 and y != 0 for x, y, z, d, e, t in alive
+    )
+    assert sum(y < 2 for x, y, z, d, e, t in alive) == 6
+    for x, y, z, d, e, t in alive:
+        if x != y:
+            assert e == d and z != 0 and t == 3
+        if e != d:
+            assert y == x and z != 0
+        if e == x:
+            assert y == z == x
+        if y >= 3 and x != y:
+            assert z >= 3 and t == 3 and e == d
+    print("first exclusion on each tuple")
+    for key, n in sorted(Counter(v for v in data.values() if v).items()):
+        print(key, n)
+    print("remaining", len(alive), "of", len(data))
+    print("nominal absence compatible with all destinations")
+    for i, m in enumerate((108, 162, 486, 96, 192, 256)):
+        rows = Counter(a[:i] + a[i + 1 :] for a in alive)
+        print(m, sum(v == len(ranges[i]) for v in rows.values()))
+    print("108 162 486 96 192 256")
+    for row in alive:
+        print(*row)
+    print("PASS")
+
+
+if __name__ == "__main__":
+    run()
