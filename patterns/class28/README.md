@@ -8,12 +8,12 @@ Adopt the bounds and assumptions of [the calculation for 22 residues at 36](../c
 (a_4,a_6,a_{12},a_{16},a_{18})=(0,1,2,2,0),\qquad a_{10}\equiv1\pmod2.
 ```
 
-Write $a=a_{36}$ and $b=a_{72}$ in the standard ranges, inserting zero if either is missing. Assume $a\notin\{6,30\}$ and $a\not\equiv3,5\pmod6$. These conditions on $a$ force 40 to be odd and both 28 and 40 to have a private point.
+Write $a=a_{36}$ and $b=a_{72}$ in the standard ranges, inserting zero if either is missing. Assume $`a\notin\{6,30\}`$ and $a\not\equiv3,5\pmod6$. These conditions on $a$ force 40 to be odd and both 28 and 40 to have a private point.
 
 **Then 28 is also odd**, except possibly for the following choices.
 
-* $b\in\{6,30\}$.
-* $a\in\{10,22,34\}$, $b\equiv22\pmod{24}$ and $a\not\equiv b\pmod9$.
+* $`b\in\{6,30\}`$.
+* $`a\in\{10,22,34\}`$, $b\equiv22\pmod{24}$ and $a\not\equiv b\pmod9$.
 
 In particular, for $(a,b)=(10,34)$ the classes at 28 and 40 have odd private points. The conclusion does not exclude this pair. If 28 is even for one of the exceptions, 72 must have a private point. Otherwise delete 72 and apply the result with $b=0$.
 

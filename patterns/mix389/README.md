@@ -13,7 +13,7 @@ Use the frame and external estimates of [odd389](../odd389/README.md), including
 Write $(a,b)=(a_{36},a_{72})$ in standard ranges, inserting zero if missing. The first pair considered here is $(10,34)$. More generally suppose the following three conditions hold.
 
 * Each of $a,b$ is either even or 1 modulo 6.
-* $a\notin\{6,30\}$ and $b\notin\{6,30,42,66\}$.
+* $`a\notin\{6,30\}`$ and $`b\notin\{6,30,42,66\}`$.
 * If $a\equiv10\pmod{12}$ and $b\equiv22\pmod{24}$, then $a\equiv b\pmod9$.
 
 These conditions define 962 pairs. For either ordering $(R,S)$ of the residues 3 and 5 modulo 6, **no such cover can meet all the following placement conditions**. A condition on a missing label is vacuous.

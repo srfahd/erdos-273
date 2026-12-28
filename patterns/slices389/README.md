@@ -15,11 +15,14 @@ Consider a finite cover by classes $C_m$ of distinct moduli $m=p-1$ with $p\ge5$
 Let $a=a_{36}$ and $b=a_{72}$, assigning zero to either missing class. Suppose
 
 ```math
-\begin{aligned}
- a\bmod6,\ b\bmod 6&\in\{0,1,2,4\},\\
- a&\not\equiv10\pmod{12},\quad b\not\equiv22\pmod{24},\\
- a\in\{6,30\}&\implies a+b\not\equiv0\pmod{36}.
-\end{aligned}
+a\bmod 6,\ b\bmod 6\in\{0,1,2,4\},\qquad
+a\not\equiv10\pmod{12},\quad b\not\equiv22\pmod{24}.
+```
+
+In addition, require
+
+```math
+a\in\{6,30\}\implies a+b\not\equiv0\pmod{36}.
 ```
 
 Take standard representatives. These conditions select 941 pairs, including $(6,10)$.

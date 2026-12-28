@@ -92,11 +92,14 @@ The theorem also applies to $a\equiv1\pmod6$. The class at 36 is then already co
 Still suppose 28 is absent or even. For the following 941 pairs, including $(6,10)$, **40 has a private point in each of the regions 3 and 5 modulo 6**, whatever the placement of 30.
 
 ```math
-\begin{aligned}
- a\bmod 6,\ b\bmod 6 &\in\{0,1,2,4\},\\
- a&\not\equiv10\pmod{12},\quad b\not\equiv22\pmod{24},\\
- a\in\{6,30\}&\implies a+b\not\equiv0\pmod{36}.
-\end{aligned}
+a\bmod 6,\ b\bmod 6\in\{0,1,2,4\},\qquad
+a\not\equiv10\pmod{12},\quad b\not\equiv22\pmod{24}.
+```
+
+In addition, require
+
+```math
+a\in\{6,30\}\implies a+b\not\equiv0\pmod{36}.
 ```
 
 All these pairs admit the subset comparison with $(6,10)$, retaining the full odd regions. This is checked in [each.py](each.py). In transformed coordinates we can designate region 0 as the one that has no private point of 40, by exchanging the two transformed even regions if necessary. Charge 40 only in region 1. The preceding test for $(6,10)$ already covers 30 in region 0. For the other three destinations of 30 use [four additional certificates](each.json.gz), splitting on the parity of 22 if 30 is in region 1. Thus the paths for 30 and, where needed, 22 are `00, 03, 10, 13, 3, 5`. As before, each path contradicts coverage. The six paths use 376 tests and 558 shape terms in total.

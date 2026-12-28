@@ -12,7 +12,7 @@ Consider a finite cover by classes $C_m$ of distinct moduli $m=p-1$ with $p\ge5$
 (a_4,a_6,a_{12},a_{16},a_{18})=(0,1,2,2,0),\qquad a_{10}\equiv1\pmod2.
 ```
 
-Take $a=a_{36}\in\{6,30\}$ and $b=a_{72}$ in standard ranges, with $b=0$ if 72 is absent. Suppose
+Take $`a=a_{36}\in\{6,30\}`$ and $b=a_{72}$ in standard ranges, with $b=0$ if 72 is absent. Suppose
 
 ```math
  b\bmod 6\in\{0,1,2,4\},\qquad b\not\equiv22\pmod{24},\qquad a+b\not\equiv0\pmod{36}.
@@ -75,7 +75,7 @@ Compare [replay.txt](replay.txt) and [confirm.txt](confirm.txt). Omit `--fast` f
 
 ## Trimming the region used by 96
 
-**Further conditional conclusion.** In 80 of the 86 pairs above, 28 must occur with a private point. The six remaining pairs have $a\in\{6,30\}$ and $b\in\{10,34,58\}$. In those six, absence of 28 requires
+**Further conditional conclusion.** In 80 of the 86 pairs above, 28 must occur with a private point. The six remaining pairs have $`a\in\{6,30\}`$ and $`b\in\{10,34,58\}`$. In those six, absence of 28 requires
 
 ```math
 a_{96}\in\{22,46,70,94\}.

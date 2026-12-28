@@ -10,7 +10,7 @@ Use the frame
 (a_4,a_6,a_{12},a_{16},a_{18})=(0,1,2,2,0),\qquad a_{10}\equiv1\pmod2.
 ```
 
-**Conditional theorem.** Suppose $a_{36}\notin\{6,30\}$ and $a_{36}\not\equiv3,5\pmod6$. Use residues in the standard ranges. Then **28 and 40 occur and each has a private point in the full covering. The residue at 40 is odd.** In particular its class is disjoint from 10 since 10 divides 40. There is no restriction on the residue or presence of 72. If 36 is absent it can be inserted at residue zero. The statement includes the three residues 10, 22 and 34 at 36. Every other residue covered by the theorem puts 36 inside one of 4, 6, 12 and 18.
+**Conditional theorem.** Suppose $`a_{36}\notin\{6,30\}`$ and $a_{36}\not\equiv3,5\pmod6$. Use residues in the standard ranges. Then **28 and 40 occur and each has a private point in the full covering. The residue at 40 is odd.** In particular its class is disjoint from 10 since 10 divides 40. There is no restriction on the residue or presence of 72. If 36 is absent it can be inserted at residue zero. The statement includes the three residues 10, 22 and 34 at 36. Every other residue covered by the theorem puts 36 inside one of 4, 6, 12 and 18.
 
 ## Proof
 

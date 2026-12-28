@@ -12,7 +12,7 @@ In the frame
 
 suppose $a=a_{36}$ is even and $b=a_{72}$ is arbitrary, in the standard ranges. Then **40 occurs and has a private point in the full covering**, except possibly when both of the following hold.
 
-* $a\in\{6,30\}$.
+* $`a\in\{6,30\}`$.
 * $b\equiv3,5\pmod6$ or $b\equiv22\pmod{24}$ or $a+b=36$.
 
 In the conclusion, if 40 has an even residue it must be 2 modulo 4 and 28 must have an odd residue. If 40 has an odd residue its class must miss the class at 10. Indeed, 4 and 10 divide 40, so any intersection with either would contradict the private point. The condition on 28 follows from the [choice between 28 and 40](../choice389/README.md#extension-to-all-1296-pairs-with-even-36).
