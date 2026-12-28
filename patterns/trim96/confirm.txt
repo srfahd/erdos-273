@@ -1,0 +1,7 @@
+0 residues 4 tests 71 margin 36527793670
+4 residues 4 tests 57 margin 1625841188
+10 residues 8 tests 60 margin 26225161292
+12 residues 4 tests 74 margin 3756093971
+16 residues 4 tests 54 margin 51056934831
+18 residues 8 tests 66 margin 10557119878
+leaves 6 minimum 1625841188

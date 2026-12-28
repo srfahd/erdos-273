@@ -89,14 +89,18 @@ def positions(t, r):
     }
 
 
-def low(side, L, R, b):
+def low(side, L, R, b, region108):
     spec = {30: 0, 60: 0, 42: 1, 66: 1}
     even = {10, 22, 28, 40, 70, 88} | set(spec)
 
     if b == 6:
         assert side == 0
-        spec[60] = 1
+        spec[60] = 1 if region108 is None else 0
         even = {10, 22, 40, 30, 42, 60, 66}
+        if region108 is not None:
+            assert region108 in (0, 1)
+            spec[108] = region108
+            even.add(108)
 
     def charge(m):
         t = gcd(24, m)
@@ -119,7 +123,7 @@ def low(side, L, R, b):
     )
 
 
-def check(side, cert, prices, B, *, b=34):
+def check(side, cert, prices, B, *, b=34, region108=None):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
     weight, demand = 0, Q()
@@ -184,7 +188,7 @@ def check(side, cert, prices, B, *, b=34):
             slope = max(slope, slopes[z, i])
         X[z, i] += slope
         X[z, base(i, a=i[0] - 1)] -= slope
-    gap = demand - low(side, L, R, b) - sum(high_total(X, *B))
+    gap = demand - low(side, L, R, b, region108) - sum(high_total(X, *B))
     assert weight > 0 and gap > 0, (side, gap)
     return gap * 10**15 // weight
 

@@ -14,9 +14,35 @@ assert side in (0, 1)
 
 # Default reproduces the final two leaves of (10,34).
 mode = sys.argv[5] if len(sys.argv) > 5 else "pair34"
-assert mode in ("pair34", "even28", "probe28", "probeodd")
-if mode in ("even28", "probe28"):
+assert mode in (
+    "pair34",
+    "even28",
+    "probe28",
+    "probeodd",
+    "trim96",
+    "place108",
+    "trim108",
+    "probeboth",
+    "probetight",
+)
+both = mode in ("trim108", "probeboth", "probetight")
+trim = mode == "trim96" or both
+original_even28 = mode in ("even28", "probe28", "place108", "trim96", "trim108")
+if original_even28:
     assert side == 0
+cold = False
+if mode == "place108":
+    z108 = int(sys.argv[6])
+    assert z108 in (0, 1)
+if mode == "trim96":
+    r = int(sys.argv[6])
+    assert r in (0, 4, 10, 12, 16, 18)
+if both:
+    r, t108 = map(int, sys.argv[6].split("_"))
+    assert r in (27, 11) and t108 in (3, 23)
+    # This first proposal used pre-removal prices. Its exact replays
+    # both use the sharper bounds on the selected subsets.
+    cold = mode == "trim108" and (r, t108) == (27, 3)
 if mode == "pair34":
     from choice389 import prices
 else:
@@ -44,13 +70,23 @@ g = rows.enumerate_labels()
 for m in (36, 72):
     del g[0][0][m]
 U = old
-C = jf.FastCheck(U, g)
+if both:
+    for m in (96, 108):
+        del g[0][0][m]
+    U = rows.Domain(
+        [x for x in range(864) if x % 144 in old and x % 96 != r and x % 108 != t108],
+        5,
+        3,
+    )
+elif trim:
+    del g[0][0][96]
+    U = rows.Domain([x for x in range(288) if x % 144 in old and x % 96 != r], 5, 2)
 
 
 def slots(level):
     if level == 2:
         return [0, 1]
-    return [0, 1, 2 + side]
+    return [0, 1, 2, 3] if trim else [0, 1, 2 + side]
 
 
 def coords(m):
@@ -81,16 +117,19 @@ def subidx(z, i):
     return z if T[i][1] else 0
 
 
-def new_domain(level):
+def new_domain(level, u):
     def part(X):
         return rows.Domain(
-            [x for x in X if (x // 2) % (1 << (level - 1)) == 0], X.I, X.J
+            [x for x in X if (x // 2) % (1 << (level - 1)) == u], X.I, X.J
         )
 
-    return jf.FastCheck(part(U), g)
+    checker = jf.FastCheck(part(U), g)
+    if trim and (not both or cold or level > 1):
+        checker.V = jf.FastCheck(part(old), g).V
+    return checker
 
 
-domains = {1: C, 2: new_domain(2), 3: new_domain(3)}
+domains = {(l, u): new_domain(l, u) for l in (1, 2, 3) for u in range(1 << (l - 1))}
 
 
 def positions():
@@ -100,7 +139,7 @@ def positions():
             continue
         for u in [0, 1]:
             yield (z, 2, u)
-        for u in (side, side + 2):
+        for u in (range(4) if trim else (side, side + 2)):
             yield (z, 3, u)
 
 
@@ -164,7 +203,7 @@ class Model(Fast):
         for pos in self.pos:
             z, l, u = pos
             self.lookup[pos] = {m: self.cols(z, l, u, m) for m in self.labels}
-            Q = jf.FastPair(domains[l].U, g, 5)
+            Q = jf.FastPair(domains[l, u].U, g, 5)
             self.ptr[pos] = np.asarray(Q.f[z], float) * self.units / Q.area
             self.MX[pos] = [self.lookup[pos][m] for m in self.set]
             self.mv[pos] = {}
@@ -187,7 +226,7 @@ class Model(Fast):
     @lru_cache(None)
     def low(self, pos, c):
         z, l, u = pos
-        D = domains[l]
+        D = domains[l, u]
         w = rows.tailweights(D.f[z], *c)
         r = defaultdict(float)
         r[0] = 1.0
@@ -307,7 +346,7 @@ caps = {
     ),
 }
 a = Model()
-if mode in ("even28", "probe28"):
+if original_even28:
     a.force(28, 3)
 else:
     a.force(28, 0, 0)
@@ -315,14 +354,45 @@ a.force(40, 0, side)
 trial = {30: 0, 42: 1, 22: 0, 60: 0, 66: 1, 70: 0, 88: 0}
 if mode == "even28":
     trial = {30: 0, 42: 1, 22: 0, 66: 1, 60: 1}
+if trim and original_even28:
+    trial = {30: 0, 42: 1, 22: 0, 66: 1, 60: 0}
+if mode == "place108":
+    trial = {30: 0, 42: 1, 22: 0, 66: 1, 60: 0, 108: z108}
 a.fix(trial)
+if mode == "probetight":
+    # Follow the largest assignments from the two probeodd runs.
+    assert (r, t108) == ((27, 23) if side == 0 else (11, 3))
+    a.force(60, 0, 1 - side)
+    a.force(88, 0, 2 * (1 - side))
+    a.force(100, 0, side)
+    a.force(112, 0, 2 * (1 - side))
+    a.fix({192: 5 if side == 0 else 3, 256: 3, 768: 5})
 print("start", side, trial, sum(screen.K), len(a.keys), len(a.vars))
 for pos in a.pos:
     o = np.arange(len(a.set), dtype=np.int32)
     for c in common:
         a.add(pos, c, o)
+if mode == "place108":
+    for k in json.load(gzip.open(here.parent / "trim96" / "orders.json.gz")):
+        a.add(
+            tuple(k[1:4]),
+            tuple(k[4:7]),
+            np.array([a.ids[m] for m in k[7]], dtype=np.int32),
+        )
+if both and not cold:
+    seeds = json.load(gzip.open(here.parent / "trim96" / "cert.json.gz"))
+    for code in ("0", "4", "10", "12", "16", "18"):
+        for k, t in seeds[code]:
+            if k[0] == "p":
+                a.add(
+                    tuple(k[1:4]),
+                    tuple(k[4:7]),
+                    np.array([a.ids[m] for m in k[7]], dtype=np.int32),
+                )
 start = time.time()
-limit = {"probe28": 90, "probeodd": 46}.get(mode, 105)
+limit = {"probe28": 90, "probeodd": 46, "probeboth": 35, "probetight": 35}.get(
+    mode, 105
+)
 for it in range(limit):
     before = len(a.keys)
     v = a.primal()
@@ -336,6 +406,8 @@ for it in range(limit):
 if mode.startswith("probe"):
     print("diagnostic", mode, side, it, v)
     for m in (60, 88, 96, 100, 108, 112, 192, 256, 768):
+        if m not in a.lv:
+            continue
         print(
             m,
             "place",

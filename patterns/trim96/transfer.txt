@@ -1,0 +1,7 @@
+12 pairs with (#subsets, #96, #108) (1, 12, 12)
+38 pairs with (#subsets, #96, #108) (3, 12, 6)
+1800 placements (96,108), narrow=0, wide=1 (0, 0)
+432 placements (96,108), narrow=0, wide=1 (0, 1)
+1800 placements (96,108), narrow=0, wide=1 (1, 0)
+432 placements (96,108), narrow=0, wide=1 (1, 1)
+PASS

@@ -1,0 +1,6 @@
+96 0 side 0 tests 71 terms 446 margin 36527793670
+96 4 side 0 tests 57 terms 464 margin 1625841188
+96 10 side 0 tests 60 terms 341 margin 26225161292
+96 12 side 0 tests 74 terms 394 margin 3756093971
+96 16 side 0 tests 54 terms 365 margin 51056934831
+96 18 side 0 tests 66 terms 405 margin 10557119878
