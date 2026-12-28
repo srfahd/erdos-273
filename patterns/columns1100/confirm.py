@@ -37,6 +37,10 @@ regions = (0, 1, 3, 5)
 
 
 def domain(cut):
+    # When 486 stays in the price list, its small-side restriction
+    # affects the joint maximum but leaves all widths unchanged.
+    if cut in ("35ES", "53ES"):
+        return trimmed(cut[:2] + "XE")
     if cut.startswith(("3", "5")):
         return trimmed(cut)
     head = {4: 0, 6: 1, 12: 2, 16: 2, 18: 0, 36: 10, 72: 6}
