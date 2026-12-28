@@ -69,7 +69,10 @@ def request(row, D, tag):
     return shape, caps, order, saving(caps[0], row[1], tag)
 
 
-def check(cut, D, cert, B, prices, tag, branch=None):
+def check(cut, D, cert, B, prices, tag, branch=None, word="0100003", small100=False):
+    assert word in ("0100003", "0100103")
+    assert not small100 or word == "0100103"
+    assert branch is None or word == "0100003"
     required, units = Q(0), 0
     F, R, X = Counter(), Counter(), Counter()
     for k, mul in cert:
@@ -110,6 +113,12 @@ def check(cut, D, cert, B, prices, tag, branch=None):
     shared = {m: (0, 1) for m in (10, 22, 28, 40, 70)}
     shared[88] = (3, 5)
     direct = {30: (0,), 42: (1,), 60: (0,), 66: (0,)}
+    if word == "0100103":
+        direct[66] = (1,)
+        direct[126] = (1,) if small100 else (0, 3, 5)
+        if small100:
+            assert tag == "J"
+            shared[100] = (3, 5)
     if tag != "J":
         direct[150] = (1, 3, 5) if tag == "N" else (0,)
     if tag in "ABCF":
@@ -156,7 +165,7 @@ def check(cut, D, cert, B, prices, tag, branch=None):
 
     floor = gap * 10**15 // units
     print(
-        "0100003" if branch is None else "0100J00",
+        word if branch is None else "0100J00",
         (branch or tag) + "-" + cut,
         floor,
         flush=True,
@@ -165,7 +174,9 @@ def check(cut, D, cert, B, prices, tag, branch=None):
     return floor
 
 
-def run():
+def run(here=here, word="0100003", small100=False):
+    assert word in ("0100003", "0100103")
+    assert not small100 or word == "0100103"
     note, update = map(Path, sys.argv[1:3])
     tables(note)
     B = revised(note, update)
@@ -188,7 +199,10 @@ def run():
         from loss0100.fast import task as worker
     with ProcessPoolExecutor(max_workers=int(sys.argv[3])) as pool:
         prices = dict(zip(jobs, pool.map(worker, jobs, chunksize=4)))
-    margins = [check(c, D, cert, B, prices, t) for c, D, cert, t in rows]
+    margins = [
+        check(c, D, cert, B, prices, t, word=word, small100=small100)
+        for c, D, cert, t in rows
+    ]
     print("minimum", min(margins))
     print("PASS")
 

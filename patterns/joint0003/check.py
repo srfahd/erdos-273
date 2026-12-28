@@ -3,7 +3,7 @@
 import gzip, json, sys
 from pathlib import Path
 from itertools import product
-from functools import cache
+from functools import cache, partial
 from fractions import Fraction as Q
 from concurrent.futures import ProcessPoolExecutor
 
@@ -14,7 +14,7 @@ sys.path.insert(0, str(here.parent))
 from agree.check import cuts, fix, setup, live, install, workers
 
 
-def branch(cut, x, y, z):
+def branch(cut, x, y, z, here=here):
     if (here / f"J-{cut}.gz").exists():
         return "J"
     if y != 0:
@@ -56,20 +56,26 @@ def bounds(tag, r, d):
     return edge, H(base)
 
 
-def verify(cut):
+def verify(cut, here=here, word="0100003", small100=False):
+    assert word in ("0100003", "0100103")
+    assert not small100 or word == "0100103"
+    addresses = (None,) if word == "0100003" else (0, 3, 5)
+    hundreds = (0, 3)
+    if small100:
+        addresses, hundreds = (1,), (3,)
     cases = cuts()[cut]
     R = setup(cut)
     fixes = {fix(cut, case) for case in cases}
     entries = []
     groups = {}
-    for triple in product((0, 3), live, (0, 3)):
-        groups.setdefault(branch(cut, *triple), []).append(triple)
+    for triple in product(hundreds, live, (0, 3)):
+        groups.setdefault(branch(cut, *triple, here=here), []).append(triple)
     for tag, group in sorted(groups.items()):
         install(R, bounds=lambda r, d: bounds(tag, r, d))
         name = tag + "-" + cut
         cert = json.load(gzip.open(here / (name + ".gz")))
         margins = []
-        for (x, y, z), extra in product(group, sorted(fixes)):
+        for (x, y, z), extra, t in product(group, sorted(fixes), addresses):
             f = {
                 10: 0,
                 28: 0,
@@ -78,12 +84,13 @@ def verify(cut):
                 42: 1,
                 22: 0,
                 60: 0,
-                66: 0,
+                66: int(word[4]),
                 70: 0,
                 88: 3,
                 100: x,
                 150: y,
                 250: z,
+                **({126: t} if t is not None else {}),
                 **dict(extra),
             }
             assert f.keys() <= set(R.obs)
@@ -91,23 +98,28 @@ def verify(cut):
             assert v > 0
             margins.append(v)
         entries.append(
-            (name, len(cases) * len(group), len(margins), n, j, min(margins))
+            (name, len(cases) * len(group) * len(addresses),
+             len(margins), n, j, min(margins))
         )
         R.make.cache_clear()
         del R.make
     return entries
 
 
-def run():
+def run(here=here, word="0100003", small100=False):
+    assert word in ("0100003", "0100103")
+    assert not small100 or word == "0100103"
     print("leaf tuples checks tests H floor")
     records = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for result in pool.map(verify, sorted(cuts())):
+        worker = partial(verify, here=here, word=word, small100=small100)
+        for result in pool.map(worker, sorted(cuts())):
             for r in result:
                 records.append(r)
                 print(*r, flush=True)
     assert {p.stem for p in here.glob("*.gz")} == {r[0] for r in records}
-    assert sum(r[1] for r in records) == 32768
+    count = 16384 if small100 else 32768 if word == "0100003" else 98304
+    assert sum(r[1] for r in records) == count
     print(
         "tests",
         sum(r[3] for r in records),
