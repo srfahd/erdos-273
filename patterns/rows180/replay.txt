@@ -1,0 +1,10 @@
+000 tests 108 terms 580 margin 6200228523
+001 tests 106 terms 564 margin 2226316816
+010 tests 179 terms 655 margin 18528255907
+011-N126 tests 103 terms 556 margin 244872808057
+011-S1 tests 171 terms 660 margin 823450385
+100 tests 100 terms 519 margin 492248673716
+110-N126 tests 100 terms 554 margin 255271378704
+110-S1 tests 193 terms 695 margin 4804509528
+minimum 823450385
+PASS
