@@ -1,0 +1,2 @@
+Pairs 1006 of which requiring an exchange of the even regions 44
+PASS
