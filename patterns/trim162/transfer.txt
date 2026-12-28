@@ -1,0 +1,4 @@
+original ternary digits for regions 3,5 [((0, 1), 1044), ((1, 0), 12)]
+including exceptions [((0, 1), 44), ((1, 0), 6)]
+full-region pure maxima 26244
+PASS

@@ -27,8 +27,18 @@ assert mode in (
     "probe8",
     "witness",
     "integral",
+    "adaptive",
 )
-eighths = mode in ("probe8", "witness", "integral")
+adaptive = mode == "adaptive"
+release = adaptive and "--free768" in sys.argv
+opposite = adaptive and "--opposite" in sys.argv
+narrow = adaptive and "--small486" in sys.argv
+if adaptive:
+    from trim162.adaptive import pools, separate
+
+    reserve, fast, fix, sharpen = map(int, sys.argv[7:11])
+    assert reserve in (0, 162, 486) and fast in (0, 1) and sharpen in (0, 1)
+eighths = adaptive or mode in ("probe8", "witness", "integral")
 q112 = 2 * (1 - side)
 both = eighths or mode in ("trim108", "probeboth", "probetight")
 trim = mode == "trim96" or both
@@ -92,6 +102,8 @@ if eighths:
     # Only for diagnostics. Select concrete residues greedily on the
     # transformed grid. This represents one possible extra restriction.
     for m, z in ((192, 5 if side == 0 else 3), (256, 3), (768, 5)):
+        if m == 768 and release:
+            continue
         choices = (
             range(z // 3, m, 2)
             if m % 3
@@ -105,6 +117,26 @@ if eighths:
         print("reserve", m, val, hits[val])
         del g[0][0][m]
         U = rows.Domain([x for x in D if x % m != val], 8, 3)
+
+
+if adaptive and reserve:
+    # Each reservation is a whole ternary row in region 1.
+    setU = set(U)
+    head = {162: 4}
+    if reserve == 486:
+        head[486] = 0 if opposite else 58
+    J = 4 if reserve == 162 else 5
+    for m in head:
+        del g[0][0][m]
+    U = rows.Domain(
+        [
+            x
+            for x in range(256 * 3**J)
+            if x % 6912 in setU and all(x % m != v for m, v in head.items())
+        ],
+        8,
+        J,
+    )
 
 
 def slots(level):
@@ -163,6 +195,13 @@ def new_domain(level, u):
 
 domains = {(l, u): new_domain(l, u) for l in (1, 2, 3) for u in range(1 << (l - 1))}
 
+
+if adaptive and sharpen:
+    from trim162.refine import refine
+
+    obj = domains[1, 0]
+    for z in [3, 5]:
+        obj.f[z] = refine(rows, obj, z)
 
 if eighths:
     for u in (q112, q112 + 4):
@@ -319,6 +358,8 @@ class Model(Fast):
     def sep(self, pos):
         x = np.array([sum(self.x[j] for j in ids) for ids in self.MX[pos]])
         o = np.argsort(-x, kind="stable").astype(np.int32)
+        if adaptive:
+            return separate(self, pos, x, o, caps[pos[0] < 2], fast)
         cand = []
         for c in caps[pos[0] < 2]:
             r, b = self.low(pos, c)
@@ -423,7 +464,7 @@ if mode == "place108":
             tuple(k[4:7]),
             np.array([a.ids[m] for m in k[7]], dtype=np.int32),
         )
-if both and not cold:
+if both and not cold and not release:
     seeds = json.load(gzip.open(here.parent / "trim96" / "cert.json.gz"))
     for code in ("0", "4", "10", "12", "16", "18"):
         for k, t in seeds[code]:
@@ -433,19 +474,45 @@ if both and not cold:
                     tuple(k[4:7]),
                     np.array([a.ids[m] for m in k[7]], dtype=np.int32),
                 )
-if mode == "integral":
+if mode == "integral" or (adaptive and fix):
     points = json.load(gzip.open(here.parent / "barrier389" / "fractional.json.gz"))[
         str(side)
     ][0]
     for m, vs in points:
         if type(m) == list:
             m = tuple(m)
+        if adaptive and (type(m) != int or m > fix or m not in a.lv):
+            continue
         code = max(vs, key=lambda k: k[1])[0]
         specific = m % 3 == 0 if type(m) == int else bool(m[0])
         z = 3 * (code % 2) + (code % 3 if specific else 0)
         a.force(m, z, member(code // 2 % 8, coords(m)) if (m, z) in a.assign else None)
+if narrow:
+    assert reserve == 162
+    for z in [0, 1]:
+        a.opt.changeColBounds(a.lv[486][z], 0.0, 0.0)
+if release:
+    for s in (0, 1):
+        for k, t in json.load(gzip.open(here.parent / "trim162" / f"side{s}.json.gz")):
+            if k[0] == "p" and tuple(k[1:4]) in a.pos:
+                a.add(
+                    tuple(k[1:4]),
+                    tuple(k[4:7]),
+                    np.array([a.ids[m] for m in k[7]], dtype=np.int32),
+                )
+                pools[tuple(k[1:4])].append(tuple(k[4:7]))
+elif adaptive and fast:
+    for k, t in json.load(gzip.open(here.parent / "trim162" / f"seed{side}.json.gz")):
+        if k[0] == "p":
+            a.add(
+                tuple(k[1:4]),
+                tuple(k[4:7]),
+                np.array([a.ids[m] for m in k[7]], dtype=np.int32),
+            )
+            pools[tuple(k[1:4])].append(tuple(k[4:7]))
 start = time.time()
 limit = {
+    "adaptive": 60,
     "probe8": 35,
     "witness": 35,
     "probe28": 90,
@@ -462,7 +529,7 @@ for it in range(limit):
 
         save(a, out, member, coords, subidx)
         raise SystemExit(0)
-    if v > 5.0e-5:
+    if v > (0.001 if adaptive and fast and not release else 5.0e-5):
         break
     for pos in a.pos:
         a.sep(pos)
