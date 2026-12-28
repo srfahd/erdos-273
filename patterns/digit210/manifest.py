@@ -4,7 +4,7 @@ from itertools import product
 from collections import Counter
 
 
-def files(here):
+def files(here, grid="333T"):
     seen = Counter()
     for q40, h60, h100 in product(range(4), range(2), range(2)):
         side = q40 % 2
@@ -16,7 +16,7 @@ def files(here):
                     code += "Y" if m198 == 1 else "N"
             else:
                 code += "2"
-            seen["333T-" + code] += 1
+            seen[grid + "-" + code] += 1
     assert len(seen) == 13 and sum(seen.values()) == 256
     paths = sorted(here.glob("*.gz"))
     assert {p.stem for p in paths} == set(seen)

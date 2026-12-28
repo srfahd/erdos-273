@@ -6,10 +6,9 @@ from fractions import Fraction as Q
 import gzip
 from itertools import product
 import json
-from pathlib import Path
 import check
 
-here = Path(__file__).resolve().parent
+here = check.here
 if not __debug__:
     raise RuntimeError("Assertions required")
 

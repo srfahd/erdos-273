@@ -1,4 +1,4 @@
-"""Exact quarter comparison for distinct 5-digits of 70 and 210 in 333T."""
+"""Exact quarter comparison for distinct 5-digits of 70 and 210 in 333T or 555T."""
 
 from pathlib import Path
 from functools import cache
@@ -36,7 +36,16 @@ from quarter66.confirm import (
 )
 
 from close150.confirm import geometry, retained
-from manifest import files
+from manifest import files as cases
+
+
+def files(here):
+    return cases(here, grid)
+
+
+grid = "555T" if "--555T" in sys.argv else "333T"
+if grid == "555T":
+    here = here / grid
 
 if "--fast" in sys.argv:
     from all270.signed import task
@@ -166,7 +175,7 @@ def weights(z, l, u, key, caps, n):
 def low(cut, key, L, R):
     ss, h, pp, j = map(int, key[:4])
     even = {10, 22, 28, 40, 70, 100, 250}
-    assert cut == "333T"
+    assert cut == grid
 
     def admitted(m, r):
         z = 3 * (r % 2) + r % 3
