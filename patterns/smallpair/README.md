@@ -6,7 +6,9 @@
 
 Assume the [twelve pairs, frame and external estimates](../trim88/README.md#conditional-theorem). Suppose 88 is absent or has an even residue. Use the [transformed regions](../routes389/README.md#proof). Write $x,d$ for the regions of 108 and 96 respectively. Both [belong to the small regions](../small96/large108/README.md).
 
-**If 108 and 96 lie in the same small region, then 162 has a private point and lies in the opposite small region.** If 108 and 96 lie in opposite small regions and 162 is in a large region, then **192 has a private point and lies in the region of 96**.
+**If 108 and 96 lie in the same small region, then 162 has a private point and lies in the opposite small region.**
+
+**If 108 and 96 lie in opposite small regions and 162 is in a large region**, then 162 lies in region 1, 192 lies in the region of 96, 256 lies on the small parity and 486 lies outside region 0. Each of 108, 96, 162, 192, 256 and 486 has a private point.
 
 The [comparison for opposite placements of 108 and 162](../opposite/README.md) excludes the remaining possibility when $x=d$. **Consequently 96 and 108 occupy the two different small regions throughout the word.**
 
@@ -16,17 +18,15 @@ We use the [previous exclusions](../by112/README.md) for `00` and `01`, where 16
 |---|---:|---:|---:|---:|---:|
 | 33 | 16 | 8 | 8 | 16 | 48 |
 | 55 | 16 | 8 | 8 | 16 | 48 |
-| 35 | 14 | 8 | 7 | 12 | 41 |
+| 35 | 16 | 8 | 7 | 14 | 45 |
 | 53 | 16 | 8 | 7 | 14 | 45 |
 
-These are **182 disjoint assignments** of 108, 162, 486, 96, 192 and the parity of 256. When $x=d$ all assignments in the table are excluded. When $x\ne d$ we exclude every placement of 192 outside $d$. For 192 in $d$ the calculation excludes the following additional cases.
+These are **186 disjoint assignments** of 108, 162, 486, 96, 192 and the parity of 256. When $x=d$ all assignments in the table are excluded. When $x\ne d$ we exclude every placement of 192 outside $d$. For 192 in $d$ the calculation excludes the following additional cases.
 
-* In `10` both parities of 256 are excluded.
-* In `0S` the large parity is excluded, and for pair 53 both parities are excluded.
-* In `11` the large parity is excluded.
-* In `1S` the large parity is excluded for pair 53.
+* In `0S` and `10` both parities of 256 are excluded.
+* In `11` and `1S` the large parity is excluded.
 
-An absent class can be assigned a nominal destination throughout. Deletions can be made even if superfluous, and upper bounds on prices are nonnegative. This proves both private point assertions by deleting a redundant class and choosing an excluded destination.
+An absent class can be assigned a nominal destination throughout. Deletions can be made even if superfluous, and upper bounds on prices are nonnegative. For $x=d$, deleting a redundant 162 would allow assigning it to a large region, which is impossible. In the second assertion, deleting a redundant 108 or 96 would allow setting $x=d$ with 162 in a large region. Likewise a redundant 162 could be assigned to region 0, a redundant 192 could be assigned outside $d$, a redundant 256 to the large parity, or a redundant 486 to region 0. These contradictions give all the private points claimed.
 
 ## Simultaneous deletions
 
@@ -52,15 +52,16 @@ The file name gives the base, pair, case and an optional suffix. The first suffi
 
 * `O` as second character keeps 192 outside $d$, and `J` keeps it in a large region. Set its price to zero at forbidden destinations. Since 192 is divisible by 6, any single placement pays in at most one region.
 * A digit 3 or 5 in that position deletes 192 in the specified region.
-* A final `D` after a digit restricts 256 to the large parity. Set its prices in both small regions to zero. A compatible residue still pays in **both** large regions.
+* The letter `D` after a digit restricts 256 to the large parity. Set its prices in both small regions to zero. A compatible residue still pays in **both** large regions.
+* In `0S` and `1S` for pair 35 a further `L` or `S` after the digit or the `D` restricts the price of 352 to a single compatible residue modulo 8 on the large or small parity respectively. This is the same rule as for 112.
 
-The [verifier](check.py) checks unique coverage of all claimed combinations of the base, normalized orientation, destinations of 198, 270 and 192 and parities of 112 and 256. The [audit](audit.py) enumerates the physical small-region masks, including absences, checks the price bounds and independently expands the large-region coefficients. The minima below are normalized by the total test weight, multiplied by $10^{15}$ and rounded down.
+The [verifier](check.py) checks unique coverage of all claimed combinations of the base, normalized orientation, destinations of 198, 270 and 192 and parities of 112, 256 and 352. The [audit](audit.py) enumerates the physical small-region masks, including absences, checks the price bounds and independently expands the large-region coefficients. The minima below are normalized by the total test weight, multiplied by $10^{15}$ and rounded down.
 
 | Pair | Files | Tests | Double-event tests | Sets of widths | Minimum |
 |---|---:|---:|---:|---:|---:|
 | [33](33/replay.txt) | 38 | 3,320 | 1,195 | [1,604](33/audit.txt) | 14,142,878,717 |
 | [55](55/replay.txt) | 38 | 3,166 | 1,104 | [1,504](55/audit.txt) | 11,938,730,912 |
-| [35](35/replay.txt) | 79 | 8,011 | 2,769 | [2,549](35/audit.txt) | 661,871,291 |
+| [35](35/replay.txt) | 101 | 9,843 | 3,527 | [2,757](35/audit.txt) | 234,415,755 |
 | [53](53/replay.txt) | 78 | 7,173 | 2,599 | [2,345](53/audit.txt) | 1,237,725,145 |
 
 Use the [two external paths](../choice389/README.md#replay) and run in this directory. The first command accepts `--fast --paired` for the [optional integer accelerators](../digit210/README.md#exact-checks).

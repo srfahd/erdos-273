@@ -101,11 +101,13 @@ def trimmed(cut):
             opposite = 8 - target
             if cut[3] == "E":
                 vertical[96] = (target,)
-            if cut[3] in "ODT":
+            if cut[3] in "ODTUVW":
                 vertical[96] = (opposite,)
             if cut[3] in "DT":
                 vertical[192] = (opposite,)
-            if cut[3] == "T":
+            if cut[3] in "UV":
+                vertical[192] = (target,)
+            if cut[3] in "TVW":
                 vertical[256] = (3, 5)
         loss = sum(
             256 // gcd(256, m) for m, regions in vertical.items() if z in regions

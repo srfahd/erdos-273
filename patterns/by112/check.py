@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import gzip, json, sys
+from itertools import product
+from collections import Counter
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -10,20 +12,43 @@ sys.path[:0] = [str(here.parent), str(here.parent / "join210")]
 from join210 import check as core
 from more70.check import grids, leaves
 
+large192 = "--large192" in sys.argv
+large256 = "--large256" in sys.argv
+zero192 = "--zero192" in sys.argv
+flags = [
+    flag for flag in ("large192", "zero192", "large256") if "--" + flag in sys.argv
+]
+assert len(flags) <= 1
+if flags:
+    here = here.parent / flags[0]
+
 
 def files(cut, root=here):
-    assert cut in set(grids()) | {"333T", "555T"}
+    extended = {f"{x}{y}{z}O" for x in "35" for y in "35" for z in "0135"}
+    if flags:
+        assert cut in extended
+    else:
+        assert cut in set(grids()) | {"333T", "555T"} | {
+            c[:-1] + t for c in extended for t in "ODTUVW"
+        }
     entries = sorted((root / cut).glob("*.gz"))
-    names = {path.stem for path in entries}
-    for key in leaves():
-        tag = f"{cut}-{key}"
-        if tag in names:
-            names.remove(tag)
-        else:
-            assert {tag + "-L", tag + "-S"} <= names
-            names.difference_update((tag + "-L", tag + "-S"))
-    assert not names
+    counts = Counter()
+    for path in entries:
+        tag, key, *extra = path.stem.split("-")
+        assert tag == cut
+        for args in product("LS", repeat=3):
+            if all(p is None or p == a for p, a in zip(parities(extra), args)):
+                counts[key, args] += 1
+    assert counts == Counter(
+        (k, args) for k in leaves() for args in product("LS", repeat=3)
+    )
     return entries
+
+
+def parities(extra):
+    (code,) = extra or ["A"]
+    assert 1 <= len(code) <= 3 and all(u in "ALS" for u in code)
+    return tuple(None if u == "A" else u for u in code.ljust(3, "A"))
 
 
 def start(note, update):
@@ -34,7 +59,7 @@ def start(note, update):
 
 def test(path, outside96=False):
     cut, key, *restricted = path.stem.split("-")
-    (parity,) = restricted or [None]
+    parity, parity352, parity448 = parities(restricted)
     cert = json.load(gzip.open(path))
     jobs = {}
     tests = 0
@@ -54,7 +79,12 @@ def test(path, outside96=False):
         keep70=True,
         boost=True,
         parity112=parity,
+        parity352=parity352,
+        parity448=parity448,
         outside96=outside96,
+        large192=large192,
+        large256=large256,
+        zero192=zero192,
     )
     assert gap > 0
     return tests, gap
@@ -64,6 +94,14 @@ def run(root=here, outside96=False):
     note, update = map(Path, sys.argv[1:3])
     start(note, update)
     cut = sys.argv[3]
+    if flags:
+        assert not outside96
+    if large256:
+        print("conditional on 256 on the large parity", flush=True)
+    if zero192:
+        print("conditional on 192 in transformed region 0", flush=True)
+    if large192:
+        print("conditional on 192 in transformed region 0 or 1", flush=True)
     if outside96:
         assert cut in ("330", "550")
         print(

@@ -199,7 +199,25 @@ def weights(
     return ans, fees
 
 
-def low(cut, key, L, R, parity112=None, outside96=False, large96=False, large108=False):
+def low(
+    cut,
+    key,
+    L,
+    R,
+    parity112=None,
+    outside96=False,
+    large96=False,
+    large108=False,
+    large192=False,
+    zero192=False,
+    large256=False,
+    parity352=None,
+    parity448=None,
+):
+    if large256:
+        assert cut.endswith("O") and 256 in retained(cut)
+    if large192 or zero192:
+        assert cut.endswith("O") and 192 in retained(cut)
     if large108:
         assert not large96 and cut in ("0S", "10", "11", "1S") and 108 in retained(cut)
     if large96:
@@ -209,7 +227,7 @@ def low(cut, key, L, R, parity112=None, outside96=False, large96=False, large108
     ss, h, pp, j = map(int, key[:4])
     even = {10, 22, 28, 40, 70, 100, 250}
     assert all(77 <= len(geometry(cut, z, 1, 0)[0][0]) <= 81 for z in (0, 1))
-    if cut.endswith("D"):
+    if cut.endswith("D") or large256:
         even.add(256)
 
     def admitted(m, r):
@@ -226,10 +244,22 @@ def low(cut, key, L, R, parity112=None, outside96=False, large96=False, large108
             return z in (0, 1)
         if m == 96 and (cut.endswith("B") or outside96):
             return z != 8 - int(cut[0])
+        if m == 192 and cut.endswith("W"):
+            return z == 1
+        if m == 192 and zero192:
+            return z == 0
+        if m == 192 and large192:
+            return z in (0, 1)
         if m == 192 and cut.endswith("O"):
             return z != 8 - int(cut[0])
         if cut == "LSX" and m in (108, 162):
             return (z < 2) == (m == 108)
+        if m == 448 and parity448 is not None:
+            assert parity448 in ("L", "S")
+            return r % 2 == int(parity448 == "S")
+        if m == 352 and parity352 is not None:
+            assert parity352 in ("L", "S")
+            return r % 2 == int(parity352 == "S")
         if m == 112 and parity112 is not None:
             assert parity112 in ("L", "S")
             return r % 2 == int(parity112 == "S")
@@ -280,6 +310,11 @@ def check(
     outside96=False,
     large96=False,
     large108=False,
+    large192=False,
+    zero192=False,
+    large256=False,
+    parity352=None,
+    parity448=None,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
@@ -404,7 +439,21 @@ def check(
         X[z, base(i, a=i[0] - 1)] -= slope
     gap = (
         demand
-        - low(cut, key, L, R, parity112, outside96, large96, large108)
+        - low(
+            cut,
+            key,
+            L,
+            R,
+            parity112,
+            outside96,
+            large96,
+            large108,
+            large192,
+            zero192,
+            large256,
+            parity352,
+            parity448,
+        )
         - sum(high_total(X, *B))
     )
     assert weight > 0 and gap > 0, (key, gap)

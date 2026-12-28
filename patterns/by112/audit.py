@@ -8,7 +8,7 @@ if not __debug__:
     raise RuntimeError("Enable assertions")
 
 here = Path(__file__).resolve().parent
-from check import files, core as check
+from check import files, core as check, here
 from full331.audit import audit
 
 
