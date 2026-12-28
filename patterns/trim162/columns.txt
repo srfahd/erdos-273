@@ -1,0 +1,5 @@
+case 4 region 3 weight 21212260051018 total 100000000000020 minimum private columns 10
+case 4 region 5 weight 21237007662770 total 100000000000020 minimum private columns 10
+case 5 region 3 weight 19845144218198 total 100000000000000 minimum private columns 2
+case 5 region 5 weight 19845144218196 total 100000000000000 minimum private columns 2
+PASS

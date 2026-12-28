@@ -9,7 +9,7 @@ import gzip, json, sys
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
 sys.path.insert(0, str(here.parent / "rederive339"))
-from transfer import widths as uniform_widths, labels
+from directions import required
 from argparse import ArgumentParser
 from high389.confirm import revised
 from rebuild import tables, forms, mass, high_total, group, base
@@ -30,27 +30,8 @@ from kernel import (
     up,
 )
 
-rest = sorted(set(pure) - {96, 192, 256, 768})
-assert len(rest) == 28 and len(mixed) == 517 and len(tail) == 16
-
-
-def addresses(side):
-    data = json.load(gzip.open(here.parent / "barrier389" / "points.json.gz"))
-    raw = data[str(side)][0]
-    result = {}
-    for m, [(a, w)] in raw:
-        if type(m) == list:
-            m = tuple(m)
-            assert m in tail
-            t = 16 * 3 ** m[0]
-        else:
-            assert type(m) == int and (m in mixed or m in rest)
-            t = gcd(48, m)
-        assert m not in result and type(a) == int and 0 <= a < t and w == 10**11
-        result[m] = set(range(a, 48, t))
-    assert set(result) == set(mixed) | set(rest) | set(tail)
-    assert result[162] == set(range(4, 48, 6))
-    return result
+rest = sorted(set(pure) - {96, 192, 256})
+assert len(rest) == 29 and len(mixed) == 517 and len(tail) == 16
 
 
 @cache
@@ -73,72 +54,33 @@ def groups(a, q):
 
 
 @cache
-def original(side):
-    head = {4: 0, 6: 1, 12: 2, 16: 2, 18: 0, 36: 10, 72: 6}
-    extra = {
-        96: (27, 11)[side],
-        108: (23, 3)[side],
-        192: (11, 27)[side],
-        256: (43, 59)[side],
-        768: 23,
-    }
-    # Undo the first ternary digit exchange on transformed odd integers.
-    for m, r in extra.items():
-        shift = (64, -64, 0)[r % 3] if m % 3 == 0 else 0
-        assert r % 2 == 1 and shift % (m & -m) == 0
-        head[m] = (r + shift - 1) % m
-    return tuple(x for x in range(6912) if all(x % m != r for m, r in head.items()))
-
-
-@cache
-def geometry(side, z, l, u, cut):
+def geometry(case, z, l, u):
+    """Guaranteed sorted row widths, without choosing particular residues."""
+    side = int(case not in (0, 4))
     assert z in (0, 1, 3, 5) and 1 <= l <= 4 and 0 <= u < 2 ** (l - 1)
     assert l == 1 or z < 2
     assert l < 4 or u % 4 == 2 * (1 - side)
-    assert cut in (0, 1, 2)
-    OLD = [
-        x
-        for x in original(side)
-        if (3, 5, 4, 1, 2, 0)[3 * (x % 2) + x % 3] == z
-        and (x + 1) // 2 % 2 ** (l - 1) == u
-    ]
-    j = 3 + cut
+    cut486 = (None, 1, 0, None, None, None)[case]
+    j = 4 if cut486 is None else 5
     M = 256 * 3**j
-    head = [(162, 4), (486, 58)][:cut]
-    retained = [
-        x + 6912 * k
-        for k in range(3**cut)
-        for x in OLD
-        if all((x + 6912 * k + 1) % m != r for m, r in head)
-    ]
-    pure_fees = {
-        m: up(Q(max(Counter(x % gcd(m, M) for x in retained).values()), lcm(m, M)))
-        for m in set(rest) - dict(head).keys()
-    }
-    widths = tuple(sorted(Counter(x % 3**j for x in retained).values(), reverse=True))
-    expected = [
-        {3: [39] * 3 + [7] * 3, 5: [42] * 5},
-        {3: [43] * 2 + [11] * 3, 5: [38] * 6},
-    ][side]
-    n = 3 ** (j - 1) - (z == 1) * (0, 1, 4)[cut]
-    assert widths == tuple(
-        sorted(expected[z] * 3**cut, reverse=True) if z >= 3 else [256 // 2**l] * n
-    )
-    if cut == 1:
-        assert widths == uniform_widths(side, z, l, u)
-        assert sorted(pure_fees) == list(labels)
-    if z >= 3:
-        assert widths[:: 3**cut] == uniform_widths(side, z, l, u)[::3]
-    for m, actual in pure_fees.items():
+    if z < 2:
+        n = 3 ** (j - 1) - (z == int(case < 4)) * 3 ** (j - 4)
+        widths = [256 // 2**l] * n
+    else:
+        expected = [
+            {3: [39] * 3 + [7] * 3, 5: [43] * 5},
+            {3: [43] * 2 + [11] * 3, 5: [39] * 6},
+        ][side]
+        widths = sorted(expected[z] * 3 ** (j - 3), reverse=True)
+    if z == cut486:
+        widths.pop(0)
+    pure_fees = {}
+    for m in rest:
+        if m == 162 or (m == 486 and cut486 is not None):
+            continue
         n = sum(min(w, 256 // gcd(m, 256)) for w in widths[: 3**j // gcd(m, 3**j)])
-        uniform = up(Q(n, lcm(m, M)))
-        assert uniform >= actual
-        if uniform != actual:
-            assert z == 5 and m in (17496, 52488, 472392)
-            assert uniform == up(Q(32, lcm(m, 6912)))
-            assert actual == up(Q(31, lcm(m, 6912)))
-        pure_fees[m] = uniform
-    return (widths, j), pure_fees
+        pure_fees[m] = up(Q(n, lcm(m, M)))
+    return (tuple(widths), j), pure_fees
 
 
 @cache
@@ -223,18 +165,22 @@ def activities(shape):
     ]
 
 
-def check(side, cert, B, cut, refine):
-    assignment = addresses(side)
-    if cut == 2:
-        assert assignment[486] == set(range(4, 48, 6))
+def check(case, cert, B):
+    side = int(case not in (0, 4))
+    held = required(side)
+    assert len(held) == 11 and all(
+        t == gcd(m, 48) and 0 <= r < t for m, (t, r) in held.items()
+    )
+    cut = 2 if case in (1, 2) else 1
     X, D = Counter(), Counter()
     slopes = {}
-    tests, pure_total, mix_total, tail_total, demand, weight = 0, Q(), Q(), Q(), Q(), 0
+    tests, demand, weight = 0, Q(), 0
     q = 2 * (1 - side)
     rates = Counter()
     all_prices = {
         m: Counter() for m in (set(mixed) | set(rest)) - set((162, 486)[:cut])
     }
+    assert set(held) <= set(all_prices)
     for k, v in cert:
         assert type(v) == int and (k[0] == "eq" or v > 0)
         tag, z = k[:2]
@@ -266,13 +212,10 @@ def check(side, cert, B, cut, refine):
             caps = a, b, c
             assert all(0 <= p * x <= 1000 * (p - 1) for p, x in zip(P, caps))
             assert all(type(m) == int for m in order) and sorted(order) == sorted(mixed)
-            shape, fees = geometry(side, z, l, u, cut)
+            shape, fees = geometry(case, z, l, u)
             digits = set(range(u, 8, 2 ** (l - 1)))
             grid = location(z, l, u)
-            used = {m for m, x in assignment.items() if x & grid}
             prices = experiment(caps, 5, 0)(order, activities(shape))
-            pure_total += Q(v * sum(fees[m] for m in fees if m in used), S)
-            mix_total += Q(v * sum(prices[m] for m in mixed if m in used), S)
             # For each listed modulus compute the combined price for the
             # same reduced residue in every test where it is compatible.
             for m, price in (fees | prices).items():
@@ -284,8 +227,6 @@ def check(side, cert, B, cut, refine):
             gamma = [Q(1000, 1000 - x) for x in caps]
             for j, g in tail:
                 rate = v * prod(y for p, y in zip(P, gamma) if not g % p)
-                if (j, g) in used:
-                    tail_total += rate * tail[j, g]
                 for r in {x % (16 * 3**j) for x in grid}:
                     rates[j, g, r] += rate
             for i in cells:
@@ -293,7 +234,7 @@ def check(side, cert, B, cut, refine):
                     y if bit else (p - y) / (p - 1)
                     for p, y, bit in zip(P, gamma, i[2:])
                 )
-                F = (refined_profile if refine and z >= 3 else high_profile)(shape)
+                F = (refined_profile if z >= 3 else high_profile)(shape)
                 a = v * mass(i) * r * F[i[:2]]
                 if l == 1:
                     X[group(z, i)] += a
@@ -315,70 +256,54 @@ def check(side, cert, B, cut, refine):
     max_tail = sum(
         t * max(rates[j, g, r] for r in range(16 * 3**j)) for (j, g), t in tail.items()
     )
-    print("tests", tests, "records", len(cert), "weight", weight)
+
+    def price(m, f):
+        if m == 486 and case == 3:
+            assert gcd(m, 48) == 6
+            return max(f[3], f[5])
+        if m in held:
+            return f[held[m][1]]
+        return max(f[r] for r in range(gcd(m, 48)))
+
+    pure_total = Q(sum(price(m, f) for m, f in all_prices.items() if m in rest), S)
+    mix_total = Q(sum(price(m, f) for m, f in all_prices.items() if m in mixed), S)
+    assert len(all_prices) == 546 - cut
+    print(
+        "case",
+        case,
+        "side",
+        side,
+        "tests",
+        tests,
+        "records",
+        len(cert),
+        "weight",
+        weight,
+    )
     for name, v in [
         ("demand", demand),
         ("pure", pure_total),
         ("mixed", mix_total),
         ("high", high),
-        ("given tail", tail_total),
-        ("free tail", max_tail),
+        ("tail", max_tail),
     ]:
         print(name, v * 10**15 // weight)
-    gap = demand - pure_total - mix_total - high - tail_total
-    loose = gap + tail_total - max_tail
-    print(
-        "side",
-        side,
-        "margin",
-        gap * 10**15 // weight,
-        "free tail margin",
-        loose * 10**15 // weight,
-    )
-
-    assert isinstance(loose, Q) and loose > 0
-    chosen = {m: min(assignment[m]) for m in all_prices}
-    assert (
-        Q(sum(all_prices[m][r] for m, r in chosen.items()), S) == pure_total + mix_total
-    )
-    extra = {m: max(f.values()) - f[chosen[m]] for m, f in all_prices.items()}
-    assert len(extra) == 545 - cut and min(extra.values()) >= 0
-    order = sorted(extra, key=lambda m: (-extra[m], m))
-    residual = loose - Q(sum(extra.values()), S)
-    held = []
-    for m in order:
-        if residual > 0:
-            break
-        held.append(m)
-        residual += Q(extra[m], S)
-    assert residual > 0
-    assert not held or residual <= Q(extra[held[-1]], S)
-    print("minimum", residual * 10**15 // weight, "kept", len(held), sorted(held))
-    print("placements", (sorted((m, chosen[m]) for m in held)))
+    gap = demand - pure_total - mix_total - high - max_tail
+    print("margin", gap * 10**15 // weight)
+    assert isinstance(gap, Q) and gap > 0
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions")
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("note", type=Path)
     parser.add_argument("update", type=Path)
-    parser.add_argument("--side", type=int, choices=(0, 1))
-    parser.add_argument("--cert", type=Path)
-    controls = parser.add_mutually_exclusive_group()
-    controls.add_argument("--keep162", action="store_true")
-    controls.add_argument("--cut486", action="store_true")
-    parser.add_argument("--refine", action="store_true")
+    parser.add_argument("--case", type=int, choices=range(6))
     args = parser.parse_args()
     tables(args.note)
     B = revised(args.note, args.update)
-    assert args.cert is None or args.side is not None
-    cut = 0 if args.keep162 else (2 if args.cut486 else None)
-    for s in ((0, 1) if args.side is None else [args.side]):
-        source = args.cert or here / f"side{s}.json.gz"
-        check(
-            s,
-            json.load(gzip.open(source)),
-            B,
-            cut if cut is not None else 1 + s,
-            args.refine,
-        )
+    for case in (range(6) if args.case is None else [args.case]):
+        source = here / f"fr{case}.gz"
+        check(case, json.load(gzip.open(source)), B)
     print("PASS")

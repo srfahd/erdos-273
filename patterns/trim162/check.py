@@ -28,18 +28,18 @@ from halves339.check import pos, Z
 from trim162.refine import refine
 
 
-def gridof(side, rows486=False, sharpen=False, release=False, opposite=False):
+def gridof(case, side):
+    rows486 = case in (1, 2)
+    opposite = case == 2
+    cut162 = 0 if case in (4, 5) else 1
     U = set(free(10, 6))
     head = {
         96: (27, 11)[side],
         108: (23, 3)[side],
         192: (11, 27)[side],
         256: (43, 59)[side],
-        768: 23,
-        162: 4,
+        162: 4 * cut162,
     }
-    if release:
-        del head[768]
     J = 5 if rows486 else 4
     M = 256 * 3**J
     if rows486:
@@ -59,24 +59,19 @@ def gridof(side, rows486=False, sharpen=False, release=False, opposite=False):
         for u in (range(2 ** (l - 1)) if l < 4 else (q, q + 4))
     }
     for (l, u), obj in grid.items():
-        if sharpen and l == 1:
+        if l == 1:
             for z in [3, 5]:
                 obj.f[z] = refine(rows, obj, z)
         for z in ((0, 1) if l > 1 else (0, 1, 3, 5)):
             if z < 2:
                 W = [256 // 2**l] * (
-                    (81 - 3 * z - (z != opposite)) if rows486 else (27 - z)
+                    (81 - 3 * z - (z != opposite)) if rows486 else (27 - (z == cut162))
                 )
             else:
                 W = [48] * 3 + ([16] if z == 3 else [48]) * 3
                 if z == (5, 3)[side]:
                     W.pop(0)
-                loss = (
-                    1
-                    + (z == 5 and not release)
-                    + 8 * (z == (3, 5)[side])
-                    + 4 * (z == (5, 3)[side])
-                )
+                loss = 1 + 8 * (z == (3, 5)[side]) + 4 * (z == (5, 3)[side])
                 W = sorted([w - loss for w in W] * 3 ** (J - 3), reverse=True)
             hist = Counter(x % 3**J for x in obj.U if 3 * (x % 2) + x % 3 == z)
             assert sorted(hist.values(), reverse=True) == W
@@ -97,7 +92,7 @@ def subtree(l, u, depth, q):
     return {group(h) for h in range(u, 8, 2 ** (l - 1))}
 
 
-def charge(listed, rates, side, grid):
+def charge(listed, rates, side, grid, small):
     required = {
         10: 0,
         22: 0,
@@ -134,15 +129,21 @@ def charge(listed, rates, side, grid):
         (
             cost(m, required[m])
             if m in required
-            else max(cost(m, b) for b in range(gcd(m, 48)))
+            else max(
+                cost(m, b)
+                for b in range(gcd(m, 48))
+                if not (small and m == 486) or b % 2
+            )
         )
         for m in M
     )
     return F(low, S), sum(t * tail(j, b) for (j, b), t in rem.items())
 
 
-def verify(cert, s, K, E, rows486=False, sharpen=False, release=False, opposite=False):
-    grid = gridof(s, rows486, sharpen, release, opposite)
+def verify(cert, case, K, E):
+    assert case in range(6)
+    s = int(case not in (0, 4))
+    grid = gridof(case, s)
     split = 2 * (1 - s)
     X = [[F(0)] * 96 for _ in range(6)]
     D = defaultdict(F)
@@ -219,7 +220,7 @@ def verify(cert, s, K, E, rows486=False, sharpen=False, release=False, opposite=
             cells[i] = max(F(0), C[0, i], C[1, i])
     high = (sum(b * c for b, c in zip(K, cells)) + E * max(cells)) / S
 
-    low, tail = charge(listed, rates, s, grid)
+    low, tail = charge(listed, rates, s, grid, small=case == 3)
     gap = demand - low - tail - high
     assert norm > 0
     print(
@@ -236,10 +237,8 @@ def verify(cert, s, K, E, rows486=False, sharpen=False, release=False, opposite=
 
 
 if __name__ == "__main__":
-    for side in range(2):
-        verify(
-            json.load(gzip.open(here / f"side{side}.json.gz")),
-            side,
-            *prices.table(update, core),
-            rows486=bool(side),
-        )
+    K, E = prices.table(update, core)
+    for k in range(6):
+        print(f"fr{k}", end=" ")
+        verify(json.load(gzip.open(here / f"fr{k}.gz")), k, K, E)
+    print("PASS")

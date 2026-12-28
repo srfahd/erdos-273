@@ -6,11 +6,20 @@
 
 ## Latest results
 
-### Private points in case 389
+### One full target excluded in case 389
+
+**Under the external estimates described in [the proof](patterns/quarter389/README.md), the pair (10,34) is impossible.** The setting is case 389, with residues 0, 1, 2, 2 and 0 at 4, 6, 12, 16 and 18, respectively, and an odd residue at 10. The pair gives the residues at 36 and 72. This is the row `target 247 389 10 34` of [Sergio Pérez's list of 176 targets](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt). This exclusion leaves 175 rows on that list, including six in 389. It does not settle [Erdős #273](https://www.erdosproblems.com/273).
+
+* [Twenty-one comparisons](patterns/force389/README.md) reduce seven placements to one arrangement up to symmetry. [Two comparisons using quarters](patterns/quarter389/README.md) exclude it without reserving any additional classes. The same proof applies to 1,006 of the 2,592 pairs in this frame, including exactly one of the 176 listed targets.
+* [The assignment audit](patterns/quarter389/audit.txt) checks all 16,384 tuples of the branching decisions before symmetry reduction. Both price calculations give a minimum normalized margin of at least $513997140/10^{15}$ across the 23 new leaves. The proof uses the ordinary ridge-four bounds. The estimates for arbitrarily large prime factors remain external assumptions.
+* **A further restriction on (10,6).** Under [additional estimates](patterns/high389/README.md), [the double removal](patterns/trim108/README.md) rules out an even residue at 28 in all 50 exceptions to the earlier parity proof. In all 1,584 pairs to which [the result for 40](patterns/class40/README.md) applies, 28 and 40 must now both have odd residues and private points. The placement with both residues odd is still open at (10,6).
+* **When both 28 and 40 are odd**, two projected assignments at (10,6) [satisfy all 862 tests per side](patterns/barrier389/README.md) on a specified grid, even with exact pure unions. [A new comparison](patterns/trim162/README.md) recomputes the costs after removing full ternary rows. Four certificates then exclude both examples and all variations subject to the two placement tables there. In particular 70, 486 and 768 are free. The argument still requires specific placements in the other tables.
+
+### Earlier private point arguments in case 389
 
 Suppose the residues at 4, 6, 12, 16 and 18 are 0, 1, 2, 2 and 0, respectively, and the residue at 10 is odd. The [replacement proof](patterns/gaps389/README.md) shows that **two odd integers distinct modulo 280 must each belong to just one class, at 28 or 40**. They may belong to the same class. This holds for arbitrary placements or absence at 36 and 72. It strengthens the [earlier gap](patterns/odd389/README.md), which used the [even-36 calculation](patterns/choice389/README.md).
 
-These are conditional results. In particular we rely on the early and ordinary ridge-four bounds of Sergio Pérez for the high primes. The replacement proof has 149 certified branches, checked with two pricing implementations and a separate audit of the labels. The following counts overlap. They concern necessary conditions on a hypothetical cover and do not remove a whole row of the [176-target list](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt).
+These are conditional results. In particular we rely on the early and ordinary ridge-four bounds of Sergio Pérez for the high primes. The replacement proof has 149 certified branches, checked with two pricing implementations and a separate audit of the labels. The following counts overlap. They record necessary conditions obtained before the quarter comparison. These earlier arguments alone did not remove a whole row of the [176-target list](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt).
 
 | Pairs of residues at 36 and 72 | Additional conditional conclusion |
 |---|---|

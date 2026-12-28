@@ -1,13 +1,9 @@
 """Audit the 11 compatible address sets and simultaneous ternary-row cuts."""
 
 from collections import Counter
-import gzip, json
 from itertools import product
 from math import gcd
-from pathlib import Path
 from transfer import labels
-
-here = Path(__file__).resolve().parent
 
 
 def required(s):
@@ -38,10 +34,8 @@ def coverage(m, a, s):
 
 
 def verify(s):
-    raw = json.load(gzip.open(here.parent / "barrier389" / "points.json.gz"))[str(s)][0]
-    prescribed = {m: r for m, [(r, w)] in raw if type(m) == int}
     for m, (t, a) in sorted(required(s).items()):
-        assert t == gcd(m, 48) and a == prescribed[m]
+        assert t == gcd(m, 48)
         support = coverage(m, a, s)
         allowed = {r for r in range(t) if coverage(m, r, s) <= support}
         assert allowed == {

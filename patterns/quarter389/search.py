@@ -33,7 +33,11 @@ adaptive = mode == "adaptive"
 release = adaptive and "--free768" in sys.argv
 opposite = adaptive and "--opposite" in sys.argv
 narrow = adaptive and "--small486" in sys.argv
+at162 = None
 if adaptive:
+    if "--at162" in sys.argv:
+        at162 = sys.argv[sys.argv.index("--at162") + 1]
+        assert release and at162 in ("0", "3", "5", "small")
     from trim162.adaptive import pools, separate
 
     reserve, fast, fix, sharpen = map(int, sys.argv[7:11])
@@ -120,9 +124,19 @@ if eighths:
 
 
 if adaptive and reserve:
-    # Each reservation is a whole ternary row in region 1.
+    # In a large region each of these reservations is a whole ternary row.
     setU = set(U)
     head = {162: 4}
+    if at162 is not None:
+        assert reserve == 162 and at162 != "small"
+        if at162 == "0":
+            head[162] = 0
+        else:
+            from collections import Counter
+
+            hits = Counter(x % 162 for x in setU if 3 * (x % 2) + x % 3 == int(at162))
+            head[162] = max(hits, key=hits.get)
+            print("chosen", at162, head[162], hits[head[162]])
     if reserve == 486:
         head[486] = 0 if opposite else 58
     J = 4 if reserve == 162 else 5
@@ -492,8 +506,11 @@ if narrow:
     for z in [0, 1]:
         a.opt.changeColBounds(a.lv[486][z], 0.0, 0.0)
 if release:
-    for s in (0, 1):
-        for k, t in json.load(gzip.open(here.parent / "trim162" / f"side{s}.json.gz")):
+    seeds = ["side0.json.gz", "side1.json.gz"]
+    if at162 is not None:
+        seeds.extend(f"fr{k}.gz" for k in range(4))
+    for seed in seeds:
+        for k, t in json.load(gzip.open(here.parent / "trim162" / seed)):
             if k[0] == "p" and tuple(k[1:4]) in a.pos:
                 a.add(
                     tuple(k[1:4]),
@@ -510,9 +527,13 @@ elif adaptive and fast:
                 np.array([a.ids[m] for m in k[7]], dtype=np.int32),
             )
             pools[tuple(k[1:4])].append(tuple(k[4:7]))
+if at162 == "small":
+    assert not reserve
+    for z in [0, 1]:
+        a.opt.changeColBounds(a.lv[162][z], 0.0, 0.0)
 start = time.time()
 limit = {
-    "adaptive": 60,
+    "adaptive": 24 if at162 in ("3", "5") and (side, at162) != (0, "3") else 60,
     "probe8": 35,
     "witness": 35,
     "probe28": 90,
@@ -564,6 +585,9 @@ if mode.startswith("probe"):
         )
     raise SystemExit(0)
 if v <= 5.0e-5:
+    if at162 is not None:
+        print("diagnostic", side, at162, it, v)
+        raise SystemExit(0)
     raise SystemExit("No positive proposal")
 with gzip.open(out, "wt") as f:
     json.dump(a.dump(), f, default=int)
