@@ -6,14 +6,17 @@
 
 ## Latest results
 
-### A restriction at 88 on the twelve pairs represented by (10,6)
+### Ten more exclusions for the twelve pairs represented by (10,6)
 
-Under the [combined high estimates](patterns/high389/README.md) and [the stated frame](patterns/trim88/README.md#conditional-theorem), **if 30 and 42 agree modulo 6, 88 has an odd residue and a private point**. The class at 66 lies in the other progression among 3 and 5 modulo 6. In that progression the private points of 22, 66 and 88 occupy at least three distinct residues modulo 88.
+Assume the [combined high estimates](patterns/high389/README.md) and [the stated frame](patterns/trim88/README.md#conditional-theorem). **The classes at 30 and 42 must occupy distinct progressions modulo 6, one at 3 and the other at 5. The class at 22 must be odd and have a private point.** A private point belongs only to its own class in the full cover.
 
-* [Removing one row](patterns/trim88/README.md) excludes `0000103`, `0001103`, `0001000` and thirteen words where 30 and 42 disagree. An [exchange of classes](patterns/trim88/README.md#an-exchange-in-the-agreement-branch) gives the bound on private points.
-* [Simultaneous row deletions](patterns/rows103/README.md) exclude `0130103`. At least one of 22 and 88 must have an odd residue. [Additional column deletions](patterns/columns1100/README.md) exclude `0131100`. If 22 is even or absent, the sole remaining word is `0130100`. In this case 30 and 60 agree modulo 6, 42 and 66 lie in the opposite progression, and 88 has an odd residue and a private point.
-* The [joint audit](patterns/columns1100/frontier.txt) leaves **19 of 37 normalized words**. The 77 certificates use 8,574 regional tests. Both pricing implementations give a positive lower bound in every case. The results remove no additional row of the external 176-target list.
-* For the two surviving agreement words, [two fractional points](patterns/trim88/README.md#a-finite-limitation-of-the-whole-region-method) satisfy a specified set of 1,585 regional inequalities each, even allowing every order of the mixed labels. This identifies a limitation of that method. The points give no covering system.
+* [Retaining the loss at five](patterns/loss0100/README.md) and [testing binary quarters](patterns/quarters0100/README.md) exclude `0130100`, the last possibility with even or missing 22.
+* [Separating the destination of 150](patterns/agree/README.md) excludes `0000100` and `0001100`. Write $R_0$ for the progression of 30 modulo 6 and $R_1$ for that of 42. A [class exchange](patterns/agree/README.md#two-residues-after-deletion) forces a private point of 10 in $R_0$. If 60 is in $R_1$, the private points of 30 occupy both lifts of its residue modulo 60.
+* [Five exclusions with even or missing 88](patterns/even66/README.md) and [two more with odd 88](patterns/odd88/README.md) show that removing 66 and 88 together uncovers an odd integer. If 60 is in $R_1$, then 66 is odd with a private point. If 66 is absent or even, 60 is in $R_0$, 88 is odd with a private point and 22 has a private point in each large progression.
+
+The [joint audit](patterns/agree/frontier.txt) leaves **9 of the previous 19 normalized words**. The 318 new certificates use 29,147 regional tests. Both implementations give positive margins in all 1,052 comparisons. These are restrictions on one family of placements. The number of rows remaining on the external list stays at 175. The [fractional examples](patterns/barrier0100/README.md) explain a limitation of the whole-region method before splitting the destination of 150.
+
+The earlier steps are [the first 16 exclusions](patterns/trim88/README.md), [simultaneous row deletions](patterns/rows103/README.md) and [additional column deletions](patterns/columns1100/README.md). Their [joint audit](patterns/columns1100/frontier.txt) reduced 37 words to 19 with 77 certificates and 8,574 regional tests.
 
 ### One full target excluded in case 389
 
