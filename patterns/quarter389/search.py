@@ -11,12 +11,21 @@ update = Path(sys.argv[2]).resolve()
 out = Path(sys.argv[3]).resolve()
 side = int(sys.argv[4])
 assert side in (0, 1)
+
+# Default reproduces the final two leaves of (10,34).
+mode = sys.argv[5] if len(sys.argv) > 5 else "pair34"
+assert mode in ("pair34", "even28", "probe28", "probeodd")
+if mode in ("even28", "probe28"):
+    assert side == 0
+if mode == "pair34":
+    from choice389 import prices
+else:
+    from high389 import prices
 from priorities import screen
-from choice389 import prices
 from priorities.screen import Fast, T, S, rem, hi, np, lib, rows, jf
 
 screen.K, screen.E = prices.table(update, screen)
-head = {4: 0, 6: 1, 12: 2, 16: 2, 18: 0, 36: 10, 72: 34}
+head = {4: 0, 6: 1, 12: 2, 16: 2, 18: 0, 36: 10, 72: 34 if mode == "pair34" else 6}
 
 
 def relabel(x):
@@ -298,9 +307,14 @@ caps = {
     ),
 }
 a = Model()
-a.force(28, 0, 0)
+if mode in ("even28", "probe28"):
+    a.force(28, 3)
+else:
+    a.force(28, 0, 0)
 a.force(40, 0, side)
 trial = {30: 0, 42: 1, 22: 0, 60: 0, 66: 1, 70: 0, 88: 0}
+if mode == "even28":
+    trial = {30: 0, 42: 1, 22: 0, 66: 1, 60: 1}
 a.fix(trial)
 print("start", side, trial, sum(screen.K), len(a.keys), len(a.vars))
 for pos in a.pos:
@@ -308,7 +322,8 @@ for pos in a.pos:
     for c in common:
         a.add(pos, c, o)
 start = time.time()
-for it in range(105):
+limit = {"probe28": 90, "probeodd": 46}.get(mode, 105)
+for it in range(limit):
     before = len(a.keys)
     v = a.primal()
     print(it, before, v, round(time.time() - start, 2), flush=True)
@@ -316,8 +331,27 @@ for it in range(105):
         break
     for pos in a.pos:
         a.sep(pos)
-    if before == len(a.keys) or it >= 21 and v < -0.3:
+    if before == len(a.keys):
         break
+if mode.startswith("probe"):
+    print("diagnostic", mode, side, it, v)
+    for m in (60, 88, 96, 100, 108, 112, 192, 256, 768):
+        print(
+            m,
+            "place",
+            [
+                (z, round(float(a.x[j]), 6))
+                for z, j in a.lv[m].items()
+                if a.x[j] > 1.0e-6
+            ],
+            "binary",
+            [
+                (h, round(float(a.x[j]), 6))
+                for h, j in a.assign.get((m, 0), {}).items()
+                if a.x[j] > 1.0e-6
+            ],
+        )
+    raise SystemExit(0)
 if v <= 5.0e-5:
     raise SystemExit("No positive proposal")
 with gzip.open(out, "wt") as f:

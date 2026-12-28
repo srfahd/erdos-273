@@ -171,7 +171,11 @@ def seed(lp, first):
     else:
         paths = [folder / "one.gz", folder / "two.gz"]
     for path in paths:
-        for cert in json.load(gzip.open(path)).values():
+        for key, cert in json.load(gzip.open(path)).items():
+            # The original whole pass started before this optional half probe
+            # had finished. It is only a seed for the final half pass.
+            if not first and key == "01000-0":
+                continue
             for record, v in cert:
                 if record[0] != "p":
                     continue

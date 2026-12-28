@@ -24,7 +24,8 @@ def inside(q, l, u):
 
 
 @cache
-def geometry(z, l, u):
+def geometry(z, l, u, b=34):
+    assert b in (6, 34)
     assert z in (0, 1, 3, 5) and l in (1, 2, 3) and 0 <= u < 2 ** (l - 1)
     assert l == 1 or z < 2
     # Return to the untransformed grid. The binary translation is +1.
@@ -33,7 +34,7 @@ def geometry(z, l, u):
         for x in range(144)
         if (3, 5, 4, 1, 2, 0)[3 * (x % 2) + x % 3] == z
         and inside((x + 1) // 2, l, u)
-        and all(x % m != t for m, t in head.items())
+        and all(x % m != t for m, t in {**head, 72: b}.items())
     ]
     prices = {
         m: up(Q(max(Counter(x % gcd(m, 144) for x in U).values()), lcm(m, 144)))
@@ -46,16 +47,23 @@ def geometry(z, l, u):
             reverse=True,
         )
     )
-    assert shape == ({3: (3,) * 6, 5: (3,) * 3 + (2,) * 3}.get(z, (16 // 2**l,) * 9))
+    if b == 6:
+        assert shape == (
+            {3: (3,) * 3 + (1,) * 3, 5: (3,) * 6}.get(z, (16 // 2**l,) * 9)
+        )
+    else:
+        assert shape == (
+            {3: (3,) * 6, 5: (3,) * 3 + (2,) * 3}.get(z, (16 // 2**l,) * 9)
+        )
     return shape, prices
 
 
-def request(k):
+def request(k, b=34):
     tag, z, l, u, i, j, d, order = k
     assert tag == "p" and all(type(v) == int for v in k[1:-1])
     assert all(0 <= q * n <= 1000 * (q - 1) for q, n in zip(P, (i, j, d)))
     assert sorted(order) == sorted(mixed) and all(type(m) == int for m in order)
-    return geometry(z, l, u)[0], (i, j, d), 5, 0, tuple(order)
+    return geometry(z, l, u, b)[0], (i, j, d), 5, 0, tuple(order)
 
 
 @cache
@@ -81,9 +89,14 @@ def positions(t, r):
     }
 
 
-def low(side, L, R):
+def low(side, L, R, b):
     spec = {30: 0, 60: 0, 42: 1, 66: 1}
     even = {10, 22, 28, 40, 70, 88} | set(spec)
+
+    if b == 6:
+        assert side == 0
+        spec[60] = 1
+        even = {10, 22, 40, 30, 42, 60, 66}
 
     def charge(m):
         t = gcd(24, m)
@@ -92,7 +105,7 @@ def low(side, L, R):
             for r in range(t)
             if (m not in even or r % 2 == 0)
             and (m not in spec or r % 3 == spec[m])
-            and (m != 28 or r % 4 == 0)
+            and (m != 28 or (r % 4 == 0 if b == 34 else r % 2 == 1))
             and (m != 40 or r % 8 == 2 * side)
         ]
         return max(sum(L[pos, m] for pos in positions(t, r)) for r in choices)
@@ -106,7 +119,7 @@ def low(side, L, R):
     )
 
 
-def check(side, cert, prices, B):
+def check(side, cert, prices, B, *, b=34):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
     weight, demand = 0, Q()
@@ -137,8 +150,8 @@ def check(side, cert, prices, B):
             assert tag == "p"
             pos = z, l, u = tuple(k[1:4])
             assert l != 3 or u % 2 == side
-            req = request(k)
-            shape, fees = geometry(*pos)
+            req = request(k, b)
+            shape, fees = geometry(*pos, b)
             weight += v
             demand += v * Q(sum(shape), 432)
             for n, cost in chain(fees.items(), prices[req].items()):
@@ -171,7 +184,7 @@ def check(side, cert, prices, B):
             slope = max(slope, slopes[z, i])
         X[z, i] += slope
         X[z, base(i, a=i[0] - 1)] -= slope
-    gap = demand - low(side, L, R) - sum(high_total(X, *B))
+    gap = demand - low(side, L, R, b) - sum(high_total(X, *B))
     assert weight > 0 and gap > 0, (side, gap)
     return gap * 10**15 // weight
 

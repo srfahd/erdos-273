@@ -11,15 +11,16 @@ from choice389.check import prices, core, update, free, Check, rows, g, rem
 from halves339.check import test, T, S, F, mu, basic, pos, Z
 
 
-def domains():
-    U = free(10, 34)
+def domains(b=34):
+    assert b in (6, 34)
+    U = free(10, b)
     ans = {}
     for l in (1, 2, 3):
         for u in range(1 << (l - 1)):
             V = rows.Domain([x for x in U if (x // 2) % (1 << (l - 1)) == u], 4, 2)
             ans[l, u] = Check(V, g)
             assert ans[l, u].ms[:2] == [24 >> (l - 1)] * 2
-    assert ans[1, 0].ms == [24, 24, 0, 6, 0, 5]
+    assert ans[1, 0].ms == ([24, 24, 0, 6, 0, 5] if b == 34 else [24, 24, 0, 4, 0, 6])
     return ans
 
 
@@ -35,16 +36,24 @@ def subtree(l, u, depth, s):
     return [u]
 
 
-def charge(listed, rates, side):
+def charge(listed, rates, side, grid, even28):
     # A specific region fixes the ternary digit and the parity.
     spec = {30: 0, 42: 1, 60: 0, 66: 1}
     even = {10, 22, 28, 40, 70, 88} | set(spec)
+
+    if even28:
+        assert side == 0
+        spec[60] = 1
+        even = {10, 22, 40} | set(spec)
 
     def cost(m):
         n = gcd(8, m)
         allowed = [*Z] if m % 3 == 0 else [0, 3]
         if m in even:
             allowed = [spec.get(m, 0)]
+
+        if even28 and m == 28:
+            allowed = [3]
 
         def pieces(z, b):
             for t in ((z,) if m % 3 == 0 else (z, z + 1, z + 2)):
@@ -57,7 +66,7 @@ def charge(listed, rates, side):
             sum(pieces(z, b))
             for z in allowed
             for b in range(z // 3, n, 2)
-            if (m != 28 or b == 0) and (m != 40 or b == 2 * side)
+            if (even28 or m != 28 or b == 0) and (m != 40 or b == 2 * side)
         )
 
     def tail(j, b):
@@ -72,7 +81,7 @@ def charge(listed, rates, side):
     )
 
 
-def verify(cert, s, K, E):
+def verify(cert, s, K, E, *, grid, even28=False):
     X = [[F(0)] * 96 for _ in range(6)]
     D = defaultdict(F)
     bounds = {}
@@ -153,7 +162,7 @@ def verify(cert, s, K, E):
         if not T[i][1]:
             cells[i] = max(F(0), C[0, i], C[1, i])
     high = (sum(b * c for b, c in zip(K, cells)) + E * max(cells)) / S
-    low, tail = charge(listed, rates, s)
+    low, tail = charge(listed, rates, s, grid, even28)
     gap = demand - low - tail - high
     assert norm > 0
     print(
@@ -175,4 +184,4 @@ if __name__ == "__main__":
     data = json.load(gzip.open(here / "cert.json.gz"))
     assert set(data) == {"0", "1"}
     for s in (0, 1):
-        verify(data[str(s)], s, *prices.table(update, core))
+        verify(data[str(s)], s, *prices.table(update, core), grid=grid)
