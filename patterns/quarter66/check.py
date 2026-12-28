@@ -73,7 +73,7 @@ def subtree(l, u, depth):
     return [u, u + 2] if l == 2 else [u]
 
 
-def charge(listed, rates, grid, key, allowed_address=None, free256=False, small88=False):
+def charge(listed, rates, grid, key, allowed_address=None, free256=False, small88=False, destinations=None):
     side, half60 = int(key[0]), int(key[1])
 
     spec = {30: 0, 42: 1, 60: 0, 66: int(key[3]), 150: 0}
@@ -111,6 +111,9 @@ def charge(listed, rates, grid, key, allowed_address=None, free256=False, small8
             allowed = [3]
         if m == 198 and key[4] == "N":
             allowed = [0, 3, 5]
+
+        if destinations is not None and m in destinations:
+            allowed = destinations[m]
 
         def pieces(z, b):
             for t in (z,) if m % 3 == 0 else (z, z + 1, z + 2):
@@ -188,7 +191,7 @@ def price_quarter(grid, key, z, l, u, a, b, c, order):
     return d, price, w, r
 
 
-def verify(cert, key, K, E, grid, *, pricer=price_quarter, allowed_address=None, free256=False, small88=False):
+def verify(cert, key, K, E, grid, *, pricer=price_quarter, allowed_address=None, free256=False, small88=False, destinations=None):
     X = [[F(0)] * 96 for _ in range(6)]
     D = defaultdict(F)
     bounds = {}
@@ -263,7 +266,7 @@ def verify(cert, key, K, E, grid, *, pricer=price_quarter, allowed_address=None,
         if not T[i][1]:
             cells[i] = max(F(0), C[0, i], C[1, i])
     high = (sum(b * c for b, c in zip(K, cells)) + E * max(cells)) / S
-    low, tail = charge(listed, rates, grid, key, allowed_address, free256, small88)
+    low, tail = charge(listed, rates, grid, key, allowed_address, free256, small88, destinations)
     gap = demand - low - tail - high
     assert norm > 0
     print(

@@ -1,0 +1,7 @@
+3950 rows 27 grids
+extensions 30272
+records [('D', 56306), ('H', 34561), ('eq', 26537), ('p', 16172)]
+certificates 243
+minimum 333T-1012 5289890675
+minimum 333T-1012 5289890676
+PASS
