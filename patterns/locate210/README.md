@@ -19,7 +19,7 @@ The table describes necessary conditions. In particular, if 150 belongs to $R_1$
 
 ## The regional comparisons
 
-Use the [35 geometries](../loss0100/README.md#geometry), the [location of 126 in $R_1$](../force126/README.md), and the [necessity of an odd class at 100](../force100/README.md). As in those comparisons, the moduli 10, 22, 28, 40 and 70 pay on both large regions. The class at 88 pays on the small parity even when absent. Assign an absent 150 or 210 to a small region, and an absent 250 to the small parity.
+Use the [35 geometries](../loss0100/README.md#geometry), the [location of 126](../force126/README.md) in $R_1$, and the [necessity of an odd class at 100](../force100/README.md). As in those comparisons, the moduli 10, 22, 28, 40 and 70 pay on both large regions. The class at 88 pays on the small parity even when absent. Assign an absent 150 or 210 to a small region, and an absent 250 to the small parity.
 
 In every geometry `T` excludes a small placement of 210. In `331B` and `551B` use `N`. In all other geometries use `M` and `B`, followed by either `P` or `U`. The file prefix `P` excludes the entire remaining case `P` in `333B`, `335B`, `551O`, `553B`, `553O` and `555B`. Use `V` in all geometries.
 

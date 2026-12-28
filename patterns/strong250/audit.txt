@@ -1,0 +1,7 @@
+base tuples 4096
+with 112 and the two overlap alternatives for 1110 98304
+digit assignments 78125 {'coarse': 75125, 'other': 1920, 'fine': 1080}
+files 79 {'H': 11466, 'eq': 8721, 'D': 19217, 'p': 5972}
+replay minimum 333D-111090 188664657
+confirm minimum 333D-111090 188664655
+PASS
