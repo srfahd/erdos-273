@@ -1,4 +1,4 @@
-"""Recheck a T or W grid with splits on 112, 352 and 448."""
+"""Recheck a grid with splits on 112, 352 and 448."""
 
 from collections import Counter
 from itertools import product
@@ -32,8 +32,11 @@ exceptions = {
 }
 
 
+last_five = {"333O", "555O", "333U", "555U", "333V"}
+
+
 def files(grid):
-    assert grid in {f"{x}{x}{z}W" for x in (3, 5) for z in (1, 3, 5)} | {
+    assert grid in last_five | {f"{x}{x}{z}W" for x in (3, 5) for z in (1, 3, 5)} | {
         f"{x}{y}{z}T" for x in (3, 5) for y in (1, 8 - x) for z in (1, 3, 5)
     }
     paths = sorted((here / grid).glob("*.gz"))
@@ -58,15 +61,25 @@ def files(grid):
 
 def shapes(grid):
     x, y, r = map(int, grid[:3])
-    vertical = 8 if grid.endswith("W") else 12
+    tail = grid[-1]
+    near = tail in "UV"
+    far = tail == "T"
+    small = tail in "TWV"
     for z in (0, 1, 3, 5):
         (w, j), fees = core.geometry(grid, z, 1, 0)
-        assert not {108, 162, 486, 96, 256} & set(fees)
-        assert (192 in fees) == (vertical == 8)
+        assert not {108, 162, 486, 96} & set(fees)
+        assert (256 in fees) == (not small)
+        assert (192 in fees) == (not (near or far))
         assert set(fees) == set(core.retained(grid)) and j == 5
         full = {0: [128] * 81, 1: [128] * 81, 3: [48] * 27 + [16] * 27, 5: [48] * 54}[z]
         removed = 9 * (x == z) + 3 * (y == z) + (r == z)
-        assert w == tuple(v - (z > 1) - vertical * (z == 8 - x) for v in full[removed:])
+        loss = (
+            int(small and z > 1)
+            + 8 * (z == 8 - x)
+            + 4 * (near and z == x)
+            + 4 * (far and z == 8 - x)
+        )
+        assert w == tuple(v - loss for v in full[removed:])
         if z == 0:
             assert len(w) == 81
         if z == 1:
@@ -120,6 +133,8 @@ def run():
             parity352=second,
             parity448=third,
             extra44=True,
+            large256=grid[-1] in "OU",
+            one192=grid[-1] == "O",
         )
         assert margin > 0
         gaps[p.stem] = margin

@@ -236,9 +236,12 @@ def low(
     location396=None,
     outside330=False,
     inside330=False,
+    one192=False,
 ):
     if large256:
-        assert cut.endswith("O") and 256 in retained(cut)
+        assert cut.endswith(("O", "U")) and 256 in retained(cut)
+    if one192:
+        assert cut in ("333O", "555O") and 192 in retained(cut)
     if large192 or zero192:
         assert cut.endswith("O") and 192 in retained(cut)
     if large108:
@@ -279,7 +282,7 @@ def low(
             return z in (0, 1)
         if m == 96 and (cut.endswith("B") or outside96):
             return z != 8 - int(cut[0])
-        if m == 192 and cut.endswith("W"):
+        if m == 192 and (cut.endswith("W") or one192):
             return z == 1
         if m == 192 and zero192:
             return z == 0
@@ -358,6 +361,7 @@ def check(
     location396=None,
     outside330=False,
     inside330=False,
+    one192=False,
     ninth=None,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
@@ -522,6 +526,7 @@ def check(
             location396,
             outside330,
             inside330,
+            one192,
         )
         - sum(high_total(X, *B))
     )
