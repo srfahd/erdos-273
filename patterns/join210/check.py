@@ -111,13 +111,16 @@ def bands(z, l, u, key, i, omit40=None, shorten=None, n=81):
     return lo, tuple((45 * a + (n - 72) * b) / (n - 27) for a, b in zip(lo, hi))
 
 
-def request(cut, k, key, omit40=None, shared40=False, shorten=None):
+def request(cut, k, key, omit40=None, shared40=False, shorten=None, physical=None):
     tag, z, l, u, i, j, d, order = k
     assert tag == "p" and all(type(v) == int for v in k[1:-1])
     assert all(0 <= q * n <= 1000 * (q - 1) for q, n in zip(P, (i, j, d)))
     assert sorted(order) == sorted(mixed) and all(type(m) == int for m in order)
     shape = geometry(cut, z, l, u)[0]
     H = bands(z, l, u, key[:4], i, omit40, shorten, n=len(shape[0]))
+    if physical is not None and z < 2:
+        assert key == "1010Y" and omit40 is shorten is None and not shared40
+        H, _ = physical.loss(z, l, u, i, len(shape[0]))
     flag = z == 1 and j <= 714 and not (shared40 and l == 3 and u == int(key[0]))
     return (shape, (i, j, d), tuple(order), H), flag
 
@@ -135,6 +138,7 @@ def weights(
     shorten=None,
     boost=False,
     align112=False,
+    physical=None,
 ):
     assert 77 <= n <= 81
     s, h, p, j = map(int, key[:4])
@@ -153,6 +157,9 @@ def weights(
             + 200 * (z == j and y == X and not (z == 0 and shorten))
         )
         b = (q % 2 == 0) + z * (1 + (y % 3 == 0))
+        if physical is not None:
+            assert key == "1010" and align112 and X == 0
+            a += physical.extra(z, q, y)
         if align112 and q == 0:
             b += 1
         c = 1 + z
@@ -225,6 +232,10 @@ def low(
     large256=False,
     parity352=None,
     parity448=None,
+    physical=None,
+    location396=None,
+    outside330=False,
+    inside330=False,
 ):
     if large256:
         assert cut.endswith("O") and 256 in retained(cut)
@@ -244,6 +255,18 @@ def low(
 
     def admitted(m, r):
         z = 3 * (r % 2) + r % 3
+        if physical is not None and m in (180, 240):
+            return physical.admitted(m, r, z)
+        if m == 396 and location396 is not None:
+            assert location396 in ("N", "P", "I")
+            if location396 == "N":
+                return z != 1
+            return z == 1 and r % 4 == (2 if location396 == "I" else 0)
+        if m == 330 and inside330:
+            assert not outside330
+            return z == 1
+        if m == 330 and outside330:
+            return z != 1
         if m == 198 and key[4:]:
             return (z == 1) == (key[4:] == "Y")
         if m == 270:
@@ -331,6 +354,10 @@ def check(
     parity352=None,
     parity448=None,
     extra44=False,
+    physical=None,
+    location396=None,
+    outside330=False,
+    inside330=False,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
@@ -363,7 +390,7 @@ def check(
             assert tag == "p"
             pos = z, l, u = tuple(k[1:4])
 
-            req, flag = request(cut, k, key, omit40, shared40, shorten)
+            req, flag = request(cut, k, key, omit40, shared40, shorten, physical)
             shape, fees = geometry(cut, *pos)
             weight += v
             H = req[-1]
@@ -381,7 +408,12 @@ def check(
                     shorten,
                     boost,
                     align112=parity112 == "E",
+                    physical=physical,
                 )
+                if physical is not None:
+                    assert keep70 and boost and not extra44
+                    _, excess = physical.loss(z, l, u, req[1][0], len(shape[0]))
+                    demand += v * Q(sum(shape[0]), 256 * 243) * excess
             if (
                 not shorten
                 and omit40 != 0
@@ -478,6 +510,10 @@ def check(
             large256,
             parity352,
             parity448,
+            physical,
+            location396,
+            outside330,
+            inside330,
         )
         - sum(high_total(X, *B))
     )
