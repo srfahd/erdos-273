@@ -6,13 +6,21 @@
 
 ## Latest results
 
+### The class at 66 follows 60 when 60 lies in the progression of 42
+
+For the [twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem), assume [Pérez's external estimates](patterns/high389/README.md). **If the residues at 60 and 42 agree modulo 6, the class at 66 lies in that progression and the class at 22 has a private point there.** This holds regardless of 88.
+
+The [proof of the exclusion of `0101000`](patterns/last378/README.md) combines the positions of 180 and 270 in the four outstanding `555T F` cases. The new [discount at 7](patterns/rows180/README.md#a-second-discount-from-the-pair-flow) also applies on other geometries. On the last quarter of `333T` the calculation uses 378 while leaving 180 free.
+
+The [audit of all seven stages](patterns/last378/audit.txt) covers 352 certificates with 25,049 tests. Five words remain in this family, `0100000`, `0100100`, `0100103`, `0101100` and `0101103`. The external count stays at 175 rows.
+
 ### An odd class at 66 is necessary for the twelve pairs represented by (10,6)
 
 Assume the [frame for these twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). **The class at 66 must have residue 3 or 5 modulo 6 and a private point. Its residue differs from that of 22 modulo 22.** If 198 is absent or even, the private points of 66 meet at least two of its three lifts modulo 198.
 
-The [regional argument](patterns/force66/README.md) and [binary quarters](patterns/quarter66/README.md) exclude `0100300` and `0100500` after the exclusion of `0100003` below. The [audit](patterns/force66/audit.txt) leaves six words in this family. The count of 175 outstanding external rows is unchanged. The [optional accelerator](patterns/loss0100/FAST.md) reproduces the independent price calculation.
+The [regional argument](patterns/force66/README.md) and [binary quarters](patterns/quarter66/README.md) exclude `0100300` and `0100500` after the exclusion of `0100003` below. The [audit](patterns/force66/audit.txt) left six words at that stage. The [optional accelerator](patterns/loss0100/FAST.md) reproduces the independent price calculation.
 
-There is a [limit to the whole-region method](patterns/barrier66/README.md). All six words admit a single destination per label satisfying the 919 comparisons in geometry 555T. For five words we prove this for all real caps in the stated ranges. These assignments leave finer residues unspecified. In the [555T branch of `0101000` with placement F](patterns/row270/README.md), keeping the ternary rows of 270 and testing binary quarters leaves four assignments of the specified positions.
+There is a [limit to the whole-region method](patterns/barrier66/README.md). All six words admit a single destination per label satisfying the 919 comparisons in geometry 555T. For five words we prove this for all real caps in the stated ranges. These assignments leave finer residues unspecified. In the [555T branch of `0101000` with placement F](patterns/row270/README.md), keeping the ternary rows of 270 and testing binary quarters reduced the problem to the four assignments resolved above.
 
 ### The location of 66 if 88 is absent or even
 

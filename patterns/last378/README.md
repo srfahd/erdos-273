@@ -45,6 +45,14 @@ python3 -Bu confirm.py "$NOTE25" "$UPDATE" 2
 python3 -B audit.py
 ~~~
 
+To check all seven stages at once, build the [Note 25 helper](../case375/README.md#replay) and the [mixed cost helper](../loss0100/FAST.md). Run the following in this directory.
+
+~~~sh
+python3 -B reproduce.py "$NOTE25" "$UPDATE" --parallel 8
+~~~
+
+The [driver](reproduce.py) compares the output of fourteen price calculations and three audits with the stored transcripts. The optional `--parallel` limit defaults to two concurrent commands.
+
 This leaves [five words](audit.txt) within the twelve-pair family. The [external bounds](../high389/README.md) remain hypotheses. No additional row of the external list has been eliminated.
 
 ## Test of direct reuse
