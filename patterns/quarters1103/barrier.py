@@ -23,7 +23,7 @@ def run():
     loc, X = read(word, path, K)
     for m in (100, 150, 180, 240, 250, 270):
         assert loc[m] == {0: scale}
-    for m in (126, 198):
+    for m in (126, 198, 210):
         assert loc[m] == {1: scale}
     extra = Q(50, 6 * 72 * 125)
     print("extra before multiplying by gamma5", extra)

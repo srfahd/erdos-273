@@ -37,3 +37,13 @@ python3 -Bu check.py "$NOTE25" "$UPDATE"
 python3 -Bu confirm.py "$NOTE25" "$UPDATE" 2
 python3 -B audit.py "$NOTE25" "$UPDATE"
 ~~~
+
+## Trying the same certificates in F1
+
+Keep the 420 comparisons fixed and change only the destination of 210 to region 1. Its binary valuation is one, so it meets every binary test of its new region. This is the only change in cost in these comparisons. The [diagnostic](transfer.py) adds the floor of the normalized saving to the floor of the original margin, in units of $10^{-15}$. The sum is within two units of the margin computed with the same rounded prices. All 420 [results](transfer.txt) are negative, ranging from $-937980643516$ to $-236208970166$. This rules out direct reuse with these prices. It gives no conclusion about other weights or actual covers.
+
+The [whole-region obstruction](../quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving) for `555T` also has 210 in region 1, as checked by [both evaluations of the point](../quarters1103/barrier.py). It applies to the specific whole-region tests there.
+
+~~~sh
+python3 -Bu transfer.py "$NOTE25" "$UPDATE" 2
+~~~
