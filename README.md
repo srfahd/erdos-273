@@ -12,8 +12,12 @@ Assume the [frame for the twelve pairs](patterns/trim88/README.md#conditional-th
 
 * **If 60 lies in $R_1$, then 88 must have an odd residue and a private point.** The private points of 22, 66 and 88 in $R_1$ occupy at least three residues modulo 88.
 * **If 88 is absent or even, then 60 lies in $R_0$, [the class at 126](patterns/force126/README.md) lies in $R_1$ and [100 has an odd residue](patterns/force100/README.md).** All three have private points. There is also a [restriction on the positions of 180 and 240](patterns/quarters1103/README.md#a-restriction-on-180-and-240).
+* **Under the same assumption on 88, [150 lies in region 0](patterns/close150/README.md), [210 in region 1](patterns/close210/README.md), and [250 is odd](patterns/strong250/README.md).** All three have private points. This leaves only placement `F1` in [the table for `0100103`](patterns/locate210/README.md).
+* In `333T` with 88 absent or even, [70 and 210 agree modulo 5 and differ modulo 7](patterns/digit210/README.md). The class at [70 has private points in both regions](patterns/join210/README.md). Its digit modulo 5 therefore differs from the digits of 10 and 30.
 
-The [exclusion of `0101103`](patterns/quarters1103/README.md) covers all 35 geometries. Its [audit](patterns/quarters1103/audit.txt) accounts for 315 certificates with 17,207 tests. The additional restrictions on `0100103` use [58](patterns/force126/audit.txt) and [35](patterns/force100/audit.txt) certificates. The [calculation in eighths](patterns/quarters1103/octaves.md) improves the overlap bound on an aligned branch, but the [whole-region comparison still admits a point](patterns/quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving).
+The [joint ternary comparison](patterns/thirds0103/README.md) rules out all five patterns for 126, 180 and 198 in the specified subcase of `333T`, allowing all placements of 378 and 396. See [the scope and reproduction guide](patterns/thirds0103/status.md) for the distinction between the restrictions in every geometry and those specific to `333T`.
+
+The [exclusion of `0101103`](patterns/quarters1103/README.md) covers all 35 geometries. Its [audit](patterns/quarters1103/audit.txt) accounts for 315 certificates with 17,207 tests. In `0100103` the [whole-region comparison still admits a point](patterns/quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving) in `555T` even with the strengthened correction for overlaps.
 
 The remaining words are `0100000`, `0100100`, `0100103` and `0101100`. These are subdivisions of the twelve-pair family. The external count stays at 175 rows.
 
