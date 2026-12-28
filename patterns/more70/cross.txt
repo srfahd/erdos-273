@@ -1,0 +1,4 @@
+placements 1047552 files 462
+records [('D', 63935), ('H', 50660), ('eq', 47024), ('p', 74), ('special', 12619), ('t', 33479)]
+sets of widths 2648
+PASS

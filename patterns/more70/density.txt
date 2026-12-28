@@ -1,0 +1,10 @@
+label 70 region 0 half 0 lower ppm 5345 at 333T-1110Y
+label 420 region 0 half 0 lower ppm 5345 at 333T-1110Y
+label 420 region 0 half 1 lower ppm 5384 at 333T-1110Y
+label 420 region 1 half 0 lower ppm 5350 at 333T-1110Y
+label 420 region 1 half 1 lower ppm 5348 at 333T-1110Y
+label 420 region 3 half 0 lower ppm 5260 at 333T-1110Y
+label 420 region 3 half 1 lower ppm 5260 at 333T-1110Y
+label 420 region 5 half 0 lower ppm 5260 at 333T-1110Y
+label 420 region 5 half 1 lower ppm 5260 at 333T-1110Y
+PASS
