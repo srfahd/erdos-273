@@ -61,7 +61,7 @@ def compute_price(job):
 
 
 @cache
-def bands(z, l, u, key, i):
+def bands(z, l, u, key, i, n=81):
     # Inner and outer ternary strips. Binary ranks 1, 2, 3 and >=4.
     if z > 1:
         return ((Q(),) * 4,) * 2
@@ -90,7 +90,7 @@ def bands(z, l, u, key, i):
 
     lo = band(0)
     hi = band(200 if z == j else 0)
-    return lo, tuple((5 * a + b) / 6 for a, b in zip(lo, hi))
+    return lo, tuple((45 * a + (n - 72) * b) / (n - 27) for a, b in zip(lo, hi))
 
 
 def request(cut, k, key):
@@ -98,19 +98,20 @@ def request(cut, k, key):
     assert tag == "p" and all(type(v) == int for v in k[1:-1])
     assert all(0 <= q * n <= 1000 * (q - 1) for q, n in zip(P, (i, j, d)))
     assert sorted(order) == sorted(mixed) and all(type(m) == int for m in order)
-    H = bands(z, l, u, key[:4], i)
+    shape = geometry(cut, z, l, u)[0]
+    H = bands(z, l, u, key[:4], i, n=len(shape[0]))
     s, h, p, jj = map(int, key[:4])
     flag = z == 1 and i <= 208 + 200 * (l == 3 and u == s) + 40 * (
         l >= 2 and u % 2 == p
     )
     if flag:
         assert all(0 <= v <= 1 - Q(400, 1000 - i) for band in H for v in band)
-    return (geometry(cut, z, l, u)[0], (i, j, d), tuple(order), H), flag
+    return (shape, (i, j, d), tuple(order), H), flag
 
 
 @cache
 def weights(z, l, u, key, caps, n):
-    assert n == 81
+    assert 77 <= n <= 81
     s, h, p, j = map(int, key[:4])
     qs = [q for q in range(8) if inside(q, l, u)]
     den = tuple(1000 - y for y in caps)
@@ -175,7 +176,9 @@ def weights(z, l, u, key, caps, n):
 def low(cut, key, L, R):
     ss, h, pp, j = map(int, key[:4])
     even = {10, 22, 28, 40, 70, 100, 250}
-    assert cut == grid
+    assert all(77 <= len(geometry(cut, z, 1, 0)[0][0]) <= 81 for z in (0, 1))
+    if cut.endswith("D"):
+        even.add(256)
 
     def admitted(m, r):
         z = 3 * (r % 2) + r % 3
@@ -183,6 +186,14 @@ def low(cut, key, L, R):
             return key[4:] == "" or (z == 1) == (key[4] == "Y")
         if m == 270:
             return j == 2 or (z >= 3 if j == 3 else z == j)
+        if m == 486 and cut.endswith("S"):
+            return z in (3, 5)
+        if m == 96 and cut.endswith("B"):
+            return z != 8 - int(cut[0])
+        if m == 192 and cut.endswith("O"):
+            return z != 8 - int(cut[0])
+        if cut == "LSX" and m in (108, 162):
+            return (z < 2) == (m == 108)
         if m == 28:
             return r % 4 == 0
         if m == 40:

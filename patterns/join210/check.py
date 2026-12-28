@@ -1,4 +1,4 @@
-"""Exact quarter comparison for a shared 5-digit of 70 and 210 in 333T or 555T."""
+"""Exact quarter comparison for a shared 5-digit of 70 and 210 in F1."""
 
 from pathlib import Path
 from functools import cache
@@ -76,23 +76,26 @@ def compute_price(job):
 
 
 @cache
-def bands(z, l, u, key, i):
+def bands(z, l, u, key, i, omit40=None, shorten=None, n=81):
     # Inner and outer ternary strips. Binary ranks 1, 2, 3 and >=4.
     if z > 1:
         return ((Q(),) * 4,) * 2
     s, h, p, j = map(int, key)
-    widths = sorted(
-        208
-        + 240 * (z == 0)
-        + 200 * (q == s)
-        + 200 * (z == 0 and q % 2 == h)
-        + 40 * (q % 2 == p)
-        for q in range(4)
-        if inside(q, l, u)
-    )
 
-    def band(extra):
-        rows = [Q(max(0, min(w + extra, 800) - i), 1000 - i) for w in widths]
+    def widths(y):
+        return sorted(
+            208
+            + 240 * (z == 0)
+            - 200 * (z == 0 and shorten == 30 and y == 0)
+            + 200 * (q == s and z != omit40)
+            + 200 * (z == 0 and q % 2 == h and (shorten != 60 or y >= 3))
+            + 40 * (q % 2 == p)
+            for q in range(4)
+            if inside(q, l, u)
+        )
+
+    def band(extra, y=0):
+        rows = [Q(max(0, min(w + extra, 800) - i), 1000 - i) for w in widths(y)]
         return (
             sum(rows[2:], Q()) / 2 if l == 1 else Q(),
             rows[1] if l < 3 else Q(),
@@ -101,23 +104,27 @@ def bands(z, l, u, key, i):
         )
 
     lo = band(0)
+    if z == 0 and shorten:
+        assert n == 81 and shorten in (30, 60)
+        return lo, band(0, 3)
     hi = band(200 if z == j else 0)
-    return lo, tuple((5 * a + b) / 6 for a, b in zip(lo, hi))
+    return lo, tuple((45 * a + (n - 72) * b) / (n - 27) for a, b in zip(lo, hi))
 
 
-def request(cut, k, key):
+def request(cut, k, key, omit40=None, shared40=False, shorten=None):
     tag, z, l, u, i, j, d, order = k
     assert tag == "p" and all(type(v) == int for v in k[1:-1])
     assert all(0 <= q * n <= 1000 * (q - 1) for q, n in zip(P, (i, j, d)))
     assert sorted(order) == sorted(mixed) and all(type(m) == int for m in order)
-    H = bands(z, l, u, key[:4], i)
-    flag = z == 1 and j <= 714
-    return (geometry(cut, z, l, u)[0], (i, j, d), tuple(order), H), flag
+    shape = geometry(cut, z, l, u)[0]
+    H = bands(z, l, u, key[:4], i, omit40, shorten, n=len(shape[0]))
+    flag = z == 1 and j <= 714 and not (shared40 and l == 3 and u == int(key[0]))
+    return (shape, (i, j, d), tuple(order), H), flag
 
 
 @cache
-def weights(z, l, u, key, caps, n):
-    assert n == 81
+def weights(z, l, u, key, caps, n, keep70=False, omit40=None, shorten=None):
+    assert 77 <= n <= 81
     s, h, p, j = map(int, key[:4])
     qs = [q for q in range(8) if inside(q, l, u)]
     den = tuple(1000 - y for y in caps)
@@ -127,10 +134,11 @@ def weights(z, l, u, key, caps, n):
         a = (
             208
             + 240 * (z == 0)
-            + 200 * (q % 4 == s)
-            + 200 * (z == 0 and q % 2 == h)
+            - 200 * (z == 0 and shorten == 30 and y == 0)
+            + 200 * (q % 4 == s and z != omit40)
+            + 200 * (z == 0 and q % 2 == h and (shorten != 60 or y >= 3))
             + 40 * (q % 2 == p)
-            + 200 * (z == j and y == X)
+            + 200 * (z == j and y == X and not (z == 0 and shorten))
         )
         b = (q % 2 == 0) + z * (1 + (y % 3 == 0))
         c = 1 + z
@@ -140,6 +148,12 @@ def weights(z, l, u, key, caps, n):
         C = max(1000, min(f * 11, 11000 - 1000 * c))
         G = max(1000, min(e * 7, 5000 - 1000 * b))
         bonus = max(0, A - 3000) * (B - G) if z == 1 else 0
+        if z == 0 and keep70:
+            # One target at 7 on the digit of 70. 10 and 30
+            # exclude two distinct digits of 5 other than its own.
+            G = max(1000, min(e * 7, 6000 - 1000 * b))
+            outside = 3 if shorten == 30 and y == 0 else 2
+            bonus = max(0, A - 1000 * outside) * (B - G)
         return A, B, C, bonus
 
     ans, fees = Counter(), Counter()
@@ -182,7 +196,9 @@ def weights(z, l, u, key, caps, n):
 def low(cut, key, L, R):
     ss, h, pp, j = map(int, key[:4])
     even = {10, 22, 28, 40, 70, 100, 250}
-    assert cut == grid
+    assert all(77 <= len(geometry(cut, z, 1, 0)[0][0]) <= 81 for z in (0, 1))
+    if cut.endswith("D"):
+        even.add(256)
 
     def admitted(m, r):
         z = 3 * (r % 2) + r % 3
@@ -190,6 +206,14 @@ def low(cut, key, L, R):
             return (z == 1) == (key[4:] == "Y")
         if m == 270:
             return j == 2 or (z >= 3 if j == 3 else z == j)
+        if m == 486 and cut.endswith("S"):
+            return z in (3, 5)
+        if m == 96 and cut.endswith("B"):
+            return z != 8 - int(cut[0])
+        if m == 192 and cut.endswith("O"):
+            return z != 8 - int(cut[0])
+        if cut == "LSX" and m in (108, 162):
+            return (z < 2) == (m == 108)
         if m == 28:
             return r % 4 == 0
         if m == 40:
@@ -222,7 +246,17 @@ def low(cut, key, L, R):
     )
 
 
-def check(cut, key, cert, prices, B):
+def check(
+    cut,
+    key,
+    cert,
+    prices,
+    B,
+    keep70=False,
+    omit40=None,
+    shared40=False,
+    shorten=None,
+):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
     weight, demand = 0, Q()
@@ -254,15 +288,19 @@ def check(cut, key, cert, prices, B):
             assert tag == "p"
             pos = z, l, u = tuple(k[1:4])
 
-            req, flag = request(cut, k, key)
+            req, flag = request(cut, k, key, omit40, shared40, shorten)
             shape, fees = geometry(cut, *pos)
             weight += v
             H = req[-1]
             demand += v * Q(sum(shape[0]), 256 * 243)
             if z < 2:
-                w, pure = weights(z, l, u, key[:4], req[1], len(shape[0]))
+                w, pure = weights(
+                    z, l, u, key[:4], req[1], len(shape[0]), keep70, omit40, shorten
+                )
             if (
-                key[3] == "0"
+                not shorten
+                and omit40 != 0
+                and key[3] == "0"
                 and key[0] == key[1]
                 and z == 0
                 and inside(int(key[0]), l, u)
@@ -276,8 +314,22 @@ def check(cut, key, cert, prices, B):
                 factor = pure[a, m % 9 != 0] if z < 2 else 1 - H[0][0]
                 L[pos, m] += v * cost * factor
             for n, cost in prices[req, flag].items():
-                if z != 0 or n != 70:
-                    L[pos, n] += v * cost
+                if z == 0 and n == shorten:
+                    continue
+                if z == omit40 and n == 40:
+                    continue
+                if (
+                    shared40
+                    and z < 2
+                    and l == 3
+                    and u == int(key[0])
+                    and n in (70, 210)
+                ):
+                    assert not flag
+                    continue
+                if z == 0 and n == 70 and not keep70:
+                    continue
+                L[pos, n] += v * cost
             gamma = [Q(1000, 1000 - a) for a in req[1]]
             for g in {g for _, g in tail}:
                 R[pos, g] += (
