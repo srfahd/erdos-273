@@ -1,4 +1,4 @@
-"""Independent exact replay on the original 144- or 1296-point grid."""
+"""Independent exact replay on the original grid of size 144, 1296 or 3888."""
 
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -38,8 +38,14 @@ regions = (0, 1, 3, 5)
 def domain(cut):
     head = {4: 0, 6: 1, 12: 2, 16: 2, 18: 0, 36: 10, 72: 6}
     tags = (3, 5, 4, 1, 2, 0)
-    removed = int(cut[1]) if cut.startswith("r") else None
-    j = 4 if removed is not None else 2
+    cut = {"c35": "SS", "r0": "0", "r1": "1"}.get(cut, cut)
+    if cut in ("0", "1"):
+        removed, j, label = int(cut), 4, 162
+    elif cut in ("S0", "S1"):
+        removed, j, label = int(cut[1]), 5, 486
+    else:
+        assert cut == "SS"
+        removed, j, label = None, 2, None
     mod = 16 * 3**j
     U = [x for x in range(mod) if all(x % m != r for m, r in head.items())]
     out = {}
@@ -50,14 +56,16 @@ def domain(cut):
             x
             for x in U
             if tags[3 * (x % 2) + x % 3] == z
-            and not (z == removed and x % 81 == (2 if z == 0 else 0))
+            and not (z == removed and x % 3**j == (2 if z == 0 else 0))
         ]
         assert len(V) == (24, 24, 0, 4, 0, 6)[z] * 3 ** (j - 2) - 8 * (z == removed)
         widths = Counter(x % 3**j for x in V).values()
-        shape = (tuple(sorted((16 * n for n in widths), reverse=True)), j)
+        # Represent every shape at one common resolution to share orders.
+        same = [16 * n for n in widths for _ in range(3 ** (5 - j))]
+        shape = (tuple(sorted(same, reverse=True)), 5)
         fees = {}
         for m in pure + [108]:
-            if removed is not None and m == 162:
+            if m == label:
                 continue
             n = max(Counter(x % gcd(m, mod) for x in V).values())
             fees[m] = up(Q(n, lcm(m, mod)))
@@ -112,12 +120,19 @@ def check(word, cut, D, cert, B, prices):
             return max(C[m, z] for z in regions)
         return max(C[m, 0] + C[m, 1], C[m, 3] + C[m, 5])
 
-    shared = {m: (0, 1) for m in (10, 22, 28, 40, 70)}
+    shared = {m: (0, 1) for m in (10, 28, 40, 70)}
+    shared[22] = (0, 1) if word[2] == "0" else (3, 5)
     shared[88] = (0, 1) if word[6] == "0" else (3, 5)
-    direct = {30: (0,), 42: (0,), 66: (int(word[4]),)}
-    direct[60] = (0, 1) if word[3] == "." else (int(word[3]),)
-    if cut.startswith("c"):
-        direct[162] = tuple(map(int, cut[1:]))
+    direct = {
+        30: (0,),
+        42: (int(word[1]),),
+        66: (int(word[4]),),
+        60: (0, 1) if word[3] == "." else (int(word[3]),),
+    }
+    if cut.startswith("S") or cut == "c35":
+        direct[162] = (3, 5)
+    if cut == "SS":
+        direct[486] = (3, 5)
 
     def price(m):
         if m in shared:
@@ -141,17 +156,22 @@ def run():
     note, update = map(Path, sys.argv[1:3])
     tables(note)
     B = revised(note, update)
-    words = ("000.103", "0001000")
-    cuts = ("c35", "r0", "r1")
-    assert {p.stem for p in here.glob("*.gz")} == {
-        w + "-" + c for w, c in product(words, cuts)
-    }
     jobs, rows = set(), []
-    for word, cut in product(words, cuts):
-        D = domain(cut)
-        cert = json.load(gzip.open(here / (word + "-" + cut + ".gz")))
-        jobs.update(request(k, D) for k, v in cert if k[0] == "p")
-        rows.append((word, cut, D, cert))
+    for label, groups in (
+        ("", ["000.103", "0001000"]),
+        ("other", ["013.003", "013.300", "013.500"]),
+        ("split", ["013.000", "013.303", "013.503", "0131103"]),
+    ):
+        cuts = ("0", "1", "S0", "S1", "SS") if label == "split" else ("c35", "r0", "r1")
+        folder = here / label
+        assert {p.stem for p in folder.glob("*.gz")} == {
+            w + "-" + c for w, c in product(groups, cuts)
+        }
+        for word, cut in product(groups, cuts):
+            D = domain(cut)
+            cert = json.load(gzip.open(folder / (word + "-" + cut + ".gz")))
+            jobs.update(request(k, D) for k, v in cert if k[0] == "p")
+            rows.append((word, cut, D, cert))
     jobs = sorted(jobs)
     print("orders", len(jobs), flush=True)
     with ProcessPoolExecutor(max_workers=int(sys.argv[3])) as pool:

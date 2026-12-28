@@ -1,0 +1,3 @@
+C B patterns 1815 minima 4 3 4
+C distinct patterns 9752 minima 3 3 3
+PASS

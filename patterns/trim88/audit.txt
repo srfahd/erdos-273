@@ -1,2 +1,3 @@
-rows 54 partitions 1080 maxima 4320
+modulus 162 rows 54 partitions 1080 maxima 4320
+modulus 486 rows 162 partitions 3888 maxima 15552
 PASS
