@@ -197,7 +197,9 @@ def weights(z, l, u, key, caps, n, keep70=False, omit40=None, shorten=None, boos
     return ans, fees
 
 
-def low(cut, key, L, R, parity112=None):
+def low(cut, key, L, R, parity112=None, outside96=False):
+    if outside96:
+        assert cut in ("330", "550") and 96 in retained(cut)
     ss, h, pp, j = map(int, key[:4])
     even = {10, 22, 28, 40, 70, 100, 250}
     assert all(77 <= len(geometry(cut, z, 1, 0)[0][0]) <= 81 for z in (0, 1))
@@ -212,7 +214,7 @@ def low(cut, key, L, R, parity112=None):
             return j == 2 or (z >= 3 if j == 3 else z == j)
         if m == 486 and cut.endswith("S"):
             return z in (3, 5)
-        if m == 96 and cut.endswith("B"):
+        if m == 96 and (cut.endswith("B") or outside96):
             return z != 8 - int(cut[0])
         if m == 192 and cut.endswith("O"):
             return z != 8 - int(cut[0])
@@ -265,6 +267,7 @@ def check(
     shorten=None,
     boost=False,
     parity112=None,
+    outside96=False,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
@@ -378,7 +381,7 @@ def check(
             slope = max(slope, slopes[z, i])
         X[z, i] += slope
         X[z, base(i, a=i[0] - 1)] -= slope
-    gap = demand - low(cut, key, L, R, parity112) - sum(high_total(X, *B))
+    gap = demand - low(cut, key, L, R, parity112, outside96) - sum(high_total(X, *B))
     assert weight > 0 and gap > 0, (key, gap)
     return gap * 10**15 // weight
 
