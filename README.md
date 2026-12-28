@@ -6,13 +6,24 @@
 
 ## Latest results
 
+### Four words remain for the twelve pairs represented by (10,6)
+
+Assume the [frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Write $R_0$ and $R_1$ for the progressions modulo 6 containing the classes at 30 and 42 respectively.
+
+* **If 60 lies in $R_1$, then 88 must have an odd residue and a private point.** The private points of 22, 66 and 88 in $R_1$ occupy at least three residues modulo 88.
+* **If 88 is absent or even, then 60 lies in $R_0$, [126 lies in $R_1$](patterns/force126/README.md) and [100 has an odd residue](patterns/force100/README.md).** All three have private points. There is also a [restriction on the positions of 180 and 240](patterns/quarters1103/README.md#a-restriction-on-180-and-240).
+
+The [exclusion of `0101103`](patterns/quarters1103/README.md) covers all 35 geometries. Its [audit](patterns/quarters1103/audit.txt) accounts for 315 certificates with 17,207 tests. The additional restrictions on `0100103` use [58](patterns/force126/audit.txt) and [35](patterns/force100/audit.txt) certificates. The [calculation in eighths](patterns/quarters1103/octaves.md) improves the overlap bound on an aligned branch, but the [whole-region comparison still admits a point](patterns/quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving).
+
+The remaining words are `0100000`, `0100100`, `0100103` and `0101100`. These are subdivisions of the twelve-pair family. The external count stays at 175 rows.
+
 ### The class at 66 follows 60 when 60 lies in the progression of 42
 
 For the [twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem), assume [Pérez's external estimates](patterns/high389/README.md). **If the residues at 60 and 42 agree modulo 6, the class at 66 lies in that progression and the class at 22 has a private point there.** This holds regardless of 88.
 
 The [proof of the exclusion of `0101000`](patterns/last378/README.md) combines the positions of 180 and 270 in the four outstanding `555T F` cases. The new [discount at 7](patterns/rows180/README.md#a-second-discount-from-the-pair-flow) also applies on other geometries. On the last quarter of `333T` the calculation uses 378 while leaving 180 free.
 
-The [audit of all seven stages](patterns/last378/audit.txt) covers 352 certificates with 25,049 tests. Five words remain in this family, `0100000`, `0100100`, `0100103`, `0101100` and `0101103`. The external count stays at 175 rows.
+The [audit of all seven stages](patterns/last378/audit.txt) covers 352 certificates with 25,049 tests. Five words remained at that stage, `0100000`, `0100100`, `0100103`, `0101100` and `0101103`.
 
 ### An odd class at 66 is necessary for the twelve pairs represented by (10,6)
 
