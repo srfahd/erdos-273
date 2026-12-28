@@ -24,8 +24,13 @@ assert mode in (
     "trim108",
     "probeboth",
     "probetight",
+    "probe8",
+    "witness",
+    "integral",
 )
-both = mode in ("trim108", "probeboth", "probetight")
+eighths = mode in ("probe8", "witness", "integral")
+q112 = 2 * (1 - side)
+both = eighths or mode in ("trim108", "probeboth", "probetight")
 trim = mode == "trim96" or both
 original_even28 = mode in ("even28", "probe28", "place108", "trim96", "trim108")
 if original_even28:
@@ -83,21 +88,45 @@ elif trim:
     U = rows.Domain([x for x in range(288) if x % 144 in old and x % 96 != r], 5, 2)
 
 
+if eighths:
+    # Only for diagnostics. Select concrete residues greedily on the
+    # transformed grid. This represents one possible extra restriction.
+    for m, z in ((192, 5 if side == 0 else 3), (256, 3), (768, 5)):
+        choices = (
+            range(z // 3, m, 2)
+            if m % 3
+            else range(next(h for h in range(6) if 3 * (h % 2) + h % 3 == z), m, 6)
+        )
+        D = rows.Domain([x for x in range(6912) if x % (2**U.I * 3**U.J) in U], 8, 3)
+        hits = defaultdict(int)
+        for x in D:
+            hits[x % m] += 1
+        val = max(choices, key=lambda a: hits[a])
+        print("reserve", m, val, hits[val])
+        del g[0][0][m]
+        U = rows.Domain([x for x in D if x % m != val], 8, 3)
+
+
 def slots(level):
+    if eighths and level == 4:
+        return [0, 1, 2, 3, q112 + 4]
     if level == 2:
         return [0, 1]
     return [0, 1, 2, 3] if trim else [0, 1, 2 + side]
 
 
 def coords(m):
+    cap = 4 if eighths else 3
     if type(m) != int:
-        return 3
-    return min((m & -m).bit_length() - 1, 3)
+        return cap
+    return min((m & -m).bit_length() - 1, cap)
 
 
 def member(code, level):
     if level == 1:
         return 0
+    if eighths and level >= 3:
+        return code if level >= 4 and code in slots(4) else code % 4
     return code if level >= 3 and (code in slots(3)) else code % 2
 
 
@@ -105,7 +134,10 @@ def indices(level, arm, depth):
     return [
         u
         for u in slots(depth)
-        if any(member(h, level) == arm and member(h, depth) == u for h in range(4))
+        if any(
+            member(h, level) == arm and member(h, depth) == u
+            for h in range(8 if eighths else 4)
+        )
     ]
 
 
@@ -132,6 +164,11 @@ def new_domain(level, u):
 domains = {(l, u): new_domain(l, u) for l in (1, 2, 3) for u in range(1 << (l - 1))}
 
 
+if eighths:
+    for u in (q112, q112 + 4):
+        domains[4, u] = new_domain(4, u)
+
+
 def positions():
     for z in (0, 1, 3, 5):
         yield (z, 1, 0)
@@ -141,6 +178,9 @@ def positions():
             yield (z, 2, u)
         for u in (range(4) if trim else (side, side + 2)):
             yield (z, 3, u)
+        if eighths:
+            for u in (q112, q112 + 4):
+                yield (z, 4, u)
 
 
 class Model(Fast):
@@ -346,6 +386,9 @@ caps = {
     ),
 }
 a = Model()
+if mode in ("witness", "integral"):
+    for axis in ("primal", "dual"):
+        a.opt.setOptionValue(axis + "_feasibility_tolerance", 1e-9)
 if original_even28:
     a.force(28, 3)
 else:
@@ -359,14 +402,15 @@ if trim and original_even28:
 if mode == "place108":
     trial = {30: 0, 42: 1, 22: 0, 66: 1, 60: 0, 108: z108}
 a.fix(trial)
-if mode == "probetight":
+if mode == "probetight" or eighths:
     # Follow the largest assignments from the two probeodd runs.
     assert (r, t108) == ((27, 23) if side == 0 else (11, 3))
     a.force(60, 0, 1 - side)
     a.force(88, 0, 2 * (1 - side))
     a.force(100, 0, side)
     a.force(112, 0, 2 * (1 - side))
-    a.fix({192: 5 if side == 0 else 3, 256: 3, 768: 5})
+    if not eighths:
+        a.fix({192: 5 if side == 0 else 3, 256: 3, 768: 5})
 print("start", side, trial, sum(screen.K), len(a.keys), len(a.vars))
 for pos in a.pos:
     o = np.arange(len(a.set), dtype=np.int32)
@@ -389,20 +433,48 @@ if both and not cold:
                     tuple(k[4:7]),
                     np.array([a.ids[m] for m in k[7]], dtype=np.int32),
                 )
+if mode == "integral":
+    points = json.load(gzip.open(here.parent / "barrier389" / "fractional.json.gz"))[
+        str(side)
+    ][0]
+    for m, vs in points:
+        if type(m) == list:
+            m = tuple(m)
+        code = max(vs, key=lambda k: k[1])[0]
+        specific = m % 3 == 0 if type(m) == int else bool(m[0])
+        z = 3 * (code % 2) + (code % 3 if specific else 0)
+        a.force(m, z, member(code // 2 % 8, coords(m)) if (m, z) in a.assign else None)
 start = time.time()
-limit = {"probe28": 90, "probeodd": 46, "probeboth": 35, "probetight": 35}.get(
-    mode, 105
-)
+limit = {
+    "probe8": 35,
+    "witness": 35,
+    "probe28": 90,
+    "probeodd": 46,
+    "probeboth": 35,
+    "probetight": 35,
+}.get(mode, 105)
 for it in range(limit):
     before = len(a.keys)
     v = a.primal()
     print(it, before, v, round(time.time() - start, 2), flush=True)
+    if mode == "witness" and it == 34:
+        from barrier389.extract import save
+
+        save(a, out, member, coords, subidx)
+        raise SystemExit(0)
     if v > 5.0e-5:
         break
     for pos in a.pos:
         a.sep(pos)
     if before == len(a.keys):
+        if mode == "integral":
+            from barrier389.extract import save
+
+            save(a, out, member, coords, subidx)
+            raise SystemExit(0)
         break
+if mode == "witness":
+    raise SystemExit("Stopped before iteration 34")
 if mode.startswith("probe"):
     print("diagnostic", mode, side, it, v)
     for m in (60, 88, 96, 100, 108, 112, 192, 256, 768):
