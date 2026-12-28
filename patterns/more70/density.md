@@ -56,7 +56,7 @@ For each of the $k+1$ original labels let $A_{j,\xi}$ be its set of higher digit
 
 The last expression is seven times the conditional length of $X$ on this fibre. Averaging over $S$ gives a fraction at least $420\mu(X)$, proving the simultaneous version.
 
-The [calculation](density.py) minimizes $420m\,10^{-15}/B$ over all 490 files with positive $B$, including the two [first grids](../half70/README.md). After the four replays run the following in this directory to reproduce the [rounded lower bounds](density.txt).
+The [calculation](density.py) minimizes $420m\cdot 10^{-15}/B$ over all 490 files with positive $B$, including the two [first grids](../half70/README.md). After the four replays run the following in this directory to reproduce the [rounded lower bounds](density.txt).
 
 ~~~sh
 python3 -B density.py

@@ -26,7 +26,7 @@ Put $v=\gamma_5/5$, $U=1-H_5$ and $\Delta_i=H_7(b+i/7)-H_7(b+(i-1)/7)$. In the [
 |---|---|
 | Region 0 | $\Delta_1(U-2v)_+$ |
 | Region 1 in the half of 28 | $(\Delta_1+\Delta_2)(U-3v)_+$ |
-| Region 1 in the half of 420 | $\Delta_1(U-2v)_+ + \Delta_2(U-3v)_+$ |
+| Region 1 in the half of 420 | $`\Delta_1(U-2v)_+ + \Delta_2(U-3v)_+`$ |
 
 Indeed on $G$ one additional requirement at 7 is active in region 0 and two in region 1. In region 0 both 10 and 30 exclude distinct digits outside $G$, leaving mass outside $G$ at most $2v$. In region 1 only 10 is used in this argument, leaving at most $3v$ outside $G$. On the half of 420 there is also a single requirement at 7 on the second digit $D$. Thus the width at rank zero of 7 can be split into its minimum everywhere, a layer of width $\Delta_2$ off $G$ and a layer of width $\Delta_1$ outside both digits. The mass in this last set is at most $2v$ since 10 excludes a third digit. Apply the initial interval comparison at 5 to each layer separately. The whole-axis bounds $\min(U,2v)$ and $\min(U,3v)$ are at least $v$, so only the rank-zero term of 5 changes. Form the products before sorting the same binary and ternary bands as in the previous comparisons.
 
