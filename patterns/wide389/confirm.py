@@ -52,9 +52,11 @@ def run(b, filename, a=0, partial=False):
         n = sum("".join(choices).startswith(key) for key in records)
         assert n == 1 or (partial and n == 0)
         if not n:
-            assert choices[0] == "0" and choices[1] in ("0", "1")
-            if choices[3] in ("3", "5"):
-                assert choices[:4] == tuple("0005")
+            assert (
+                choices[0] == "0"
+                and choices[1] in ("0", "1")
+                and choices[3] in ("0", "1")
+            )
         eligible += n
     print("covered", eligible, "leaves", len(margins), "minimum", min(margins))
 
