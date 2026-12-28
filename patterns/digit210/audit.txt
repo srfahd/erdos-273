@@ -1,0 +1,4 @@
+files 13 {'H': 1789, 'eq': 1426, 'D': 3039, 'p': 1372}
+tests using the union 398
+sets of widths 621
+PASS

@@ -1,0 +1,4 @@
+R0 pairs triples swaps
+3 595 39270 210
+5 595 39270 210
+PASS
