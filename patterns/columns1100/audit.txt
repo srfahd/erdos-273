@@ -1,0 +1,11 @@
+333L masks 1 widths {16: 27, 48: 14} {48: 54}
+333E masks 17 widths {8: 27, 40: 14} {48: 54}
+333O masks 17 widths {16: 27, 48: 14} {40: 54}
+333D masks 561 widths {16: 27, 48: 14} {36: 54}
+333T masks 72369 widths {15: 27, 47: 14} {35: 54}
+555L masks 1 widths {16: 27, 48: 27} {48: 41}
+555E masks 17 widths {16: 27, 48: 27} {40: 41}
+555O masks 17 widths {8: 27, 40: 27} {48: 41}
+555D masks 561 widths {4: 27, 36: 27} {48: 41}
+555T masks 72369 widths {3: 27, 35: 27} {47: 41}
+PASS

@@ -28,10 +28,11 @@ def key(x, y, z):
 
 
 class Grid(Replay):
-    def __init__(self, name):
+    def __init__(self, name, columns=None):
         small = len(name) == 3
         J = 4 if name[-1] in "SX" else 5
-        M = 16 * 3**J
+        B = 256 if columns else 16
+        M = B * 3**J
         W = {}
         for z in live:
             n = 3 ** (J - 1)
@@ -50,6 +51,19 @@ class Grid(Replay):
             del W[z][: 3**J // gcd(m, 3**J)]
             if not small:
                 drop[m] = 4 * z + 6 * (m == 486 and name[0] == ch)
+        if columns:
+            assert small and J == 5
+            for m, where in columns.items():
+                assert (m in (96, 192) and where in (3, 5)) or (m == 256 and where == 3)
+                del g[0][0][m]
+            for z in live:
+                loss = sum(
+                    B // gcd(B, m)
+                    for m, d in columns.items()
+                    if z == d or (m == 256 and z == 5)
+                )
+                W[z] = [u * (B // 16) - loss for u in W[z]]
+                assert min(W[z]) > 0
         if small:
             # Only the decreasing widths enter the compressed prices.
             pts = []
@@ -65,7 +79,7 @@ class Grid(Replay):
                 for x in range(M)
                 if x % 144 in A and all(x % m != r for m, r in drop.items())
             ]
-        U = rows.Domain(sorted(pts), 4, J)
+        U = rows.Domain(sorted(pts), 8 if columns else 4, J)
         self.X = Check(U, g)
         for z in live:
             w = sorted(
@@ -74,7 +88,7 @@ class Grid(Replay):
             )
             assert w == W[z]
             for m, p in self.X.V.items():
-                n = sum(min(t, 16 // gcd(m, 16)) for t in w[: 3**J // gcd(m, 3**J)])
+                n = sum(min(t, B // gcd(m, B)) for t in w[: 3**J // gcd(m, 3**J)])
                 val = -((-n * core.S) // lcm(m, M))
                 assert val >= p[z]
                 if small:
