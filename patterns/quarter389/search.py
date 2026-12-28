@@ -73,6 +73,11 @@ screen.K, screen.E = prices.table(update, screen)
 head = {4: 0, 6: 1, 12: 2, 16: 2, 18: 0, 36: 10, 72: 34 if mode == "pair34" else 6}
 
 
+if adaptive and "--wide38" in sys.argv:
+    assert side == 1 and at162 == "3"
+    head[36] = 0
+
+
 def relabel(x):
     y = (x + 1) % 144
     if y % 2 and y % 3 != 2:

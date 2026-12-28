@@ -31,14 +31,17 @@ from trim162.refine import refine
 def gridof(case, side):
     rows486 = case in (1, 2)
     opposite = case == 2
-    cut162 = 0 if case in (4, 5) else 1
+    cut162 = (1, 1, 1, 1, 0, 0, 3, 3)[case]
     U = set(free(10, 6))
+    if case == 7:
+        # Representative (0,6) has all three width-3 rows in region 5.
+        U.update(x for x in range(144) if x % 6 == 5 and x % 4 == 3 and x % 16 != 3)
     head = {
         96: (27, 11)[side],
         108: (23, 3)[side],
         192: (11, 27)[side],
         256: (43, 59)[side],
-        162: 4 * cut162,
+        162: 39 if cut162 == 3 else 4 * cut162,
     }
     J = 5 if rows486 else 4
     M = 256 * 3**J
@@ -69,10 +72,14 @@ def gridof(case, side):
                 )
             else:
                 W = [48] * 3 + ([16] if z == 3 else [48]) * 3
+                if case == 7 and z == 5:
+                    W = [48] * 9
                 if z == (5, 3)[side]:
                     W.pop(0)
                 loss = 1 + 8 * (z == (3, 5)[side]) + 4 * (z == (5, 3)[side])
                 W = sorted([w - loss for w in W] * 3 ** (J - 3), reverse=True)
+                if z == cut162:
+                    W.pop(0)
             hist = Counter(x % 3**J for x in obj.U if 3 * (x % 2) + x % 3 == z)
             assert sorted(hist.values(), reverse=True) == W
             for m, prices0 in obj.V.items():
@@ -141,8 +148,8 @@ def charge(listed, rates, side, grid, small):
 
 
 def verify(cert, case, K, E):
-    assert case in range(6)
-    s = int(case not in (0, 4))
+    assert case in range(8)
+    s = int(case not in (0, 4, 6))
     grid = gridof(case, s)
     split = 2 * (1 - s)
     X = [[F(0)] * 96 for _ in range(6)]
@@ -238,7 +245,7 @@ def verify(cert, case, K, E):
 
 if __name__ == "__main__":
     K, E = prices.table(update, core)
-    for k in range(6):
+    for k in range(8):
         print(f"fr{k}", end=" ")
         verify(json.load(gzip.open(here / f"fr{k}.gz")), k, K, E)
     print("PASS")

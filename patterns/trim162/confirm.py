@@ -56,22 +56,29 @@ def groups(a, q):
 @cache
 def geometry(case, z, l, u):
     """Guaranteed sorted row widths, without choosing particular residues."""
-    side = int(case not in (0, 4))
+    side = int(case not in (0, 4, 6))
     assert z in (0, 1, 3, 5) and 1 <= l <= 4 and 0 <= u < 2 ** (l - 1)
     assert l == 1 or z < 2
     assert l < 4 or u % 4 == 2 * (1 - side)
-    cut486 = (None, 1, 0, None, None, None)[case]
+    cut162 = (1, 1, 1, 1, 0, 0, 3, 3)[case]
+    cut486 = (None, 1, 0, None, None, None, None, None)[case]
     j = 4 if cut486 is None else 5
     M = 256 * 3**j
     if z < 2:
-        n = 3 ** (j - 1) - (z == int(case < 4)) * 3 ** (j - 4)
+        n = 3 ** (j - 1)
         widths = [256 // 2**l] * n
     else:
         expected = [
             {3: [39] * 3 + [7] * 3, 5: [43] * 5},
             {3: [43] * 2 + [11] * 3, 5: [39] * 6},
         ][side]
+        if case == 7:
+            expected[5] = [39] * 9
         widths = sorted(expected[z] * 3 ** (j - 3), reverse=True)
+    if z == cut162:
+        # A complete row modulo 81. Dropping the widest surviving
+        # rows gives a lower bound even if the actual row is narrower.
+        del widths[: 3 ** (j - 4)]
     if z == cut486:
         widths.pop(0)
     pure_fees = {}
@@ -166,7 +173,7 @@ def activities(shape):
 
 
 def check(case, cert, B):
-    side = int(case not in (0, 4))
+    side = int(case not in (0, 4, 6))
     held = required(side)
     assert len(held) == 11 and all(
         t == gcd(m, 48) and 0 <= r < t for m, (t, r) in held.items()
@@ -299,11 +306,11 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("note", type=Path)
     parser.add_argument("update", type=Path)
-    parser.add_argument("--case", type=int, choices=range(6))
+    parser.add_argument("--case", type=int, choices=range(8))
     args = parser.parse_args()
     tables(args.note)
     B = revised(args.note, args.update)
-    for case in (range(6) if args.case is None else [args.case]):
+    for case in (range(8) if args.case is None else [args.case]):
         source = here / f"fr{case}.gz"
         check(case, json.load(gzip.open(source)), B)
     print("PASS")

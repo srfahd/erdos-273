@@ -23,10 +23,10 @@ The second table gives transformed regions $z=3(x\bmod2)+(x\bmod3)$, or a parity
 
 | Side | 96 | 108 | 192 | 256 | 162 |
 |---|---:|---:|---:|---|---:|
-| 0 | 3 | 5 | 5 | odd | 0 or 1 |
+| 0 | 3 | 5 | 5 | odd | 0, 1 or 3 |
 | 1 | 5 | 3 | 3 | odd | 0 or 1 |
 
-A label in either table can be absent, or it can have no point in the four regions selected after the initial seven classes are deleted. The restrictions on the seven starting classes are unchanged. In particular **70, 486 and 768 are free**. For 112 it is enough to use the indicated value modulo 8, since flipping the fourth binary digit on the entire transformed even parity preserves all other restrictions. All other labels can change their residues simultaneously under this permutation. Every allowed modulus is even, so its congruence partition is preserved.
+A label in either table can be absent, or it can miss all four regions retained after the initial seven deletions, before any trimming. For 38 of the 50 exceptions we can also drop the restriction at 162 altogether, as proved below. The restrictions on the seven starting classes are unchanged. In particular **70, 486 and 768 are free**. For 112 it is enough to use the indicated value modulo 8, since flipping the fourth binary digit on the entire transformed even parity preserves all other restrictions. All other labels can change their residues simultaneously under this permutation. Every allowed modulus is even, so its congruence partition is preserved.
 
 ## Transformed coordinates and uniform selection
 
@@ -41,7 +41,7 @@ On lifting to columns modulo 256 and rows modulo 27 the respective widths are $(
 | 0 | $39,39,39,7,7,7$ | $43,43,43,43,43$ |
 | 1 | $43,43,11,11,11$ | $39,39,39,39,39,39$ |
 
-Use a grid of period $M=256\cdot3^J$. On lifting to rows modulo $3^J$ each width above occurs $3^{J-3}$ times as often. Regions 3 and 5 are tested only whole. At 162 remove one row modulo 81 from the region of that class. In fr0 through fr3 this is region 1. In fr4 and fr5 it is region 0. Use the following cases, with row counts in the two large regions.
+Use a grid of period $M=256\cdot3^J$. On lifting to rows modulo $3^J$ each width above occurs $3^{J-3}$ times as often. Regions 3 and 5 are tested only whole. At 162 remove one row modulo 81 from the region of that class. In fr0 through fr3 this is region 1. In fr4 and fr5 it is region 0. In fr6 and in the additional case fr7 for the 38 pairs it is region 3. Use the following cases, with row counts in the two large regions.
 
 | File | $s$ | Treatment of 486 | $J$ | Region 0 | Region 1 |
 |---|---:|---|---:|---:|---:|
@@ -51,12 +51,18 @@ Use a grid of period $M=256\cdot3^J$. On lifting to rows modulo $3^J$ each width
 | [fr3](fr3.gz) | 1 | Charge at the better of regions 3 and 5 | 4 | 27 | 26 |
 | [fr4](fr4.gz) | 0 | Charge at its best placement | 4 | 26 | 27 |
 | [fr5](fr5.gz) | 1 | Charge at its best placement | 4 | 26 | 27 |
+| [fr6](fr6.gz) | 0 | Charge at its best placement | 4 | 27 | 27 |
+| [fr7](fr7.gz) | 1 | Charge at its best placement | 4 | 27 | 27 |
+
+In fr6 the initial list of nine rows of width 39 and nine rows of width 7 above region 3 loses a row. If 162 hits a width-7 row, drop that row and trim one width-39 row to seven columns. If it misses, drop any widest row. This leaves eight rows of width 39 and nine of width 7. Both large regions are untouched.
+
+Use fr7 only for the 38 exceptional pairs with three rows of width 3 in the region sent to 5. This time keep **all three** rows there. The cuts at 96 and 256 leave a guaranteed width of 39 in each of the resulting 27 rows modulo 81. In region 3 apply the same procedure as in fr6, deleting a row for 162 from the list of six rows of width 43 and nine of width 11. The resulting list has five rows of width 43 and nine of width 11. This comparison uses the grid for $(0,6)$ as a representative of those widths.
 
 In fr1 and fr2 the class at 162 deletes three rows modulo 243 and 486 deletes at most one more. Trim to the displayed counts if a label misses, is absent or hits only a previously deleted row. In fr3 the class at 486 has a transformed odd residue. A missing class or a class missing the selected regions is harmless. These cases exhaust all possible placements. Fix the selected rows once for all tests. The [row check](directions.py) enumerates all $27\cdot81$ choices when both cuts are in region 1, including 81 nested pairs.
 
 ## Prices and binary increments
 
-Use the [20 locations and the five groups at depth four](../barrier389/README.md#two-choices-to-test), with the caps and orders stored in the certificates. In transformed regions 0 and 1, depth $l$ leaves width $256/2^l$ in each retained row. Their compressed profiles have no binary ranks below $l$. At binary ranks reaching $l$ the ternary rank-one fractions in regions 0 and 1 are $1,17/18$ in fr0 and fr3, $17/18,1$ in fr4 and fr5, $1,50/54$ in fr1 and $53/54,51/54$ in fr2. Every higher ternary rank has fraction one there. Recompute the [mixed losses](../rederive339/README.md#3-derivation-of-the-low-prices) on these shorter regions. Use singleton 5 and target 7 throughout.
+Use the [20 locations and the five groups at depth four](../barrier389/README.md#two-choices-to-test), with the caps and orders stored in the certificates. In transformed regions 0 and 1, depth $l$ leaves width $256/2^l$ in each retained row. Their compressed profiles have no binary ranks below $l$. At binary ranks reaching $l$ the ternary rank-one fractions in regions 0 and 1 are $1,17/18$ in fr0 and fr3, $17/18,1$ in fr4 and fr5, $1,50/54$ in fr1, $53/54,51/54$ in fr2 and $1,1$ in fr6 and fr7. Every higher ternary rank has fraction one there. Recompute the [mixed losses](../rederive339/README.md#3-derivation-of-the-low-prices) on these shorter regions. Use singleton 5 and target 7 throughout.
 
 For a decreasing list of widths $W$ at a location, a pure label $m$ costs at most
 
@@ -112,6 +118,8 @@ Use the sum of the `p` multipliers for normalization. The final column is the fl
 | fr3 | 210 | 582 | 203,434,927 |
 | fr4 | 89 | 540 | 95,103,613,385 |
 | fr5 | 131 | 502 | 14,062,070,240 |
+| fr6 | 199 | 637 | 279,706,869 |
+| fr7 | 87 | 493 | 1,510,466,912,540 |
 
 Strict positivity contradicts the required mass inequality in each case. This excludes the two families. **No argument here forces the two tables when 28 and 40 are both odd.** In particular other placements at 162 or 192 remain possible in the analysis of $(10,6)$.
 
@@ -119,7 +127,7 @@ Strict positivity contradicts the required mass inequality in each case. This ex
 
 Keep all the assumptions except the restriction at 162. In any putative cover **162 must occur with an originally even residue**. In fact for each allowed selection of columns and rows in the two smaller regions, after the cuts at 96, 108, 192 and 256, that selection must contain a private point of the class at 162. Otherwise, since 162 misses the two large regions, discard it and use fr4 or fr5, deleting an arbitrary row in region 0. Every retained point would still be covered, which is impossible by the same comparisons. Here a private point belongs only to the indicated class in the original covering.
 
-The same argument forces **at least 10 private points distinct modulo 256 on side 0, and at least two on side 1**, for each such selection. Let $k$ count the columns modulo 256 containing private points of 162 in the selection. There is only one possible row modulo 81, since $162=2\cdot81$. Removing 162 leaves holes in at most $k$ residue classes modulo 20,736, all in a single region $z$ equal to 3 or 5. Charge those holes directly by their starting mass. This is valid because the measure after all later stages has marginal on the first two coordinates bounded by its initial marginal. The holes cost at most $k/20736$ in each test of region $z$ and zero in every other test.
+The same argument forces **at least 10 private points distinct modulo 256 on side 0, and at least two on side 1**, for each such selection. Let $k$ count the columns modulo 256 containing private points of 162 in the selection. There is only one possible row modulo 81, since $162=2\cdot81$. Within the selected domain, removing 162 leaves holes in at most $k$ residue classes modulo 20,736, all in a single region $z$ equal to 3 or 5. Charge those holes directly by their starting mass. This is valid because the measure after all later stages has marginal on the first two coordinates bounded by its initial marginal. The holes cost at most $k/20736$ in each test of region $z$ and zero in every other test.
 
 If $W$ is the total test weight, $W_z$ the weight at $z$ and $L$ the floor in the table for fr4 or fr5, coverage would require
 
@@ -129,7 +137,7 @@ If $W$ is the total test weight, $W_z$ the weight at $z$ and $L$ the floor in th
 
 The [integer check](columns.py) shows this fails for $k=9$ on side 0 or $k=1$ on side 1 in either region. The binary relabelings preserve distinctness modulo 256.
 
-In particular, when 162 is in the same region as 108 their rows modulo 27 must differ, since the entire row of 108 can be discarded. Among the 50 exceptions, the [row audit](transfer.txt) finds 38 with three width-3 rows modulo 9 in the region sent to 5. Any one of those rows can be bypassed by selecting the other two. Thus 162 must be in region 3 for these 38 pairs. For the other 12 pairs, including $(10,6)$, that choice is unavailable.
+In particular, when 162 is in the same region as 108 their rows modulo 27 must differ, since the entire row of 108 can be discarded. Among the 50 exceptions, the [row audit](transfer.txt) finds 38 with three width-3 rows modulo 9 in the region sent to 5. Any one of those rows can be bypassed by selecting the other two. Thus 162 must be in region 3 for these 38 pairs. On side 0 this contradicts fr6. On side 1, now that 162 is in region 3, return to the original cover and use the larger selection with all three rows above the digit sent to 5. This contradicts fr7. Hence **both sides are excluded on these 38 pairs without any restriction at 162**, still under the other hypotheses. For the other 12 pairs, including $(10,6)$, that choice is unavailable. In particular on side 0 of $(10,6)$ the only remaining possibility for 162 is region 5.
 
 ## Replay
 
@@ -156,7 +164,7 @@ python3 -Bu ../quarter389/search.py "$NOTE25" "$UPDATE" /tmp/a0.gz 0 adaptive 27
 python3 -Bu ../quarter389/search.py "$NOTE25" "$UPDATE" /tmp/a1.gz 1 adaptive 11_3 486 1 0 0
 ~~~
 
-Starting with the two stored `side` files, free 768 and refine the two terminal ranks. The six outputs correspond to the six rows of the comparison table.
+Starting with the two stored `side` files, free 768 and refine the two terminal ranks. The eight outputs correspond to the eight rows of the comparison table.
 
 ~~~sh
 python3 -Bu ../quarter389/search.py "$NOTE25" "$UPDATE" /tmp/fr0.gz 0 adaptive 27_23 162 1 0 1 --free768
@@ -165,6 +173,12 @@ python3 -Bu ../quarter389/search.py "$NOTE25" "$UPDATE" /tmp/fr2.gz 1 adaptive 1
 python3 -Bu ../quarter389/search.py "$NOTE25" "$UPDATE" /tmp/fr3.gz 1 adaptive 11_3 162 1 0 1 --free768 --small486
 python3 -Bu ../quarter389/search.py "$NOTE25" "$UPDATE" /tmp/fr4.gz 0 adaptive 27_23 162 1 0 1 --free768 --at162 0
 python3 -Bu ../quarter389/search.py "$NOTE25" "$UPDATE" /tmp/fr5.gz 1 adaptive 11_3 162 1 0 1 --free768 --at162 0
+python3 -Bu ../quarter389/search.py "$NOTE25" "$UPDATE" /tmp/fr6.gz 0 adaptive 27_23 162 1 0 1 --free768 --at162 3
+python3 -Bu ../quarter389/search.py "$NOTE25" "$UPDATE" /tmp/fr7.gz 1 adaptive 11_3 162 1 0 1 --free768 --at162 3 --wide38
 ~~~
 
-The last two commands additionally use the orders in fr0 through fr3. The four final inputs before the flags set the largest ternary reservation, the heuristic for scoring trial orders, a cutoff for additional fixed addresses (zero here) and the option to sharpen the high profile. The search also starts with a restriction at 70. All the exact comparisons maximize over its placements.
+The last four commands additionally use the orders in fr0 through fr3. The four integers after the pair of addresses set the largest ternary reservation, the heuristic for scoring trial orders, a cutoff for additional fixed addresses (zero here) and the option to sharpen the high profile. The search also starts with a restriction at 70. All the exact comparisons maximize over its placements.
+
+### Remaining numerical experiments
+
+[These probes](probes.csv) are for the smaller geometry of $(10,6)$, with the same other restrictions used by the search. Use the fr6 command above on side 0, or the fr7 command without `--wide38` on side 1, replacing `--at162 3` by `--at162 5` for the other region. The `small` runs instead use `0 1 0 1 --free768 --at162 small` after the pair of addresses. They charge 162 in either smaller region without deleting its row first. The column of objectives gives the printed value in thousandths. A negative value at the stated iteration count is inconclusive. The two entries for side 0 and region 3 illustrate this distinction, with a negative trial at iteration 24 followed by a positive proposal at iteration 28 and a separate exact certificate.

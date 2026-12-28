@@ -4,4 +4,6 @@ fr2 1 tests 85 terms 475 margin 50260295347
 fr3 1 tests 210 terms 582 margin 203434927
 fr4 0 tests 89 terms 540 margin 95103613385
 fr5 1 tests 131 terms 502 margin 14062070240
+fr6 0 tests 199 terms 637 margin 279706869
+fr7 1 tests 87 terms 493 margin 1510466912540
 PASS
