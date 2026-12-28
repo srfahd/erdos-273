@@ -1,0 +1,5 @@
+placements 512 files 14
+records [('D', 3400), ('H', 1809), ('eq', 1559), ('p', 1439)]
+whole region tests 7 prices lowered by rank restriction 0
+other half with rank restriction 14 negative upper bounds 14 largest -140405496749
+PASS
