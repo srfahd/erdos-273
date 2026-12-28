@@ -1,4 +1,4 @@
-"""Exact quarter comparison for a shared 5-digit of 70 and 210 in 333T."""
+"""Exact quarter comparison for a shared 5-digit of 70 and 210 in 333T or 555T."""
 
 from pathlib import Path
 from functools import cache
@@ -38,6 +38,10 @@ from quarter66.confirm import (
 from close150.confirm import geometry, retained
 from double import special
 
+grid = "555T" if "--555T" in sys.argv else "333T"
+if grid == "555T":
+    here = here / grid
+
 if "--fast" in sys.argv:
     from all270.signed import task
 else:
@@ -55,7 +59,7 @@ def files(here):
                     code += "Y" if m198 == 1 else "N"
             else:
                 code += "2"
-            seen["333T-" + code] += 1
+            seen[grid + "-" + code] += 1
     assert len(seen) == 14 and sum(seen.values()) == 256
     entries = sorted(here.glob("*.gz"))
     assert {p.stem for p in entries} == set(seen)
@@ -174,7 +178,7 @@ def weights(z, l, u, key, caps, n):
 def low(cut, key, L, R):
     ss, h, pp, j = map(int, key[:4])
     even = {10, 22, 28, 40, 70, 100, 250}
-    assert cut == "333T"
+    assert cut == grid
 
     def admitted(m, r):
         z = 3 * (r % 2) + r % 3
