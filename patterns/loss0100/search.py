@@ -3,6 +3,9 @@
 Pass NOTE25 UPDATE OUT_DIR and optionally one or more filename stems.
 The default is all. Stems without a prefix are in loss0100. Prefixes
 J-, 3- and 5- select files in the sibling directory even66.
+To work in even66b alone, add --even66b before any stems and use
+a separate output directory because some filenames are shared.
+To reoptimize files in agree, pass --agree before their stems.
 No saved weights or high-shape multipliers are reused. The two
 independent replays decide whether a numerical proposal succeeds.
 """
@@ -17,12 +20,17 @@ sys.path.insert(0, str(here.parent))
 from columns1100.confirm import domain
 
 other = here.parent / "even66"
-files = {p.stem: p for folder in (here, other) for p in sorted(folder.glob("*.gz"))}
-keys = sys.argv[4:] or ["all"]
+later = here.parent / "even66b"
+agreement = here.parent / "agree"
+use_agreement = sys.argv[4:5] == ["--agree"]
+region60 = int(sys.argv[4:5] == ["--even66b"])
+folders = (agreement,) if use_agreement else (later,) if region60 else (here, other)
+files = {p.stem: p for folder in folders for p in sorted(folder.glob("*.gz"))}
+keys = sys.argv[4 + region60 + use_agreement :] or ["all"]
 if keys == ["all"]:
     keys = sorted(files)
 assert keys and set(keys) <= files.keys()
-assert Path(sys.argv[3]).resolve() not in (here, other)
+assert Path(sys.argv[3]).resolve() not in (here, other, later, agreement)
 sys.argv = sys.argv[:4]
 
 from force389 import search as ws
@@ -33,7 +41,7 @@ from priorities.screen import lib, T, np, S
 ws.screen.K, ws.screen.E = prices.table(ws.update, ws.screen)
 
 
-def install(a):
+def install(a, h60=region60, use150=False):
     oldlow, oldeval = a.lowbase, a.eval
     prime_to_five = np.array([m % 5 != 0 for m in a.set])
 
@@ -41,10 +49,16 @@ def install(a):
     def discount(z, i):
         if z > 1:
             return 0.0, 0.0
-        h = [max(0.0, (200 * t - i) / (1000.0 - i)) for t in (1, 2, 3)]
-        if z == 0:
-            return h[1], (3 * h[2] - h[1]) / 2
-        return h[0], (h[0] + h[1]) / 2
+        bonus = 40 if use150 and z == 0 else 0
+        h = [
+            max(0.0, (min(800, 200 * t + bonus) - i) / (1000.0 - i))
+            for t in (1, 2, 3, 4)
+        ]
+        lo, hi = h[1 - z], h[2 - z]
+        if z == h60:
+            # The cap at 800 can make the aligned orientation cheaper.
+            return lo, min((3 * hi - lo) / 2, (hi + h[3 - z]) / 2)
+        return lo, (lo + hi) / 2
 
     @lru_cache(None)
     def low(z, i, j, k):
@@ -104,11 +118,17 @@ def install(a):
 
 
 def model(stem):
-    if "-" in stem:
+    tag = "J"
+    if use_agreement:
+        first, tag, cut = stem.split("-")
+        assert first in ("0", "1") and tag in ("J", "S", "N")
+        word = "000" + first + "100"
+    elif "-" in stem:
         prefix, cut = stem.split("-")
-        assert prefix in ("3", "5", "J")
-        word = "0100" + ("." if prefix == "J" else prefix) + "03"
+        assert prefix in (("0", "3", "5", "J") if region60 else ("3", "5", "J"))
+        word = "010" + str(region60) + ("." if prefix == "J" else prefix) + "03"
     else:
+        assert not region60
         word, cut = "0130100", stem
     # Recreate the decreasing diagrams at common resolution 256 x 243.
     # We prescribe the pure prices separately on the original regions.
@@ -151,7 +171,11 @@ def model(stem):
             blocked[256] = (3,)
     if "." in word:
         blocked[66] = (0, 1)
-    install(a)
+    if tag == "S":
+        a.fix({150: 0})
+    elif tag == "N":
+        blocked[150] = (0,)
+    install(a, int(word[3]), tag == "S")
     for m, zones in blocked.items():
         for z in zones:
             a.opt.changeColBounds(a.lv[m][z], 0, 0)
@@ -179,6 +203,7 @@ def run(stem):
     print(stem, len(a.keys), round(float(v), 9), flush=True)
 
 
-for stem in keys:
-    run(stem)
-    gc.collect()
+if __name__ == "__main__":
+    for stem in keys:
+        run(stem)
+        gc.collect()

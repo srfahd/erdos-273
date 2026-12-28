@@ -25,52 +25,29 @@ def losses(d):
 
 
 @cache
-def discounts(d, z, depth=1, u=0, side=None, h=None, mode="common"):
+def discounts(d, z, sixty=0, extra150=False):
     """Mean discount in each binary rank band after compression."""
-    assert z in (0, 1, 3, 5) and 1 <= depth <= 3 and 0 <= u < 2 ** (depth - 1)
-    assert mode in ("weak", "common", "pooled", "exact", "none")
-    if mode == "none" or z >= 3:
+    assert z in (0, 1, 3, 5) and sixty in (0, 1)
+    if z >= 3:
         return ZERO
     H = losses(d)
-    if mode == "exact":
-        assert side in (0, 1) and h in (0, 1)
-        # Each quarter has two columns modulo 16. Sort the list so
-        # smaller losses occur on the innermost columns.
-        f = sorted(
-            H[1 + (z == 0) + (z == 0 and i % 2 == h) + (i % 4 == side)]
-            for i in range(8)
-            if i % 2 ** (depth - 1) == u
-        )
-
-        def mean(v):
-            return sum(v, Q()) / len(v) if v else Q()
-
-        return tuple(mean(f[a:b]) for a, b in ((4, 8), (2, 4), (1, 2), (0, 1)))
-
-    assert depth == 1
-    if mode == "weak":
-        return (H[3], *ZERO[1:]) if z == 0 else ZERO
-    if z == 0:
-        first = H[3] if mode == "common" else (3 * H[3] - H[2]) / 2
-        assert first <= (H[3] + H[4]) / 2 <= H[4]
-        return first, H[2], H[2], H[2]
-    return (H[1] + H[2]) / 2, H[1], H[1], H[1]
+    if extra150 and z == 0:
+        # Saturation at alpha_0 can spoil convexity between t=3 and t=4.
+        H = tuple(min(H[4], Q(max(0, 200 * n + 40 - d), 1000 - d)) for n in range(5))
+    j = 2 - z
+    if z == sixty:
+        first = (3 * H[j + 1] - H[j]) / 2
+        first = min(first, (H[j + 1] + H[j + 2]) / 2)
+    else:
+        first = (H[j + 1] + H[j]) / 2
+    return first, H[j], H[j], H[j]
 
 
 @cache
-def cylinder_discount(d, z, valuation):
-    """Minimum discount for a physical cylinder on a whole region.
-
-    Use valuation 1 for a pure label with v2=1. Use 0 for an unlisted
-    group without 5, or for a pure label of higher binary valuation.
-    """
-    assert z in (0, 1, 3, 5)
-    if z >= 3:
-        return Q()
-    H = losses(d)
-    if valuation == 1:
-        return (H[2] + 3 * H[3]) / 4 if z == 0 else (3 * H[1] + H[2]) / 4
-    return H[2] if z == 0 else H[1]
+def cylinder_discount(d, z, valuation, sixty=0, extra150=False):
+    """Use the physical mean at valuation one, the minimum otherwise."""
+    outer, inner, _, _ = discounts(d, z, sixty, extra150)
+    return (outer + inner) / 2 if valuation == 1 else inner
 
 
 def high_ratio(i, gamma, discount):

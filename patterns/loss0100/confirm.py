@@ -34,12 +34,17 @@ from columns1100.confirm import (
 from loss0100.occupancy import discounts, high_ratio, cylinder_discount, task
 
 
-def request(row, D):
+def request(row, D, sixty=0, extra150=False):
     shape, caps, order = original_request(row, D)
-    return shape, caps, order, discounts(caps[0], row[1], mode="pooled")
+    return shape, caps, order, discounts(caps[0], row[1], sixty, extra150)
 
 
-def check(word, cut, D, cert, B, prices):
+def check(word, cut, D, cert, B, prices, branch=None):
+    assert (
+        branch in ("N", "S", "J") if word in ("0000100", "0001100") else branch is None
+    )
+    extra150 = branch == "S"
+    sixty = int(word[3])
     required, units = Q(0), 0
     F, R, X = Counter(), Counter(), Counter()
     for k, mul in cert:
@@ -53,18 +58,20 @@ def check(word, cut, D, cert, B, prices):
                 X[group(z, i)] += mul * sign
             continue
         units += mul
-        req = request(k, D)
+        req = request(k, D, sixty, extra150)
         shape, pr = D[z]
         required += Q(mul * sum(shape[0]), 256 * 3 ** shape[1])
         gamma = [Q(1000, 1000 - a) for a in req[1]]
         d = req[1][0]
         for m, cost in pr.items():
-            factor = 1 - cylinder_discount(d, z, 1 if m % 4 == 2 else 0)
+            factor = 1 - cylinder_discount(
+                d, z, 1 if m % 4 == 2 else 0, sixty, extra150
+            )
             F[m, z] += mul * factor * cost
         for m, cost in prices[req].items():
             F[m, z] += mul * cost
         for g in {g for _, g in tail}:
-            factor = 1 - cylinder_discount(d, z, 0) if g % 5 else 1
+            factor = 1 - cylinder_discount(d, z, 0, sixty, extra150) if g % 5 else 1
             R[g, z] += mul * factor * prod(y for p, y in zip(P, gamma) if not g % p)
         refine = cut[0] in "35" and z >= 3
         Ftop = (refined_profile if refine else high_profile)(shape)
@@ -80,9 +87,24 @@ def check(word, cut, D, cert, B, prices):
     shared = {m: (0, 1) for m in (10, 28, 40, 70)}
     shared[22] = (3, 5)
     shared[88] = (0, 1)
-    direct = {30: (0,), 42: (1,), 66: (1,), 60: (0,)}
-    if word != "0130100":
-        assert word in ("0100303", "0100503", "0100J03")
+    direct = {30: (0,), 42: (1,), 66: (1,), 60: (sixty,)}
+    if branch:
+        shared[22] = (0, 1)
+        direct[42] = (0,)
+        if branch == "S":
+            direct[150] = (0,)
+        if branch == "N":
+            direct[150] = (1, 3, 5)
+    elif word != "0130100":
+        assert word in (
+            "0100303",
+            "0100503",
+            "0100J03",
+            "0101003",
+            "0101303",
+            "0101503",
+            "0101J03",
+        )
         shared[22], shared[88] = (0, 1), (3, 5)
         direct[66] = (3, 5) if word[4] == "J" else (int(word[4]),)
     if cut == "LSX":
@@ -112,7 +134,12 @@ def check(word, cut, D, cert, B, prices):
     rem = sum(t * charge(R, g, j) for (j, g), t in tail.items())
     assert units > 0
     gap = required - Q(cost, S) - rem - sum(high_total(X, *B))
-    print(word, cut, gap * 10**15 // units, flush=True)
+    print(
+        word,
+        cut if branch is None else branch + "-" + cut,
+        gap * 10**15 // units,
+        flush=True,
+    )
     assert gap > 0
     return gap * 10**15 // units
 

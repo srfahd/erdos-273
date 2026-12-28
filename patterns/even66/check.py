@@ -1,4 +1,4 @@
-"""Verify all destinations of 66, 108, 162, 486, 96, 192, 256 for 0100.03."""
+"""Verify assigned destinations of 66, 108, 162, 486, 96, 192, 256 for 0100.03."""
 
 import gzip, json, sys
 from itertools import product
@@ -12,7 +12,8 @@ sys.path.insert(0, str(here.parent))
 from loss0100.check import select, setup, install, live, fix
 
 
-def run():
+def run(folder=here, sixty=0):
+    assert sixty in (0, 1)
     groups = defaultdict(list)
     for case in product(live, live, live, live, live, (0, 3)):
         cut, quarter = select(*case)
@@ -22,16 +23,17 @@ def run():
     assert len(groups) == 35
     print("leaf tuples checks tests H floor")
     margins = []
-    total = leaves = tuples = 0
+    total = tuples = 0
     names = set()
     for cut in sorted(groups):
         R = setup(cut)
-        install(R)
+        install(R, sixty)
         fixes = {fix(cut, case) for case in groups[cut]}
-        for label in ("J" if (here / ("J-" + cut + ".gz")).exists() else "35"):
+        small = "J" if (folder / ("J-" + cut + ".gz")).exists() else "35"
+        for label in ("0" if sixty else "") + small:
             name = label + "-" + cut
             names.add(name)
-            cert = json.load(gzip.open(here / (name + ".gz")))
+            cert = json.load(gzip.open(folder / (name + ".gz")))
             L = []
             region = (3, 5) if label == "J" else (int(label),)
             for z, extra in product(region, sorted(fixes)):
@@ -42,7 +44,7 @@ def run():
                     30: 0,
                     42: 1,
                     22: 0,
-                    60: 0,
+                    60: sixty,
                     66: z,
                     70: 0,
                     88: 3,
@@ -59,8 +61,8 @@ def run():
             print(name, cnt, len(L), n, h, min(L), flush=True)
         R.make.cache_clear()
         del R.make
-    assert {p.stem for p in here.glob("*.gz")} == names
-    assert tuples == 4096
+    assert {p.stem for p in folder.glob("*.gz")} == names
+    assert tuples == 2048 * (2 + sixty)
     print("tests", total, "checks", len(margins), "minimum", min(margins))
     print("PASS")
 

@@ -50,7 +50,8 @@ def fix(name, case):
     return {"B": ((96, a),), "O": ((192, b),), "D": ((256, c),), "T": ()}[name[-1]]
 
 
-def install(R):
+def install(R, sixty=0, extra150=False):
+    assert sixty in (0, 1)
     # Separate the outer strip a=1 from a>=2.  With the labels prime to
     # five first in relative order, their increments integrate B_0.
     base = R.pair[5]
@@ -74,9 +75,13 @@ def install(R):
             return z, vals, w
         vals = vals.copy()
         w = w.copy()
-        lo = Q(max(0, 200 * (2 - z) - i), 1000 - i)
-        hi = Q(max(0, 200 * (3 - z) - i), 1000 - i)
-        D = (lo + (hi - lo) * Q(3 - 2 * z, 2), lo)
+        bonus = 40 if extra150 and z == 0 else 0
+        lo = Q(max(0, 200 * (2 - z) + bonus - i), 1000 - i)
+        hi = Q(max(0, 200 * (3 - z) + bonus - i), 1000 - i)
+        edge = lo + (hi - lo) * Q(3 if z == sixty else 1, 2)
+        if extra150 and sixty == z == 0:
+            edge = min(edge, (hi + Q(800 - i, 1000 - i)) / 2)
+        D = edge, lo
         assert 0 <= lo <= D[0] <= 1 - Q(200, 1000 - i)
         if not D[0]:
             return z, vals, w

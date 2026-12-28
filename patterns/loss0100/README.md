@@ -88,3 +88,11 @@ python3 -Bu check.py "$NOTE25" "$UPDATE"
 python3 -Bu confirm.py "$NOTE25" "$UPDATE" 4
 python3 -B audit.py
 ~~~
+
+The [primary replay](replay.txt) covers 2,044 tuples by 60 explicit comparisons with 4,259 tests. Its minimum is 243873776 at scale $10^{15}$. The [independent replay](confirm.txt) gives 243873777. Both minima occur at `35X`. Together with [the four deferred tuples](../quarters0100/README.md) these positive margins prove the theorem.
+
+The [optional solver](search.py) discards all the saved weights and recomputes them from the stored orders and caps using the [numerical dependencies](../priorities/README.md#replay).
+
+~~~sh
+python3 -Bu search.py "$NOTE25" "$UPDATE" /tmp/new-loss 35X
+~~~

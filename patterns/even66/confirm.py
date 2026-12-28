@@ -12,7 +12,8 @@ sys.path.insert(0, str(here.parent))
 from loss0100.confirm import check, task, request, tables, revised, regions, domain, key
 
 
-def run():
+def run(folder=here, sixty=0):
+    assert sixty in (0, 1)
     note, update = map(Path, sys.argv[1:3])
     tables(note)
     B = revised(note, update)
@@ -29,14 +30,14 @@ def run():
     jobs, rows, names = set(), [], set()
     for cut in sorted(cuts):
         D = domain(cut)
-        group = "J" if (here / ("J-" + cut + ".gz")).exists() else "35"
-        for letter in group:
+        group = "J" if (folder / ("J-" + cut + ".gz")).exists() else "35"
+        for letter in ("0" if sixty else "") + group:
             name = letter + "-" + cut
             names.add(name)
-            cert = json.load(gzip.open(here / (name + ".gz")))
-            jobs.update(request(k, D) for k, v in cert if k[0] == "p")
-            rows.append(("0100" + letter + "03", cut, D, cert))
-    assert {p.stem for p in here.glob("*.gz")} == names
+            cert = json.load(gzip.open(folder / (name + ".gz")))
+            jobs.update(request(k, D, sixty) for k, v in cert if k[0] == "p")
+            rows.append(("010" + str(sixty) + letter + "03", cut, D, cert))
+    assert {p.stem for p in folder.glob("*.gz")} == names
     jobs = sorted(jobs)
     print("orders", len(jobs), flush=True)
     with ProcessPoolExecutor(max_workers=int(sys.argv[3])) as pool:
