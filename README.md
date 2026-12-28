@@ -6,7 +6,23 @@
 
 ## Latest results
 
-* **An odd gap in case 389.** Suppose the residues at 4, 6, 12, 16, 18 are 0, 1, 2, 2, 0 respectively, and the residue at 10 is odd. Under the specified comparison and cell estimates, deleting the classes at 28 and 40 leaves some odd integer uncovered. In particular at least one of the two moduli occurs with an odd residue. The [even-36 proof](patterns/choice389/README.md) checks all 1296 pairs with 72. The [odd-36 proof](patterns/odd389/README.md) leaves 72 free. An absent 36 can be inserted. The two calculations use 33 leaves and 1547 regional tests.
+### Private points in case 389
+
+Suppose the residues at 4, 6, 12, 16 and 18 are 0, 1, 2, 2 and 0, respectively, and the residue at 10 is odd. The [replacement proof](patterns/gaps389/README.md) shows that **two odd integers distinct modulo 280 must each belong to just one class, at 28 or 40**. They may belong to the same class. This holds for arbitrary placements or absence at 36 and 72. It strengthens the [earlier gap](patterns/odd389/README.md), which used the [even-36 calculation](patterns/choice389/README.md).
+
+These are conditional results. In particular we rely on the early and ordinary ridge-four bounds of Sergio Pérez for the high primes. The replacement proof has 149 certified branches, checked with two pricing implementations and a separate audit of the labels. The following counts overlap. They concern necessary conditions on a hypothetical cover and do not remove a whole row of the [176-target list](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt).
+
+| Pairs of residues at 36 and 72 | Additional conditional conclusion |
+|---|---|
+| 1664 of 2592 | Both 28 and 40 are required and each has a private point. The [first 1584](patterns/class40/README.md) and [80 more](patterns/without28/README.md#trimming-the-region-used-by-96) are disjoint sets of pairs. For the latter use also [the private point at 40](patterns/drop40/README.md). |
+| 1534 of 2592 | [Both residues are odd](patterns/class28/README.md), including at (10,34). |
+| 1288 of the 1296 with even 36 | If 28 is absent or even, [10, 30 and 40 are pairwise disjoint](patterns/meet389/README.md). |
+| 941 of 2592 | [Regional restrictions](patterns/slices389/README.md) on private points when 28 and 40 are both odd. |
+| 962 of 2592 | [Nine half comparisons](patterns/mix389/README.md) forbid one family of placements involving five reserved classes. |
+| Six remaining in the trim at 96 | If 28 is absent, [60 lies in the same region as 30](patterns/cut60case/README.md), and 10, 30, 40 and 60 are pairwise disjoint. |
+
+### Earlier reductions
+
 * **A finite minimum of 79 templates.** For [Pérez's list of 176 targets](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt), [rank comparison](patterns/transport79/README.md) reduces the 81 sufficient profiles to 79 for specified whole-region tests. A matching lower bound holds even when pure prices are ignored. This is a minimum within the defined transfer rules. It does not exclude any target.
 * **Case 339 and the response to [NPAFCJ](https://erdosproblemaday.com/submission/npafcj).** The [new derivation](patterns/rederive339/README.md) includes one price by hand, a new standard-library implementation of all 38 leaves for (11,2) and seven replacement certificates. This step now uses no assignment discounts. The [geometric appendix](patterns/rederive339/geometry.md) checks the narrow row and the sharing of high charges. The underlying high cell bounds remain hypotheses.
 
