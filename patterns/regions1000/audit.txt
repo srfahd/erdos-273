@@ -1,0 +1,6 @@
+placements and caps 102528 tests 1948032
+tuples checked 130720 deferred 352
+deferred outside 555T with 126 in 1 348
+files checks tests H minimum1 minimum2
+139 1069 8803 24625 162021859 162021860
+PASS

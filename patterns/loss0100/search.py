@@ -8,6 +8,7 @@ a separate output directory because some filenames are shared.
 To reoptimize files in agree, pass --agree before their stems.
 To reoptimize files in odd88, pass --odd88 before their stems.
 For joint0003 and force66 use --joint0003 and --force66 respectively.
+For regions1000 use --regions1000.
 No saved weights or high-shape multipliers are reused. The two
 independent replays decide whether a numerical proposal succeeds.
 """
@@ -26,6 +27,7 @@ later = here.parent / "even66b"
 agreement = here.parent / "agree"
 odd88 = here.parent / "odd88"
 families = {
+    "--regions1000": here.parent / "regions1000",
     "--joint0003": here.parent / "joint0003",
     "--force66": here.parent / "force66",
     "--agree": agreement,
@@ -61,7 +63,10 @@ def install(a, h60=region60, use150=False, joint=None):
         if z > 1:
             return 0.0, 0.0
         if joint:
-            from joint0003.confirm import saving
+            if option == "--regions1000":
+                from regions1000.confirm import saving
+            else:
+                from joint0003.confirm import saving
 
             outer, common, _, _ = saving(i, z, joint)
             return float(common), float(outer)
@@ -139,6 +144,11 @@ def model(stem):
         tag, cut = stem.split("-")
         assert tag in ("J", "N", "S", "A", "B", "C", "F")
         word = "0100003"
+    elif option == "--regions1000":
+        branch, cut = stem.split("-")
+        assert branch in ("N", "A", "C", "F", "Z")
+        tag = "F" if branch == "Z" else branch
+        word = "0101000"
     elif option == "--force66":
         branch, cut = stem.split("-")
         tag = branch if len(branch) == 1 else "F"
@@ -209,7 +219,9 @@ def model(stem):
             blocked[198] = (1,)
         if branch.endswith("y"):
             a.fix({198: 1})
-    joint = tag if option in ("--joint0003", "--force66") else None
+    if option == "--regions1000" and branch == "Z":
+        blocked[126] = (1,)
+    joint = tag if option in ("--joint0003", "--force66", "--regions1000") else None
     install(a, int(word[3]), tag == "S", joint)
     for m, zones in blocked.items():
         for z in zones:
