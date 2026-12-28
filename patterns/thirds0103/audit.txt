@@ -1,0 +1,6 @@
+placements 272160 minimum hits 72
+digit assignments 15625
+files 30 records [('D', 12170), ('H', 3581), ('eq', 5039), ('p', 5114), ('t', 1920)]
+subset tests [(0, 436), (1, 34), (2, 477), (3, 283), (4, 497), (5, 79), (6, 457)]
+minimum fast12 528844149
+PASS
