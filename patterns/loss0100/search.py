@@ -1,0 +1,184 @@
+"""Reoptimize a whole-region certificate from its low test orders and caps.
+
+Pass NOTE25 UPDATE OUT_DIR and optionally one or more filename stems.
+The default is all. Stems without a prefix are in loss0100. Prefixes
+J-, 3- and 5- select files in the sibling directory even66.
+No saved weights or high-shape multipliers are reused. The two
+independent replays decide whether a numerical proposal succeeds.
+"""
+
+from collections import defaultdict
+from functools import lru_cache
+import gc, gzip, json, math, sys
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent))
+from columns1100.confirm import domain
+
+other = here.parent / "even66"
+files = {p.stem: p for folder in (here, other) for p in sorted(folder.glob("*.gz"))}
+keys = sys.argv[4:] or ["all"]
+if keys == ["all"]:
+    keys = sorted(files)
+assert keys and set(keys) <= files.keys()
+assert Path(sys.argv[3]).resolve() not in (here, other)
+sys.argv = sys.argv[:4]
+
+from force389 import search as ws
+from high389 import prices
+from trim162.refine import refine
+from priorities.screen import lib, T, np, S
+
+ws.screen.K, ws.screen.E = prices.table(ws.update, ws.screen)
+
+
+def install(a):
+    oldlow, oldeval = a.lowbase, a.eval
+    prime_to_five = np.array([m % 5 != 0 for m in a.set])
+
+    @lru_cache(None)
+    def discount(z, i):
+        if z > 1:
+            return 0.0, 0.0
+        h = [max(0.0, (200 * t - i) / (1000.0 - i)) for t in (1, 2, 3)]
+        if z == 0:
+            return h[1], (3 * h[2] - h[1]) / 2
+        return h[0], (h[0] + h[1]) / 2
+
+    @lru_cache(None)
+    def low(z, i, j, k):
+        common, outer = discount(z, i)
+        if not outer:
+            return oldlow(z, i, j, k)
+        gamma = 1000.0 / (1000 - i)
+        w = [float(y) for y in ws.rows.tailweights(a.X.f[z], i, j, k)]
+        row = defaultdict(float)
+        for t in a.ps:
+            if not T[t][2]:
+                d = outer if T[t][0] == 1 else common
+                w[t] *= max(0.0, 1.0 - 5 * d / (5 - gamma))
+            row[a.ys[z][t]] += w[t]
+            row[a.cs[z // 3][a.z0[t]]] += a.r0[t] * w[t]
+        for m, v in a.X.V.items():
+            d = (common + outer) / 2 if m % 4 else common
+            row[a.index[z][m]] = v[z] * a.units / S * (1 - d)
+        for m, v in ws.rem.items():
+            ratio = math.prod(
+                1000.0 / (1000 - h)
+                for p, h in zip((5, 7, 11), (i, j, k))
+                if m[1] % p == 0
+            )
+            d = common if m[1] % 5 else 0
+            row[a.index[z][m]] = float(v) * a.units * ratio * (1 - d)
+        row[a.gap] = 1.0
+        return row, a.units * a.X.ms[z] / a.X.mod
+
+    @lru_cache(None)
+    def reduced(z, i):
+        common, outer = discount(z, i)
+        width = a.pars[5, 0][2] + 1
+        w = a.wts[5, z].copy()
+        w[:width] *= outer
+        w[width:] *= common
+        return w
+
+    def evaluate(params, order):
+        raw = oldeval(params, order)
+        z, i, j, k, p, t = params
+        if not discount(z, i)[1]:
+            return raw
+        assert (p, t) == (5, 0)
+        raw = raw.copy()
+        # Telescope B_0 on the order restricted to labels prime to 5.
+        suborder = order[prime_to_five[order]]
+        a.pars[5, 0][0] = len(suborder)
+        first, _, third, *rest = a.inp(*params)
+        a.out.fill(0.0)
+        lib.price(first, reduced(z, i).ctypes.data, third, suborder.ctypes.data, *rest)
+        a.out[:] = np.maximum(raw - a.out, 0.0)
+        a.pars[5, 0][0] = len(order)
+        return a.out
+
+    a.lowbase, a.eval = low, evaluate
+
+
+def model(stem):
+    if "-" in stem:
+        prefix, cut = stem.split("-")
+        assert prefix in ("3", "5", "J")
+        word = "0100" + ("." if prefix == "J" else prefix) + "03"
+    else:
+        word, cut = "0130100", stem
+    # Recreate the decreasing diagrams at common resolution 256 x 243.
+    # We prescribe the pure prices separately on the original regions.
+    grid = domain(cut)
+    g = ws.rows.enumerate_labels()
+    for m in set(g[0][0]) - set(grid[0][1]):
+        del g[0][0][m]
+    assert set(g[0][0]) == set(grid[0][1])
+    points = []
+    for z, ((widths, j), fees) in grid.items():
+        assert j == 5
+        for t, w in enumerate(widths):
+            x = z % 3 + 3 * t
+            if x % 2 != z // 3:
+                x += 243
+            points.extend(x + 486 * r for r in range(w))
+    ws.g = g
+    ws.U = ws.rows.Domain(sorted(points), 8, 5)
+    ws.C = ws.jf.FastCheck(ws.U, ws.g)
+    a = ws.Full()
+    for z, ((widths, j), fees) in grid.items():
+        assert a.X.ms[z] == sum(widths)
+        for m, cost in fees.items():
+            a.X.V[m] = tuple(cost if r == z else v for r, v in enumerate(a.X.V[m]))
+        if cut[0] in "35" and z >= 3:
+            a.X.f[z] = refine(ws.rows, a.X, z)
+    a.fix({28: 0, 40: 0, **ws.fix(word)})
+    if cut == "LSX":
+        blocked = {108: (3, 5), 162: (0, 1)}
+    elif cut.endswith("S"):
+        blocked = {486: (0, 1)}
+    else:
+        blocked = {}
+    if len(cut) == 4:
+        if cut[3] == "B":
+            blocked[96] = (8 - int(cut[0]),)
+        if cut[3] == "O":
+            blocked[192] = (8 - int(cut[0]),)
+        if cut[3] == "D":
+            blocked[256] = (3,)
+    if "." in word:
+        blocked[66] = (0, 1)
+    install(a)
+    for m, zones in blocked.items():
+        for z in zones:
+            a.opt.changeColBounds(a.lv[m][z], 0, 0)
+    # Insert no multipliers. Each tuple below only specifies a test.
+    with gzip.open(files[stem]) as f:
+        for record, _ in json.load(f):
+            if record[0] != "p":
+                continue
+            assert record[6:8] == [5, 0]
+            order = ws.np.array([a.ids[v] for v in record[-1]], ws.np.int32)
+            a.add(record[1], tuple(record[3:6]), order)
+    a.opt.setOptionValue("presolve", "on")
+    a.opt.setOptionValue("solver", "ipm")
+    return a
+
+
+def run(stem):
+    a = model(stem)
+    v = a.primal()
+    name = stem + (".gz" if v > 5e-5 else ".tmp.gz")
+    with gzip.open(ws.folder / name, "wt") as f:
+        json.dump(a.dump(), f, default=int)
+    for cached in (a.lowbase, a.inp, a.parameter):
+        cached.cache_clear()
+    print(stem, len(a.keys), round(float(v), 9), flush=True)
+
+
+for stem in keys:
+    run(stem)
+    gc.collect()

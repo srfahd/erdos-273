@@ -31,7 +31,7 @@ from columns1100.confirm import (
     domain,
     request as original_request,
 )
-from occupancy import discounts, high_ratio, cylinder_discount, task
+from loss0100.occupancy import discounts, high_ratio, cylinder_discount, task
 
 
 def request(row, D):
@@ -81,6 +81,10 @@ def check(word, cut, D, cert, B, prices):
     shared[22] = (3, 5)
     shared[88] = (0, 1)
     direct = {30: (0,), 42: (1,), 66: (1,), 60: (0,)}
+    if word != "0130100":
+        assert word in ("0100303", "0100503", "0100J03")
+        shared[22], shared[88] = (0, 1), (3, 5)
+        direct[66] = (3, 5) if word[4] == "J" else (int(word[4]),)
     if cut == "LSX":
         direct[108] = (0, 1)
         direct[162] = (3, 5)
