@@ -1,0 +1,2 @@
+rows 54 partitions 1080 maxima 4320
+PASS
