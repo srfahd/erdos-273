@@ -7,6 +7,7 @@ To work in even66b alone, add --even66b before any stems and use
 a separate output directory because some filenames are shared.
 To reoptimize files in agree, pass --agree before their stems.
 To reoptimize files in odd88, pass --odd88 before their stems.
+To reoptimize files in joint0003, use --joint0003.
 No saved weights or high-shape multipliers are reused. The two
 independent replays decide whether a numerical proposal succeeds.
 """
@@ -24,7 +25,12 @@ other = here.parent / "even66"
 later = here.parent / "even66b"
 agreement = here.parent / "agree"
 odd88 = here.parent / "odd88"
-families = {"--agree": agreement, "--even66b": later, "--odd88": odd88}
+families = {
+    "--joint0003": here.parent / "joint0003",
+    "--agree": agreement,
+    "--even66b": later,
+    "--odd88": odd88,
+}
 option = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] in families else None
 use_agreement = option == "--agree"
 region60 = int(option in ("--even66b", "--odd88"))
@@ -45,7 +51,7 @@ from priorities.screen import lib, T, np, S
 ws.screen.K, ws.screen.E = prices.table(ws.update, ws.screen)
 
 
-def install(a, h60=region60, use150=False):
+def install(a, h60=region60, use150=False, joint=None):
     oldlow, oldeval = a.lowbase, a.eval
     prime_to_five = np.array([m % 5 != 0 for m in a.set])
 
@@ -53,6 +59,11 @@ def install(a, h60=region60, use150=False):
     def discount(z, i):
         if z > 1:
             return 0.0, 0.0
+        if joint:
+            from joint0003.confirm import saving
+
+            outer, common, _, _ = saving(i, z, joint)
+            return float(common), float(outer)
         bonus = 40 if use150 and z == 0 else 0
         h = [
             max(0.0, (min(800, 200 * t + bonus) - i) / (1000.0 - i))
@@ -123,7 +134,11 @@ def install(a, h60=region60, use150=False):
 
 def model(stem):
     tag = "J"
-    if use_agreement:
+    if option == "--joint0003":
+        tag, cut = stem.split("-")
+        assert tag in ("J", "N", "S", "A", "B", "C", "F")
+        word = "0100003"
+    elif use_agreement:
         first, tag, cut = stem.split("-")
         assert first in ("0", "1") and tag in ("J", "S", "N")
         word = "000" + first + "100"
@@ -176,11 +191,15 @@ def model(stem):
             blocked[256] = (3,)
     if "." in word:
         blocked[66] = (0, 1)
-    if tag == "S":
+    if tag in "SABCF":
         a.fix({150: 0})
     elif tag == "N":
         blocked[150] = (0,)
-    install(a, int(word[3]), tag == "S")
+    if tag in "ABCF":
+        a.fix({100: 3 if tag == "A" else 0})
+    if tag in "CF":
+        a.fix({250: 3 if tag == "C" else 0})
+    install(a, int(word[3]), tag == "S", tag if option == "--joint0003" else None)
     for m, zones in blocked.items():
         for z in zones:
             a.opt.changeColBounds(a.lv[m][z], 0, 0)
