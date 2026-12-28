@@ -1,0 +1,324 @@
+"""Adaptive partitions of the binary coordinate. Proposal search."""
+
+import math, sys, json, gzip, itertools, time
+from collections import defaultdict
+from pathlib import Path
+from functools import lru_cache
+
+here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent))
+update = Path(sys.argv[2]).resolve()
+out = Path(sys.argv[3]).resolve()
+side = int(sys.argv[4])
+assert side in (0, 1)
+from priorities import screen
+from choice389 import prices
+from priorities.screen import Fast, T, S, rem, hi, np, lib, rows, jf
+
+screen.K, screen.E = prices.table(update, screen)
+head = {4: 0, 6: 1, 12: 2, 16: 2, 18: 0, 36: 10, 72: 34}
+
+
+def relabel(x):
+    y = (x + 1) % 144
+    if y % 2 and y % 3 != 2:
+        y = (y + 64 * (1 - 2 * (y % 3))) % 144
+    return y
+
+
+old = rows.Domain(
+    sorted(relabel(x) for x in range(144) if all(x % m != r for m, r in head.items())),
+    4,
+    2,
+)
+g = rows.enumerate_labels()
+for m in (36, 72):
+    del g[0][0][m]
+U = old
+C = jf.FastCheck(U, g)
+
+
+def slots(level):
+    if level == 2:
+        return [0, 1]
+    return [0, 1, 2 + side]
+
+
+def coords(m):
+    if type(m) != int:
+        return 3
+    return min((m & -m).bit_length() - 1, 3)
+
+
+def member(code, level):
+    if level == 1:
+        return 0
+    return code if level >= 3 and (code in slots(3)) else code % 2
+
+
+def indices(level, arm, depth):
+    return [
+        u
+        for u in slots(depth)
+        if any(member(h, level) == arm and member(h, depth) == u for h in range(4))
+    ]
+
+
+def base(i):
+    return i - 8 * T[i][1]
+
+
+def subidx(z, i):
+    return z if T[i][1] else 0
+
+
+def new_domain(level):
+    def part(X):
+        return rows.Domain(
+            [x for x in X if (x // 2) % (1 << (level - 1)) == 0], X.I, X.J
+        )
+
+    return jf.FastCheck(part(U), g)
+
+
+domains = {1: C, 2: new_domain(2), 3: new_domain(3)}
+
+
+def positions():
+    for z in (0, 1, 3, 5):
+        yield (z, 1, 0)
+        if z > 1:
+            continue
+        for u in [0, 1]:
+            yield (z, 2, u)
+        for u in (side, side + 2):
+            yield (z, 3, u)
+
+
+class Model(Fast):
+    def __init__(self):
+        super().__init__(U, g)
+        self.opt.setOptionValue("simplex_dual_edge_weight_strategy", 2)
+        for key in ("dual", "primal"):
+            self.opt.setOptionValue(key + "_feasibility_tolerance", 1e-7)
+        self.pos = list(positions())
+        # Fractions for full-depth assignments, grouping equivalent siblings.
+        self.assign = {}
+        n = len(self.vars)
+        for m, d in self.lv.items():
+            if 2 in d:
+                self.opt.changeColBounds(d[2], 0.0, 0.0)
+            for z in d:
+                if z >= 2 or coords(m) == 1:
+                    continue
+                self.assign[m, z] = {
+                    u: self.var(("own", m, z, u)) for u in slots(coords(m))
+                }
+        self.d = {}
+        for i in range(24, 96):
+            for z in range(2 if T[i][1] else 1):
+                self.d[z, i] = {u: self.var(("share", z, i, u)) for u in slots(T[i][0])}
+        self.opt.addVars(
+            len(self.vars) - n,
+            np.zeros(len(self.vars) - n),
+            np.full(len(self.vars) - n, hi.kHighsInf),
+        )
+        for (m, z), idx in self.assign.items():
+            self.con(
+                ("sum", m, z),
+                {self.lv[m][z]: -1.0, **dict.fromkeys(idx.values(), 1.0)},
+                0.0,
+                0.0,
+            )
+        for (z, i), idx in self.d.items():
+            row = defaultdict(float)
+            self.Xv(row, z, i, -1)
+            self.Xv(row, z, i - 24, self.mu[i] / self.mu[i - 24])
+            for u, x in idx.items():
+                row[x] += 1
+                for j in (i - 8, i - 4, i - 2, i - 1):
+                    if T[j][0] != T[i][0] or not all(
+                        a <= b for a, b in zip(T[j], T[i])
+                    ):
+                        continue
+                    y = self.d[subidx(z, j), j][u]
+                    self.con(
+                        ("D", z, u, j, i),
+                        {x: 1.0, y: -self.mu[i] / self.mu[j]},
+                        lower=0.0,
+                    )
+            self.con(("eq", z, i), row, 0.0, 0.0)
+        self.lookup = {}
+        self.ptr = {}
+        self.MX = {}
+        self.mv = {}
+        for pos in self.pos:
+            z, l, u = pos
+            self.lookup[pos] = {m: self.cols(z, l, u, m) for m in self.labels}
+            Q = jf.FastPair(domains[l].U, g, 5)
+            self.ptr[pos] = np.asarray(Q.f[z], float) * self.units / Q.area
+            self.MX[pos] = [self.lookup[pos][m] for m in self.set]
+            self.mv[pos] = {}
+
+    def cols(self, z, l, u, m):
+        if l == 1 or coords(m) == 1:
+            return [self.index[z][m]]
+        b = z if (m % 3 == 0 if type(m) == int else m[0]) else 0
+        return [self.assign[m, b][s] for s in indices(l, u, coords(m))]
+
+    def Xv(self, r, z, i, k):
+        if T[i][1]:
+            r[self.ys[z][i]] += k
+        r[self.cs[z // 3][base(i)]] += self.r0[i] * k
+
+    def addcoef(self, r, pos, m, q):
+        for j in self.lookup[pos][m]:
+            r[j] += q
+
+    @lru_cache(None)
+    def low(self, pos, c):
+        z, l, u = pos
+        D = domains[l]
+        w = rows.tailweights(D.f[z], *c)
+        r = defaultdict(float)
+        r[0] = 1.0
+        for i, v in enumerate(w):
+            if not v:
+                continue
+            if l == 1:
+                self.Xv(r, z, i, float(v))
+                continue
+            assert T[i][0] >= l
+            # At lower levels only the ancestor in this part is needed.
+            j = i % 24
+            self.Xv(r, z, j, float(v) * self.mu[i] / self.mu[j])
+            for j in range(i % 24 + 24, i + 1, 24):
+                for h in indices(l, u, T[j][0]):
+                    r[self.d[subidx(z, j), j][h]] += float(v) * self.mu[i] / self.mu[j]
+        for m, t in rem.items():
+            q = (
+                1000
+                * float(t)
+                * math.prod(
+                    1000 / (1000 - y) for p, y in zip((5, 7, 11), c) if m[1] % p == 0
+                )
+            )
+            self.addcoef(r, pos, m, q)
+        for m, v in D.V.items():
+            self.addcoef(r, pos, m, 1000 * v[z] / S)
+        return r, 1000 * D.ms[z] / D.mod
+
+    def evaluate(self, pos, c, o):
+        a, b, d, *rest = self.inp(pos[0], *c, 5, 0)
+        lib.price(a, self.ptr[pos].ctypes.data, d, o.ctypes.data, *rest)
+        return self.out
+
+    def add(self, pos, c, o):
+        order = tuple(self.set[k] for k in o)
+        key = ("p", *pos, *c, order)
+        if key in self.bank:
+            return False
+        self.bank.add(key)
+        r, b = self.low(pos, c)
+        r = r.copy()
+        q = self.evaluate(pos, c, o)
+        for m, v in zip(self.set, q):
+            if v:
+                self.addcoef(r, pos, m, v)
+        self.con(key, r, lower=b)
+        return True
+
+    def sep(self, pos):
+        x = np.array([sum(self.x[j] for j in ids) for ids in self.MX[pos]])
+        o = np.argsort(-x, kind="stable").astype(np.int32)
+        cand = []
+        for c in caps[pos[0] < 2]:
+            r, b = self.low(pos, c)
+            fee = sum(v * self.x[j] for j, v in r.items()) - b
+            if fee > 0:
+                continue
+            val = fee + x @ self.evaluate(pos, c, o)
+            if val < -1e-6:
+                cand.append((val, c))
+        for val, c in sorted(cand)[:4]:
+            self.add(pos, c, o)
+
+    def dump(self):
+        ans = []
+        for k, v in zip(self.keys, self.dual):
+            if k[0] in ("H", "p", "D", "eq") and (v > 0 or k[0] == "eq"):
+                if k[0] == "H":
+                    v *= min(self.mu[i] for i, t in self.X.forms[k[2]])
+                if round(v * 1e14) != 0:
+                    ans.append((k, round(v * 1e14)))
+        return ans
+
+    def force(self, m, z, h=None):
+        self.fix({m: z})
+        if h is not None:
+            self.opt.changeColBounds(self.assign[m, z][h], 1.0, 1.0)
+
+
+common = [
+    (0, 0, 0),
+    (248, 306, 286),
+    (400, 163, 286),
+    (200, 143, 182),
+    (449, 306, 273),
+    (600, 143, 91),
+    (0, 143, 91),
+    (248, 163, 286),
+    (200, 163, 196),
+    (200, 143, 286),
+    (200, 286, 286),
+    (200, 163, 182),
+    (400, 143, 182),
+    (200, 143, 273),
+]
+caps = {
+    True: sorted(
+        set(
+            common
+            + list(
+                itertools.product(
+                    [200, 248, 400, 449], [143, 163, 286, 306], [273, 286]
+                )
+            )
+        )
+    ),
+    False: sorted(
+        set(
+            common
+            + list(
+                itertools.product(
+                    [0, 200, 248], [0, 143, 163, 286, 306], [91, 182, 196, 273, 286]
+                )
+            )
+        )
+    ),
+}
+a = Model()
+a.force(28, 0, 0)
+a.force(40, 0, side)
+trial = {30: 0, 42: 1, 22: 0, 60: 0, 66: 1, 70: 0, 88: 0}
+a.fix(trial)
+print("start", side, trial, sum(screen.K), len(a.keys), len(a.vars))
+for pos in a.pos:
+    o = np.arange(len(a.set), dtype=np.int32)
+    for c in common:
+        a.add(pos, c, o)
+start = time.time()
+for it in range(105):
+    before = len(a.keys)
+    v = a.primal()
+    print(it, before, v, round(time.time() - start, 2), flush=True)
+    if v > 5.0e-5:
+        break
+    for pos in a.pos:
+        a.sep(pos)
+    if before == len(a.keys) or it >= 21 and v < -0.3:
+        break
+if v <= 5.0e-5:
+    raise SystemExit("No positive proposal")
+with gzip.open(out, "wt") as f:
+    json.dump(a.dump(), f, default=int)

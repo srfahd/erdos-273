@@ -1,0 +1,7 @@
+whole leaves 14 physical assignments 16112
+half leaves 7 physical assignments 256
+quarter leaves 2 physical assignments 16
+physical 16384 normalized 6144
+side 0 listed 550 tail layouts 2
+side 1 listed 550 tail layouts 2
+PASS
