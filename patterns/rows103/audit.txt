@@ -1,0 +1,6 @@
+large 0 positions and nested 2296 81
+large 1 positions and nested 2296 81
+small 3 positions 22960
+small 5 positions 22960
+patterns 20 bounds 960
+PASS
