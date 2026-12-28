@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 from frontier import words
 
+points = sys.argv[5:6] == ["points"]
+
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
 cut = sys.argv[4]
@@ -16,6 +18,8 @@ if requests == ["probe"]:
     requests = [
         w + (":18" if w == "0130103" else ":3") for w in sorted(words, reverse=True)
     ]
+if points:
+    requests = ["points"]
 assert requests
 
 sys.argv = sys.argv[:4]
@@ -67,6 +71,12 @@ a.low = lambda z, c: a.lowbase(z, *c)
 a.evaluate = lambda z, c, o: a.eval((z, *c, 5, 0), o)
 a.opt.setOptionValue("presolve", "on")
 a.opt.setOptionValue("solver", "ipm")
+if points:
+    assert cut == "SS"
+    from propose import solve
+
+    solve(a, ws)
+    sys.exit(0)
 print("cut,word,solves,constraints,objective_in_thousandths")
 for req in requests:
     word, n = req.split(":")
