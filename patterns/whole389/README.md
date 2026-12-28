@@ -113,7 +113,7 @@ PYTHON
 
 ### Unsuccessful probes
 
-The [diagnostic table](probes.csv) shows floating-point objectives in thousandths for the 32 words starting with `01` after thirteen solves each and for two other words at ninety solves with adaptive caps. The former use the standard menu with earlier orders from `01` and reuse cuts within each batch. These negative results prove nothing about the feasibility of a covering. To repeat the probes run
+The [diagnostic table](probes.csv) shows floating-point objectives in thousandths for the 32 words starting with `01` after thirteen solves each and for all five words starting with `00` after ninety solves with adaptive caps. The former use the standard menu with earlier orders from `01` and reuse cuts within each batch. These negative results prove nothing about the feasibility of a covering. To repeat the probes run
 
 ~~~sh
 out=$(mktemp -d)
@@ -121,8 +121,14 @@ for batch in 010 013
 do
   python3 -Bu search.py "$NOTE25" "$UPDATE" "$out" "$batch"
 done
-for w in 0000103 0001103
+for w in 0000100 0000103 0001000 0001100 0001103
 do
   python3 -Bu adaptive.py "$NOTE25" "$UPDATE" "$out" "$w" 1
 done
+~~~
+
+A separate [exact reuse calculation](reuse.csv) keeps each of the 72 whole-region weight systems fixed in turn (47 from the earlier reduction and 25 here). It recalculates the total prices of the seven prescribed labels for each remaining word by the [same rule as before](../routes389/README.md#scope-of-the-reduction). The largest of the 72 margins is negative in every row. The closest is `0001000`, using the weights from `0000000`, with floor $-516633044952$ at scale $10^{15}$. This only tests individual weight systems. New weights or a joint repricing of tests could still work.
+
+~~~sh
+INCLUDE_WHOLE=1 python3 -Bu ../routes389/reuse.py "$NOTE25" "$UPDATE" --fast
 ~~~

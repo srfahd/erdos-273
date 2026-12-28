@@ -1,4 +1,4 @@
-"""Reprice the same 21 whole-region comparisons at each remaining complete word."""
+"""Reprice selected whole-region comparisons at each remaining complete word."""
 
 import os
 from collections import Counter
@@ -17,7 +17,8 @@ if not __debug__:
 seq = (30, 42, 22, 60, 66, 70, 88)
 core.K, core.E = prices.table(update, core)
 certs = json.load(gzip.open(here / "paths.gz"))
-if os.environ.get("INCLUDE_EXTRA") == "1":
+all_whole = os.environ.get("INCLUDE_WHOLE") == "1"
+if all_whole or os.environ.get("INCLUDE_EXTRA") == "1":
     certs.update(json.load(gzip.open(here / "extra.gz")))
 words = [
     "".join(w)
@@ -25,6 +26,14 @@ words = [
     if not "".join(w).startswith(tuple(certs))
 ]
 assert 0 < len(words) <= 115
+if all_whole:
+    more = here.parent / "whole389"
+    for filename in ("whole.gz", "extra.gz"):
+        block = json.load(gzip.open(more / filename))
+        assert set(block) <= set(words) and certs.keys().isdisjoint(block)
+        certs.update(block)
+    words = [w for w in words if w not in certs and w[5] == "0"]
+    assert len(certs) == 72 and len(words) == 37
 
 
 class Reprice(Replay):
