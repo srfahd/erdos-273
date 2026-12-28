@@ -12,6 +12,7 @@ sys.path.insert(0, str(root))
 from more420.projections import masks, PLACES
 from more420.restore import excluded
 from more70.check import grids, leaves
+from opposite.coverage import grid, records
 
 
 def lines(path):
@@ -65,6 +66,13 @@ def restrictions():
         assert counts[g] == 128
         qty[g] = 64
     assert sum(counts.values()) == 2048 and sum(qty.values()) == 1472
+    lines("by112/LSX/replay.txt")
+    for g in ("0S", "10", "11", "1S"):
+        for prefix in ("", "large108/"):
+            lines(f"small96/{prefix}{g}/replay.txt")
+    surviving = Counter(grid(*a) for a, r in records().items() if r is None)
+    assert all(v <= qty[g] for g, v in surviving.items())
+    qty = {g: surviving[g] for g in counts}
     a40 = set()
     seen = set()
     for row in lines("more40/replay.txt")[1:-5]:
@@ -98,6 +106,23 @@ def run():
         for t in extra:
             mass[t] = 0
         print(reason, len(step), "additional", len(extra), removed, *extra)
+    # Only one of the two remaining tuples of 35X is 355T.
+    assert (
+        lines("t355/replay.txt")[0]
+        == "verified partition excluding 1110Y-LSL 111 of 112"
+    )
+    assert qty["35X"] == 2 and hits["1110Y"] == 1
+    assert {a for a, r in records().items() if r is None and grid(*a) == "35X"} == {
+        (3, 5, z, 5, 5, 3) for z in (3, 5)
+    }
+    before = sum(mass.values())
+    for k, w in hits.items():
+        t = "35X-" + k
+        assert mass[t] == 2 * w
+        if k != "1110Y":
+            mass[t] -= w
+    assert before - sum(mass.values()) == 127
+    print("355T additional", before - sum(mass.values()))
     print("surviving labels", sum(v > 0 for v in mass.values()))
     print("remaining normalized assignments", sum(mass.values()))
     print("with eight placements of 420", 8 * sum(mass.values()))

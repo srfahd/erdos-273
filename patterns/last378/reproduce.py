@@ -16,7 +16,14 @@ parser.add_argument(
 parser.add_argument(
     "--word", choices=("0101000", "0101103", "0100103"), default="0101000"
 )
+parser.add_argument(
+    "--placements-only",
+    action="store_true",
+    help="Recheck the 0100103 placement comparisons and their union",
+)
 args = parser.parse_args()
+if args.placements_only and args.word != "0100103":
+    parser.error("--placements-only requires --word 0100103")
 if args.parallel < 1:
     parser.error("--parallel must be positive")
 inputs = [str(args.note25.resolve()), str(args.update.resolve())]
@@ -160,7 +167,7 @@ elif args.word == "0100103":
     )
     for folder, cuts in (
         ("full331", ("331B", "335B", "551B", "553B")),
-        ("by112", ("333B", "555B", "00", "01")),
+        ("by112", ("333B", "555B", "00", "01", "LSX")),
     ):
         for cut in cuts:
             jobs.append((folder, cut + "/replay", "check", cut + " --fast --paired"))
@@ -177,9 +184,49 @@ elif args.word == "0100103":
         jobs.append(
             ("by112", "outside96/" + cut + "/audit", "conditional", (cut, "--audit"))
         )
-    for cut in ("35X", "53X"):
+    for cut in ("35X", "53X", "0S", "10", "11", "1S"):
         jobs.append(("small96", cut + "/replay", "check", cut + " --fast --paired"))
         jobs.append(("small96", cut + "/audit", "audit", (cut,)))
+    for cut in ("0S", "10", "11", "1S"):
+        jobs.append(
+            (
+                "small96",
+                "large108/" + cut + "/replay",
+                "check",
+                cut + " --fast --paired --108",
+            )
+        )
+        jobs.append(("small96", "large108/" + cut + "/audit", "audit", (cut, "--108")))
+    for pair in ("33", "35", "53", "55"):
+        jobs.append(("smallpair", pair + "/replay", "check", pair + " --fast --paired"))
+        jobs.append(("smallpair", pair + "/audit", "audit", (pair,)))
+    for pair in ("35", "53"):
+        jobs.append(("opposite", pair + "/replay", "verify", pair + " --fast --paired"))
+    sys.path.insert(0, str(root))
+    from opposite.coverage import stages
+
+    for folder, cuts in stages.items():
+        for cut in cuts:
+            flag = () if folder == "by112" else ("--" + folder,)
+            prefix = ("" if not flag else "../" + folder + "/") + cut + "/"
+            jobs.append(
+                (
+                    "by112",
+                    prefix + "replay",
+                    "check",
+                    " ".join((cut, "--fast", "--paired", *flag)),
+                )
+            )
+            jobs.append(("by112", prefix + "audit", "audit", (cut, *flag)))
+    jobs.extend(
+        [
+            ("opposite", "columns", "columns", None),
+            ("opposite", "coverage", "coverage", None),
+            ("opposite", "transfer", "transfer", "--fast --paired"),
+            ("t355", "replay", "check355", "--fast --paired"),
+            ("t355", "probe", "probe", "--fast --paired"),
+        ]
+    )
     jobs.extend(
         [
             ("force112", "replay", "check", "--fast --paired"),
@@ -188,7 +235,15 @@ elif args.word == "0100103":
         ]
     )
     final = "thirds0103"
+if args.placements_only:
+    jobs = [
+        j
+        for j in jobs
+        if j[0] in ("small96", "smallpair", "opposite", "by112", "t355")
+        or j[:2] == ("thirds0103", "remaining")
+    ]
 with ThreadPoolExecutor(max_workers=args.parallel) as pool:
     list(pool.map(replay, jobs))
-replay((final, "audit", "audit", None))
+if not args.placements_only:
+    replay((final, "audit", "audit", None))
 print("PASS")

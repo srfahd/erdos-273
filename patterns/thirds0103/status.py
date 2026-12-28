@@ -30,6 +30,12 @@ stages = (
     "full331",
     "by112",
     "small96",
+    "smallpair",
+    "opposite",
+    "t355",
+    "large256",
+    "large192",
+    "zero192",
     "force112",
 )
 

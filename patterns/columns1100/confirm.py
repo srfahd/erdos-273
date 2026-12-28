@@ -93,8 +93,8 @@ def trimmed(cut):
         for m, target in removed.items():
             if z == target:
                 del widths[: 243 // gcd(m, 243)]
-        # Suffixes partition the placements of 96, 192, 256 when the
-        # three ternary cuts are all in one small region.
+        # Suffixes specify the additional column deletions. The first
+        # digit locates 108 even when 162 or 486 is in another region.
         vertical = {}
         if len(cut) == 4:
             target = int(cut[0])
