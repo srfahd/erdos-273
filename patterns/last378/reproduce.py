@@ -1,4 +1,4 @@
-"""Recompute the seven stages with both price engines and compare archived transcripts."""
+"""Recompute the archived stages for one word with both price engines and compare archived transcripts."""
 
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
@@ -11,6 +11,7 @@ parser = ArgumentParser(description=__doc__)
 parser.add_argument("note25", type=Path)
 parser.add_argument("update", type=Path)
 parser.add_argument("--parallel", type=int, default=2, help="concurrent replay commands")
+parser.add_argument("--word", choices=("0101000", "0101103", "0100103"), default="0101000")
 args = parser.parse_args()
 if args.parallel < 1:
     parser.error("--parallel must be positive")
@@ -50,7 +51,30 @@ jobs = [
     ("regions1000", "audit", "audit", ""),
     ("all270", "audit", "audit", None),
 ]
+final = "last378"
+if args.word == "0101103":
+    jobs = [
+        ("regions1103", "replay", "check", "2 --fast"),
+        ("quarters1103", "replay", "check", "--fast"),
+        ("regions1103", "confirm", "confirm", "1 --fast"),
+        ("rows1103", "replay", "check", "1 --fast"),
+        ("rows1103", "confirm", "check", "1 --signed"),
+        ("quarters1103", "confirm", "confirm", "1 --fast"),
+        ("regions1103", "audit", "audit", ""),
+        ("rows1103", "audit", "audit", None),
+    ]
+    final = "quarters1103"
+elif args.word == "0100103":
+    # Only the two partial restrictions on 126 and 100.
+    jobs = [
+        ("force126", "replay", "check", "2 --fast"),
+        ("force100", "replay", "check", "2 --fast"),
+        ("force126", "confirm", "confirm", "1 --fast"),
+        ("force100", "confirm", "confirm", "1 --fast"),
+        ("force126", "audit", "audit", None),
+    ]
+    final = "force100"
 with ThreadPoolExecutor(max_workers=args.parallel) as pool:
     list(pool.map(replay, jobs))
-replay(("last378", "audit", "audit", None))
+replay((final, "audit", "audit", None))
 print("PASS")

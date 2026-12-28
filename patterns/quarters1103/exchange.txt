@@ -1,0 +1,7 @@
+C B patterns 1815 minima 4 3 4
+C distinct patterns 9752 minima 3 3 3
+cross 530 minimum size 0
+matching 3125 minimum size 3
+rows 363 minimum size 4
+columns 78 minimum size 4
+PASS

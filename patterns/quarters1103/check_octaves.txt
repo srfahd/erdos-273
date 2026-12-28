@@ -1,0 +1,5 @@
+region of 60 0 placements 221 partitions 855
+region of 60 1 placements 221 partitions 855
+distinct 0 cases 2875 whole half quarter 50 50 50
+distinct 1 cases 250 whole half quarter 44 44 22
+PASS

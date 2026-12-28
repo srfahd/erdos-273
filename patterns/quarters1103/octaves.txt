@@ -1,0 +1,26 @@
+cells 144 units per cell 125
+word 0101103 baseline 0 0
+improved 51
+local joint placements
+0 0 170
+6 25 4
+11 25 20
+18 54 6
+22 50 13
+33 68 2
+44 99 4
+69 125 2
+word 0100103 baseline 22 50
+improved 221
+local joint placements
+22 50 126
+28 68 4
+33 68 20
+88 182 26
+132 200 4
+135 149 20
+138 182 13
+185 207 2
+243 299 4
+279 323 2
+PASS
