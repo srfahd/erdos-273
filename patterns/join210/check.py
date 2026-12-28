@@ -35,7 +35,7 @@ from quarter66.confirm import (
     positions,
 )
 
-from close150.confirm import geometry, retained
+from smallpair.domain import geometry, retained
 
 if "--paired" in sys.argv:
     from digit210.speclib import shared_price as special

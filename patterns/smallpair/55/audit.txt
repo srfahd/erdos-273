@@ -1,0 +1,7 @@
+cut 55-0S small address choices 324
+cut 55-10 small address choices 324
+cut 55-11 small address choices 324
+cut 55-1S small address choices 324
+files 38 tests 3166 special 1104
+sets of widths 1504
+PASS
