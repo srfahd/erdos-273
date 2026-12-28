@@ -22,7 +22,7 @@ All statements here still assume the twelve pairs, the external estimates and 88
 
 * [70 and 210 agree modulo 5 and differ modulo 7](../more210/README.md). Their common digit $G$ differs from those of 10 and 30. The class of [70 has a private point in the half of 28 in region 0](../more70/README.md). Thus 420 must occur and have a private point. The [quantitative bounds](../more70/density.md) concern projections of private points.
 * The [two lifts of 40](../more40/README.md) occur among its private points in each large region. The digits of 10, 30, 40 and 70 modulo 5 are all distinct. The [three lifts of 60 and nine of 30](../private60/more/README.md) also occur. In particular 180, 240 and 270 must occur with private points.
-* If 420 is in region 1 in the half opposite 28, [its digit at 5 is $G$](../more420/README.md). There are also [restrictions from exchanging 30 and 60](../more70/exchange.md).
+* If 420 is in region 1 in the half opposite 28, [its digit at 5](../more420/README.md) is $G$. There are also [restrictions from exchanging 30 and 60](../more70/exchange.md).
 * In `333T` and `555T`, in cases `1010Y` and `1110Y`, [112 has a private point in the half of 28](../force112/README.md) and differs from 28 modulo 7. The [joint ternary comparison](README.md) gives a further exclusion in `333T` with the additional hypotheses stated there.
 
 ## Counting the remaining assignments
