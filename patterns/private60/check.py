@@ -3,6 +3,7 @@
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from functools import cache
+from itertools import product
 import gzip
 import json
 import sys
@@ -23,8 +24,24 @@ if m == 30:
 def price(req):
     (shape, caps, order, bands), flag = req
     widths, j = shape
-    assert not flag and j == 5 and widths == (widths[0],) * 81
+    assert not flag and j == 5 and 77 <= len(widths) <= 81
+    assert widths == (widths[0],) * len(widths)
     return compute_price((((widths[:rows], j), caps, order, bands), False))[m]
+
+
+def paths():
+    if "--more" not in sys.argv:
+        return files(here / grid)
+    from locate210.audit import counts
+
+    grids = counts().keys() - {"333T", "555T"}
+    assert len(grids) == 33
+    required = {
+        f"{cut}-{s}{h}{p}2" for cut in grids for s, h, p in product(range(2), repeat=3)
+    }
+    entries = sorted((here / "more").glob("*.gz"))
+    assert {p.stem for p in entries} == required
+    return entries
 
 
 def run():
@@ -32,10 +49,7 @@ def run():
     workers = int(sys.argv[3])
     tables(note)
     B = revised(note, update)
-    records = [
-        (*path.stem.split("-"), json.load(gzip.open(path)))
-        for path in files(here / grid)
-    ]
+    records = [(*path.stem.split("-"), json.load(gzip.open(path))) for path in paths()]
     jobs = sorted(
         {
             request(cut, k, key, shorten=m)

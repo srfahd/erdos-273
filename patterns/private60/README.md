@@ -60,3 +60,5 @@ python3 -Bu audit.py
 ~~~
 
 The [audit output](audit.txt) covers all 411 tests in region 0, with 381 distinct inputs.
+
+The [remaining geometries](more/README.md) extend the private-point assertion and its consequences to all 35 grids.

@@ -28,3 +28,5 @@ python3 -Bu ../private60/check.py "$NOTE25" "$UPDATE" 2 --30
 python3 -Bu ../private60/check.py "$NOTE25" "$UPDATE" 2 --30 --555T
 python3 -Bu ../private60/audit.py --30
 ~~~
+
+The [remaining geometries](more/README.md) extend the private-point assertion and its consequences to all 35 grids.

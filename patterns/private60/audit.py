@@ -18,21 +18,27 @@ counts = collections.Counter()
 
 
 def mean(a):
+    if len(a) > 10:
+        # The long inputs are sorted lists with at most two values.
+        first = a.count(a[0])
+        assert first == len(a) or first + a.count(a[-1]) == len(a)
+        return (first * a[0] + (len(a) - first) * a[-1]) / len(a)
     return sum(a, Q()) / len(a)
 
 
 def challenge(cut, key, l, u, caps):
     s, h, p, j = map(int, key)
     d, e, f = caps
-    H = core.bands(0, l, u, key, d, shorten=m)
-    w, fee = core.weights(0, l, u, key, caps, 81, keep70=True, shorten=m)
     widths, prec = core.geometry(cut, 0, l, u)[0]
-    assert widths == (widths[0],) * 81 and prec == 5
+    size0 = len(widths)
+    assert 77 <= size0 <= 81 and widths == (widths[0],) * size0 and prec == 5
+    H = core.bands(0, l, u, key, d, shorten=m, n=size0)
+    w, fee = core.weights(0, l, u, key, caps, size0, keep70=True, shorten=m)
     cells = histogram((widths, prec), A, J)
     trimmed = histogram((widths[:rows_kept], prec), A, J)
     assert all(
-        trimmed.get((a, b), (0,))[0] * 54
-        == size[0] * ((rows_kept - 27) if b == 1 else 54)
+        trimmed.get((a, b), (0,))[0] * (size0 - 27)
+        == size[0] * ((rows_kept - 27) if b == 1 else (size0 - 27))
         for (a, b), size in cells.items()
     )
     quarters = [q for q in range(8) if q % (2 ** (l - 1)) == u]
@@ -81,22 +87,30 @@ def challenge(cut, key, l, u, caps):
             for missing in range(parts):
                 actual = [bars[int(r % parts != missing)] for r in range(9)]
                 actual = sorted(actual, reverse=bit != "adv")
+                if missing:
+                    assert actual == first
+                    continue
+                first = actual
+                actual = [v for v in actual for _ in range(9)][:size0]
                 if bit == "adv":
-                    assert H[0][a - 1] == actual[0] and H[1][a - 1] == mean(actual[3:])
+                    assert H[0][a - 1] == actual[0] and H[1][a - 1] == mean(actual[27:])
                 elif bit is None:
                     assert fee[a, False] == actual[0] and fee[a, True] == mean(actual)
                 else:
                     assert w[a, bit, False] == actual[0] and w[a, bit, True] == mean(
-                        actual[3:]
+                        actual[27:]
                     )
 
 
 cases = set()
-for folder in ("333T", "555T"):
+groups = ("more",) if "--more" in sys.argv else ("333T", "555T")
+for folder in groups:
     paths = sorted((pat / f"private{m}" / folder).glob("*.gz"))
-    assert len(paths) == 14
+    assert len(paths) == (264 if folder == "more" else 14)
     for path in paths:
         cut, key = path.stem.split("-")
+        if folder == "more":
+            assert key[3:] == "2"
         for k, v in json.load(gzip.open(path)):
             if k[:2] == ["p", 0]:
                 l, u = k[2:4]

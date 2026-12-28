@@ -105,7 +105,7 @@ def bands(z, l, u, key, i, omit40=None, shorten=None, n=81):
 
     lo = band(0)
     if z == 0 and shorten:
-        assert n == 81 and shorten in (30, 60)
+        assert 77 <= n <= 81 and shorten in (30, 60)
         return lo, band(0, 3)
     hi = band(200 if z == j else 0)
     return lo, tuple((45 * a + (n - 72) * b) / (n - 27) for a, b in zip(lo, hi))
