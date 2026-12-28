@@ -1,0 +1,4 @@
+N378 tests 160 terms 644 margin 81240237359
+S378 tests 226 terms 732 margin 5090361292
+minimum 5090361292
+PASS
