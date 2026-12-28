@@ -1,0 +1,7 @@
+6571 rows 35 grids
+excluded 28672 deferred 4096
+records [('D', 67260), ('H', 40866), ('eq', 30563), ('p', 18177)]
+certificates 280
+minimum 333T-1111 1470038022
+minimum 333T-1111 1470038023
+PASS
