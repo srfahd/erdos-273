@@ -19,7 +19,7 @@ from high389 import prices
 
 
 from loss0100.check import setup
-from manifest import names
+from close150.manifest import names
 
 
 def grid_for(cut):
@@ -57,15 +57,15 @@ def pack(row):
 
 
 @lru_cache(None)
-def losses(key, z, l, u, d, n):
+def losses(key, z, l, u, d, n, mode="P"):
     s, h, p, j = map(int, key)
     xs = [q for q in range(4) if q % (1 << (l - 1)) == u]
     # At most 81-n of the nine hits of 270 can have been deleted.
     hits = n - 72 if j == z else 0
     base = [
-        208
+        (200 if mode == "C" else 208)
         + 200 * (z == 0)
-        + 40 * (z == 1)
+        + 40 * (z == (1 if mode == "P" else 0))
         + 200 * (q == s)
         + 200 * (z == 0 and q % 2 == h)
         + 40 * (q % 2 == p)
@@ -93,7 +93,7 @@ def losses(key, z, l, u, d, n):
     return mixed, pure, Q(excess, len(xs) * n * (1000 - d))
 
 
-def replay(name, cert, K, E, grid, n):
+def replay(name, cert, K, E, grid, n, mode="P"):
     cut, key = name.split("-")
     dest = {
         126: [1],
@@ -105,6 +105,15 @@ def replay(name, cert, K, E, grid, n):
         270: [0, 1] if key[3] == "2" else [int(key[3])],
         88: [3],
     }
+    assert mode in ("P", "C", "F0")
+    if mode == "F0":
+        dest = {126: [1], 150: [0], 210: [0], 88: [3]}
+        if key[3] != "2":
+            dest[270] = [3, 5] if key[3] == "3" else [int(key[3])]
+    if mode == "C":
+        dest.update({150: [0], 250: [3], 280: [0]})
+    if cut.endswith("B"):
+        dest[96] = [0, 1, int(cut[0])]
     if cut == "LSX":
         dest.update({108: [0, 1], 162: [3, 5]})
     if cut.endswith("S"):
@@ -117,7 +126,7 @@ def replay(name, cert, K, E, grid, n):
         demand, listed, w, tail = test(z, 2, a, b, c, 5, 0, order, data=[X])
         if z > 1:
             return demand, listed, w, tail
-        mixed, pure, excess = losses(key, z, l, u, a, n[z])
+        mixed, pure, excess = losses(key, z, l, u, a, n[z], mode)
         demand *= 1 + excess
         alpha = 1 - Q(200, 1000 - a)
         adjusted = [
@@ -154,7 +163,7 @@ def replay(name, cert, K, E, grid, n):
 
     return verify(
         cert,
-        key[:3] + "1IJ",
+        key[:3] + ("1JJ" if mode == "F0" else "1IJ"),
         K,
         E,
         grid,
@@ -164,13 +173,19 @@ def replay(name, cert, K, E, grid, n):
     )
 
 
-if __name__ == "__main__":
+def run(here, cuts, mode="P"):
     K, E = prices.table(update, core)
     values = []
-    for cut in names(here):
+    for cut in cuts:
         grid, n = grid_for(cut)
         for path in sorted(here.glob(cut + "-*.gz")):
             print(path.stem, end=" ", flush=True)
-            values.append(replay(path.stem, json.load(gzip.open(path)), K, E, grid, n))
+            values.append(
+                replay(path.stem, json.load(gzip.open(path)), K, E, grid, n, mode)
+            )
     print("minimum", min(values))
     print("PASS")
+
+
+if __name__ == "__main__":
+    run(here, names(here))

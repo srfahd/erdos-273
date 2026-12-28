@@ -1,0 +1,7 @@
+8417 rows 35 grids
+extensions 65536
+records [('D', 85967), ('H', 61000), ('eq', 40603), ('p', 25256)]
+certificates 420
+minimum 555T-1010 722226418
+minimum 555T-1010 722226419
+PASS

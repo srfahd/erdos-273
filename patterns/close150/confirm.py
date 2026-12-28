@@ -67,24 +67,24 @@ def geometry(cut, z, l, u):
     return (widths, 5), fees
 
 
-def request(cut, k, key):
+def request(cut, k, key, mode="P"):
     tag, z, l, u, i, j, d, order = k
     assert tag == "p" and all(type(v) == int for v in k[1:-1])
     assert all(0 <= q * n <= 1000 * (q - 1) for q, n in zip(P, (i, j, d)))
     assert sorted(order) == sorted(mixed) and all(type(m) == int for m in order)
-    H = factors(cut, z, l, u, key, i)[0]
+    H = factors(cut, z, l, u, key, i, mode)[0]
     return geometry(cut, z, l, u)[0], (i, j, d), tuple(order), H
 
 
 @cache
-def factors(cut, z, l, u, key, d):
+def factors(cut, z, l, u, key, d, mode="P"):
     if z > 1:
         return (ZERO, ZERO), (ZERO, ZERO)
     q = 1000 - d
     s, h, p, j = map(int, key)
     widths = sorted(
-        208
-        + 40 * (z == 1)
+        (200 if mode == "C" else 208)
+        + 40 * (z == int(mode == "P"))
         + 200 * (z == 0)
         + 40 * (x % 2 == p)
         + 200 * (z == 0 and x % 2 == h)
@@ -122,9 +122,12 @@ def factors(cut, z, l, u, key, d):
     return (band(lo), band(blended(n - 27))), (means(lo), means(blended(n)))
 
 
-def low(cut, key, L, R):
+def low(cut, key, L, R, mode="P"):
     s, h, p, j = map(int, key)
     even = {10, 22, 28, 40, 70, 100, 250}
+    if mode == "C":
+        even.remove(250)
+        even.add(280)
     if cut.endswith("D"):
         even.add(256)
 
@@ -142,10 +145,20 @@ def low(cut, key, L, R):
             return r % 2 == 1
         if m == 30:
             return z == 0
-        if m in (42, 66, 126, 150, 198, 210, 330, 378, 396):
+        if m == 150:
+            return z == int(mode == "P")
+        if m == 210:
+            return z == int(mode != "F0")
+        if mode == "C" and m == 250:
+            return r % 2 == 1
+        if m in (42, 66, 126) or (mode != "F0" and m in (198, 330, 378, 396)):
             return z == 1
         if m == 270:
+            if mode == "F0":
+                return j == 2 or (z >= 3 if j == 3 else z == j)
             return z < 2 and (j == 2 or j == z)
+        if m == 96 and cut.endswith("B"):
+            return z != 8 - int(cut[0])
         if cut == "LSX" and m in (108, 162):
             return (z < 2) == (m == 108)
         if cut.endswith("S") and m == 486:
@@ -170,7 +183,7 @@ def low(cut, key, L, R):
     )
 
 
-def check(cut, key, cert, prices, B):
+def check(cut, key, cert, prices, B, mode="P"):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
     weight, demand = 0, Q()
@@ -201,16 +214,26 @@ def check(cut, key, cert, prices, B):
             assert tag == "p"
             pos = z, l, u = tuple(k[1:4])
 
-            req = request(cut, k, key)
+            req = request(cut, k, key, mode)
             shape, fees = geometry(cut, *pos)
             weight += v
-            H, pure = factors(cut, z, l, u, key, req[1][0])
+            H, pure = factors(cut, z, l, u, key, req[1][0], mode)
             assert H == req[-1]
             demand += v * Q(sum(shape[0]), 256 * 243)
-            # Only 1110 can exceed unit singleton length. The other
-            # tests do not condition on a ninth of region zero.
-            if key == "1110" and z == 0 and inside(1, l, u):
-                demand += v * Q(48 * (len(shape[0]) - 72), 24 * 81 * (1000 - req[1][0]))
+            # Five whole restrictions coincide on a marked cell only
+            # if 40 and 60 align and 270 is charged in region zero.
+            if (
+                key[3] == "0"
+                and key[0] == key[1]
+                and z == 0
+                and inside(int(key[0]), l, u)
+            ):
+                excess = (
+                    8 * (mode != "C") + 40 * (key[0] == key[2]) + 40 * (mode != "P")
+                )
+                demand += v * Q(
+                    excess * (len(shape[0]) - 72), 24 * 81 * (1000 - req[1][0])
+                )
             for n, cost in fees.items():
                 a = min(3, (n & -n).bit_length() - 1)
                 j = int(n % 9 != 0)
@@ -255,27 +278,26 @@ def check(cut, key, cert, prices, B):
             slope = max(slope, slopes[z, i])
         X[z, i] += slope
         X[z, base(i, a=i[0] - 1)] -= slope
-    gap = demand - low(cut, key, L, R) - sum(high_total(X, *B))
+    gap = demand - low(cut, key, L, R, mode) - sum(high_total(X, *B))
     assert weight > 0 and gap > 0, (key, gap)
     return gap * 10**15 // weight
 
 
-def main():
+def run(here, cuts, mode="P"):
     note, update = map(Path, sys.argv[1:3])
     tables(note)
     B = revised(note, update)
 
     workers = int(sys.argv[3])
-    from manifest import names
 
     records = [
         (cut, path.stem.split("-")[1], json.load(gzip.open(path)))
-        for cut in names(here)
+        for cut in cuts
         for path in sorted(here.glob(cut + "-*.gz"))
     ]
     jobs = sorted(
         {
-            request(cut, k, key)
+            request(cut, k, key, mode)
             for cut, key, cert in records
             for k, v in cert
             if k[0] == "p"
@@ -286,7 +308,7 @@ def main():
         prices = dict(zip(jobs, pool.map(task, jobs, chunksize=4)))
     margins = []
     for cut, key, cert in records:
-        v = check(cut, key, cert, prices, B)
+        v = check(cut, key, cert, prices, B, mode)
         print(cut + "-" + key, v, flush=True)
         margins.append(v)
     print("minimum", min(margins))
@@ -294,4 +316,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from close150.manifest import names
+
+    run(here, names(here))
