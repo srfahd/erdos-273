@@ -1,4 +1,4 @@
-"""Independent regional comparisons for 0101000, with 60 in region 1."""
+"""Independent regional comparisons for 0101000 and 0101103, with 60 in region 1."""
 
 from functools import cache
 from collections import Counter
@@ -69,7 +69,8 @@ def request(row, D, tag):
     return shape, caps, order, saving(caps[0], row[1], tag)
 
 
-def check(cut, D, cert, B, prices, tag):
+def check(cut, D, cert, B, prices, tag, word="0101000"):
+    assert word in ("0101000", "0101103")
     required, units = Q(0), 0
     F, R, X = Counter(), Counter(), Counter()
     for k, mul in cert:
@@ -108,8 +109,8 @@ def check(cut, D, cert, B, prices, tag):
         return max(C[m, 0] + C[m, 1], C[m, 3] + C[m, 5])
 
     shared = {m: (0, 1) for m in (10, 22, 28, 40, 70)}
-    shared[88] = (0, 1)
-    direct = {30: (0,), 42: (1,), 60: (1,), 66: (0,)}
+    shared[88] = (0, 1) if word == "0101000" else (3, 5)
+    direct = {30: (0,), 42: (1,), 60: (1,), 66: (0,) if word == "0101000" else (1,)}
     if tag == "Z":
         direct[126] = (0, 3, 5)
     direct[150] = (1, 3, 5) if tag == "N" else (0,)
@@ -147,7 +148,7 @@ def check(cut, D, cert, B, prices, tag):
 
     floor = gap * 10**15 // units
     print(
-        "0101000",
+        word,
         tag + "-" + cut,
         floor,
         flush=True,
@@ -156,7 +157,8 @@ def check(cut, D, cert, B, prices, tag):
     return floor
 
 
-def run():
+def run(here=here, word="0101000"):
+    assert word in ("0101000", "0101103")
     note, update = map(Path, sys.argv[1:3])
     tables(note)
     B = revised(note, update)
@@ -165,7 +167,7 @@ def run():
     for cut in sorted(cuts()):
         D = domain(cut)
         tags = {p.stem[0] for p in here.glob(f"?-{cut}.gz")}
-        if cut == "555T":
+        if word == "0101000" and cut == "555T":
             assert tags == set("NAC")
         else:
             assert tags in [set(s) for s in ("NACZ", "NACF")], (cut, tags)
@@ -185,10 +187,11 @@ def run():
         from loss0100.fast import task as worker
     with ProcessPoolExecutor(max_workers=int(sys.argv[3])) as pool:
         prices = dict(zip(jobs, pool.map(worker, jobs, chunksize=4)))
-    margins = [check(c, D, cert, B, prices, t) for c, D, cert, t in rows]
+    margins = [check(c, D, cert, B, prices, t, word) for c, D, cert, t in rows]
     print("minimum", min(margins))
     print(
-        "F cases outside this calculation (126 in 1 except at 555T)",
+        "F cases outside this calculation (126 in 1 except at 555T)"
+        if word == "0101000" else "F cases outside this calculation (126 in 1)",
         len(pending),
         *pending,
     )

@@ -1,0 +1,6 @@
+placements and caps 102528 tests 1948032
+tuples checked 130210 deferred 862
+deferred F with 126 in 1 0S 1S 330 331D 331T 333D 333O 333T 335D 335O 335T 35X 53X 550 551D 551T 553D 553T 555D 555O 555T
+files checks tests H minimum1 minimum2
+140 1082 5311 25718 957516431 957516432
+PASS

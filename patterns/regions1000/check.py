@@ -1,4 +1,4 @@
-"""Integer replay for 0101000 with 60 in region 1 and 88 on the large parity."""
+"""Integer replay for 0101000 and 0101103 with 60 in region 1."""
 
 import gzip, json, sys
 from pathlib import Path
@@ -50,7 +50,9 @@ def bounds(tag, r, d):
     return edge, H(base)
 
 
-def verify(cut):
+def verify(cut, here=here, word="0101000"):
+    assert word in ("0101000", "0101103")
+    previous = word == "0101000" and cut == "555T"
     cases = cuts()[cut]
     R = setup(cut)
     fixes = {fix(cut, case) for case in cases}
@@ -59,13 +61,13 @@ def verify(cut):
     for x, y, z, t in product((0, 3), live, (0, 3), live):
         tag = branch(x, y, z)
         if tag == "F" and not (here / f"F-{cut}.gz").exists():
-            if t == 1 or cut == "555T":
+            if t == 1 or previous:
                 continue
             tag = "Z"
         groups.setdefault(tag, []).append((x, y, z, t if tag == "Z" else None))
     sizes = {tag: len(group) for tag, group in groups.items()}
     assert sizes.pop("N") == 48 and sizes.pop("A") == 8 and sizes.pop("C") == 4
-    assert sizes == ({} if cut == "555T" else {"F": 4} if "F" in groups else {"Z": 3})
+    assert sizes == ({} if previous else {"F": 4} if "F" in groups else {"Z": 3})
     for tag, group in sorted(groups.items()):
         install(R, bounds=lambda r, d: bounds("F" if tag == "Z" else tag, r, d))
         name = tag + "-" + cut
@@ -80,9 +82,9 @@ def verify(cut):
                 42: 1,
                 22: 0,
                 60: 1,
-                66: 0,
+                66: int(word[4]),
                 70: 0,
-                88: 0,
+                88: int(word[6]),
                 100: x,
                 150: y,
                 250: z,
@@ -101,20 +103,25 @@ def verify(cut):
     return entries
 
 
-def run():
+def run(here=here, word="0101000"):
+    from functools import partial
+    assert word in ("0101000", "0101103")
     print("leaf tuples checks tests H floor")
     records = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for result in pool.map(verify, sorted(cuts())):
+        for result in pool.map(partial(verify, here=here, word=word), sorted(cuts())):
             for r in result:
                 records.append(r)
                 print(*r, flush=True)
     assert {p.stem for p in here.glob("*.gz")} == {r[0] for r in records}
     deferred = [c for c in sorted(cuts()) if (here / f"Z-{c}.gz").exists()]
-    count = sum(len(cuts()[c]) for c in deferred) + 4 * len(cuts()["555T"])
+    count = sum(len(cuts()[c]) for c in deferred)
+    if word == "0101000":
+        count += 4 * len(cuts()["555T"])
     assert sum(r[1] for r in records) + count == 131072
     print("F with 126 in region 1 deferred", len(deferred), *deferred)
-    print("555T F deferred for all four destinations of 126")
+    if word == "0101000":
+        print("555T F deferred for all four destinations of 126")
     print("checked tuples", 131072 - count, "deferred F tuples", count)
     print(
         "tests",

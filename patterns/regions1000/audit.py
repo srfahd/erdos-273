@@ -16,7 +16,8 @@ from collections import Counter
 import gzip, json
 
 
-def audit():
+def audit(here=here, word="0101000"):
+    assert word in ("0101000", "0101103")
     checks = cases = 0
     for tag, d, z in product("NACF", range(801), range(2)):
         edge, low = bounds(tag, z, d)
@@ -74,13 +75,13 @@ def audit():
         for x, y, z, t in product((0, 3), regions, (0, 3), regions):
             tag = "N" if y else "A" if x else "C" if z else "F"
             if tag == "F" and not (here / f"F-{cut}.gz").exists():
-                if cut == "555T" or t == 1:
+                if (word == "0101000" and cut == "555T") or t == 1:
                     pending[cut, t] += 1
                     continue
                 tag = "Z"
             counts[tag + "-" + cut] += 1
     assert sum(counts.values()) + sum(pending.values()) == 131072
-    assert {t for c,t in pending if c == "555T"} == set(regions)
+    assert {t for c,t in pending if c == "555T"} == (set(regions) if word == "0101000" else {1})
     assert {t for c,t in pending if c != "555T"} == {1}
     leaves = {p.stem for p in here.glob("*.gz")}
     assert counts.keys() == leaves
@@ -102,14 +103,17 @@ def audit():
         assert stats == {"p": int(tests), "H": int(H)}
         total.update(stats)
     for line in second:
-        if line.startswith("0101000 "):
-            word, name, value = line.split()
+        if line.startswith(word + " "):
+            _, name, value = line.split()
             assert name not in right
             right[name] = int(value)
     assert left.keys() == leaves == right.keys()
     assert all(0 < left[k] <= right[k] <= left[k] + 3 for k in leaves)
     print("tuples checked", sum(counts.values()), "deferred", sum(pending.values()))
-    print("deferred outside 555T with 126 in 1", sum(v for (c,t),v in pending.items() if c != "555T"))
+    if word == "0101000":
+        print("deferred outside 555T with 126 in 1", sum(v for (c,t),v in pending.items() if c != "555T"))
+    else:
+        print("deferred F with 126 in 1", *sorted(c for c, t in pending))
     print("files checks tests H minimum1 minimum2")
     print(len(leaves), total["checks"], total["p"], total["H"], min(left.values()), min(right.values()))
     print("PASS")
