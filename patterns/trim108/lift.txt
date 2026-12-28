@@ -1,0 +1,4 @@
+Pairs 50 even cuts 129600
+Old ternary digits for regions 3 and 5 [((0, 1), 44), ((1, 0), 6)]
+Remaining pure labels 31 divisors (32, 54, 96, 108, 216, 288, 432, 864)
+PASS

@@ -1,0 +1,5 @@
+11_23 0 tests 63 terms 253 margin 44787423999
+11_3 0 tests 145 terms 478 margin 1032684915
+27_23 0 tests 72 terms 279 margin 12081901301
+27_3 0 tests 49 terms 281 margin 55235491967
+PASS
