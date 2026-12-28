@@ -6,9 +6,17 @@
 
 ## Latest results
 
+### An odd class at 66 is necessary for the twelve pairs represented by (10,6)
+
+Assume the [frame for these twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). **The class at 66 must have residue 3 or 5 modulo 6 and a private point. Its residue differs from that of 22 modulo 22.** If 198 is absent or even, the private points of 66 meet at least two of its three lifts modulo 198.
+
+The [regional argument](patterns/force66/README.md) and [binary quarters](patterns/quarter66/README.md) exclude `0100300` and `0100500` after the exclusion of `0100003` below. The [audit](patterns/force66/audit.txt) leaves six words in this family. The count of 175 outstanding external rows is unchanged. The [optional accelerator](patterns/loss0100/FAST.md) reproduces the independent price calculation.
+
+There is a [limit to the whole-region method](patterns/barrier66/README.md). All six words admit a single destination per label satisfying the 919 comparisons in geometry 555T. For five words we prove this for all real caps in the stated ranges. These assignments leave finer residues unspecified. In the [555T branch of `0101000` with placement F](patterns/row270/README.md), keeping the ternary rows of 270 and testing binary quarters leaves four assignments of the specified positions.
+
 ### The location of 66 if 88 is absent or even
 
-Under the [same assumptions for the twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem), **if 88 is absent or even, 66 lies in the progression of 42 modulo 6**. Both 22 and 66 have private points there with different residues modulo 22. [Keeping 100, 150 and 250 together](patterns/joint0003/README.md) excludes `0100003` in all 35 geometries. The [two exact calculations](patterns/joint0003/audit.txt) cover 32,768 assignments. This leaves eight words in the family and 175 rows on the external list.
+Under the [same assumptions for the twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem), **if 88 is absent or even, 66 lies in the progression of 42 modulo 6**. Both 22 and 66 have private points there with different residues modulo 22. [Keeping 100, 150 and 250 together](patterns/joint0003/README.md) excludes `0100003` in all 35 geometries. The [two exact calculations](patterns/joint0003/audit.txt) cover 32,768 assignments. This step reduced the family from nine words to eight.
 
 ### Ten more exclusions for the twelve pairs represented by (10,6)
 
