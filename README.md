@@ -6,6 +6,15 @@
 
 ## Latest results
 
+### A restriction at 88 on the twelve pairs represented by (10,6)
+
+Under the [combined high estimates](patterns/high389/README.md) and [the stated frame](patterns/trim88/README.md#conditional-theorem), **if 30 and 42 agree modulo 6, 88 has an odd residue and a private point**. The class at 66 lies in the other progression among 3 and 5 modulo 6. In that progression the private points of 22, 66 and 88 occupy at least three distinct residues modulo 88.
+
+* [Removing one row](patterns/trim88/README.md) excludes `0000103`, `0001103`, `0001000` and thirteen words where 30 and 42 disagree. An [exchange of classes](patterns/trim88/README.md#an-exchange-in-the-agreement-branch) gives the bound on private points.
+* [Simultaneous row deletions](patterns/rows103/README.md) exclude `0130103`. At least one of 22 and 88 must have an odd residue. [Additional column deletions](patterns/columns1100/README.md) exclude `0131100`. If 22 is even or absent, the sole remaining word is `0130100`. In this case 30 and 60 agree modulo 6, 42 and 66 lie in the opposite progression, and 88 has an odd residue and a private point.
+* The [joint audit](patterns/columns1100/frontier.txt) leaves **19 of 37 normalized words**. The 77 certificates use 8,574 regional tests. Both pricing implementations give a positive lower bound in every case. The results remove no additional row of the external 176-target list.
+* For the two surviving agreement words, [two fractional points](patterns/trim88/README.md#a-finite-limitation-of-the-whole-region-method) satisfy a specified set of 1,585 regional inequalities each, even allowing every order of the mixed labels. This identifies a limitation of that method. The points give no covering system.
+
 ### One full target excluded in case 389
 
 **Under the external estimates described in [the proof](patterns/quarter389/README.md), the pair (10,34) is impossible.** The setting is case 389, with residues 0, 1, 2, 2 and 0 at 4, 6, 12, 16 and 18, respectively, and an odd residue at 10. The pair gives the residues at 36 and 72. This is the row `target 247 389 10 34` of [Sergio Pérez's list of 176 targets](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt). This exclusion leaves 175 rows on that list, including six in 389. It does not settle [Erdős #273](https://www.erdosproblems.com/273).
@@ -18,7 +27,7 @@
 * **Four further necessary classes at (10,6).** Under the same combined estimates, [the seven placement decisions](patterns/routes389/README.md) force 30, 42 and 60 each to occur with residue 3 or 5 modulo 6 and a private point, without the two additional placement tables. [Ten quarter comparisons](patterns/quarter70/README.md) then force 70 to occur with odd residue and a private point. Removing 70 and 210 together must expose odd integers in two or three distinct residues modulo 210. This leaves 62 of 1,536 normalized words at this step. The conclusion applies to all twelve pairs with this exact grid.
 * **When 30 and 42 agree modulo 6**, [21 whole-region comparisons](patterns/whole389/README.md) force 22 to have an odd residue and a private point. [Four more comparisons](patterns/whole389/README.md#adaptive-choice-of-caps) force 66 to have a private point and residue 3 or 5 modulo 6. The classes at 22 and 66 are disjoint. The 37 remaining words split into five with agreement and 32 with disagreement.
 * **In the same branch**, [70 has a private point in the region of 30 and 42](patterns/point70/README.md), so it is disjoint from both. The class at 210 must exist with a private point. [Seven further comparisons](patterns/point1/README.md) force 70 to have a private point in the other large region as well, except possibly in `0000100` and `0001100`.
-* **Both private points are necessary.** [Fourteen quarter comparisons](patterns/quarter210/README.md) settle the two exceptions under the same agreement hypothesis. The class at 70 has a private point at 3 and another at 5 modulo 6. Removing 70 and 210 together leaves gaps in exactly three residues modulo 210. The [projection lemma](patterns/quarter210/README.md#a-projection-lemma) gives further restrictions on 126, 280, 420 and 630. These implications leave the 37 placement words open.
+* **Both private points are necessary.** [Fourteen quarter comparisons](patterns/quarter210/README.md) settle the two exceptions under the same agreement hypothesis. The class at 70 has a private point at 3 and another at 5 modulo 6. Removing 70 and 210 together leaves gaps in exactly three residues modulo 210. The [projection lemma](patterns/quarter210/README.md#a-projection-lemma) gives further restrictions on 126, 280, 420 and 630. The later comparisons above reduce these 37 words to 19.
 
 ### Earlier private point arguments in case 389
 
