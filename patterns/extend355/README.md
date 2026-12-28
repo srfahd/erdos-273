@@ -40,6 +40,8 @@ An individual `E` or `F` code is used only when 40 is at $q=1\bmod4$. Apply the 
 
 The seven remaining cells of this comparison are `1010Y-ESL`, `1010Y-ESS` and `1111-ESL` in `313T`, and all four cells of `1010Y-E` in `353T`. In particular **112 has a private point in the half of 28**. Otherwise remove it and assign it to `S`. The same reasoning forces 352 on the small parity in `313T`. In that tuple 88 has a private point as well, by [replacing 352 with 88](../t355/README.md#conditional-theorem).
 
+A [second comparison](widths.md) determines the residue of 256 modulo 16, the common ternary digit of 108 and 486, and three disjointness conditions.
+
 ## Reproduction
 
 Use the [two external inputs](../choice389/README.md#replay) and run from this directory. The [optional accelerators](../digit210/README.md#exact-checks) are selected by adding `--fast --paired`.
