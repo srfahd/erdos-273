@@ -51,12 +51,12 @@ pairs = {}
 
 def test(z, s, i, j, k, p, t, order, *, data=None):
     whole, *parts = data if data is not None else (X, *halves)
-    assert z in (0, 1, 2, 5) and p in (5, 7, 11) and t in (0, 1)
+    assert z in (0, 1, 2, 3, 5) and p in (5, 7, 11) and t in (0, 1)
     assert 0 <= i <= 800 and 0 <= 7 * j <= 6000 and 0 <= 11 * k <= 10000
-    assert s in (0, 1, 2) and (z != 5 or s == 2)
+    assert s in (0, 1, 2) and (z < 3 or s == 2)
     B = whole if s == 2 else parts[s]
     if (B, p) not in pairs:
-        pairs[B, p] = Pair(B.U, g, p)
+        pairs[B, p] = Pair(B.U, B.groups, p)
     pair = pairs[B, p]
     assert all(type(a) == int for a in order) and sorted(order) == sorted(pair.labels)
     caps = (i, j, k)

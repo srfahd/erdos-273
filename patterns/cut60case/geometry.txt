@@ -1,0 +1,2 @@
+24 triples 8 domains 32 pure labels
+PASS

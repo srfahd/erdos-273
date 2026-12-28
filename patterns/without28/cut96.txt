@@ -1,0 +1,10 @@
+0 72 116 394724754807
+1 77 122 415654109343
+Pairs forcing 28 80
+6 10 remaining at 96 [22, 46, 70, 94]
+6 34 remaining at 96 [22, 46, 70, 94]
+6 58 remaining at 96 [22, 46, 70, 94]
+30 10 remaining at 96 [22, 46, 70, 94]
+30 34 remaining at 96 [22, 46, 70, 94]
+30 58 remaining at 96 [22, 46, 70, 94]
+PASS
