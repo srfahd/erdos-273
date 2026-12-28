@@ -39,7 +39,7 @@ The original grid after the frame deletions has period 144. Use columns modulo 1
 
 Remove at most $N/\gcd(N,m)$ rows in the prescribed region for each omitted modulus $m$. In particular 108, 162 and 486 cost at most 9, 3 and 1 rows respectively when $N=243$. In a small region all remaining columns are 3 modulo 4 in transformed coordinates. Even if the binary condition of 108 misses, deleting the full indicated rows is safe. Every point left over must still be covered by the labels being priced.
 
-For a fixed region let $r$ be the sum of these row counts, with multiplicity. Delete the $r$ **widest** rows from the table. The actual surviving widths in decreasing order dominate this list term by term. Indeed at most $r$ of the first $j+r$ rows can be hit, so the $j$th survivor is at least as wide as the original $(j+r)$th. Trim any excess. This justifies using one list even for coincidences and nested rows. In particular when 486 is contained in 162, discard an additional surviving row. The proof needs no symmetry identifying a nested pair with a disjoint pair.
+For a fixed region let $r$ be the sum of these row counts, with multiplicity. Delete the $r$ **widest** rows from the table. The actual surviving widths in decreasing order dominate this list term by term. Indeed at most $r$ of the first $j+r$ rows can be hit, so survivor number $j$ is at least as wide as original row number $j+r$. Trim any excess. This justifies using one list even for coincidences and nested rows. In particular when 486 is contained in 162, discard an additional surviving row. The proof needs no symmetry identifying a nested pair with a disjoint pair.
 
 ## Prices on the selected domain
 
