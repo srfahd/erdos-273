@@ -1,0 +1,4 @@
+assignments with 96 large 64 binary and ternary addresses 8
+files 14 tests 1175 special 448
+sets of widths 648
+PASS
