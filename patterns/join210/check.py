@@ -199,9 +199,11 @@ def weights(
     return ans, fees
 
 
-def low(cut, key, L, R, parity112=None, outside96=False, large96=False):
+def low(cut, key, L, R, parity112=None, outside96=False, large96=False, large108=False):
+    if large108:
+        assert not large96 and cut in ("0S", "10", "11", "1S") and 108 in retained(cut)
     if large96:
-        assert cut in ("35X", "53X") and 96 in retained(cut)
+        assert cut in ("35X", "53X", "0S", "10", "11", "1S") and 96 in retained(cut)
     if outside96:
         assert cut in ("330", "550") and 96 in retained(cut)
     ss, h, pp, j = map(int, key[:4])
@@ -218,6 +220,8 @@ def low(cut, key, L, R, parity112=None, outside96=False, large96=False):
             return j == 2 or (z >= 3 if j == 3 else z == j)
         if m == 486 and cut.endswith("S"):
             return z in (3, 5)
+        if m == 108 and large108:
+            return z in (0, 1)
         if m == 96 and large96:
             return z in (0, 1)
         if m == 96 and (cut.endswith("B") or outside96):
@@ -275,6 +279,7 @@ def check(
     parity112=None,
     outside96=False,
     large96=False,
+    large108=False,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
@@ -399,7 +404,7 @@ def check(
         X[z, base(i, a=i[0] - 1)] -= slope
     gap = (
         demand
-        - low(cut, key, L, R, parity112, outside96, large96)
+        - low(cut, key, L, R, parity112, outside96, large96, large108)
         - sum(high_total(X, *B))
     )
     assert weight > 0 and gap > 0, (key, gap)

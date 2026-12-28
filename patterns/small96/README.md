@@ -38,3 +38,5 @@ do
   python3 -Bu audit.py "$grid"
 done
 ~~~
+
+The [extension to large destinations of 162](large108/README.md) removes the two small-placement assumptions and also forces 108 to have a private point in a small region.
