@@ -1,0 +1,9 @@
+whole tuples 262112 deferred 32
+quarter tuples with orientations 1024
+distinct discounts 100926 physical tests 717696
+folder files checks tests H D eq jobs minimum1 minimum2
+force66 226 1105 12015 34777 0 0 7788 760571657 760571658
+quarter66 54 54 4596 7310 11043 5344 1347 98860961 98860963
+excluded 2 0100300 0100500
+remaining 6 0100000 0100100 0100103 0101000 0101100 0101103
+PASS

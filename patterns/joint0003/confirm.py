@@ -69,7 +69,7 @@ def request(row, D, tag):
     return shape, caps, order, saving(caps[0], row[1], tag)
 
 
-def check(cut, D, cert, B, prices, tag):
+def check(cut, D, cert, B, prices, tag, branch=None):
     required, units = Q(0), 0
     F, R, X = Counter(), Counter(), Counter()
     for k, mul in cert:
@@ -116,6 +116,16 @@ def check(cut, D, cert, B, prices, tag):
         shared[100] = (3, 5) if tag == "A" else (0, 1)
     if tag in "CF":
         shared[250] = (3, 5) if tag == "C" else (0, 1)
+    if branch is not None:
+        # The two locations of 66 on the small parity, with 88 odd.
+        assert branch in ("N", "A", "C", "F", "3F", "5F", "3x", "3y", "5x", "5y")
+        assert tag == (branch if len(branch) == 1 else "F")
+        shared[88] = (0, 1)
+        direct[66] = (3, 5) if len(branch) == 1 else (int(branch[0]),)
+        if branch[-1] == "x":
+            direct[198] = (0, 3, 5)
+        if branch[-1] == "y":
+            direct[198] = (1,)
     if cut == "LSX":
         direct[108] = (0, 1)
         direct[162] = (3, 5)
@@ -145,7 +155,12 @@ def check(cut, D, cert, B, prices, tag):
     gap = required - Q(cost, S) - rem - sum(high_total(X, *B))
 
     floor = gap * 10**15 // units
-    print("0100003", tag + "-" + cut, floor, flush=True)
+    print(
+        "0100003" if branch is None else "0100J00",
+        (branch or tag) + "-" + cut,
+        floor,
+        flush=True,
+    )
     assert floor > 0
     return floor
 
@@ -168,8 +183,11 @@ def run():
     assert {p.stem for p in here.glob("*.gz")} == names
     jobs = sorted(jobs)
     print("orders", len(jobs), flush=True)
+    worker = task
+    if "--fast" in sys.argv:
+        from loss0100.fast import task as worker
     with ProcessPoolExecutor(max_workers=int(sys.argv[3])) as pool:
-        prices = dict(zip(jobs, pool.map(task, jobs, chunksize=4)))
+        prices = dict(zip(jobs, pool.map(worker, jobs, chunksize=4)))
     margins = [check(c, D, cert, B, prices, t) for c, D, cert, t in rows]
     print("minimum", min(margins))
     print("PASS")

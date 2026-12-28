@@ -7,7 +7,7 @@ To work in even66b alone, add --even66b before any stems and use
 a separate output directory because some filenames are shared.
 To reoptimize files in agree, pass --agree before their stems.
 To reoptimize files in odd88, pass --odd88 before their stems.
-To reoptimize files in joint0003, use --joint0003.
+For joint0003 and force66 use --joint0003 and --force66 respectively.
 No saved weights or high-shape multipliers are reused. The two
 independent replays decide whether a numerical proposal succeeds.
 """
@@ -27,6 +27,7 @@ agreement = here.parent / "agree"
 odd88 = here.parent / "odd88"
 families = {
     "--joint0003": here.parent / "joint0003",
+    "--force66": here.parent / "force66",
     "--agree": agreement,
     "--even66b": later,
     "--odd88": odd88,
@@ -138,6 +139,10 @@ def model(stem):
         tag, cut = stem.split("-")
         assert tag in ("J", "N", "S", "A", "B", "C", "F")
         word = "0100003"
+    elif option == "--force66":
+        branch, cut = stem.split("-")
+        tag = branch if len(branch) == 1 else "F"
+        word = "0100.00" if len(branch) == 1 else "0100" + branch[0] + "00"
     elif use_agreement:
         first, tag, cut = stem.split("-")
         assert first in ("0", "1") and tag in ("J", "S", "N")
@@ -199,7 +204,13 @@ def model(stem):
         a.fix({100: 3 if tag == "A" else 0})
     if tag in "CF":
         a.fix({250: 3 if tag == "C" else 0})
-    install(a, int(word[3]), tag == "S", tag if option == "--joint0003" else None)
+    if option == "--force66":
+        if branch.endswith("x"):
+            blocked[198] = (1,)
+        if branch.endswith("y"):
+            a.fix({198: 1})
+    joint = tag if option in ("--joint0003", "--force66") else None
+    install(a, int(word[3]), tag == "S", joint)
     for m, zones in blocked.items():
         for z in zones:
             a.opt.changeColBounds(a.lv[m][z], 0, 0)
