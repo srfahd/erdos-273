@@ -2,7 +2,8 @@
 
 Run with NOTE25 UPDATE OUT WORD [--continuous]. The default uses the 919
 constraints from barrier0100. The optional pass adds candidate real caps by
-coordinate descent. Neither procedure is a proof. Verify the resulting point
+coordinate descent. For 0100103, --overlap runs that pass with the extra
+charge from quarters1103. Neither procedure is a proof. Verify the resulting point
 independently. The destination seed is the largest share in each published
 fractional label. All high rows are optimized afresh.
 """
@@ -21,7 +22,10 @@ from trim162.refine import refine
 
 word = sys.argv[4]
 assert word in ("0100100", "0101100", "0100000", "0101000", "0100103", "0101103")
-assert sys.argv[5:] in ([], ["--continuous"])
+assert sys.argv[5:] in ([], ["--continuous"], ["--overlap"])
+overlap = sys.argv[5:] == ["--overlap"]
+if overlap:
+    assert word == "0100103"
 continuous = bool(sys.argv[5:])
 assert Path(sys.argv[3]).resolve() != source
 sys.argv = sys.argv[:4]
@@ -226,11 +230,18 @@ a.opt.setOptionValue("presolve", "on")
 a.opt.setOptionValue("solver", "ipm")
 
 
+def demand(z, c):
+    mass = a.X.ms[z] / a.X.mod
+    if overlap and z == 0:
+        mass += 1000 / ((1000 - c[0]) * 1080)
+    return a.units * mass
+
+
 def RHS(z):
     order = np.array([i for i, m in enumerate(a.set) if active(m, z)], np.int32)
     return np.array(
         [
-            a.units * a.X.ms[z] / a.X.mod
+            demand(z, c)
             - sum(v for m, v in lo[z, c].items() if active(m, z))
             - paid(z, c, order)
             for c in menu[z]
@@ -279,7 +290,7 @@ def fee(z, c):
 @lru_cache(None)
 def fixed(z, c):
     terms, price = low(z, c)
-    return terms, a.units * a.X.ms[z] / a.X.mod - sum(
+    return terms, demand(z, c) - sum(
         v for m, v in price.items() if active(m, z)
     )
 

@@ -104,7 +104,7 @@ def prove_box(offset, terms):
     return count, deepest
 
 
-def check(args):
+def check(args, extra_at_zero=Q()):
     word, z, path, K = args
     loc, X = read(word, path, K)
     h = int(word[3])
@@ -118,6 +118,11 @@ def check(args):
     for a, t, _ in bands:
         points.update(x for k in range(t + 1) if 0 <= (x := a + k * unit) <= max5)
     assert all(a in points or a > max5 for a in single)
+    if extra_at_zero:
+        assert word == "0100103"
+        if z < 2:
+            thresholds = (448, 688, 800) if z == 0 else (208, 248, 448)
+            points.update(i * (U[0] // 1000) for i in thresholds)
     profile = (high_profile if z < 2 else refined_profile)(shape)
     high = Counter()
     for i in cells:
@@ -131,6 +136,7 @@ def check(args):
     def fixed(cut, H):
         L = U[0] - cut
         s = 2 * sum(n * max(0, a - cut) for a, n in single.items())
+        adjusted = demand + (scale * extra_at_zero * Q(U[0], L) if z == 0 else 0)
         pure_sum = pure[True] * (1 - (H[0] + H[1]) / 2) + pure[False] * (1 - H[1])
 
         def val(b, c):
@@ -144,7 +150,7 @@ def check(args):
                 * (1 - H[1] if g % 5 else 1)
                 for (j, g), value in tail.items()
             )
-            return (s + 2 * area * L * (pure_sum + top + rem - demand)) * v * r
+            return (s + 2 * area * L * (pure_sum + top + rem - adjusted)) * v * r
 
         a, b, c, d = (val(x, y) for x, y in product((0, max7), (0, max11)))
         return a, (c - a) / max7, (b - a) / max11, (a + d - b - c) / (max7 * max11)

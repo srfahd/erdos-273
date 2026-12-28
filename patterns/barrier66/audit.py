@@ -117,7 +117,7 @@ def prepare(shape, belongs):
         yield n, 28 in eligible, f, targets, ranks
 
 
-def solve(z, loc, X):
+def solve(z, loc, X, extra_at_zero=Q()):
     shape, pure = D[z]
     widths, level = shape
     assert level == 5
@@ -185,6 +185,8 @@ def solve(z, loc, X):
             v, w = V - b, W - c
             gamma = Q(S, L), Q(V, v), Q(W, w)
             total = Q(single, area * L) - Q(sum(widths), 256 * 243) - epsilon
+            if z == 0:
+                total -= extra_at_zero * gamma[0]
             total += price[True] * (1 - sum(H) / 4) + price[False] * (1 - inner)
             for g, cost in rest:
                 mult = prod(y for p, y in zip((5, 7, 11), gamma) if g % p == 0)

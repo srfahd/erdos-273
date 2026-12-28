@@ -1,0 +1,8 @@
+extra before multiplying by gamma5 1/1080
+region sections boxes depth sections boxes depth
+0 12 81 10 12 81 10
+1 29 143 8 29 143 8
+3 19 47 3 19 47 3
+5 33 64 4 33 64 4
+minimum surplus above 1/10000000000
+PASS
