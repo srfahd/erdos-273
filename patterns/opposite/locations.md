@@ -12,7 +12,7 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 * If $e\ne d$, then $y=x$ and 486 has a private point outside region 0. In particular $e=x$ forces $y=z=x$.
 * If 486 is absent or in region 0, then $y=x$ and $e=d$.
 
-The [enumerated list](coverage.txt) leaves 36 nominal assignments. By the destinations of 108 and 162 their numbers are
+At this stage 36 nominal assignments remain. Later comparisons [reduce the list to fourteen](../thirds0103/status.md#counting-the-remaining-assignments). By the destinations of 108 and 162 their numbers are
 
 | 108 | 162 in 0 | 162 in 1 | 162 in 3 | 162 in 5 |
 |---|---:|---:|---:|---:|
@@ -85,4 +85,4 @@ python3 -Bu coverage.py
 python3 -Bu transfer.py "$NOTE25" "$UPDATE"
 ~~~
 
-The [transfer experiment](transfer.py) tests three archived weight vectors on `355T-1110Y-LS`. All three original margins are positive but the [new margins](transfer.txt) are negative. This tests those particular weights only. The 36 tuples are necessary possibilities under these comparisons. None has been shown to yield a covering system.
+The [transfer experiment](transfer.py) tests three archived weight vectors on `355T-1110Y-LS`. All three original margins are positive but the [new margins](transfer.txt) are negative. This tests those particular weights only. The [current enumeration](coverage.txt) also applies the later comparisons. None of the surviving tuples has been shown to yield a covering system.

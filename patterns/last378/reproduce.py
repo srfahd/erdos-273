@@ -203,7 +203,12 @@ elif args.word == "0100103":
     for pair in ("35", "53"):
         jobs.append(("opposite", pair + "/replay", "verify", pair + " --fast --paired"))
     sys.path.insert(0, str(root))
-    from opposite.coverage import stages
+    from opposite.coverage import stages, extensions, last, vertical, pairs, short
+
+    for g in extensions + last + vertical + pairs + short:
+        jobs.append(("extend355", g + "/replay", "confirm", g + " --fast --paired"))
+    for g in ("K", "W", "M"):
+        jobs.append(("extend355", g + "/replay", "refine", g + " --fast --paired"))
 
     for folder, cuts in stages.items():
         for cut in cuts:
@@ -224,7 +229,21 @@ elif args.word == "0100103":
             ("opposite", "coverage", "coverage", None),
             ("opposite", "transfer", "transfer", "--fast --paired"),
             ("t355", "replay", "check355", "--fast --paired"),
+            ("trials355", "probe", "probe", "--fast --paired"),
             ("t355", "probe", "probe", "--fast --paired"),
+            ("t355", "joint", "joint", "--fast --paired"),
+            ("t355", "aligned/replay", "aligned/align", "--fast --paired"),
+            ("wide33", "ten16/replay", "ten16", "--fast --paired"),
+            ("wide33", "replay", "replay", "--fast --paired"),
+            ("fine70", "cross/replay", "cross", "--fast --paired"),
+            ("fine70", "D/replay", "short", "--fast --paired"),
+            ("fine70", "W/replay", "replay", "--fast --paired --vertical"),
+            ("fine70", "direct", "direct", ("--fast",)),
+            ("fine70", "direct150", "direct150", ("--fast",)),
+            ("fine70", "replay", "replay", "--fast --paired"),
+            ("fine70", "partition", "partition", None),
+            ("m396", "replay", "confirm", "--fast --paired"),
+            ("oct240", "replay", "confirm", "--fast --paired"),
         ]
     )
     jobs.extend(
@@ -239,7 +258,20 @@ if args.placements_only:
     jobs = [
         j
         for j in jobs
-        if j[0] in ("small96", "smallpair", "opposite", "by112", "t355")
+        if j[0]
+        in (
+            "small96",
+            "smallpair",
+            "opposite",
+            "by112",
+            "t355",
+            "trials355",
+            "extend355",
+            "oct240",
+            "m396",
+            "fine70",
+            "wide33",
+        )
         or j[:2] == ("thirds0103", "remaining")
     ]
 with ThreadPoolExecutor(max_workers=args.parallel) as pool:

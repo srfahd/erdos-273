@@ -1,49 +1,48 @@
-first six labels 2048 remaining 36
+first six labels 2048 remaining 14
 normalized assignments before 262144
-after geometry tests 4608
-40 26 additional 1 8 331O-1013
+after geometry tests 1792
+40 26 additional 0 0
 60 5 additional 0 0
-70 23 additional 3 24 335O-1013 551O-1013 553O-1013
+70 23 additional 0 0
 projections 5 additional 0 0
-355T additional 127
-surviving labels 332
-remaining normalized assignments 4449
-with eight placements of 420 35592
-after individual projections 26552
+surviving labels 196
+remaining normalized assignments 1792
+with eight placements of 420 14336
+after individual projections 10472
 grid tuples assignments with_420
 00 0 0 0
 01 0 0 0
 0S 0 0 0
 10 0 0 0
-11 2 256 1952
-1S 4 512 3904
-330 2 256 1544
+11 0 0 0
+1S 0 0 0
+330 1 128 772
 331B 0 0 0
 331D 1 128 652
-331O 1 120 516
+331O 0 0 0
 331T 1 128 774
 333B 0 0 0
 333D 1 128 740
-333O 4 512 2760
+333O 0 0 0
 333T 1 128 908
 335B 0 0 0
 335D 1 128 620
-335O 1 120 516
+335O 0 0 0
 335T 1 128 760
-35X 2 129 844
-53X 1 128 940
-550 2 256 1904
+35X 0 0 0
+53X 0 0 0
+550 1 128 952
 551B 0 0 0
 551D 1 128 620
-551O 1 120 480
+551O 0 0 0
 551T 1 128 728
 553B 0 0 0
 553D 1 128 612
-553O 1 120 512
+553O 0 0 0
 553T 1 128 728
 555B 0 0 0
 555D 1 128 738
-555O 3 384 1932
+555O 0 0 0
 555T 1 128 868
 LSX 0 0 0
 PASS

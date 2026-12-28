@@ -106,23 +106,7 @@ def run():
         for t in extra:
             mass[t] = 0
         print(reason, len(step), "additional", len(extra), removed, *extra)
-    # Only one of the two remaining tuples of 35X is 355T.
-    assert (
-        lines("t355/replay.txt")[0]
-        == "verified partition excluding 1110Y-LSL 111 of 112"
-    )
-    assert qty["35X"] == 2 and hits["1110Y"] == 1
-    assert {a for a, r in records().items() if r is None and grid(*a) == "35X"} == {
-        (3, 5, z, 5, 5, 3) for z in (3, 5)
-    }
-    before = sum(mass.values())
-    for k, w in hits.items():
-        t = "35X-" + k
-        assert mass[t] == 2 * w
-        if k != "1110Y":
-            mass[t] -= w
-    assert before - sum(mass.values()) == 127
-    print("355T additional", before - sum(mass.values()))
+    assert all(not qty[g] for g in ("11", "1S", "35X", "53X"))
     print("surviving labels", sum(v > 0 for v in mass.values()))
     print("remaining normalized assignments", sum(mass.values()))
     print("with eight placements of 420", 8 * sum(mass.values()))

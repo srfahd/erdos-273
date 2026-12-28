@@ -13,6 +13,11 @@ from more70.check import grids
 
 locations = (0, 1, 3, 5)
 ranges = [locations] * 5 + [(0, 3)]
+extensions = ("311T", "315T", "511T", "513T", "515T", "535T")
+last = ("313T", "353T")
+vertical = ("331W", "333W", "335W", "551W", "553W", "555W")
+pairs = ("333O", "555O", "333U", "555U", "333V")
+short = ("330D", "550D")
 stages = {
     "by112": "350O 351O 530O 531O 330W 550W 330U 550U 335V 331V 555V 551V 553V 353V 355V 533V 535V 350D 351D 353D 355D 530D 531D 533D 535D 350T 351T 530T 531T 533T".split(),
     "zero192": "330O 331O 333O 335O 550O 551O 553O 555O".split(),
@@ -55,9 +60,25 @@ def first(x, y, z, d, e, t):
             return "smallpair"
         if t == 0:
             return "smallpair"
-        return None
+        assert x + d == 8 and e == d and y == 1 and t == 3
+        return "extend355" if f"{x}{y}{z}T" in extensions else "fine70"
     assert x in (3, 5) and d == 8 - x
     prefix = f"{x}{y}{z}"
+    if prefix + "D" in short and e == d and t == 0:
+        return "short"
+    if x == y == z and (e == 1 and t == 0 or e == x and (t == 0 or x == 3)):
+        cut = prefix + ("O" if e == 1 else "V" if t else "U")
+        assert cut in pairs
+        return "pair"
+    if e == 1 and t == 3 and prefix + "W" in vertical:
+        return "vertical"
+    if e == d and t == 3:
+        if prefix == "353":
+            return "fine70"
+        if prefix == "355":
+            return "355T"
+        if prefix + "T" in extensions:
+            return "extend355"
     for folder, cuts in stages.items():
         for cut in cuts:
             if cut[:3] != prefix:
@@ -95,6 +116,80 @@ def records():
                     assert {
                         line.split()[0] for line in lines if line and line[0].isdigit()
                     } == {p.stem for p in (root / folder / cut).glob("*.gz")}
+    for folder in ["t355", "t355/aligned"] + [
+        "extend355/" + g for g in extensions + last + vertical + pairs + short
+    ]:
+        path = root / folder
+        lines = (path / "replay.txt").read_text().splitlines()
+        assert lines[-1] == "PASS"
+        stems = {p.stem for p in path.glob("*.gz")}
+        assert {
+            line.split()[0] for line in lines if line and line[0].isdigit()
+        } == stems
+        if folder.startswith("extend355"):
+            g = path.name
+            count = {
+                "313T": 165,
+                "353T": 164,
+                "333W": 166,
+                "555W": 166,
+                "330D": 163,
+                "550D": 163,
+            }.get(g, 168)
+            assert (
+                lines[0]
+                == f"grid {g} files {len(stems)} orientation and address cases {count}"
+            )
+    assert (root / "t355/joint.txt").read_text().splitlines()[-1] == "PASS"
+    assert (root / "t355/replay.txt").read_text().splitlines()[
+        0
+    ] == "verified partition excluding 1110Y-LSL 111 of 112"
+    assert {p.stem for p in (root / "t355/aligned").glob("*.gz")} == {
+        "355T-1110Y-ESL",
+        "355T-1110Y-FSL",
+    }
+    for folder in ("m396", "fine70", "oct240"):
+        path = root / folder
+        lines = (path / "replay.txt").read_text().splitlines()
+        assert lines[-1] == "PASS"
+        stems = {p.stem for p in path.glob("*.gz")}
+        if folder == "fine70":
+            assert {
+                tuple(line.split()[:2]) for line in lines if line and line[0] in "HG"
+            } == {
+                (d, p.stem)
+                for d in ("G150", "G270", "H0", "H1")
+                for p in (path / d).glob("*.gz")
+            }
+            assert sum(1 for line in lines if line and line[0] in "HG") == 24
+        else:
+            assert {
+                line.split()[0] for line in lines if line and line[0].isdigit()
+            } == stems
+            if folder == "m396":
+                assert {"313T-1111-ESL-" + v for v in ("N", "P", "I-N", "I-Y")} <= stems
+    path = root / "fine70" / "W"
+    lines = (path / "replay.txt").read_text().splitlines()
+    assert lines[-1] == "PASS"
+    assert {tuple(line.split()[:2]) for line in lines if line and line[0] in "HG"} == {
+        (d, f"{g}-1010Y-{k}")
+        for d in ("H0", "G270", "G150")
+        for g in ("333W", "555W")
+        for k in ("ESL", "ESS")
+    }
+    path = root / "fine70" / "D"
+    lines = (path / "replay.txt").read_text().splitlines()
+    assert lines[-1] == "PASS"
+    assert {tuple(line.split()[:2]) for line in lines if line and line[0] in "HGQ"} == {
+        (d, f"{g}-{key}-{k}")
+        for g in short
+        for key, branches, triples in (
+            ("1010Y", ("H0", "G270", "G150"), ("ESL", "ESS")),
+            ("1110Y", ("H1", "Q1", "Q3"), ("ELL", "ESL", "ESS")),
+        )
+        for d in branches
+        for k in triples
+    }
     counts = grids()
     counts.update({"333T": 1, "555T": 1})
     raw = list(product(*ranges))
@@ -106,6 +201,10 @@ def records():
         (256, 192, 128, 512, 576, 64, 186),
     ):
         assert counts[name] == n
+    assert counts["355T"] == 1 and counts["extend355"] == 6
+    assert counts["fine70"] == 2 and counts["vertical"] == len(vertical)
+    assert counts["pair"] == 5
+    assert counts["short"] == 2
     return result
 
 
@@ -115,16 +214,11 @@ def run():
     assert all(
         x + d == 8 and x in (3, 5) and e != 0 and y != 0 for x, y, z, d, e, t in alive
     )
-    assert sum(y < 2 for x, y, z, d, e, t in alive) == 6
-    for x, y, z, d, e, t in alive:
-        if x != y:
-            assert e == d and z != 0 and t == 3
-        if e != d:
-            assert y == x and z != 0
-        if e == x:
-            assert y == z == x
-        if y >= 3 and x != y:
-            assert z >= 3 and t == 3 and e == d
+    assert set(alive) == {
+        (x, x, z, 8 - x, 8 - x, t)
+        for x, z, t in product((3, 5), locations, (0, 3))
+        if z or t
+    }
     print("first exclusion on each tuple")
     for key, n in sorted(Counter(v for v in data.values() if v).items()):
         print(key, n)
