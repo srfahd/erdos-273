@@ -358,6 +358,7 @@ def check(
     location396=None,
     outside330=False,
     inside330=False,
+    ninth=None,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
@@ -395,6 +396,13 @@ def check(
             weight += v
             H = req[-1]
             demand += v * Q(sum(shape[0]), 256 * 243)
+            if z == 0 and ninth is not None:
+                assert key == "1010Y" and len(shape[0]) == 81 and parity112 == "E"
+                assert ninth in (0, 1) and physical is omit40 is shorten is None
+                if (l, u) == (2, ninth) or (ninth == 1 and (l, u) == (3, 1)):
+                    demand += v * Q(
+                        80 if ninth == 0 else 40, 24 * 9 * (1000 - req[1][0])
+                    )
             if z < 2:
                 w, pure = weights(
                     z,

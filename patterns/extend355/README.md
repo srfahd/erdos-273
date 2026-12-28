@@ -1,8 +1,16 @@
-# Two possible destinations of 162 away from 108
+# Locating 162 in the region of 108
 
 **Fahd AfwAllah** · 28 December 2026 · [Attribution and review status](../../README.md#attribution-and-review-status)
 
 ## Conditional theorem
+
+Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-theorem) with 88 absent or even. **The classes at 108 and 162 occupy the same small region. Their original residues agree modulo 6 and differ modulo 27.** Each has a private point by the [previous result](../opposite/locations.md#conditional-theorem).
+
+To prove the first conclusion, suppose the regions differ. The reduction below leaves just two tuples. In `313T` the [comparison using 396 and 330](../m396/README.md) excludes `1111-ESL`. The [four cases at 5](../fine70/README.md) exclude both remaining cells in `313T` and all four in `353T`. This proves the claimed equality of regions. The [octant argument](../oct240/README.md) gives an independent exclusion of `313T-1010Y-ESL`. The width restrictions below are auxiliary and are not needed for this implication.
+
+The transformed regions preserve agreement modulo 6 on this parity. In original coordinates both classes are even and 108 has residue 2 modulo 4 by its private point. If they agreed modulo 27, every point of 162 outside the frame would be 2 modulo 4 and therefore belong to 108. This contradicts the private point of 162. Equivalently, **the two congruence classes are disjoint**, since their moduli have greatest common divisor 54.
+
+## Reduction to two tuples
 
 Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-theorem) with 88 absent or even. Use [the transformed regions](../routes389/README.md#proof). Suppose **162 lies outside the region of 108**. The only possible tuples for 108, 162, 486, 96, 192 and the parity of 256 are then
 
