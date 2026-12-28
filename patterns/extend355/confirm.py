@@ -24,7 +24,12 @@ def decode(path):
     return cut, key, tuple(None if c == "A" else c for c in codes.ljust(3, "A"))
 
 
+short = {"330D", "550D"}
 exceptions = {
+    **{
+        g: {"1010Y-ESL", "1010Y-ESS", "1110Y-ELL", "1110Y-ESL", "1110Y-ESS"}
+        for g in short
+    },
     "333W": {"1010Y-ESL", "1010Y-ESS"},
     "555W": {"1010Y-ESL", "1010Y-ESS"},
     "313T": {"1010Y-ESL", "1010Y-ESS", "1111-ESL"},
@@ -36,9 +41,9 @@ last_five = {"333O", "555O", "333U", "555U", "333V"}
 
 
 def files(grid):
-    assert grid in last_five | {f"{x}{x}{z}W" for x in (3, 5) for z in (1, 3, 5)} | {
-        f"{x}{y}{z}T" for x in (3, 5) for y in (1, 8 - x) for z in (1, 3, 5)
-    }
+    assert grid in short | last_five | {
+        f"{x}{x}{z}W" for x in (3, 5) for z in (1, 3, 5)
+    } | {f"{x}{y}{z}T" for x in (3, 5) for y in (1, 8 - x) for z in (1, 3, 5)}
     paths = sorted((here / grid).glob("*.gz"))
     counts = Counter()
     for path in paths:
@@ -63,7 +68,7 @@ def shapes(grid):
     x, y, r = map(int, grid[:3])
     tail = grid[-1]
     near = tail in "UV"
-    far = tail == "T"
+    far = tail in "TD"
     small = tail in "TWV"
     for z in (0, 1, 3, 5):
         (w, j), fees = core.geometry(grid, z, 1, 0)
@@ -81,7 +86,7 @@ def shapes(grid):
         )
         assert w == tuple(v - loss for v in full[removed:])
         if z == 0:
-            assert len(w) == 81
+            assert len(w) == 81 - (grid in short)
         if z == 1:
             assert 77 <= len(w) <= 81
 
@@ -132,7 +137,7 @@ def run():
             parity112=first,
             parity352=second,
             parity448=third,
-            extra44=True,
+            extra44=grid not in short,
             large256=grid[-1] in "OU",
             one192=grid[-1] == "O",
         )

@@ -363,6 +363,7 @@ def check(
     inside330=False,
     one192=False,
     ninth=None,
+    short_row=None,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
@@ -400,6 +401,27 @@ def check(
             weight += v
             H = req[-1]
             demand += v * Q(sum(shape[0]), 256 * 243)
+            if z == 0 and short_row is not None:
+                assert (
+                    cut in ("330D", "550D") and len(shape[0]) == 80 and parity112 == "E"
+                )
+                assert not extra44 and ninth is physical is omit40 is shorten is None
+                assert (key, short_row) in {
+                    ("1010Y", "H0"),
+                    ("1110Y", "H1"),
+                    ("1110Y", "Q1"),
+                    ("1110Y", "Q3"),
+                }
+                gain = 0
+                if short_row == "H0" and (l, u) == (2, 0):
+                    gain = 80 * 8
+                if short_row == "H1" and (l, u) in ((2, 1), (3, 1)):
+                    gain = 40 * 71
+                if short_row == "Q1" and inside(1, l, u):
+                    gain = 112 * 8
+                if short_row == "Q3" and inside(3, l, u):
+                    gain = 80 * 8
+                demand += v * Q(gain, 24 * 81 * (1000 - req[1][0]))
             if z == 0 and ninth is not None:
                 assert key == "1010Y" and len(shape[0]) == 81 and parity112 == "E"
                 assert ninth in (0, 1) and physical is omit40 is shorten is None

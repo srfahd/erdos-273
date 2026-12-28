@@ -52,7 +52,7 @@ def independent(req, labels):
 @cache
 def virtual(req, branch):
     shape, caps, order, bands = req
-    assert len(shape[0]) == 81 and len(set(shape[0])) == 1
+    assert len(shape[0]) in (80, 81) and len(set(shape[0])) == 1
     assert mixed[70] == (1, 0, 1, 1, 0)
     assert branch in ("G270", "G150")
     replacement = (1, 2, 1, 1, 0) if branch == "G270" else (1, 0, 2, 1, 0)
