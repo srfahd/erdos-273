@@ -1,0 +1,6 @@
+modulus 420 tested paths 2 total required 6
+modulus 840 tested paths 4 total required 12
+modulus 107520 tested paths 512 total required 1536
+modulus 630 tested paths 3 total required 9
+even residues at 210 for each of three choices at 36 315
+PASS

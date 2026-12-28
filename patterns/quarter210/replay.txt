@@ -1,0 +1,7 @@
+00-.gz tests 131 terms 609 margin 274848418986
+010.gz tests 142 terms 627 margin 4766201324
+011.gz tests 116 terms 602 margin 13223584222
+10-.gz tests 94 terms 525 margin 63945458925
+110.gz tests 110 terms 556 margin 5160663074
+111.gz tests 119 terms 571 margin 13755531322
+PASS
