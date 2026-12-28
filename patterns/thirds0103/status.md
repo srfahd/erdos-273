@@ -16,13 +16,40 @@ Assume [the twelve pairs, frame and estimates](../trim88/README.md#conditional-t
 
 All three classes at 150, 210 and 250 have private points. If 750 is absent or even, 250 has a private point in each of $R_0,R_1$.
 
-## Additional results in 333T
+## Restrictions throughout F1
 
-* The [joint ternary comparison](README.md) treats all relative thirds of 126, 180 and 198, with 378 and 396 unrestricted. It assumes the stated binary orientation and placements of 180, 198, 240 and 270.
-* The [digit comparison](../digit210/README.md) applies in all orientations of `333T`. The residues at 70 and 210 agree modulo 5 and differ modulo 7. The [exchange with 30](../digit210/exchange.md) then forces at least two residues modulo 7 among its private points.
-* The [shared digit comparison](../join210/README.md) forces 70 to have a private point in $R_0$ too. In particular 30 cannot have the common digit. When 420 is absent, the private points of 70 and 210 together occupy all six lifts modulo 420 of their three classes modulo 210 in the two regions. If both 420 and 630 are absent, they occupy at least [twelve residues modulo 1260](../join210/README.md#two-consequences-of-the-half-argument).
+All statements here still assume the twelve pairs, the external estimates and 88 absent or even.
 
-The comparisons overlap. The [inventory](status.txt) counts archived certificates and tests, including alternative proofs. Those counts do not measure the fraction of cases settled. The [transfer calculation](../close210/README.md#trying-the-same-certificates-in-f1) and the [whole-region obstruction](../quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving) explain two limitations of the method.
+* [70 and 210 agree modulo 5 and differ modulo 7](../more210/README.md). Their common digit $G$ differs from those of 10 and 30. The class of [70 has a private point in the half of 28 in region 0](../more70/README.md). Thus 420 must occur and have a private point. The [quantitative bounds](../more70/density.md) concern projections of private points.
+* The [two lifts of 40](../more40/README.md) occur among its private points in each large region. The digits of 10, 30, 40 and 70 modulo 5 are all distinct. The [three lifts of 60 and nine of 30](../private60/more/README.md) also occur. In particular 180, 240 and 270 must occur with private points.
+* If 420 is in region 1 in the half opposite 28, [its digit at 5 is $G$](../more420/README.md). There are also [restrictions from exchanging 30 and 60](../more70/exchange.md).
+* In `333T` and `555T`, in cases `1010Y` and `1110Y`, [112 has a private point in the half of 28](../force112/README.md) and differs from 28 modulo 7. The [joint ternary comparison](README.md) gives a further exclusion in `333T` with the additional hypotheses stated there.
+
+## Counting the remaining assignments
+
+There are $4^5\cdot2=2048$ nominal assignments for 108, 162, 486, 96, 192 and 256. The first five have destinations 0, 1, 3 or 5. The last has a parity. The small regions are 3 and 5. A missing label may be given any nominal destination.
+
+| Disjoint exclusion | Removed | Argument |
+|---|---:|---|
+| 162 in region 0 and 486 in a large region | 256 | [00](../by112/00/README.md) and [01](../by112/01/README.md) |
+| 108 and 162 in the same small region, 96 outside the opposite small region | 192 | [Four geometries](../full331/README.md) and [the other four comparisons](../by112/README.md) |
+| 108 and 162 in opposite small regions, 96 in a large region | 128 | [35X and 53X](../small96/README.md) |
+| **Total** | **576** | **1,472 remain** |
+
+This rules out eight entire geometries and parts of four more. It implies that 108 and 162 cannot both be absent. Whenever both are assigned small regions, 96 must have a private point in a small region. The result does not force both assignments to be small.
+
+For a finer count, append the normalized quarter of 40 relative to 28, the halves of 60 and 100 and the destinations of 198 and 270. A swap of the two quarters in a half gives two normalized choices for 40. There are $8\cdot4^2=128$ extensions per tuple. Use the [fourteen keys](../join210/README.md#omission-in-one-region) as a partition of these extensions, weighted by their actual multiplicities. In particular `1013` and `1113` each allow both small destinations of 270 and all four destinations of 198.
+
+The [union calculation](remaining.py) takes the positive full-charge bounds at [40](../more40/README.md#results), [60](../private60/more/README.md#exclusions-with-the-full-class-of-60) and [70](../more420/restore.txt) and the [excluded locations](../more420/projections.txt) of 420. A case is removed once. After the first six coordinates, $1472\cdot128=188416$ assignments remain. The three further exclusions `331O-1013`, `LSX-1013` and `LSX-1113` remove 8,240. Four more remove 1,168. This gives **179,008 of the initial 262,144**. After further distinguishing the region and half of 420, **1,292,992 of the initial 2,097,152** remain in this count. See [the complete table](remaining.txt).
+
+These are counts on stated projections of the search space. They do not measure progress on the full problem. They do not assert that every listed tuple admits compatible choices of the other digits. Restrictions involving other coordinates, such as the half of 112 or the conditional joint comparison of 180 and 240, are left out of the count.
+
+## An obstruction
+
+The [local example](example.md) extends the old `555T` whole-region point to 557 congruences meeting the indicated private-point and digit conditions. Its first uncovered nonnegative integer is 21. The all-cap result for that point uses the [earlier whole-region price rules](../quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving). Whether `555T-1110Y` can be excluded by combining finer comparisons is open here.
+
+The [inventory](status.txt) counts archived certificates and regional tests, including alternative proofs. In the three indexed archives `more40`, `more70` and `more420` a test reference is counted once each time it is used.
+
 
 ## Reproduction
 
@@ -33,4 +60,4 @@ python3 -Bu ../last378/reproduce.py "$NOTE25" "$UPDATE" --word 0100103 --paralle
 python3 -B status.py | diff -u status.txt -
 ~~~
 
-Run the additional independent price comparisons separately for [distinct digits](../digit210/README.md#exact-checks) and [a shared digit](../join210/README.md#reproduction).
+Run the additional independent price comparisons separately for [distinct digits](../digit210/README.md#exact-checks), [a shared digit](../join210/README.md#reproduction) and [nested events](../third420/README.md#reproduction), on both `333T` and `555T`.

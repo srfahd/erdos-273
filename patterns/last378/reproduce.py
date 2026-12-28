@@ -28,7 +28,9 @@ def replay(job):
     if folder == "row270/quarters":
         cwd = cwd.parent
     cmd = [sys.executable, "-Bu", script + ".py"]
-    if flags is not None:
+    if isinstance(flags, tuple):
+        cmd.extend(flags)
+    elif flags is not None:
         cmd.extend(inputs + flags.split())
     proc = subprocess.run(cmd, cwd=cwd, check=True, stdout=subprocess.PIPE, text=True)
     file = root / folder / (transcript + ".txt")
@@ -95,12 +97,94 @@ elif args.word == "0100103":
             ("digit210", "replay", "check", "2 --fast"),
             ("digit210", "audit", "audit", None),
             ("digit210", "exchange", "exchange", None),
-            ("join210", "replay", "check", "2 --fast"),
+            ("join210", "replay", "check", "2 --fast --paired"),
             ("join210", "audit", "audit", None),
             ("join210", "thirds", "thirds", None),
             ("join210", "restore", "restore", "--fast"),
             ("thirds0103", "replay", "check", "1 --fast"),
             ("close210", "transfer", "transfer", "1 --fast"),
+        ]
+    )
+    for folder in ("digit210", "join210"):
+        speed = " --paired" if folder == "join210" else ""
+        jobs.append((folder, "555T/replay", "check", "2 --fast --555T" + speed))
+        jobs.append((folder, "555T/audit", "audit", ("--555T",)))
+    for mode in ("distinct", "shared", "trimdistinct", "trimshared"):
+        speed = " --paired" if mode.endswith("shared") else ""
+        jobs.append(("more210", mode + "/replay", "check", mode + " 2 --fast" + speed))
+        jobs.append(("more210", mode + "/audit", "widths", (mode,)))
+    for grid in ("333T", "555T"):
+        sub = "" if grid == "333T" else grid + "/"
+        flags = ("--555T",) if sub else ()
+        fast = "2 --fast --paired " + " ".join(flags)
+        for folder in ("half70", "third420"):
+            jobs.append((folder, sub + "replay", "check", fast))
+            jobs.append((folder, sub + "audit", "audit", ("--fast",) + flags))
+        jobs.append(("third420", sub + "density", "density", flags))
+        jobs.append(("private40", grid + "/replay", "check", fast))
+        jobs.append(
+            ("private40", grid + "/octaves", "octaves", ("--fast", "--paired") + flags)
+        )
+        jobs.append(("private60", grid + "/replay", "check", fast))
+        jobs.append(
+            ("private60", "../private30/" + grid + "/replay", "check", fast + " --30")
+        )
+    jobs.extend(
+        [
+            ("private60", "audit", "audit", None),
+            ("private60", "../private30/audit", "audit", ("--30",)),
+            ("more70", "full", "check", "2 --fast --paired"),
+            ("more70", "rows", "check", "2 --fast --paired --rows"),
+            ("more70", "cross", "cross", ("shared",)),
+        ]
+    )
+    jobs.extend(
+        [
+            ("more70", "density", "density", None),
+            ("private60", "more/replay", "check", "2 --fast --paired --more"),
+            ("private60", "more/audit", "audit", ("--more",)),
+            (
+                "private60",
+                "../private30/more/replay",
+                "check",
+                "2 --fast --paired --more --30",
+            ),
+            ("private60", "../private30/more/audit", "audit", ("--more", "--30")),
+            ("more40", "replay", "check", "2 --fast --paired"),
+            ("more420", "replay", "check", "2 --fast --paired"),
+            ("more420", "audit", "audit", None),
+            ("more420", "projections", "projections", None),
+            ("more420", "restore", "restore", ("--fast",)),
+            ("thirds0103", "example", "example", None),
+        ]
+    )
+    for folder, cuts in (
+        ("full331", ("331B", "335B", "551B", "553B")),
+        ("by112", ("333B", "555B", "00", "01")),
+    ):
+        for cut in cuts:
+            jobs.append((folder, cut + "/replay", "check", cut + " --fast --paired"))
+            jobs.append((folder, cut + "/audit", "audit", (cut,)))
+    for cut in ("330", "550"):
+        jobs.append(
+            (
+                "by112",
+                "outside96/" + cut + "/replay",
+                "conditional",
+                cut + " --fast --paired",
+            )
+        )
+        jobs.append(
+            ("by112", "outside96/" + cut + "/audit", "conditional", (cut, "--audit"))
+        )
+    for cut in ("35X", "53X"):
+        jobs.append(("small96", cut + "/replay", "check", cut + " --fast --paired"))
+        jobs.append(("small96", cut + "/audit", "audit", (cut,)))
+    jobs.extend(
+        [
+            ("force112", "replay", "check", "--fast --paired"),
+            ("quarters1103", "barrier", "barrier", ""),
+            ("thirds0103", "remaining", "remaining", None),
         ]
     )
     final = "thirds0103"

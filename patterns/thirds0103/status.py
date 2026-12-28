@@ -18,15 +18,30 @@ stages = (
     "thirds0103",
     "digit210",
     "join210",
+    "more210",
+    "half70",
+    "more70",
+    "third420",
+    "more420",
+    "private40",
+    "more40",
+    "private60",
+    "private30",
+    "full331",
+    "by112",
+    "small96",
+    "force112",
 )
 
 
 def count(stage):
-    paths = sorted((root / stage).glob("*.gz"))
+    paths = sorted((root / stage).rglob("*.gz"))
+    # The t records in thirds0103 are auxiliary variables, not test indices.
+    tags = ("p", "t") if stage in ("more40", "more70", "more420") else ("p",)
     tests = 0
     for path in paths:
         with gzip.open(path) as f:
-            n = sum(key[0] == "p" for key, multiplier in json.load(f))
+            n = sum(key[0] in tags for key, multiplier in json.load(f))
         if not n:
             raise ValueError(f"No regional tests in {path}")
         tests += n
