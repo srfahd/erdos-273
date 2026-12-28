@@ -10,7 +10,8 @@ sys.path.insert(0, str(here.parent))
 update = Path(sys.argv[2]).resolve()
 out = Path(sys.argv[3]).resolve()
 case = Path(sys.argv[4]).stem
-warm = [Path(p).resolve() for p in sys.argv[5:]]
+release112 = "--free112" in sys.argv[5:]
+warm = [Path(p).resolve() for p in sys.argv[5:] if p != "--free112"]
 manifest = {
     Path(fn).stem: list(map(int, param))
     for fn, *param in (
@@ -18,7 +19,14 @@ manifest = {
     )
 }
 side, at, width, w5, cut, *which352 = manifest[case]
-split5 = w5 not in (0, 44)
+split5 = bool(w5)
+tag = which352[0] if which352 else 0
+mode = which352[1] if len(which352) > 1 else 0
+missing = 0
+ternary = cut >= 10 or (cut == 2 and (mode or case in ("d27", "d28", "d2even")))
+if 10 <= cut < 20:
+    cut, missing = divmod(cut - 10, 2)
+
 q112 = 2 * (1 - side)
 from trim162.adaptive import pools, separate
 from trim162.refine import refine
@@ -41,7 +49,7 @@ for m in (96, 108, 162, 192, 256):
 
 def take(x):
     z = 3 * (x % 2) + x % 3
-    if cut == z and x % q3 // 3 == 0:
+    if cut == z and x % q3 // 3 == missing:
         return False
     if z in (0, 1):
         return True
@@ -49,7 +57,7 @@ def take(x):
     row = x % 81 // 3
     n = 18 - 3 * (z == (5, 3)[side]) - (z == at)
     if z == 5:
-        total = 43 - 4 * side + (w5 == 44)
+        total = 43 - 4 * side
         if not split5:
             return row < n and column // 2 < total
         if x % 8 == 3:
@@ -58,11 +66,9 @@ def take(x):
             return row < n and column // 8 < total - w5
     if z == 3:
         if x % 8 == 3:
-            return row < n and column // 8 < abs(width)
+            return row < n and column // 8 < width
         if x % 8 == 7:
-            return row < n - 9 + (width < 0) and column // 8 < 39 + 4 * side - abs(
-                width
-            )
+            return row < n - 9 and column // 8 < 39 + 4 * side - width
     return False
 
 
@@ -159,7 +165,114 @@ def positions():
             yield (z, 4, u)
 
 
+def children(z, h):
+    if z == 0:
+        return [h]
+    return [h // 2] if h % 2 == 0 else [t for t in range(3) if t != h // 2]
+
+
+def options(z):
+    return range(6) if z == 1 and mode == 2 else range(2)
+
+
+def test_domain(pos):
+    return domains[pos if len(pos) == 4 else pos[1:]]
+
+
+if ternary:
+    for z, l, u in positions():
+        if z > 1 or l == 1 or (l == 2 and z == side):
+            continue
+        for h in options(z):
+            sub = rows.Domain(
+                [
+                    x
+                    for x in range(16 * q3)
+                    if x % 2**l == 2 * u
+                    and x % 3 == z
+                    and (x % 9 // 3 == h // 2) == (h % 2 == 0)
+                    and take(x)
+                ],
+                4,
+                Jcut,
+            )
+            domains[z, l, u, h] = jf.FastCheck(sub, g)
+
+
 class Model(Fast):
+    def hv(self, r, z, l, u, i, v):
+        if l == 1:
+            self.Xv(r, z, i, v)
+            return
+        assert T[i][0] >= l
+        j = i % 24 + (24 if z >= 3 else 0)
+        self.Xv(r, z, j, v * self.mu[i] / self.mu[j])
+        for j in range(j + 24, i + 1, 24):
+            for h in ([u] if z >= 3 else indices(l, u, T[j][0])):
+                r[self.d[subidx(z, j), j][h]] += v * self.mu[i] / self.mu[j]
+
+    def rows(self):
+        n = len(self.vars)
+        self.child = {}
+        self.tern = {}
+        for z in (0, 1):
+            for m in self.labels:
+                if type(m) == int and m % 9:
+                    continue
+                if type(m) != int and not m[0]:
+                    continue
+                for col in (
+                    [self.index[z][m]]
+                    if (m, z) not in self.assign
+                    else self.assign[m, z].values()
+                ):
+                    self.child[col] = [self.var(("row", col, v)) for v in range(2 + z)]
+        for z, l, u in self.pos[:]:
+            if (z, l, u, 0) not in domains:
+                continue
+            for v in options(z):
+                self.pos.append((z, l, u, v))
+            for i in range(96):
+                if T[i][1] != 2 or T[i][0] < l:
+                    continue
+                self.tern[z, l, u, i] = [
+                    self.var(("t", z, l, u, i, v)) for v in range(2 + z)
+                ]
+        self.opt.addVars(
+            len(self.vars) - n,
+            np.zeros(len(self.vars) - n),
+            np.full(len(self.vars) - n, hi.kHighsInf),
+        )
+        for col, children0 in self.child.items():
+            self.con(("r", col), {col: -1, **dict.fromkeys(children0, 1)}, 0, 0)
+        for (z, l, u, i), kids in self.tern.items():
+            row = defaultdict(float)
+            self.hv(row, z, l, u, i, -1)
+            self.hv(row, z, l, u, i - 8, self.mu[i] / self.mu[i - 8])
+            for c0 in kids:
+                row[c0] += 1
+            self.con(("t", z, l, u, i), row, 0, 0)
+
+        def select(z, m, allowed):
+            for j in (
+                self.assign[m, z].values()
+                if (m, z) in self.assign
+                else [self.index[z][m]]
+            ):
+                for k, idx in enumerate(self.child[j]):
+                    if k not in allowed:
+                        self.opt.changeColBounds(idx, 0, 0)
+
+        select(0, 180, [0])
+        select(1, 126, [0])
+        if mode < 0:
+            self.opt.changeColBounds(self.index[1][-mode], 0, 0)
+        if mode >= 1:
+            self.fix({126: 1, 198: 1})
+            select(1, 198, [int(mode > 1)])
+        if mode >= 2:
+            self.fix({396: 1})
+
     def __init__(self):
         super().__init__(U, g)
         self.opt.setOptionValue("simplex_dual_edge_weight_strategy", 2)
@@ -217,14 +330,29 @@ class Model(Fast):
                         lower=0.0,
                     )
             self.con(("eq", z, i), row, 0.0, 0.0)
+        if ternary:
+            self.rows()
         self.lookup = {}
         self.ptr = {}
         self.MX = {}
         self.mv = {}
         for pos in self.pos:
-            z, l, u = pos
+            z, l, u = pos[:3]
             self.lookup[pos] = {m: self.cols(z, l, u, m) for m in self.labels}
-            Q = jf.FastPair(domains[l, u].U, g, 5)
+            if len(pos) == 4:
+                self.lookup[pos] = {
+                    m: [
+                        k
+                        for j in ids
+                        for k in (
+                            [self.child[j][v] for v in children(z, pos[3])]
+                            if j in self.child
+                            else [j]
+                        )
+                    ]
+                    for m, ids in self.lookup[pos].items()
+                }
+            Q = jf.FastPair(test_domain(pos).U, g, 5)
             self.ptr[pos] = np.asarray(Q.f[z], float) * self.units / Q.area
             self.MX[pos] = [self.lookup[pos][m] for m in self.set]
             self.mv[pos] = {}
@@ -251,30 +379,23 @@ class Model(Fast):
 
     @lru_cache(None)
     def low(self, pos, c):
-        z, l, u = pos
-        D = domains[l, u]
+        z, l, u = pos[:3]
+        D = test_domain(pos)
         w = rows.tailweights(D.f[z], *c)
         r = defaultdict(float)
         r[0] = 1.0
         for i, v in enumerate(w):
             if not v:
                 continue
-            if l == 1:
-                self.Xv(r, z, i, float(v))
-                continue
-            assert T[i][0] >= l
-            # At lower levels only the ancestor in this part is needed.
-            if z in (3, 5):
-                j = 24 + i % 24
-                self.Xv(r, z, j, float(v) * self.mu[i] / self.mu[j])
-                for j in range(j + 24, i + 1, 24):
-                    r[self.d[subidx(z, j), j][u]] += float(v) * self.mu[i] / self.mu[j]
-                continue
-            j = i % 24
-            self.Xv(r, z, j, float(v) * self.mu[i] / self.mu[j])
-            for j in range(i % 24 + 24, i + 1, 24):
-                for h in indices(l, u, T[j][0]):
-                    r[self.d[subidx(z, j), j][h]] += float(v) * self.mu[i] / self.mu[j]
+            if len(pos) == 4 and T[i][1] == 2:
+                frac = 26 / 27 if z == cut and pos[3] == missing == 0 else 1
+                self.hv(
+                    r, z, l, u, i - 8, frac * float(v) * self.mu[i] / self.mu[i - 8]
+                )
+                for digit in children(z, pos[3]):
+                    r[self.tern[z, l, u, i][digit]] += float(v)
+            else:
+                self.hv(r, z, l, u, i, float(v))
         for m, t in rem.items():
             q = (
                 1000
@@ -316,7 +437,7 @@ class Model(Fast):
     def dump(self):
         ans = []
         for k, v in zip(self.keys, self.dual):
-            if k[0] in ("H", "p", "D", "eq") and (v > 0 or k[0] == "eq"):
+            if k[0] in ("H", "p", "D", "eq", "t") and (v > 0 or k[0] in ("eq", "t")):
                 if k[0] == "H":
                     v *= min(self.mu[i] for i, t in self.X.forms[k[2]])
                 if round(v * 1e14) != 0:
@@ -374,15 +495,18 @@ a.fix({30: 0, 42: 1, 22: 0, 60: 0, 66: 1, 88: 0})
 a.force(60, 0, 1 - side)
 a.force(88, 0, q112)
 a.force(100, 0, side)
-a.force(112, 0, q112)
+if not release112:
+    a.force(112, 0, q112)
 for pos in a.pos:
     o = np.arange(len(a.set), dtype=np.int32)
     for c in common:
         a.add(pos, c, o)
-if which352:
-    (tag,) = which352
+if tag:
     if tag in (3, 7):
         a.force(352, 3, tag // 2)
+    elif tag == -88:
+        a.force(352, 0)
+        a.opt.changeColBounds(a.assign[352, 0][4], 0, 0)
     elif tag > 0:
         a.force(352, 0, tag // 2)
     else:
@@ -395,27 +519,30 @@ initial = here.parent / "trim162"
 seeds = [initial / f"fr{k}.gz" for k in range(8)]
 if case.startswith("w"):
     seeds = [initial / "side0.json.gz", initial / "side1.json.gz"] + seeds
-if case == "w44":
-    seeds.extend(here / f"w{k}.gz" for k in (8, 15, 16))
 if not case.startswith("w"):
     seeds.extend(here / f"w{k}.gz" for k in (8, 15))
     if case not in ("c0", "c1"):
-        seeds.extend(here / name for name in ("w44.gz", "c0.gz", "c1.gz"))
+        seeds.extend(here / name for name in ("c0.gz", "c1.gz"))
 # Optional orders for a warm start, independently repriced on the new geometry.
 seeds.extend(warm)
 for seed in seeds:
     for k, t in json.load(gzip.open(seed)):
-        if k[0] == "p" and tuple(k[1:4]) in a.pos:
+        if k[0] == "p" and tuple(k[1:-4]) in a.pos:
             a.add(
-                tuple(k[1:4]),
-                tuple(k[4:7]),
-                np.array([a.ids[m] for m in k[7]], dtype=np.int32),
+                tuple(k[1:-4]),
+                tuple(k[-4:-1]),
+                np.array([a.ids[m] for m in k[-1]], dtype=np.int32),
             )
-            pools[tuple(k[1:4])].append(tuple(k[4:7]))
+            pools[tuple(k[1:-4])].append(tuple(k[-4:-1]))
+if ternary:
+    a.opt.setOptionValue("presolve", "on")
+    a.opt.setOptionValue("solver", "ipm")
 start = time.time()
-for it in range(75):
+for it in range(12 if release112 else 75):
     before = len(a.keys)
     v = a.primal()
+    a.opt.setOptionValue("solver", "simplex")
+    a.opt.setOptionValue("presolve", "off")
     print(it, before, v, round(time.time() - start, 2), flush=True)
     if v > 5.0e-5:
         break

@@ -38,30 +38,38 @@ from trim162.confirm import (
     base,
 )
 
+addresses = ({0}, {1, 2}, {1}, {0, 2}, {2}, {0, 1})
+
 
 @cache
 def geometry(case, z, l, u, child=None):
     s, at, alpha, beta, r, *extra = case
-    assert (s, at) in [(0, 5), (1, 3), (1, 5)] and r in [-1, 0, 1, 2, 3, 5]
+    chosen = 10 <= r < 20
+    if chosen:
+        hole = (r - 10) % 2
+        r = (r - 10) // 2
+        assert r in (0, 1)
+    assert (s, at) in [(0, 5), (1, 3), (1, 5)] and r in [-1, 0, 1, 2]
     assert 0 <= u < 2 ** (l - 1) and z in (0, 1, 3, 5)
     j = 5 if r in (0, 1) else 4
     if child is not None:
-        assert z < 2 and j == 4 and child in (0, 1)
+        assert (
+            z < 2
+            and (j == 4 or chosen)
+            and child in range(6)
+            and (child < 2 or (z == 1 and not chosen))
+        )
     if z < 2:
         assert 1 <= l <= 4 and (l < 4 or u % 4 == 2 * (1 - s))
         widths = [256 // 2**l] * (3 ** (j - 1) - (z == r))
     else:
         assert l == 1 or (l == 3 and u in (1, 3))
-        arm = abs(alpha) if z == 3 else beta
-        whole44 = s == 0 and z == 5 and arm == 44
-        if whole44:
-            assert l == 1
-            arm = 0
+        arm = alpha if z == 3 else beta
         loss = 8 if z == (3, 5)[s] else 4
         assert arm in (16, 15, 16 - loss, 15 - loss) or (arm == 0 and l == 1)
-        full = 47 - loss + whole44
+        full = 47 - loss
         n = 18 - 3 * (loss == 4) - (at == z)
-        thin = (8 if alpha == -11 else 9) * (z == 3)
+        thin = 9 * (z == 3)
         if l == 1:
             widths = [full] * (n - thin) + [arm] * thin
         elif u == 1:
@@ -71,7 +79,10 @@ def geometry(case, z, l, u, child=None):
         widths = sorted(widths * 3 ** (j - 4), reverse=True)
     assert widths == sorted(widths, reverse=True)
     if child is not None:
-        widths = widths[: 9 * (1 + child)]
+        k = 3 ** (j - 2) * len(addresses[child]) - int(
+            chosen and z == r and child == hole
+        )
+        widths = widths[:k]
     fees = {}
     for m in rest:
         if m == 162 or (m == 486 and j == 5):
@@ -90,8 +101,11 @@ def blocks(z, depth, q):
 
 def check(case, cert, B):
     side, at, alpha, beta, r486, *extra = case
-    assert len(extra) <= 1 and (not extra or extra[0] in (3, 7, 8, 12, -8, -12, -88))
-    cut = 1 + (r486 in (0, 1))
+    assert len(extra) <= 2
+    mode = extra[1] if len(extra) == 2 else 0
+    assert mode in (0, -126, -198, -396, 1, 2)
+    assert not extra or extra[0] in (0, 3, 7, 8, 12, -8, -12, -88)
+    cut = 1 + (r486 in (0, 1) or r486 >= 10)
 
     held = required(side)
     assert len(held) == 11 and all(
@@ -132,7 +146,7 @@ def check(case, cert, B):
             _, z, l, u, j = k
             assert z < 2 and 0 <= j < 96 and cells[j][1] == 2 and cells[j][0] >= l
             assert 1 <= l <= 4 and 0 <= u < 2 ** (l - 1) and (l < 4 or u % 4 == q)
-            U[z, l, u, cells[j], 2] = -v * mass(cells[j])
+            U[z, l, u, cells[j], 3] = -v * mass(cells[j])
         elif tag == "eq":
             _, z, j = k
             assert type(j) == int and (24 if z < 2 else 48) <= j < 96 and z != 2
@@ -167,7 +181,7 @@ def check(case, cert, B):
                 x
                 for x in range(144)
                 if x % 48 in location(z, l, u)
-                and (h is None or int(x % 9 // 3 > 0) == h)
+                and (h is None or x % 9 // 3 in addresses[h])
             }
             prices = experiment(caps, 5, 0)(order, activities(shape))
             # For each listed modulus compute the combined price for the
@@ -191,12 +205,14 @@ def check(case, cert, B):
                 F = (refined_profile if z >= 3 else high_profile)(shape)
                 a = v * mass(i) * r * F[i[:2]]
                 if h is not None and i[1] == 2 and a:
-                    assign(z, l, u, base(i, b=1), a)
-                    U[z, l, u, i, h] += a
+                    fraction = min(Q(len(shape[0]) * 9, 3 ** shape[1]), Q(1))
+                    assign(z, l, u, base(i, b=1), fraction * a)
+                    for digit in addresses[h]:
+                        U[z, l, u, i, digit] += a
                 else:
                     assign(z, l, u, i, a)
     for z, l, u, i in {k[:4] for k in U}:
-        slope = max(U[z, l, u, i, b] for b in (0, 1, 2))
+        slope = max(U[z, l, u, i, b] for b in range(4))
         assign(z, l, u, i, slope)
         assign(z, l, u, base(i, b=1), -slope)
     for z, i in {cell for cell, h in D} | set(slopes):
@@ -211,15 +227,13 @@ def check(case, cert, B):
     )
 
     def price(m, f):
-        if m == 352 and extra:
+        if m == 352 and extra and extra[0]:
             tag = extra[0]
             if tag == -88:
                 return max(f[j] for j in range(0, 16, 2) if j != 8)
             if tag in (3, 7):
                 return max(f[tag], f[tag + 8])
             return f[tag] if tag > 0 else max(f[j] for j in range(16) if j != -tag)
-        if m == 486 and r486 in (3, 5):
-            return f[r486]
         if m == 486 and r486 == 2:
             assert gcd(m, 48) == 6
             return max(f[3], f[5])
@@ -227,6 +241,16 @@ def check(case, cert, B):
             return f[held[m][1]]
 
         def allowed(r):
+            if m == -mode and r % 6 == 4:
+                return False
+            if mode == 1 and m in (126, 198):
+                return r % 18 == 10
+            if mode >= 2 and m in (126, 198, 396):
+                if m == 126:
+                    return r % 18 == 10
+                if m == 198:
+                    return r % 18 == 4
+                return r % 6 == 4
             if m == 180 and r % 6 == 0:
                 return r % 9 == 0
             if m == 126 and r % 6 == 4:

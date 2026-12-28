@@ -5,10 +5,15 @@ from pathlib import Path
 from math import gcd, lcm
 import sys, json, gzip
 
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
+relax = False
 if __name__ == "__main__":
-    args = [x for x in sys.argv[3:] if x != "--fast"]
+    relax = "--relax" in sys.argv
+    args = [x for x in sys.argv[3:] if x not in ("--fast", "--relax")]
     leaf_args = (
         [args]
         if args
@@ -37,15 +42,8 @@ from trim162.refine import refine
 
 
 def gridof(side, z162, alpha, beta, z486):
-    assert side in (0, 1) and z162 in (3, 5) and z486 in (-1, 0, 1, 2, 3, 5)
-    shift = alpha == -11
-    if shift:
-        assert (side, z162, beta, z486) == (1, 3, 0, -1)
-        alpha = 11
+    assert side in (0, 1) and z162 in (3, 5) and z486 in (-1, 0, 1, 2)
     assert alpha in ((7, 8, 15, 16) if side == 0 else (11, 12, 15, 16))
-    wide44 = side == 0 and beta == 44
-    if wide44:
-        beta = 0
     assert beta == 0 or beta in ((11, 12, 15, 16) if side == 0 else (7, 8, 15, 16))
     J = 5 if z486 in (0, 1) else 4
     M = 256 * 3**J
@@ -60,8 +58,7 @@ def gridof(side, z162, alpha, beta, z486):
             return [256 // 2**l] * (3 ** (J - 1) - (z == z486))
         total = 39 if z == (3, 5)[side] else 43
         n = 18 - 3 * (total == 43) - (z == z162)
-        total += int(wide44 and z == 5)
-        narrow = (9 - shift) if z == 3 else 0
+        narrow = 9 if z == 3 else 0
         half = alpha if z == 3 else beta
         if l == 1:
             W = [total] * (n - narrow) + [half] * narrow
@@ -118,7 +115,11 @@ def subtree(l, u, depth, q):
     return {group(h) for h in range(u, 8, 2 ** (l - 1))}
 
 
-def charge(listed, rates, side, grid, z486, a352):
+def inside(d, h):
+    return h == -1 or ((d == h // 2) == (h % 2 == 0))
+
+
+def charge(listed, rates, side, grid, z486, a352, mode):
     required = {
         10: 0,
         22: 0,
@@ -138,7 +139,9 @@ def charge(listed, rates, side, grid, z486, a352):
         return sum(
             listed[z, l, u, m, -1]
             + sum(
-                listed[z, l, u, m, h] for h in (0, 1) if m % 9 or h == int(a % 9 >= 3)
+                listed[z, l, u, m, h]
+                for h in range(6)
+                if m % 9 or inside(a % 9 // 3, h)
             )
             for l, u in grid
             for z in (0, 1, 3, 5)
@@ -151,12 +154,27 @@ def charge(listed, rates, side, grid, z486, a352):
                 rates[z, l, h % (1 << (l - 1)), b, r]
                 for l in range(1, 5)
                 for z in A
-                for r in ((-1, d) if j else (-1, 0, 1))
+                for r in range(-1, 6)
+                if not j or inside(d, r)
             )
             for A in ([(z,) for z in Z] if j else [(0, 1), (3, 5)])
             for h in range(8)
-            for d in (0, 1)
+            for d in range(3)
         )
+
+    def branch(m, b):
+        if mode < 0:
+            return m != -mode or b % 6 != 4
+        if mode == 1:
+            return m not in (126, 198) or b % 6 == 4 and b % 9 == 1
+        if mode == 2:
+            if m in (126, 198, 396):
+                if b % 6 != 4:
+                    return False
+                if m == 198:
+                    return b % 9 == 4
+
+        return True
 
     M = grid[1, 0].labels
     assert required.keys() <= M
@@ -167,16 +185,10 @@ def charge(listed, rates, side, grid, z486, a352):
             else max(
                 cost(m, b)
                 for b in range(gcd(m, 144))
-                if (m != 180 or b % 6 != 0 or b % 9 == 0)
+                if branch(m, b)
+                and (m != 180 or b % 6 != 0 or b % 9 == 0)
                 and (m != 126 or b % 6 != 4 or b % 9 == 1)
-                if (
-                    m != 486
-                    or z486 == -1
-                    or z486 == 2
-                    and b % 2
-                    or z486 in (3, 5)
-                    and 3 * (b % 2) + b % 3 == z486
-                )
+                if (m != 486 or z486 == -1 or z486 == 2 and b % 2)
                 and (
                     m != 352
                     or not a352
@@ -194,14 +206,24 @@ def charge(listed, rates, side, grid, z486, a352):
         )
         for m in M
     )
-    return F(low, S), sum(t * tail(j, b) for (j, b), t in rem.items())
+    losses = {}
+    if relax:
+        for m, r in required.items():
+            t = gcd(48, m)
+            losses[m] = [F(cost(m, a) - cost(m, r), S) for a in range(t)]
+    return F(low, S), sum(t * tail(j, b) for (j, b), t in rem.items()), losses
 
 
-def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
+def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0, mode=0):
     assert a352 in (0, 3, 7, 8, 12, -8, -12, -88)
+    missing = -1
+    if 10 <= z486 < 20:
+        z486, missing = divmod(z486 - 10, 2)
+        assert z486 in (0, 1)
+    assert mode in (0, -126, -198, -396, 1, 2)
     grid = gridof(s, z162, alpha, beta, z486)
     split = 2 * (1 - s)
-    odd = (3, 5) if beta not in (0, 44) else (3,)
+    odd = (3, 5) if beta else (3,)
     X = [[F(0)] * 96 for _ in range(6)]
     D = defaultdict(F)
     bounds = {}
@@ -218,20 +240,31 @@ def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
     limit = {}
 
     def part(z, l, u, h):
-        assert z in (0, 1) and z486 not in (0, 1) and h in (0, 1)
+        assert (
+            z in (0, 1)
+            and 0 <= h < 6
+            and (h < 2 or (z == 1 and z486 not in (0, 1)))
+            and (z486 not in (0, 1) or missing != -1)
+        )
         if (z, l, u, h) not in sub:
+            J = 5 if z == z486 else 4
+            M = 256 * 3**J
             points = [
                 x
-                for x in grid[l, u].U
-                if x % 2 == 0 and x % 3 == z and (x % 9 >= 3) == h
+                for x in range(M)
+                if x % 2**l == 2 * u
+                and x % 3 == z
+                and inside(x % 9 // 3, h)
+                and (z != z486 or x % 243 != z + 3 * missing)
             ]
-            assert len(points) == (1 + h) * 9 * (256 // 2**l)
-            data = Check(rows.Domain(points, 8, 4), grid[l, u].groups)
+            nrows = (1 + h % 2) * 3 ** (J - 2) - (z == z486 and h == missing)
+            assert len(points) == nrows * (256 // 2**l)
+            data = Check(rows.Domain(points, 8, J), grid[l, u].groups)
             for m, prices0 in data.V.items():
                 n = min(256 // 2**l, 256 // gcd(m, 256)) * min(
-                    9 * (1 + h), 81 // gcd(m, 81)
+                    nrows, 3**J // gcd(m, 3**J)
                 )
-                fee = -((-n * S) // lcm(m, 20736))
+                fee = -((-n * S) // lcm(m, M))
                 assert fee >= prices0[z]
                 data.V[m] = tuple(c if i != z else fee for i, c in enumerate(prices0))
             sub[z, l, u, h] = data
@@ -259,7 +292,7 @@ def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
         assert all(type(a) == int for a in (args[:-1] if tag == "p" else args))
         if tag == "p":
             l, u, *choice, a, b, c, order = args
-            assert choice in ([], [0], [1])
+            assert len(choice) <= 1 and (not choice or 0 <= choice[0] < 6)
             child = choice[0] if choice else -1
             assert (
                 z in (0, 1, 3, 5)
@@ -288,8 +321,11 @@ def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
                 if not y:
                     continue
                 if child >= 0 and T[i][1] == 2:
-                    quota[z, l, u, i, child] += v * y
-                    high_part(z, l, u, i - 8, v * y * mu[i] / mu[i - 8])
+                    for digit in range(3):
+                        if inside(digit, child):
+                            quota[z, l, u, i, digit] += v * y
+                    fraction = F(26, 27) if z == z486 and child == missing == 0 else 1
+                    high_part(z, l, u, i - 8, v * y * mu[i] / mu[i - 8] * fraction)
                 else:
                     high_part(z, l, u, i, v * y)
         elif tag == "t":
@@ -327,7 +363,7 @@ def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
             bounds[z, i] = -v
     for key in set(limit) | {k[:4] for k in quota}:
         z, l, u, i = key
-        t = max(quota[key + (0,)], quota[key + (1,)], limit.get(key, 0))
+        t = max(limit.get(key, 0), *(quota[key + (d,)] for d in range(3)))
         high_part(z, l, u, i, t)
         high_part(z, l, u, i - 8, -t * mu[i] / mu[i - 8])
     for i in range(24, 96):
@@ -354,7 +390,7 @@ def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
             cells[i] = max(F(0), C[0, i], C[1, i])
     high = (sum(b * c for b, c in zip(K, cells)) + E * max(cells)) / S
 
-    low, tail = charge(listed, rates, s, grid, z486, a352)
+    low, tail, losses = charge(listed, rates, s, grid, z486, a352, mode)
     gap = demand - low - tail - high
     assert norm > 0
     print(
@@ -368,6 +404,17 @@ def verify(cert, K, E, s, z162, alpha, beta, z486, a352=0):
         flush=True,
     )
     assert gap > 0
+    if losses:
+        print(
+            "relax",
+            json.dumps(
+                {
+                    m: [(gap - x) * 10**15 // norm for x in delta]
+                    for m, delta in losses.items()
+                }
+            ),
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+side 0 region 5 leaves 7 tuples 293534171136 uncovered 0
+side 1 region 3 leaves 24 tuples 293534171136 uncovered 0
+side 1 region 5 leaves 13 tuples 293534171136 uncovered 0
+PASS
