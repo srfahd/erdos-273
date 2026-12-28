@@ -44,7 +44,7 @@ For a set $A$ of labels let $c_l(A)$ be the increment for $l$ in $A$ in decreasi
 
 for a uniform $V$ is increasing and supermodular, being an average of restrictions.
 
-Insert the $C_j$ in increasing depth order with fixed ties. On $C_j$ the previously present label set $A$ is constant, since earlier cylinders contain it or miss it. Write $A'=A\cup\{j\}$. At any fixed first-axis point the increments $c_l(A')-c_l(A)$ telescope over the insertions containing it. At a second-axis point keep just the increments for $l$ whose $D_l$ contains that point. At the end their sum dominates $F$ of the actual active set by increasing differences, since the telescoped marginal for each retained label used a superset of its actual predecessors.
+Insert the $C_j$ in increasing depth order with fixed ties. On $C_j$ the previously present label set $A$ is constant, since earlier cylinders contain it or miss it. Write $`A'=A\cup\{j\}`$. At any fixed first-axis point the increments $c_l(A')-c_l(A)$ telescope over the insertions containing it. At a second-axis point keep just the increments for $l$ whose $D_l$ contains that point. At the end their sum dominates $F$ of the actual active set by increasing differences, since the telescoped marginal for each retained label used a superset of its actual predecessors.
 
 All increments are nonnegative. Integration bounds the cost of insertion $j$ by $u_j[G(A')-G(A)]$. Replace $A$ in this difference by the full set of predecessors of $j$, using supermodularity of $G$. Summation in the first-axis order gives
 
@@ -63,7 +63,7 @@ At fixed low ranks in a region use sets $A,B_0,B_1$ of active high labels. The f
  D_0=F(A\cup B_0)-F(A),\quad D_1=X-F(A\cup B_0).
 ```
 
-Each $D_h$ is nonnegative and increasing with the ranks. Increasing the underlying set while keeping a disjoint increment fixed can only increase the difference, and enlarging the increment can only help. Thus $X_*+D_h$ dominates $F(A\cup B_h)$ for each half, and $D_0+D_1=X-X_*$. Setting the binary rank to one gives exactly $X_*$. Also $X$ has nonnegative mixed differences in distinct rank axes. For two rank vectors the active set at their minimum is the intersection, while the active set at their maximum contains the union. Coupling unchanged ranks identically and raised ranks in increasing order gives the same inequalities after averaging in the 96 capped cells. This justifies the shape and half records.
+Each $D_h$ is nonnegative and increasing with the ranks. Increasing the underlying set while keeping a disjoint increment fixed can only increase the difference, and enlarging the increment can only help. Thus $`X_*+D_h`$ dominates $`F(A\cup B_h)`$ for each half, and $`D_0+D_1=X-X_*`$. Setting the binary rank to one gives exactly $X_*$. Also $X$ has nonnegative mixed differences in distinct rank axes. For two rank vectors the active set at their minimum is the intersection, while the active set at their maximum contains the union. Coupling unchanged ranks identically and raised ranks in increasing order gives the same inequalities after averaging in the 96 capped cells. This justifies the shape and half records.
 
 At ternary rank zero only the common labels of each parity are active. Write their sets as $C_s$ and the additional sets in each region as $Y_z$. At fixed ranks supermodularity gives
 
