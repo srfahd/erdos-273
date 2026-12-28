@@ -36,12 +36,28 @@ sys.path.insert(0, str(here))
 from sieve import task, saving, high_ratio, accelerate
 
 
+def saving_on_grid(d, z, half, address, shape):
+    """For 80 rows retain at least eight of the original nine rows of 270."""
+    bands, pure, excess = saving(d, z, half, address)
+    if z > 1:
+        return bands, pure, excess
+    widths, j = shape
+    assert j == 5 and len(widths) in (80, 81) and set(widths) == {128} and excess == 0
+    if len(widths) == 81:
+        return bands, pure, excess
+    lo, hi = bands
+    floor, avg = pure
+    adjusted = tuple((5 * x + 48 * y) / 53 for x, y in zip(lo, hi))
+    mean = tuple((x + 9 * y) / 10 for x, y in zip(floor, avg))
+    return (lo, adjusted), (floor, mean), excess
+
+
 def request(row, D, half, address):
     shape, caps, order = original_request(row, D)
-    return shape, caps, order, saving(caps[0], row[1], half, address)[0]
+    return shape, caps, order, saving_on_grid(caps[0], row[1], half, address, shape)[0]
 
 
-def check(word, cut, D, cert, B, prices, half, address, fixed198):
+def check(word, cut, D, cert, B, prices, half, address, fixed198, fixed126=False):
     required, units = Q(0), 0
     F, R, X = Counter(), Counter(), Counter()
     for k, mul in cert:
@@ -60,7 +76,7 @@ def check(word, cut, D, cert, B, prices, half, address, fixed198):
         required += Q(mul * sum(shape[0]), 256 * 3 ** shape[1])
         gamma = [Q(1000, 1000 - a) for a in req[1]]
         d = req[1][0]
-        bands, pure, extra = saving(d, z, half, address)
+        bands, pure, extra = saving_on_grid(d, z, half, address, shape)
         required += Q(mul * sum(shape[0]), 256 * 3 ** shape[1]) * extra
         for m, cost in pr.items():
             factor = 1 - pure[int(bool(m % 9))][min(4, (m & -m).bit_length() - 1) - 1]
@@ -83,6 +99,8 @@ def check(word, cut, D, cert, B, prices, half, address, fixed198):
 
     shared = {m: (0, 1) for m in (10, 22, 28, 40, 70, 88, 100, 250)}
     direct = {30: (0,), 42: (1,), 66: (int(word[4]),), 60: (1,), 150: (0,)}
+    if fixed126:
+        direct[126] = (1,)
     if address != 4:
         direct[270] = {0: (0,), 1: (1,), 3: (3, 5), 5: (1, 3, 5)}[address]
     if fixed198 != "J":

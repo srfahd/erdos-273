@@ -1,0 +1,6 @@
+prefixes 153792
+margins 427144170 427144172 maximum difference 3
+physical assignments 11136 unresolved 332
+closed grids 331T 333O 335D 551D 551T 553O
+open at 000 330 333D 333T 335T 35X 53X 550 553D 553T 555D 555O
+PASS
