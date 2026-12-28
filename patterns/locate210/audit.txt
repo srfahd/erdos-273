@@ -1,0 +1,9 @@
+binary inequalities 6331104
+excluded 57500 deferred 8036
+P 1892
+C 2048
+F0 2048
+F1 2048
+files checks tests H minimum1 minimum2
+171 442 6812 28825 51253253 51253255
+PASS
