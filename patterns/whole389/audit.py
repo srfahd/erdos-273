@@ -62,6 +62,31 @@ for w in equal:
     if w[6] == "3":
         assert w[4] in "01" and (w[3] == "1" or w[4] == "1")
     print(w)
+# Separate the tests that require the absence of a private point in region 1.
+conditional = set(json.load(gzip.open(here.parent / "point1" / "whole.gz")))
+assert set(equal) - conditional == {"0000100", "0001100"}
+assert len(conditional) == 7 and conditional <= set(equal)
+extra = set(json.load(gzip.open(here / "extra.gz")))
+assert extra == {"0000000", "0001003", "0001300", "0001500"} and extra <= conditional
+words -= extra
+equal = sorted(w for w in words if w.startswith("00"))
+assert len(words) == 37 and equal == [
+    "0000100",
+    "0000103",
+    "0001000",
+    "0001100",
+    "0001103",
+]
+for w in equal:
+    assert w[4] in "01"
+    if w[4] == "0":
+        assert w[3] == "1" and w[6] == "0" and w in conditional
+    if w[6] == "3" or w[3] == "0":
+        assert w[4] == "1"
+print("additional exclusions", sorted(extra))
+print(
+    "remaining", len(words), "including", len(equal), "with equal regions at 30 and 42"
+)
 print("All remaining words")
 for w in sorted(words):
     print(w)

@@ -2,6 +2,8 @@
 
 **Fahd AfwAllah** · 28 December 2026 · [Attribution and review status](../../README.md#attribution-and-review-status)
 
+[Four further comparisons](#adaptive-choice-of-caps) below force both 22 and 66 and reduce the branch to five words.
+
 ## Conditional theorem
 
 Assume [the same hypotheses and the same twelve pairs](../routes389/README.md#conditional-theorem) as in the previous whole-region argument, including the combined high estimates and the parity theorem. Work in case 389. The classes at 30, 42 and 60 are necessary by that argument. Suppose the residues at 30 and 42 agree modulo 6.
@@ -57,3 +59,70 @@ PYTHON
 ~~~
 
 Different solver versions may select different bases. Only the exact checks are needed for the proof.
+
+## Adaptive choice of caps
+
+There is a stronger conclusion for the same twelve pairs under the same hypothesis $a_{30}\equiv a_{42}\pmod6$. **Both 22 and 66 must have odd residues and private points.** In fact 66 must lie at 3 or 5 modulo 6, and the two classes are disjoint since 22 divides 66.
+
+Apply the same whole-region comparison to each of four more words in [extra.gz](extra.gz). Keep the original moduli, combined high estimates and full domain. There is no assumption about a second private point of 70. The only change is how the numerical search selects orders and triples of caps in thousandths. Each triple is priced independently of the search. Here are the lower bounds from [the first calculation](extra.txt) at scale $10^{15}$. Compare [the independent computation](extra-confirm.txt).
+
+| Word | Tests | Shape records | First floor |
+|---|---:|---:|---:|
+| `0000000` | 173 | 151 | 55222650 |
+| `0001003` | 156 | 152 | 773158260 |
+| `0001300` | 119 | 161 | 850004302 |
+| `0001500` | 107 | 162 | 376957054 |
+
+Both calculations give a minimum of 55,222,650. The first is one unit more conservative for two words. Each positive margin contradicts coverage. The [updated enumeration](audit.txt) leaves 37 normalized words. Of these 32 have different regions for 30 and 42. The five with agreement are
+
+~~~text
+0000100  0000103  0001000  0001100  0001103
+~~~
+
+In each of the five, 66 has code 0 or 1. Removing a redundant 66 gives a cover where 66 can be assigned nominally to region 3. This contradicts the list and proves the private point assertion. The only word with 66 in the region of 30 is `0001000`. Thus agreement of 30, 42 and 66 forces 60 into the opposite region and forces an odd 88 with a private point. The private point follows by deleting 88 alone if redundant. If in addition 88 agrees with 66 modulo 22, its private points must lie in the region of 60. Its part in the region of 30 is covered by 66, and 6 covers the other odd progression. In particular **30, 42, 60 and 66 cannot all agree modulo 6**.
+
+The [tests of the second region](../point1/README.md) are separate. They use the extra hypothesis that 70 has no private point in that region and cover two of the four words excluded here. Their count must not be subtracted again.
+
+### Replaying the four comparisons
+
+~~~sh
+python3 -Bu check.py "$NOTE25" "$UPDATE" --fast --extra
+python3 -Bu confirm.py "$NOTE25" "$UPDATE" 4 --extra
+~~~
+
+For the exploratory search use [the local separation routine](../trim162/adaptive.py). It first ranks triples by the current fractional placement, then varies one cap at a time with successively smaller steps. This only proposes inequalities. It need not find the best caps. Start afresh on each word with the orders of the old comparisons beginning with `00` and the 21 new ones above. Search for up to 90 solves, stopping at a proposal above the search threshold. For the first two words the objective was still negative after 90 solves. Retain the orders and caps from their final trials, add these to the same initial pool and restart with a fresh basis for up to 80 solves. The two positive proposals occurred at solves 37 and 7 of the second stage.
+
+~~~sh
+out=$(mktemp -d)
+for w in 0000000 0001003 0001300 0001500
+do
+  python3 -Bu adaptive.py "$NOTE25" "$UPDATE" "$out" "$w" 1
+done
+for w in 0000000 0001003
+do
+  python3 -Bu adaptive.py "$NOTE25" "$UPDATE" "$out" "$w" 2
+done
+python3 -B - "$out" <<'PYTHON'
+import gzip, json, sys
+from pathlib import Path
+out = Path(sys.argv[1])
+for w,cert in json.load(gzip.open("extra.gz")).items():
+    assert json.load(gzip.open(out / (w + ".gz"))) == cert
+PYTHON
+~~~
+
+### Unsuccessful probes
+
+The [diagnostic table](probes.csv) shows floating-point objectives in thousandths for the 32 words starting with `01` after thirteen solves each and for two other words at ninety solves with adaptive caps. The former use the standard menu with earlier orders from `01` and reuse cuts within each batch. These negative results prove nothing about the feasibility of a covering. To repeat the probes run
+
+~~~sh
+out=$(mktemp -d)
+for batch in 010 013
+do
+  python3 -Bu search.py "$NOTE25" "$UPDATE" "$out" "$batch"
+done
+for w in 0000103 0001103
+do
+  python3 -Bu adaptive.py "$NOTE25" "$UPDATE" "$out" "$w" 1
+done
+~~~

@@ -10,15 +10,20 @@ if not __debug__:
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
+extra = "--extra" in sys.argv
+if extra:
+    sys.argv.remove("--extra")
 from choice389.check import Replay, core, update
 from high389 import prices
 
 core.K, core.E = prices.table(update, core)
 replay = Replay(10, 6)
 seq = (30, 42, 22, 60, 66, 70, 88)
-records = json.load(gzip.open(here / "whole.gz"))
+records = json.load(gzip.open(here / ("extra.gz" if extra else "whole.gz")))
 sources = [s.split()[0] for s in (here / "sources.txt").read_text().splitlines()]
-assert sorted(records) == sorted(sources)
+assert sorted(records) == (
+    ["0000000", "0001003", "0001300", "0001500"] if extra else sorted(sources)
+)
 floors = []
 tests = shapes = 0
 print("word tests H floor")

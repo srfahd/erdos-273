@@ -13,6 +13,11 @@ runs = {
     "B": "0030303:18 0030503:14 0030103:12 0030003:12 0030000:12 0030100:12 0030300:12 0030500:12",
     "C": "0031303:18 0031503:14 0031103:12 0031003:12 0031000:12 0031100:12 0031300:12 0031500:12",
 }
+# A diagnostic sweep of the 32 cases with 30 and 42 in different regions.
+for start in ("010", "013"):
+    runs[start] = " ".join(
+        start + u + v + "0" + w + ":13" for u in "10" for v in "5310" for w in "30"
+    )
 batch = sys.argv[4]
 sys.argv = sys.argv[:4]
 
@@ -24,7 +29,7 @@ lp = ws.init(6)
 for filename in ("extra.gz", "paths.gz"):
     data = json.load(gzip.open(ws.here.parent / "routes389" / filename))
     for word, cert in data.items():
-        if word[:2] != "00":
+        if word[:2] != ("01" if batch in ("010", "013") else "00"):
             continue
         for k, t in cert:
             if k[0] == "p":

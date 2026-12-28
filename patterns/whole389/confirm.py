@@ -19,7 +19,11 @@ def run():
     note, update = map(Path, sys.argv[1:3])
     tables(note)
     B = revised(note, update)
-    records = json.load(gzip.open(here / "whole.gz"))
+    records = json.load(
+        gzip.open(here / ("extra.gz" if "--extra" in sys.argv else "whole.gz"))
+    )
+    if "--extra" in sys.argv:
+        assert sorted(records) == ["0000000", "0001003", "0001300", "0001500"]
     D = domain(10, 6)
     assert [sum(D[z][0]) // 3 for z in range(6)] == [24, 24, 0, 4, 0, 6]
     jobs = sorted(

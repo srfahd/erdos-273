@@ -9,16 +9,14 @@ remaining 41 with equal regions at 30 and 42 9
 0001103
 0001300
 0001500
+additional exclusions ['0000000', '0001003', '0001300', '0001500']
+remaining 37 including 5 with equal regions at 30 and 42
 All remaining words
-0000000
 0000100
 0000103
 0001000
-0001003
 0001100
 0001103
-0001300
-0001500
 0100000
 0100003
 0100100
