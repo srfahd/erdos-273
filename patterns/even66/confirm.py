@@ -12,7 +12,8 @@ sys.path.insert(0, str(here.parent))
 from loss0100.confirm import check, task, request, tables, revised, regions, domain, key
 
 
-def run(folder=here, sixty=0):
+def run(folder=here, sixty=0, large88=False):
+    assert not large88 or sixty == 1
     assert sixty in (0, 1)
     note, update = map(Path, sys.argv[1:3])
     tables(note)
@@ -31,12 +32,19 @@ def run(folder=here, sixty=0):
     for cut in sorted(cuts):
         D = domain(cut)
         group = "J" if (folder / ("J-" + cut + ".gz")).exists() else "35"
-        for letter in ("0" if sixty else "") + group:
+        for letter in ("0" if sixty and not large88 else "") + group:
             name = letter + "-" + cut
             names.add(name)
             cert = json.load(gzip.open(folder / (name + ".gz")))
             jobs.update(request(k, D, sixty) for k, v in cert if k[0] == "p")
-            rows.append(("010" + str(sixty) + letter + "03", cut, D, cert))
+            rows.append(
+                (
+                    "010" + str(sixty) + letter + ("00" if large88 else "03"),
+                    cut,
+                    D,
+                    cert,
+                )
+            )
     assert {p.stem for p in folder.glob("*.gz")} == names
     jobs = sorted(jobs)
     print("orders", len(jobs), flush=True)

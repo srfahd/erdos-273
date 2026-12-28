@@ -6,6 +6,7 @@ J-, 3- and 5- select files in the sibling directory even66.
 To work in even66b alone, add --even66b before any stems and use
 a separate output directory because some filenames are shared.
 To reoptimize files in agree, pass --agree before their stems.
+To reoptimize files in odd88, pass --odd88 before their stems.
 No saved weights or high-shape multipliers are reused. The two
 independent replays decide whether a numerical proposal succeeds.
 """
@@ -22,15 +23,18 @@ from columns1100.confirm import domain
 other = here.parent / "even66"
 later = here.parent / "even66b"
 agreement = here.parent / "agree"
-use_agreement = sys.argv[4:5] == ["--agree"]
-region60 = int(sys.argv[4:5] == ["--even66b"])
-folders = (agreement,) if use_agreement else (later,) if region60 else (here, other)
+odd88 = here.parent / "odd88"
+families = {"--agree": agreement, "--even66b": later, "--odd88": odd88}
+option = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] in families else None
+use_agreement = option == "--agree"
+region60 = int(option in ("--even66b", "--odd88"))
+folders = (families[option],) if option else (here, other)
 files = {p.stem: p for folder in folders for p in sorted(folder.glob("*.gz"))}
-keys = sys.argv[4 + region60 + use_agreement :] or ["all"]
+keys = sys.argv[4 + int(bool(option)) :] or ["all"]
 if keys == ["all"]:
     keys = sorted(files)
 assert keys and set(keys) <= files.keys()
-assert Path(sys.argv[3]).resolve() not in (here, other, later, agreement)
+assert Path(sys.argv[3]).resolve() not in (here, other, *families.values())
 sys.argv = sys.argv[:4]
 
 from force389 import search as ws
@@ -125,8 +129,9 @@ def model(stem):
         word = "000" + first + "100"
     elif "-" in stem:
         prefix, cut = stem.split("-")
-        assert prefix in (("0", "3", "5", "J") if region60 else ("3", "5", "J"))
-        word = "010" + str(region60) + ("." if prefix == "J" else prefix) + "03"
+        assert prefix in ("3", "5", "J") or (prefix == "0" and option == "--even66b")
+        last = "00" if option == "--odd88" else "03"
+        word = "010" + str(region60) + ("." if prefix == "J" else prefix) + last
     else:
         assert not region60
         word, cut = "0130100", stem

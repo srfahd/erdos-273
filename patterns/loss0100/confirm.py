@@ -104,8 +104,11 @@ def check(word, cut, D, cert, B, prices, branch=None):
             "0101303",
             "0101503",
             "0101J03",
+            "0101300",
+            "0101500",
+            "0101J00",
         )
-        shared[22], shared[88] = (0, 1), (3, 5)
+        shared[22], shared[88] = (0, 1), ((3, 5) if word[-1] == "3" else (0, 1))
         direct[66] = (3, 5) if word[4] == "J" else (int(word[4]),)
     if cut == "LSX":
         direct[108] = (0, 1)
