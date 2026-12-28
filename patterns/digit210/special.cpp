@@ -26,7 +26,8 @@ struct Grid {
   }
 };
 
-extern "C" int price(int d5, int d7, int d11, const int *labels, int rows,
+template<bool shared>
+int compute(int d5, int d7, int d11, const int *labels, int rows,
                      const I *events, I *output, int m70, int m210) {
   Wide totals[count] = {};
   constexpr I F = 78125, G = 117649, H = 161051;
@@ -58,14 +59,36 @@ extern "C" int price(int d5, int d7, int d11, const int *labels, int rows,
       g = origin;
     I balance = -d5 * F, n = 0, last0 = 0;
     Wide last[8] = {};
-    // One target on all positive ranks and on an extra u[1] of rank zero.
-    for(int a=1;a<8;++a){
-      I best=grid[a].add(jump[1][0]);
-      last[a]=Wide(u[a]-u[a+1])*best;
-      totals[m70]+=events[2]*last[a];
+    // Two targets may share a digit. In that case the first unit
+    // of suppression removes both before touching ordinary targets.
+    auto band = [&]() -> Wide {
+      I slack = max<I>(0, -balance);
+      if (shared && slack <= unit) {
+        return Wide(unit - slack) * grid[1].shifted(jump[1][0], n + 2)
+             + Wide(slack) * grid[1].shifted(jump[1][0], n);
+      }
+      I width = max<I>(0, (n + I(shared)) * unit - slack);
+      I q = width / unit, rem = width % unit;
+      Wide val = Wide(unit - rem) * grid[1].shifted(jump[1][0], q);
+      if (rem)
+        val += Wide(rem) * grid[1].shifted(jump[1][0], q + 1);
+      return val;
+    };
+    for (int a = 1; a < 8; ++a) {
+      if (shared && a == 1) {
+        last[a] = band();
+      } else {
+        if (shared)
+          grid[a].add(jump[1][0]);
+        I best = grid[a].add(jump[1][0]);
+        last[a] = Wide(u[a] - u[a + 1]) * best;
+      }
+      totals[m70] += events[2] * last[a];
     }
-    last[0]=Wide(u[1])*grid[0].shifted(jump[1][0],1);
-    totals[m70]+=events[2]*last[0];
+    if (!shared) {
+      last[0] = Wide(u[1]) * grid[0].shifted(jump[1][0], 1);
+      totals[m70] += events[2] * last[0];
+    }
     for (int m = 0; m < count; ++m) {
       if(m==m70||m==m210)continue;
       auto r = labels + 5 * m;
@@ -92,17 +115,13 @@ extern "C" int price(int d5, int d7, int d11, const int *labels, int rows,
           last0 = best;
         }
         Wide cost;
-        if (a == 1 && n) {
-          I width = max<I>(0, n * unit + min<I>(0, balance));
-          I q = width / unit, rem = width % unit;
-          cost = Wide(unit - rem) * grid[1].shifted(jump[1][0], q);
-          if (rem)
-            cost += Wide(rem) * grid[1].shifted(jump[1][0], q + 1);
+        if (a == 1 && (n || shared)) {
+          cost = band();
         } else if (pure)
           continue;
         else
           cost = Wide(u[a] - u[a + 1]) * best;
-        if(a==0)cost+=Wide(u[1])*(grid[0].shifted(jump[1][0],1)-best);
+        if (!shared && a == 0) cost += Wide(u[1])*(grid[0].shifted(jump[1][0],1)-best);
         gain += cost - last[a];
         last[a] = cost;
       }
@@ -113,4 +132,14 @@ extern "C" int price(int d5, int d7, int d11, const int *labels, int rows,
   }
   std::memcpy(output, totals, sizeof(totals));
   return 0;
+}
+
+extern "C" int price(int d5, int d7, int d11, const int *labels, int rows,
+                     const I *events, I *output, int m70, int m210) {
+  return compute<false>(d5, d7, d11, labels, rows, events, output, m70, m210);
+}
+
+extern "C" int shared_price(int d5, int d7, int d11, const int *labels, int rows,
+                     const I *events, I *output, int m70, int m210) {
+  return compute<true>(d5, d7, d11, labels, rows, events, output, m70, m210);
 }

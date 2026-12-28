@@ -14,7 +14,7 @@ The [consequences for the gaps](../README.md#consequences-for-the-gaps) and the 
 
 ## Reproduction
 
-Use the [two external paths](../../choice389/README.md#replay) and run from this directory. The [optional accelerator](../../loss0100/FAST.md) can be selected by appending `--fast` to the first command. All double events use Python integers.
+Use the [two external paths](../../choice389/README.md#replay) and run from this directory. The [optional accelerator](../../loss0100/FAST.md) can be selected by appending `--fast` to the first command. Double events use Python integers by default. Append `--paired` to use the [second accelerator](../README.md#optional-paired-accelerator).
 
 ~~~sh
 python3 -Bu ../check.py "$NOTE25" "$UPDATE" 2 --555T

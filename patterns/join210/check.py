@@ -36,7 +36,11 @@ from quarter66.confirm import (
 )
 
 from close150.confirm import geometry, retained
-from double import special
+
+if "--paired" in sys.argv:
+    from digit210.speclib import shared_price as special
+else:
+    from double import special
 
 grid = "555T" if "--555T" in sys.argv else "333T"
 if grid == "555T":

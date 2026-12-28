@@ -26,7 +26,8 @@ def events(shape, bands):
 from ctypes import CDLL, POINTER
 from pathlib import Path
 
-price = CDLL(str(Path(__file__).with_name("special.so"))).price
+library = CDLL(str(Path(__file__).with_name("special.so")))
+price = library.price
 price.argtypes = [
     c_int,
     c_int,
@@ -41,7 +42,15 @@ price.argtypes = [
 price.restype = c_int
 
 
-def special(req):
+def shared_price(req):
+    assert req[1][1] <= 714
+    engine = library.shared_price
+    engine.argtypes = price.argtypes
+    engine.restype = c_int
+    return special(req, engine)
+
+
+def special(req, engine=price):
     shape, caps, order, bands = req
     assert len(bands) == 2 and all(len(row) == 4 for row in bands)
     assert all(0 <= x <= losses(caps[0])[4] for row in bands for x in row)
@@ -53,7 +62,7 @@ def special(req):
     labels = (c_int * (5 * len(order)))(*(v for m in order for v in mixed[m]))
     scale, ev = events(shape, bands)
     totals = (c_int64 * (2 * len(order)))()
-    if price(
+    if engine(
         *caps, labels, len(ev) // 4, ev, totals, order.index(70), order.index(210)
     ):
         raise ArithmeticError

@@ -92,7 +92,7 @@ python3 -B audit.py
 python3 -B thirds.py
 ~~~
 
-Append `--fast` to the first command to use the [optional accelerator](../loss0100/FAST.md) for ordinary mixed requests. The double-event calculation always uses Python integers.
+Append `--fast` to the first command to use the [optional accelerator](../loss0100/FAST.md) for ordinary mixed requests. The double-event calculation uses Python integers by default.
 
 The [independent calculation](cross.py) checks [138,556 mixed prices](cross.txt). Insert 70 and 210 first in the ordinary kernel, moving the depth of 210 at 5 to two. Combine their charges. This already agrees with the double event except at rank one when $L<1$. There the ordinary interpolation uses $f(C+1)$ in place of $f(C+2)$ in the first term. Add the following correction to each prefix before taking differences, with an integer scale that avoids intermediate rounding.
 
@@ -119,3 +119,14 @@ All [42 upper bounds](restore.txt) are negative. The largest is $-18134946943$. 
 ~~~sh
 python3 -Bu restore.py
 ~~~
+
+## Optional paired accelerator
+
+The [integer kernel](../digit210/special.cpp) also implements the shared-digit event. Compile it as in [the distinct-digit calculation](../digit210/README.md#exact-checks), including the ordinary price helper. Append `--paired` to select this implementation instead of Python for double events. For example, from this directory run
+
+~~~sh
+python3 -Bu check.py "$NOTE25" "$UPDATE" 2 --fast --paired
+python3 -Bu check.py "$NOTE25" "$UPDATE" 2 --fast --paired --555T
+~~~
+
+Both targets enter at ranks two and above. At rank one an integer balance measures unused capacity. Up to one unit of spare capacity, interpolate between the grid maxima with $n+2$ and $n$ targets. Beyond one unit use the ordinary interpolation with $n+1$ before subtracting the spare capacity, truncated at zero. Rank zero has no extra target. The two labels are skipped in the remaining order, so the [size bounds](../loss0100/FAST.md#size-bounds) still apply. The two implementations give the same archived margins.
