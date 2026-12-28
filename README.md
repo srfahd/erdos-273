@@ -6,6 +6,10 @@
 
 ## Latest results
 
+### The location of 66 if 88 is absent or even
+
+Under the [same assumptions for the twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem), **if 88 is absent or even, 66 lies in the progression of 42 modulo 6**. Both 22 and 66 have private points there with different residues modulo 22. [Keeping 100, 150 and 250 together](patterns/joint0003/README.md) excludes `0100003` in all 35 geometries. The [two exact calculations](patterns/joint0003/audit.txt) cover 32,768 assignments. This leaves eight words in the family and 175 rows on the external list.
+
 ### Ten more exclusions for the twelve pairs represented by (10,6)
 
 Assume the [combined high estimates](patterns/high389/README.md) and [the stated frame](patterns/trim88/README.md#conditional-theorem). **The classes at 30 and 42 must occupy distinct progressions modulo 6, one at 3 and the other at 5. The class at 22 must be odd and have a private point.** A private point belongs only to its own class in the full cover.
