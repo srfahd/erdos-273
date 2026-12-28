@@ -11,7 +11,7 @@
 Assume the [frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Write $R_0$ and $R_1$ for the progressions modulo 6 containing the classes at 30 and 42 respectively.
 
 * **If 60 lies in $R_1$, then 88 must have an odd residue and a private point.** The private points of 22, 66 and 88 in $R_1$ occupy at least three residues modulo 88.
-* **If 88 is absent or even, then 60 lies in $R_0$, [126 lies in $R_1$](patterns/force126/README.md) and [100 has an odd residue](patterns/force100/README.md).** All three have private points. There is also a [restriction on the positions of 180 and 240](patterns/quarters1103/README.md#a-restriction-on-180-and-240).
+* **If 88 is absent or even, then 60 lies in $R_0$, [the class at 126](patterns/force126/README.md) lies in $R_1$ and [100 has an odd residue](patterns/force100/README.md).** All three have private points. There is also a [restriction on the positions of 180 and 240](patterns/quarters1103/README.md#a-restriction-on-180-and-240).
 
 The [exclusion of `0101103`](patterns/quarters1103/README.md) covers all 35 geometries. Its [audit](patterns/quarters1103/audit.txt) accounts for 315 certificates with 17,207 tests. The additional restrictions on `0100103` use [58](patterns/force126/audit.txt) and [35](patterns/force100/audit.txt) certificates. The [calculation in eighths](patterns/quarters1103/octaves.md) improves the overlap bound on an aligned branch, but the [whole-region comparison still admits a point](patterns/quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving).
 
