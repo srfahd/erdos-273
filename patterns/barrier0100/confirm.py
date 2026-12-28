@@ -180,7 +180,7 @@ def pair(state, b, c):
     return max(0, *(n + x * W[j % 3 + 1] + y * V[j // 3 + 1] for j, n in enumerate(N)))
 
 
-def prices(z, sixty, menu, order, weights):
+def prices(z, sixty, menu, order, weights, discounts=discounts):
     single, ordinary, outer, inner, bands = transform(order, weights, D[z][0])
     B = max(c[1] for c in menu) * 7**6
     C = max(c[2] for c in menu) * 11**5
@@ -232,7 +232,9 @@ def prices(z, sixty, menu, order, weights):
             yield cap, Q(low, 2 * area * L * v * w)
 
 
-def margins(z, sixty, menu, loc, X):
+def margins(
+    z, sixty, menu, loc, X, discounts=discounts, cylinder_discount=cylinder_discount
+):
     shape, rounded = D[z]
     assert shape[1] == 5
     fees = {}
@@ -255,7 +257,7 @@ def margins(z, sixty, menu, loc, X):
         for k in menu
     )
     cases = []
-    for c, low in prices(z, sixty, menu, order, w):
+    for c, low in prices(z, sixty, menu, order, w, discounts):
         d = c[0]
         gamma = [Q(1000, 1000 - a) for a in c]
         discount = discounts(d, z, sixty)
