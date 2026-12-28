@@ -1,4 +1,4 @@
-"""Partial 0101000 replay on 555T with 100 and 250 large and 150 in region 0."""
+"""Placement F replay for 0101000 and 0101103 with 60 in region 1."""
 
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -37,18 +37,23 @@ from sieve import task, saving, high_ratio, accelerate
 
 
 def saving_on_grid(d, z, half, address, shape):
-    """For 80 rows retain at least eight of the original nine rows of 270."""
+    """For n rows retain at least n-72 of the original nine rows of 270."""
     bands, pure, excess = saving(d, z, half, address)
     if z > 1:
         return bands, pure, excess
     widths, j = shape
-    assert j == 5 and len(widths) in (80, 81) and set(widths) == {128} and excess == 0
+    assert j == 5 and len(widths) in (78, 80, 81) and set(widths) == {128} and excess == 0
     if len(widths) == 81:
         return bands, pure, excess
     lo, hi = bands
     floor, avg = pure
-    adjusted = tuple((5 * x + 48 * y) / 53 for x, y in zip(lo, hi))
-    mean = tuple((x + 9 * y) / 10 for x, y in zip(floor, avg))
+    k = 81 - len(widths)
+    adjusted = tuple(
+        (5 * k * x + (54 - 6 * k) * y) / (54 - k) for x, y in zip(lo, hi)
+    )
+    mean = tuple(
+        (8 * k * x + (81 - 9 * k) * y) / (81 - k) for x, y in zip(floor, avg)
+    )
     return (lo, adjusted), (floor, mean), excess
 
 
@@ -97,7 +102,9 @@ def check(word, cut, D, cert, B, prices, half, address, fixed198, fixed126=False
             return max(C[m, z] for z in regions)
         return max(C[m, 0] + C[m, 1], C[m, 3] + C[m, 5])
 
-    shared = {m: (0, 1) for m in (10, 22, 28, 40, 70, 88, 100, 250)}
+    assert word in ("0101000", "0101103")
+    shared = {m: (0, 1) for m in (10, 22, 28, 40, 70, 100, 250)}
+    shared[88] = (0, 1) if word == "0101000" else (3, 5)
     direct = {30: (0,), 42: (1,), 66: (int(word[4]),), 60: (1,), 150: (0,)}
     if fixed126:
         direct[126] = (1,)

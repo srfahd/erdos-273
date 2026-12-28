@@ -13,9 +13,9 @@ from row270.check import regions, saving_on_grid
 from loss0100.confirm import key
 
 
-def audit():
+def audit(row_counts=(80, 81)):
     tests = 0
-    for z, d, n, h, a in product((0, 1), range(801), (80, 81), (0, 1, 2), (0, 1)):
+    for z, d, n, h, a in product((0, 1), range(801), row_counts, (0, 1, 2), (0, 1)):
         bands, pure, excess = saving_on_grid(d, z, h, a, ((128,) * n, 5))
         assert not excess
         lo, hi = bands
@@ -61,15 +61,19 @@ def audit():
     print("prefixes", tests)
 
 
-def labels():
+def labels(here=here, word="0101000"):
+    assert word in ("0101000", "0101103")
+    source = "regions1000" if word == "0101000" else "regions1103"
+    survivor = (int(word[4]), 0, 0)
     weights = Counter()
     for p in product(regions, regions, regions, regions, regions, (0, 3)):
         cut = key(*p)
         if cut is None:
             cut = str(p[0]) * 3 + ("T" if p[-1] else "D")
-        if (here.parent / "regions1000" / ("Z-" + cut + ".gz")).is_file():
+        if (here.parent / source / ("Z-" + cut + ".gz")).is_file():
             weights[cut] += 1
-    assert len(weights) == 17 and sum(weights.values()) == 348
+    size = (17, 348) if word == "0101000" else (21, 862)
+    assert (len(weights), sum(weights.values())) == size
     space = {c: set(product(regions, regions, (0, 1))) for c in weights}
     expected = set()
     for path in sorted(here.glob("*.gz")):
@@ -87,14 +91,14 @@ def labels():
             )
         )
     assert len(expected) == len(list(here.glob("*.gz")))
-    assert all(v in (set(), {(0, 0, 0)}) for v in space.values())
+    assert all(v in (set(), {survivor}) for v in space.values())
 
     def replay(name):
         out = {}
         rows = (here / name).read_text().splitlines()
         assert rows[-1] == "PASS"
         for row in rows:
-            if row.startswith("0101000 "):
+            if row.startswith(word + " "):
                 _, c, h, a, f, m = row.split()
                 k = (c, int(h), int(a), f)
                 assert k not in out and int(m) > 0
@@ -118,7 +122,7 @@ def labels():
         sum(weights[c] * len(v) for c, v in space.items()),
     )
     print("closed grids", *sorted(c for c, v in space.items() if not v))
-    print("open at 000", *sorted(c for c, v in space.items() if v))
+    print("open at", "".join(map(str, survivor)), *sorted(c for c, v in space.items() if v))
     print("PASS")
 
 

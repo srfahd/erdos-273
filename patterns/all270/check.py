@@ -1,4 +1,4 @@
-"""The remaining regional comparisons on 0101000, placement F, 126 in region 1."""
+"""The remaining regional comparisons on 0101000 and 0101103, placement F, 126 in region 1."""
 
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
@@ -23,8 +23,13 @@ from row270.check import (
 grids = "330 331T 333D 333O 333T 335D 335T 35X 53X 550 551D 551T 553D 553O 553T 555D 555O".split()
 
 
-def records():
-    open_cases = {c: set(product(regions, regions, (0, 1))) for c in grids}
+def records(here=here, word="0101000"):
+    assert word in ("0101000", "0101103")
+    survivor = (0, 0, 0) if word == "0101000" else (1, 0, 0)
+    cuts = grids if word == "0101000" else sorted(
+        p.stem[2:] for p in (here.parent / "regions1103").glob("Z-*.gz")
+    )
+    open_cases = {c: set(product(regions, regions, (0, 1))) for c in cuts}
     for path in sorted(here.glob("*.gz")):
         cut, tag = path.stem.split("-")
         fixed, k, r = tag
@@ -38,13 +43,13 @@ def records():
         yield cut, domain(cut), json.load(gzip.open(path)), h, addr, fixed
     remaining = []
     for c, space in open_cases.items():
-        assert space in (set(), {(0, 0, 0)}), (c, space)
+        assert space in (set(), {survivor}), (c, space)
         if space:
             remaining.append(c)
-    print("open only at 000", len(remaining), *remaining)
+    print("open only at", "".join(map(str, survivor)), len(remaining), *remaining)
 
 
-def run():
+def run(here=here, word="0101000"):
     note, update = map(Path, sys.argv[1:3])
     tables(note)
     B = revised(note, update)
@@ -54,8 +59,8 @@ def run():
     if "--fast" in sys.argv:
         func = accelerate
     elif "--signed" in sys.argv:
-        from signed import task as func
-    cases = list(records())
+        from all270.signed import task as func
+    cases = list(records(here, word))
     jobs = sorted(
         {
             request(k, D, h, addr)
@@ -76,7 +81,7 @@ def run():
     with ProcessPoolExecutor(max_workers=workers) as pool:
         prices = dict(zip(jobs, pool.map(func, jobs, chunksize=8)))
     margins = [
-        check("0101000", c, D, cert, B, prices, h, addr, f, fixed126=True)
+        check(word, c, D, cert, B, prices, h, addr, f, fixed126=True)
         for c, D, cert, h, addr, f in cases
     ]
     print("minimum", min(margins))
