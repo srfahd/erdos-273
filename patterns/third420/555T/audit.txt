@@ -1,0 +1,4 @@
+files 14 {'H': 1881, 'eq': 1538, 'D': 3244, 'p': 1314}
+ordinary, double, nested tests 876 261 177
+sets of widths 601
+PASS

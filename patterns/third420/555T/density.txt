@@ -1,0 +1,5 @@
+region 0 half 0 lower ppm 94811 at 555T-1010Y
+region 0 half 1 lower ppm 101695 at 555T-1010Y
+region 1 half 0 lower ppm 98721 at 555T-1010Y
+region 1 half 1 lower ppm 94811 at 555T-1010Y
+PASS
