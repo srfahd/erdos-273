@@ -123,7 +123,7 @@ def request(cut, k, key, omit40=None, shared40=False, shorten=None):
 
 
 @cache
-def weights(z, l, u, key, caps, n, keep70=False, omit40=None, shorten=None):
+def weights(z, l, u, key, caps, n, keep70=False, omit40=None, shorten=None, boost=False):
     assert 77 <= n <= 81
     s, h, p, j = map(int, key[:4])
     qs = [q for q in range(8) if inside(q, l, u)]
@@ -154,6 +154,10 @@ def weights(z, l, u, key, caps, n, keep70=False, omit40=None, shorten=None):
             G = max(1000, min(e * 7, 6000 - 1000 * b))
             outside = 3 if shorten == 30 and y == 0 else 2
             bonus = max(0, A - 1000 * outside) * (B - G)
+        if boost:
+            assert keep70 and omit40 is None and shorten is None
+            outside = 2 + z - (q % 4 == s) - (z == h == q % 2 == 0)
+            bonus = max(0, A - 1000 * max(1, outside)) * (B - G)
         return A, B, C, bonus
 
     ans, fees = Counter(), Counter()
@@ -193,7 +197,7 @@ def weights(z, l, u, key, caps, n, keep70=False, omit40=None, shorten=None):
     return ans, fees
 
 
-def low(cut, key, L, R):
+def low(cut, key, L, R, parity112=None):
     ss, h, pp, j = map(int, key[:4])
     even = {10, 22, 28, 40, 70, 100, 250}
     assert all(77 <= len(geometry(cut, z, 1, 0)[0][0]) <= 81 for z in (0, 1))
@@ -214,6 +218,9 @@ def low(cut, key, L, R):
             return z != 8 - int(cut[0])
         if cut == "LSX" and m in (108, 162):
             return (z < 2) == (m == 108)
+        if m == 112 and parity112 is not None:
+            assert parity112 in ("L", "S")
+            return r % 2 == int(parity112 == "S")
         if m == 28:
             return r % 4 == 0
         if m == 40:
@@ -256,6 +263,8 @@ def check(
     omit40=None,
     shared40=False,
     shorten=None,
+    boost=False,
+    parity112=None,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
@@ -295,7 +304,7 @@ def check(
             demand += v * Q(sum(shape[0]), 256 * 243)
             if z < 2:
                 w, pure = weights(
-                    z, l, u, key[:4], req[1], len(shape[0]), keep70, omit40, shorten
+                    z, l, u, key[:4], req[1], len(shape[0]), keep70, omit40, shorten, boost
                 )
             if (
                 not shorten
@@ -369,7 +378,7 @@ def check(
             slope = max(slope, slopes[z, i])
         X[z, i] += slope
         X[z, base(i, a=i[0] - 1)] -= slope
-    gap = demand - low(cut, key, L, R) - sum(high_total(X, *B))
+    gap = demand - low(cut, key, L, R, parity112) - sum(high_total(X, *B))
     assert weight > 0 and gap > 0, (key, gap)
     return gap * 10**15 // weight
 
