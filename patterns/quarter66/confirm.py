@@ -92,7 +92,7 @@ def factors(z, l, u, key, d):
             n = (
                 208
                 + 240 * (z == 0)
-                + 200 * (z == 0 and q % 2 == b)
+                + 200 * (z == (1 if len(key) == 6 else 0) and q % 2 == b)
                 + 200 * (q == s)
                 + 40 * (q % 2 == p)
             )
@@ -147,6 +147,9 @@ def low(cut, key, L, R):
     side, h = key[:2]
 
     spec = {30: 0, 42: 1, 60: 0, 150: 0}
+    if len(key) == 6:
+        spec[60] = 1
+        spec[198] = spec[270] = 0
     even = {10, 22, 28, 40, 70, 88, 100, 250, 256} | set(spec)
 
     def admitted(m, r):
@@ -160,6 +163,14 @@ def low(cut, key, L, R):
             return key[2] == "2" or r % 4 == 2 * int(key[2])
         if m == 66:
             return 3 * (r % 2) + r % 3 == int(key[3])
+        if len(key) == 6:
+            if m == 88:
+                return (
+                    r in {"J": (0, 2, 4, 6), "E": (0, 4), "1": (2,), "3": (6,)}[key[4]]
+                )
+            if m == 180 and key[5] != "J":
+                return 3 * (r % 2) + r % 3 == int(key[5])
+            return True
         if m == 198 and key[4] != "J":
             return (3 * (r % 2) + r % 3 == 1) == (key[4] == "I")
         return True

@@ -1,0 +1,10 @@
+0000JJ tests 60 terms 507 margin 248999299055
+0010JJ tests 78 terms 496 margin 395020327059
+1100JJ tests 70 terms 421 margin 364709461656
+11101J tests 75 terms 543 margin 10002251768
+11103J tests 77 terms 553 margin 14849838847
+1110E3 tests 102 terms 598 margin 191311644379
+1110E5 tests 68 terms 555 margin 972126512
+open 4 [(1, 1, 0, 0), (1, 1, 0, 1), (1, 1, 2, 0), (1, 1, 2, 1)]
+minimum 972126512
+PASS for 60 of 64 assignments

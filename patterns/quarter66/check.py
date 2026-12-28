@@ -12,7 +12,8 @@ from itertools import product
 
 from cases import select
 
-files = select(here, [v for v in sys.argv[3:] if v != "--fast"])
+if __name__ == "__main__":
+    files = select(here, [v for v in sys.argv[3:] if v != "--fast"])
 sys.argv = sys.argv[:3] + (["--fast"] if "--fast" in sys.argv[3:] else [])
 sys.path.insert(0, str(here.parent))
 from choice389.check import core, update, free, Check, rows, g, rem
@@ -44,7 +45,7 @@ def harmonics(z, l, u, a, key):
     choices = []
     for side, h, p in product(*(range(2) if c == "2" else [int(c)] for c in key[:3])):
         counts = sorted(
-            200 * (2 - z + (not z and q % 2 == h) + (q == side))
+            200 * (2 - z + (z == int(len(key) == 6) and q % 2 == h) + (q == side))
             + 40 * (not z)
             + 40 * (q % 2 == p)
             + 8
@@ -76,11 +77,21 @@ def charge(listed, rates, grid, key):
     side, half60 = int(key[0]), int(key[1])
 
     spec = {30: 0, 42: 1, 60: 0, 66: int(key[3]), 150: 0}
+    if key[3] == "0":
+        spec.update({60: 1, 198: 0, 270: 0})
+        if key[5] != "J":
+            spec[180] = int(key[5])
     if key[4] == "I":
         spec[198] = 1
     even = {10, 22, 28, 40, 70, 88, 100, 250, 256} | set(spec)
 
     def addressed(m, b):
+        if m == 88 and key[3] == "0":
+            return (
+                key[4] == "J"
+                or (key[4] == "E" and b in (0, 4))
+                or str(b // 2) == key[4]
+            )
         return m != 100 or key[2] == "2" or b == 2 * int(key[2])
 
     def cost(m):
