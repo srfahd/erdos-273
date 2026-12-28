@@ -1,5 +1,6 @@
 """Reprice the same 21 whole-region comparisons at each remaining complete word."""
 
+import os
 from collections import Counter
 import gzip, json, sys
 from itertools import product
@@ -16,12 +17,14 @@ if not __debug__:
 seq = (30, 42, 22, 60, 66, 70, 88)
 core.K, core.E = prices.table(update, core)
 certs = json.load(gzip.open(here / "paths.gz"))
+if os.environ.get("INCLUDE_EXTRA") == "1":
+    certs.update(json.load(gzip.open(here / "extra.gz")))
 words = [
     "".join(w)
     for w in product("035", "0135", "03", "0135", "0135", "03", "03")
     if not "".join(w).startswith(tuple(certs))
 ]
-assert len(words) == 115
+assert 0 < len(words) <= 115
 
 
 class Reprice(Replay):

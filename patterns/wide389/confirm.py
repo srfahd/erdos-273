@@ -18,7 +18,11 @@ def run(b, filename, a=0, partial=False):
     note, update = map(Path, sys.argv[1:3])
     tables(note)
     B = revised(note, update)
-    records = json.load(gzip.open(here / filename))
+    records = {}
+    for path in (filename if isinstance(filename, tuple) else (filename,)):
+        data = json.load(gzip.open(here / path))
+        assert not records.keys() & data.keys()
+        records.update(data)
     D = domain(a, b)
     assert [sum(D[z][0]) // 3 for z in range(6)] == (
         [24, 24, 0, 4, 0, 6]

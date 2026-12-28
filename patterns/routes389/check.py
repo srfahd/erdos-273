@@ -17,6 +17,9 @@ opts = ("035", "0135", "03", "0135", "0135", "03", "03")
 paths = {"".join(row) for row in itertools.product(*opts)}
 covered = set()
 cert = json.load(gzip.open(here / "paths.gz"))
+extra = json.load(gzip.open(here / "extra.gz"))
+assert cert.keys().isdisjoint(extra)
+cert.update(extra)
 floors = []
 print("prefix tests H floor covered")
 for path, rows in sorted(cert.items()):
@@ -41,4 +44,8 @@ print(
     "left",
     len(paths - covered),
 )
+for w in paths - covered:
+    assert w[0] == "0" and w[1] in "01" and w[3] in "01"
+    if w[1] == "0":
+        assert w[5] == "0"
 print("PASS")

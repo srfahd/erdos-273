@@ -25,12 +25,21 @@ lp = ws.Full()
 lp.fix({28: 0, 40: 0})
 ws.seed(lp, True)
 early = ("broad", "hot", "extended", "finder")
+first = ("A", "B", "C", "near", "0100", "0101", "0130", "0131")
+second = ("D", "E", "F", "G", "H")
+third = ("I", "J", "K")
 if run != "extended":
     seeds = [wide, ws.here / "whole.json.gz"]
     if run in ("focus", "last"):
         seeds.extend(ws.folder / f"small_{s}.gz" for s in early)
     if run == "last":
         seeds.append(ws.folder / "small_focus.gz")
+    if run in first + second + third or run in ("smaller", "full"):
+        seeds.append(src / "paths.gz")
+    if run in second + third:
+        seeds.extend(ws.folder / ("small_" + k + ".gz") for k in first)
+    if run in third:
+        seeds.extend(ws.folder / ("small_" + k + ".gz") for k in second[:4])
     for path in seeds:
         block = json.load(gzip.open(path))
         if path.name == "small_focus.gz":
@@ -53,6 +62,21 @@ paths = {
     "finder": "05 03 000 013 0101 003 0103 0105 0100",
     "focus": "030 050 0103",
     "last": "00050 00051 00053 0005",
+    "near": "000113 000103 00015 00010 00011",
+    "smaller": "00003 00005 00000 00001",
+    "full": "0100100 0100103 0030 0130",
+    "A": "003003 003013 003033 003053",
+    "B": "003103 003113 003133 003153",
+    "C": "0000303 0000500 0001303 0001503",
+    **{p: " ".join(p + d + "3" for d in "0135") for p in first[4:]},
+    "D": "010033 010133",
+    "E": "013003 013013",
+    "F": "013103 013113",
+    "G": "010003 010103",
+    "H": "010013 010113",
+    "I": "010003",
+    "J": "0100133 0100130",
+    "K": "0101133 0101130",
 }
 tree = {}
 for raw in paths[run].split():
@@ -64,6 +88,15 @@ for raw in paths[run].split():
         "finder": 1,
         "focus": 8,
         "last": 5,
+        "near": 6,
+        "smaller": 6,
+        "full": 6,
+        **dict.fromkeys(first[:3], 4),
+        **dict.fromkeys(first[4:], 3),
+        **dict.fromkeys(second, 7),
+        "I": 18,
+        "J": 7,
+        "K": 7,
     }[run]
     assignments = ws.fix(path)
     lp.fix(assignments)

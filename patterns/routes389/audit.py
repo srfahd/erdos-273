@@ -86,6 +86,9 @@ def geometry():
 
 def paths():
     C = json.load(gzip.open(Path(__file__).with_name("paths.gz")))
+    extra = json.load(gzip.open(Path(__file__).with_name("extra.gz")))
+    assert C.keys().isdisjoint(extra)
+    C.update(extra)
     paths = {
         "".join(x) for x in product("035", "0135", "03", "0135", "0135", "03", "03")
     }
@@ -96,13 +99,25 @@ def paths():
     print("leaves, covered, rest", len(cells), len(A), len(paths - A))
     print("surviving prefixes", Counter(x[:4] for x in sorted(paths - A)))
     assert all(x[0] == "0" and x[1] in "01" and x[3] in "01" for x in paths - A)
-    assert len(A) == 1421 and len(paths - A) == 115
-    print("surviving words")
-    for word in sorted(paths - A):
+    assert all(x[5] == "0" for x in paths - A if x[:2] == "00")
+    halves = json.load(gzip.open(Path(__file__).with_name("split.gz")))
+    removed = {key.split("-")[0] for key in halves}
+    assert removed == {"0100133", "0101130"}
+    assert set(halves) == {
+        w + "-" + b for w in removed for b in ("00", "01", "10", "11")
+    }
+    assert removed <= paths - A
+    left = paths - A - removed
+    assert len(left) == 63 and {w for w in left if w[5] == "3"} == {"0100130"}
+    print("removed by halves", sorted(removed))
+    print("surviving words", len(left))
+    for word in sorted(left):
         print(word)
     # Unnormalized placements. Use code 3 for a nominal destination of a
     # multiple of 3 that misses all live regions (codes 2 and 4).
     counted = 0
+    binary = 0
+    survivors = set()
     for values in product("012345", "012345", "03", "012345", "012345", "03", "03"):
         swap = values[0] == "1"
 
@@ -121,7 +136,18 @@ def paths():
         if x not in A:
             assert all(values[i] in "01" for i in (0, 1))
             assert values[3] in "01"
+            if values[0] == values[1]:
+                assert values[5] == "0"
+        if values[5] == "3":
+            for bit28, bit40, bit60 in product((0, 1), repeat=3):
+                binary += 1
+                bits = str(bit40 ^ bit28) + str(bit60 ^ bit28)
+                if x not in A and x + "-" + bits not in halves:
+                    survivors.add("".join(values))
+    assert survivors == {"0100130", "1001030"}
     print("raw tuples", counted)
+    print("tuples with code 3 at 70 including three bits", binary)
+    print("remaining orientations", sorted(survivors))
 
 
 if __name__ == "__main__":
