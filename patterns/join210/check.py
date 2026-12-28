@@ -237,6 +237,7 @@ def low(
     outside330=False,
     inside330=False,
     one192=False,
+    in_one=None,
 ):
     if large256:
         assert cut.endswith(("O", "U")) and 256 in retained(cut)
@@ -258,6 +259,10 @@ def low(
 
     def admitted(m, r):
         z = 3 * (r % 2) + r % 3
+        if in_one is not None and m in (180, 240):
+            assert cut in ("551D", "550T") and key == "1010Y" and physical is None
+            assert in_one in ("00", "01", "10", "11")
+            return (z == 1) == (in_one[int(m == 240)] == "1")
         if physical is not None and m in (180, 240):
             return physical.admitted(m, r, z)
         if m == 396 and location396 is not None:
@@ -362,6 +367,7 @@ def check(
     outside330=False,
     inside330=False,
     one192=False,
+    in_one=None,
     ninth=None,
     short_row=None,
 ):
@@ -549,6 +555,7 @@ def check(
             outside330,
             inside330,
             one192,
+            in_one,
         )
         - sum(high_total(X, *B))
     )
