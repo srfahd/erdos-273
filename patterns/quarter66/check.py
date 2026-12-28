@@ -73,7 +73,7 @@ def subtree(l, u, depth):
     return [u, u + 2] if l == 2 else [u]
 
 
-def charge(listed, rates, grid, key):
+def charge(listed, rates, grid, key, allowed_address=None):
     side, half60 = int(key[0]), int(key[1])
 
     spec = {30: 0, 42: 1, 60: 0, 66: int(key[3]), 150: 0}
@@ -118,6 +118,7 @@ def charge(listed, rates, grid, key):
             and (m != 40 or (b in (0, 2) if side == 2 else b == 2 * side))
             and (m != 60 or half60 == 2 or b == 2 * half60)
             and addressed(m, b)
+            and (allowed_address is None or allowed_address(m, z, b))
         )
 
     def tail(j, b):
@@ -132,7 +133,53 @@ def charge(listed, rates, grid, key):
     )
 
 
-def verify(cert, key, K, E, grid):
+def price_quarter(grid, key, z, l, u, a, b, c, order):
+    d, price, w, r = test(z, 2, a, b, c, 5, 0, order, data=[grid[l, u]])
+    H = harmonics(z, l, u, a, key)
+    if max(H) > 0:
+        coeff = [1 - 5 * h / (5 - F(1000, 1000 - a)) for h in H]
+        assert min(coeff) >= 0
+        w = [
+            y if T[i][2] else y * coeff[min(2, T[i][0] - 1)]
+            for i, y in enumerate(w)
+        ]
+
+    if max(H) > 0:
+        raw = pairs[grid[l, u], 5]
+        width = 1 + max(t[1] for t in raw.labels.values())
+        perm = sorted(order, key=lambda m: m % 5 == 0)
+        for band, h in enumerate(H):
+            if h == 0:
+                continue
+            part = copy(raw)
+            part.events = {}
+            part.f = [
+                [
+                    v if min(2, k // width) == band else 0
+                    for k, v in enumerate(xs)
+                ]
+                for xs in raw.f
+            ]
+            val = part.prices(z, {5: a, 7: b, 11: c}, 0, perm)
+            for m, y in val.items():
+                if m % 5:
+                    price[m] -= int(max(0, y - 1) * h)
+        mean = (
+            (2 * H[0] + H[1] + H[2]) / 4
+            if l == 1
+            else (H[1] + H[2]) / 2 if l == 2 else H[2]
+        )
+        for m in grid[l, u].V:
+            h = mean if m % (1 << (l + 1)) else H[-1]
+            price[m] -= int(price[m] * h)
+        for bn in r:
+            if bn % 5:
+                r[bn] *= 1 - H[-1]
+        assert min(price.values()) >= 0
+    return d, price, w, r
+
+
+def verify(cert, key, K, E, grid, *, pricer=price_quarter, allowed_address=None):
     X = [[F(0)] * 96 for _ in range(6)]
     D = defaultdict(F)
     bounds = {}
@@ -150,48 +197,7 @@ def verify(cert, key, K, E, grid):
         if tag == "p":
             l, u, a, b, c, order = args
             assert z in (0, 1, 3, 5) and v > 0 and (l, u) in grid and (l == 1 or z < 2)
-            d, price, w, r = test(z, 2, a, b, c, 5, 0, order, data=[grid[l, u]])
-            H = harmonics(z, l, u, a, key)
-            if max(H) > 0:
-                coeff = [1 - 5 * h / (5 - F(1000, 1000 - a)) for h in H]
-                assert min(coeff) >= 0
-                w = [
-                    y if T[i][2] else y * coeff[min(2, T[i][0] - 1)]
-                    for i, y in enumerate(w)
-                ]
-
-            if max(H) > 0:
-                raw = pairs[grid[l, u], 5]
-                width = 1 + max(t[1] for t in raw.labels.values())
-                perm = sorted(order, key=lambda m: m % 5 == 0)
-                for band, h in enumerate(H):
-                    if h == 0:
-                        continue
-                    part = copy(raw)
-                    part.events = {}
-                    part.f = [
-                        [
-                            v if min(2, k // width) == band else 0
-                            for k, v in enumerate(xs)
-                        ]
-                        for xs in raw.f
-                    ]
-                    val = part.prices(z, {5: a, 7: b, 11: c}, 0, perm)
-                    for m, y in val.items():
-                        if m % 5:
-                            price[m] -= int(max(0, y - 1) * h)
-                mean = (
-                    (2 * H[0] + H[1] + H[2]) / 4
-                    if l == 1
-                    else (H[1] + H[2]) / 2 if l == 2 else H[2]
-                )
-                for m in grid[l, u].V:
-                    h = mean if m % (1 << (l + 1)) else H[-1]
-                    price[m] -= int(price[m] * h)
-                for bn in r:
-                    if bn % 5:
-                        r[bn] *= 1 - H[-1]
-                assert min(price.values()) >= 0
+            d, price, w, r = pricer(grid, key, z, l, u, a, b, c, order)
             demand += v * d
             norm += v
             for m, y in price.items():
@@ -248,7 +254,7 @@ def verify(cert, key, K, E, grid):
         if not T[i][1]:
             cells[i] = max(F(0), C[0, i], C[1, i])
     high = (sum(b * c for b, c in zip(K, cells)) + E * max(cells)) / S
-    low, tail = charge(listed, rates, grid, key)
+    low, tail = charge(listed, rates, grid, key, allowed_address)
     gap = demand - low - tail - high
     assert norm > 0
     print(
