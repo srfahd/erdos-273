@@ -28,7 +28,7 @@ python3 -Bu confirm.py "$NOTE25" "$UPDATE" 2
 python3 -B audit.py
 ~~~
 
-After building both helpers, the [combined replay](../last378/reproduce.py) compares both stages with all six archived outputs. It checks the restrictions on 126 and 100. The word itself remains open.
+After building both helpers and the [special price helper](../digit210/README.md#exact-checks), the [combined replay](../last378/reproduce.py) compares the archived outputs for 126, 100 and the [subsequent restrictions](../thirds0103/status.md). The word itself remains open.
 
 ~~~sh
 python3 -B ../last378/reproduce.py "$NOTE25" "$UPDATE" --word 0100103 --parallel 4
