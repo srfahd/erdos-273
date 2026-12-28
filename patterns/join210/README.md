@@ -75,6 +75,13 @@ In the original coordinates the two intersections of 70 with $R_0,R_1$ are each 
 
 Suppose 420 is absent. Each of the three classes modulo 210 splits into two different classes modulo 420. The two halves differ modulo 4 since $210\equiv2\bmod4$, and halves from different classes stay distinct even modulo 210. If in any one of the three classes all the private points belonged to one half, insert the class at 420 on that half. This is permitted since 421 is prime and 420 was unused. The inserted class leaves the frame, 88 and all destinations defining `333T` unchanged. In particular 420 is a mixed label, separate from the row and column deletions. The new cover would lack the required private point of the corresponding label in its specified region, a contradiction. All six halves therefore contain private points. In particular the digits of 70 and 210 both differ from that of 28 modulo 7, and $G$ differs from the digit of 60 modulo 5. Otherwise 28 or 60 would cover a whole half of the appropriate class.
 
+### Two consequences of the half argument
+
+* **If 420 and 630 are absent, there are at least twelve gap residues modulo 1260.** In each of the six halves above, private points must occupy at least two different residues modulo 9. Otherwise insert 420 on the other half of the same class modulo 210 and insert 630 on its single occupied third in this half. This works since 631 is prime and $\operatorname{lcm}(210,9)=630$. The two insertions remove every private point in the required region for the label in question and do not affect the defining placements of `333T`. Since $\operatorname{lcm}(420,9)=1260$, the six counts add. In particular, if 180 is in $R_1$ with digit $G$ and differs from 126 modulo 9, **neither 70 nor 210 agrees with 126 modulo 7**. Such an agreement would let 126 and 180 cover different thirds of the half in $R_1$ agreeing with 180 modulo 4.
+* **If 210 agrees with 28 modulo 7, then 420 is necessary in $R_1$ with digit $G$ and a third residue modulo 7 distinct from those of 70 and 210.** The half of 210 agreeing with 28 modulo 4 is covered by 28. Removing a redundant 420 would still leave this half covered, contrary to the conclusion for 420 absent. Thus 420 is present and necessary. Move 420 onto the other half of 210 and put 210 over the former 420. The resulting cover still has geometry `333T`. Its new 210 must belong to $R_1$, have digit $G$ and differ from 70 modulo 7. If it agreed with the original 210 modulo 7 as well, the former 420 would have been contained in that original 210 and redundant.
+
+The [finite check](thirds.py) tests the two insertions in the first assertion for all subsets of each of the 210 classes on the period 1260. It also checks the intersections with 126 and 180. All [13,440 tests](thirds.txt) use just congruences, independently of the price calculations.
+
 ## Reproduction
 
 The 14 certificates contain 1,269 tests and 428 use the double event. The [replay](replay.txt) has 658 distinct price requests, including 268 using the double event. Its minimum normalized margin is 4587044878 in units of $10^{-15}$ in `333T-1110Y`. The [audit](audit.txt) checks 645 sets of coefficients. Use the [two external paths](../choice389/README.md#replay) and run in this directory.
@@ -82,13 +89,24 @@ The 14 certificates contain 1,269 tests and 428 use the double event. The [repla
 ~~~sh
 python3 -Bu check.py "$NOTE25" "$UPDATE" 4
 python3 -B audit.py
+python3 -B thirds.py
 ~~~
 
 Append `--fast` to the first command to use the [optional accelerator](../loss0100/FAST.md) for ordinary mixed requests. The double-event calculation always uses Python integers.
 
+The [independent calculation](cross.py) checks [138,556 mixed prices](cross.txt). Insert 70 and 210 first in the ordinary kernel, moving the depth of 210 at 5 to two. Combine their charges. This already agrees with the double event except at rank one when $L<1$. There the ordinary interpolation uses $f(C+1)$ in place of $f(C+2)$ in the first term. Add the following correction to each prefix before taking differences, with an integer scale that avoids intermediate rounding.
+
+```math
+\gamma_5\lambda (1-L)_+ \big(f(C+2)-f(C+1)\big).
+```
+
+~~~sh
+python3 -Bu cross.py 3
+~~~
+
 ## Restoring the price of 70
 
-The [diagnostic](restore.py) keeps the 14 sets of weights, orders and rounded prices. Restore the charge of 70 on region 0 tests. It has binary valuation one and meets every such test. As a sensitivity check, keep the full charge on whole-region tests but omit the charge on tests contained entirely in one specified half. The last two columns indicate which half still pays in addition to the whole region. These choices do not discount the full-region price for any partial coverage of 70.
+The [diagnostic](restore.py) keeps the 14 sets of weights, orders and rounded prices. Restore the charge of 70 on region 0 tests. It has binary valuation one and meets every such test. As a sensitivity check, keep the full charge on whole-region tests but omit the charge on tests contained entirely in one specified half. The last two columns indicate which half still pays in addition to the whole region. These choices retain the full-region price. As a further check, in each of the 117 whole-region tests in region 0, recompute the price of 70 on just the inner 64 columns of each row. This removes binary rank one from its price. The rounded price stays exactly the same in every test. Thus that change alone gives no improvement with these orders.
 
 Let $m$ be the recorded floor, $W$ the total weight and $C$ the restored weighted price in integer units of scale $S$. An upper bound on the new normalized margin in units of $10^{-15}$ is
 
