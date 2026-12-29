@@ -1499,3 +1499,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Posiciones en 101.** La [comparación de 30 casos](patterns/right101/README.md) coloca 112 en el octavo 0, 88 en el cuarto 3 y 352 en ese mismo cuarto. Se puede tomar el dieciseisavo 3. También se necesita 250 impar. Se enumeraron las 32 permutaciones relevantes, con verificación independiente de las 16 asignaciones binarias de 4096 que llegan a este paso antes de fijar el noveno de 270. Dos de los pesos de 555T necesitaron sustitución en 553T, en Q2A y Q3A2.
 
 **Siguiente paso.** Resolver `Q3A3`. Separar 180 según su mitad y tercio no bastó en las pruebas exploratorias. Se probará en su lugar la intersección asociada a 330, 198 y 396.
+
+## 29 de diciembre de 2026 · Un punto privado de 70 en cada progresión
+
+**Resultado condicional.** Para `0100100` en 555T y 553T, queda descartada la ausencia de punto privado de 70 en la progresión de 30. Ya se conocía el de la progresión de 42. Las diez comparaciones finales por geometría en [555T](patterns/finish101/README.md) y [553T](patterns/finish553/README.md) usan la ubicación de 330, el tercio de 198 y la mitad y el tercio de 396. No se restringen 180, 336, 378 ni 420.
+
+**Paso crítico.** En el caso 12 de 555T la comparación de base da −16787797164 y el término de intersección añade 17247593720. La suma es 459796556 en unidades de $10^{-15}$. Los veinte términos se comprobaron por [integración racional independiente](patterns/finish553/integral.py), y los dos mínimos también sin el acelerador. Las pruebas pasaron la revisión adversarial.
+
+**Siguiente paso.** Deducir restricciones por intercambio a partir de los dos puntos privados, y medir qué ocurre al restituir el coste de 70 en la progresión de 30. No se pueden reutilizar sin prueba las ubicaciones de 126, 150 y 210 obtenidas al suponer que faltaba el punto privado.
