@@ -12,6 +12,12 @@
 
 The 35 geometries cover [all 2,048 nominal placements](patterns/finish1100/audit.txt) of six auxiliary labels. The [index](patterns/finish1100/index.txt) checks the original fifteen exclusions and the 430 positive comparisons for the other twenty geometries in both arithmetic modes. The counts apply to a single word in this family. The family remains open and the external list still has 175 unresolved targets in this project.
 
+### Private points in the remaining word
+
+In `0100100` the class at 70 [needs a private point in each progression](patterns/both70/README.md) in `555T` and `553T`. A private point belongs only to that class. The [index](patterns/both70/index.txt) checks 244 comparisons across these two geometries. This leaves both geometries open with the private points present. [Restoring the charge of 70](patterns/both70/README.md#limit-of-the-comparison) makes the final twenty comparisons fail with the saved weights.
+
+In all 35 geometries, if a cover exists it can be chosen to avoid simultaneous agreement of 70 with 28 modulo 7 and with 40 modulo 5 when 28 and 40 lie on opposite halves. The [exchange at 280](patterns/both70/README.md#application-to-280) preserves the geometry.
+
 ### Geometries excluded in 0101100
 
 The key common-digit comparison puts 70 and 210 together modulo 5 and apart modulo 7. It applies to [the nineteen full geometries](patterns/unionPortfolio/README.md) and [the sixteen with deleted rows](patterns/unionLossR1/README.md). See the [complete proof and dependencies](patterns/finish1100/README.md#proof).
@@ -64,7 +70,7 @@ The following implications are internal to the proof for `0101100` in [this geom
 3. [112 agrees with 28 modulo 4](patterns/opp420/README.md) and [270 lies with 30](patterns/target270T/README.md). [Grouping three targets on the common digit](patterns/group420/README.md) and [the half restriction in region 0](patterns/even420R0/README.md) leave two positions for 420. [198, 330 and 396 lie with 42](patterns/at330T/README.md).
 4. [100 differs from the common digit](patterns/gtzero/README.md). The five classes at 10, 30, 40, 70 and 100 therefore use all five digits. The private point at 330 excludes the digit of 10. The other four possibilities all contradict the [final comparisons](patterns/finish555T/README.md#seven-comparisons).
 
-For `0100100` the [two-digit comparison](patterns/frontier70L/README.md#conditional-result-with-distinct-digits) and its [extension to free ternary positions](patterns/align70L/README.md) give the agreement of 70 and 210 modulo 5 only under the additional placements specified there.
+Earlier in `0100100` the [two-digit comparison](patterns/frontier70L/README.md#conditional-result-with-distinct-digits) and its [extension to free ternary positions](patterns/align70L/README.md) established agreement of 70 and 210 modulo 5 under additional placements. The [later proof](patterns/both70/README.md#proof) uses agreement under the temporary assumption that 70 has no private point in the progression of 30.
 
 ### What changed in 555T
 

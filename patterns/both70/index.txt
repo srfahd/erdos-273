@@ -1,0 +1,12 @@
+555T nominal choices 69730304
+553T nominal choices 69730304
+555T comparisons 122 tests 15345 grouped 3685
+fast minimum 170160608 555T close270 RQ3
+signed minimum 170160608 555T close270 RQ3
+553T comparisons 122 tests 14712 grouped 3582
+fast minimum 664393328 553T residual553 100-H1
+signed minimum 664393329 553T residual553 100-H1
+both comparisons 244 tests 30057 grouped 7267
+fast minimum 170160608 555T close270 RQ3
+signed minimum 170160608 555T close270 RQ3
+PASS
