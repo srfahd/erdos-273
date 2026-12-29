@@ -286,6 +286,24 @@ def run():
         "333T-1111",
         "555T-1111",
     }
+    data = lines("twins1111/replay.txt")
+    assert data[-2].startswith("positive 89 ") and data[-3].split()[2:4] == [
+        "comparisons",
+        "99",
+    ]
+    data = lines("last555T/replay.txt")
+    assert (
+        data[-3].split()[2:4] == ["comparisons", "88"] and int(data[-2].split()[-1]) > 0
+    )
+    mass["555T-1111"] = 0
+    print("555T-1111 removed", 1)
+    data = lines("oddTwins1111/replay.txt")
+    assert (
+        data[-2].split()[2:4] == ["comparisons", "148"]
+        and int(data[-2].split()[-1]) > 0
+    )
+    data = lines("evenTwins333/replay.txt")
+    assert data[0] == "cells 2144 residual 16" and int(data[-2].split()[-1]) > 0
     assert all(not qty[g] for g in ("11", "1S", "35X", "53X"))
     assert all(not w for tag, w in mass.items() if tag.endswith(("-1010Y", "-1011")))
     print("surviving labels", sum(v > 0 for v in mass.values()))
