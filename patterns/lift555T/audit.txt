@@ -1,0 +1,5 @@
+word files checks tests
+0100100 105 192 3928
+0101100 140 512 7015
+total 245 704 10943
+PASS

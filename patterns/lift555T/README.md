@@ -59,3 +59,21 @@ python3 -B check.py
 python3 -B direct.py
 python3 -B real.py "$NOTE25" "$UPDATE"
 ~~~
+
+## Testing binary quarters
+
+The obstruction above does not extend automatically to quarter tests. In a separate [signed experiment](transfer.py), fix the 544 explicit destinations in each point. Allow the 16 tail groups their usual maxima. Take the quarter of 40 to be 1 in the transformed coordinates, the halves of 60 and 100 to be odd and that of 28 even. This is possible in the displayed assignments by permuting the quarters in one half. Use the [binary comparison](../more198Z/README.md) with 198, 270 and 330 in regions 1, 0 and 1, respectively. Move the compulsory length for 66 to region 1, and use the actual region of 60 in each word. These are trials for specified locations only.
+
+Keep the rank-zero saving from 126 in its third. Here the common-digit and extra rank-one discounts are off. Keep the [overlap correction](../more198Z/README.md#the-overlap-correction) only when 60 lies in region 0. For clarity, the second binary slot in the trial code only switches this last correction. The width and address functions use the actual half of 60 in either case. This experiment retains the original separate pure prices. It does not use the joint correction just proved.
+
+Compare the vector [`555T-10J-111`](../more198Z/555T-10J-111.gz) with the two trial vectors obtained by numerical optimization for [`0100100`](trial/0100100.gz) and [`0101100`](trial/0101100.gz). The [first calculation](transfer.txt) and [second calculation](signed.txt) give negative normalized floors in units of $10^{-15}$ in all four trials. For the signed calculation each test rounds up at most 544 separate prices at [scale](../loss0100/FAST.md) $10^{16}$. Taking the weighted mean and flooring the reported margin therefore costs less than 56 units at the displayed scale. The smallest absolute floor is 316493781690. This rules out a positive certificate with those prices and multipliers. It gives no feasibility result for the full collection of binary tests.
+
+## Reproducing the restrictions on both words
+
+The [seven stages](audit.txt) before the obstruction use 245 files, 704 comparisons and 10,943 regional tests. Their hypotheses are recorded separately for [`0100100`](../near0100/README.md) and [`0101100`](../odd100L/README.md). The combined command reruns both price calculations for each stage and the exact checks for the obstruction. The signed experiments are optional. Use the [two accelerators](../col88/README.md#reproduction) and external inputs as above.
+
+~~~sh
+python3 -B ../last378/reproduce.py "$NOTE25" "$UPDATE" --word remaining --parallel 4
+python3 -B transfer.py "$NOTE25" "$UPDATE" --fast
+python3 -B transfer.py "$NOTE25" "$UPDATE" --signed
+~~~

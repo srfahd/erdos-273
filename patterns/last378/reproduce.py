@@ -1,4 +1,4 @@
-"""Recompute the archived stages for one word with both price engines and compare archived transcripts."""
+"""Recompute the archived stages for the selected words with both price engines and compare archived transcripts."""
 
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
@@ -14,7 +14,8 @@ parser.add_argument(
     "--parallel", type=int, default=2, help="concurrent replay commands"
 )
 parser.add_argument(
-    "--word", choices=("0101000", "0101103", "0100103", "0100000"), default="0101000"
+    "--word", choices=("0101000", "0101103", "0100103", "0100000", "remaining"),
+    default="0101000", help="remaining checks the new restrictions for 0100100 and 0101100"
 )
 parser.add_argument(
     "--placements-only",
@@ -293,6 +294,22 @@ elif args.word == "0100000":
     for script in ("inventory", "widths", "retained_audit"):
         jobs.append(("more198Z", script, script, None))
     final = "more198Z"
+elif args.word == "remaining":
+    jobs = []
+    for stage in (
+        "near0100", "trace100", "lifts100", "odd100L", "point70L", "odd150L", "odd210L",
+    ):
+        jobs.extend([
+            (stage, "replay", "check", "2 --fast"),
+            (stage, "confirm", "confirm", "1 --fast"),
+            (stage, "audit", "audit", None),
+        ])
+    jobs.extend([
+        ("lift555T", "check", "check", None),
+        ("lift555T", "direct", "direct", None),
+        ("lift555T", "real", "real", ""),
+    ])
+    final = "lift555T"
 recent = [
     ("tail355", "audit", "audit", None),
     ("tail355", "replay", "replay", "--fast --paired"),

@@ -12,6 +12,17 @@
 
 The previous [necessity of an odd class at 88](patterns/finish0103/README.md) also gives a private point at 88, and its residue differs from that of 22 modulo 11. If 66 and 88 agree modulo 22, [22 has a private point in each progression](patterns/exchange0000/README.md#the-three-projections-modulo-22) and its private points in $R_1$ meet at least two residues modulo 88.
 
+### Necessary conditions in the two remaining words
+
+In either word **70 has a private point in the progression of 42, and 210 is necessary and has a private point**. In fact the trace of 70 in this progression is one residue modulo 210. If 210 were absent or redundant, putting it there would contradict the private point assertion. The proofs use the same frame and external estimates as above.
+
+| Word | Additional information |
+|---|---|
+| `0100100` | [70 has a private point in region 1](patterns/near0100/README.md). If none lies in region 0 then 210 is in region 1, [100 is odd](patterns/trace100/README.md), and its private points meet [at least three residues modulo 2100](patterns/lifts100/README.md). |
+| `0101100` | [100 is odd](patterns/odd100L/README.md), [70 has a private point in region 1](patterns/point70L/README.md), and [150](patterns/odd150L/README.md) and [210](patterns/odd210L/README.md) are both odd. Each of 100, 150 and 210 has a private point. |
+
+The [combined replay](patterns/lift555T/README.md#reproducing-the-restrictions-on-both-words) covers 245 files. The [exact small-region unions in `555T`](patterns/lift555T/README.md) expose a limitation of the whole-region method. Even after accounting for the unavoidable overlaps of the pure labels, both points still satisfy all comparisons of that method. Each point has a partial realization with private points at 557 distinct moduli. Neither covers all integers. The [binary trials](patterns/lift555T/README.md#testing-binary-quarters) show where the direct transfer of the earlier multipliers fails.
+
 ### Proof of the exclusion of 0100000
 
 Suppose 66 lies in $R_0$. The earlier reductions leave just `0100000`. The following steps are confined to that word.
