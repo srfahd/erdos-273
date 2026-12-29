@@ -31,7 +31,7 @@ The [integer calculation](replay.txt) reuses the vacant slot of 100 to store the
 
 ## Consequences for private points
 
-Now suppose 70 has no private point in $R_0$. Then [100 occurs with an odd residue](../trace100/README.md) and [210 occurs in $R_1$](../near0100/README.md#consequences-at-210). A gap outside $C_{100}$ would have been a private point of 70 in $R_0$. A gap inside $C_{100}$ is a private point of 100 unless it also lies in $C_{70}\cap R_0$. The triple intersection is empty or a single residue modulo $\operatorname{lcm}(100,70,6)=2100$. Thus at least three of the four gap residues contain private points of 100. This accounts for a shared point that could become private to 70 on deleting 100.
+Now suppose 70 has no private point in $R_0$. Then [100 occurs with an odd residue](../trace100/README.md) and [210 occurs](../near0100/README.md#consequences-at-210) in $R_1$. A gap outside $C_{100}$ would have been a private point of 70 in $R_0$. A gap inside $C_{100}$ is a private point of 100 unless it also lies in $C_{70}\cap R_0$. The triple intersection is empty or a single residue modulo $\operatorname{lcm}(100,70,6)=2100$. Thus at least three of the four gap residues contain private points of 100. This accounts for a shared point that could become private to 70 on deleting 100.
 
 For a fixed residue modulo 7 and a fixed one of $R_0,R_1$, $C_{100}$ gives at most one residue modulo 2100. At least two residues modulo 7 occur among its private points. Also $C_{100}$ cannot lie inside $C_{10}$, giving the inequality modulo 5.
 

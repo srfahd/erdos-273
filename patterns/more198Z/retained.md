@@ -2,9 +2,9 @@
 
 This refinement is for triple `000` with $s=h$ in the [binary comparison](README.md). Work in region 0, where 270 occupies the marked ninth $j=0$. Let
 
-~~~math
+```math
 d=48+40[s=p],\qquad f=\frac{200-d}{8d},\qquad D_*=d-\frac{200-d}{8}.
-~~~
+```
 
 Thus $0\le f\le1$. In thousandths the two possibilities for $D_*$ are **29** when $d=48$ and **74** when $d=88$.
 
@@ -17,10 +17,10 @@ Write $A=P_s+P_{s+4}$ and $B=P_{s+2}+P_{s+6}$ as in [the overlap correction](REA
 
 In the second case the two additional groups give, before trimming,
 
-~~~math
+```math
 8faA+(d-a)B=\frac{a}{d}(200-d)A+\left(1-\frac{a}{d}\right)dB
 \ \ge\ \min\{(200-d)A,dB\}.
-~~~
+```
 
 If $k$ rows modulo 243 were removed, each ninth still contains at least $9-k$ of its nine copies. Thus the original factor $(9-k)/9$ applies to all these lower bounds. Each chosen $u$ is at most the overlap and at most $(L-800)_+$.
 
@@ -28,10 +28,10 @@ If $k$ rows modulo 243 were removed, each ninth still contains at least $9-k$ of
 
 Let $a_5$ be the sum of all singleton lengths at 5 in ordinary units. On an unmarked row of the quarter of 40 it is at least $(800+d)/1000$. After the chosen overlap credit use a measure of mass $\gamma_5(1-a_5+u/1000)_+$. The actual forbidden union has length at most $a_5-u/1000$, so this mass is feasible. Its loss is at most $\gamma_5(a_5-\delta_5)-\gamma_5 u/1000$. Its total mass is at most
 
-~~~math
+```math
 \gamma_5(200-d+u)/1000
 \ \le\ \gamma_5(200-D_*)/1000.
-~~~
+```
 
 This last bound lies between $\gamma_5/25$ and $\gamma_5/5$. In addition to removing rank zero, it permits the removal of $\gamma_5 D_*/1000$ from exact rank one. On marked rows use only the ordinary rank-zero rule with the stated overlap credit. The estimates for pure and high labels need no extra saving from rank one in this refinement.
 

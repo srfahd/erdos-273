@@ -32,7 +32,13 @@ Indeed this is increasing differences for the fixed physical discount. It is eno
 
 All 540 region 1 tests have caps $i/1000,j/1000$ at 5 and 7 satisfying $0\le i\le248$ and $306\le j\le310$. Include 10 and 250 in every list below. For integers $r,t\ge0$, let $P(r,t)$ be the price of this list with $r$ active requirements of individual length $1/7$ and $t$ active targets of low type $5\cdot7$, with no further labels. The actual residues do not enter this price. The individual requirements come from 42, 28 and 126. The targets are 70 and 210.
 
-For $f(x)=(1000x-7j)_+/(7000-7j)$ at the nonnegative integers let $g$ be its linear interpolation. Put $s=(i-208)_+$ and $L=s/160$. The [singleton interpolation](../rederive339/README.md#singleton-loss-and-spare-capacity) gives, up to a common singleton term,
+For nonnegative integers $x$ put
+
+$$
+f(x)=(1000x-7j)_+/(7000-7j),\qquad s=(i-208)_+,\qquad L=s/160.
+$$
+
+Let $g$ be the linear interpolation of $f$. The [singleton interpolation](../rederive339/README.md#singleton-loss-and-spare-capacity) gives, up to a common singleton term,
 
 $$
 P(r,t)=W f(r)+\frac{160 g(r+(t-L)_+)+40 f(r+t)}{1000-i}.
@@ -44,7 +50,7 @@ Define the positive quantity
 
 $$
 D=P(2,2)-P(2,1)
-  =\frac{(200-s)1000+s(3000-7j)}{(1000-i)(7000-7j)} .
+=\frac{(200-s)1000+s(3000-7j)}{(1000-i)(7000-7j)} .
 $$
 
 Indeed $0\le L\le1/4$, $f(2)=0$ and $f(4)-f(3)=1000/(7000-7j)$.
