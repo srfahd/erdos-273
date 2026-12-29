@@ -1,0 +1,10 @@
+geometries 35 placements 2048 orientations 8
+fees 864 residues 755328 profiles 372
+comparisons 24 records [('D', 4707), ('H', 2162), ('eq', 2463), ('p', 1854)]
+fast B 1638945280 555T 111B
+fast R 10992068067 555T 111R
+fast U 16879624452 555T 111U
+signed B 1638945281 555T 111B
+signed R 10992068068 555T 111R
+signed U 16879624453 555T 111U
+PASS

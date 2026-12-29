@@ -1623,3 +1623,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Alcance.** Sigue abierta la única palabra `0100100` de la familia de doce parejas de `(10,6)`. El último [cambio de Pérez consultado](https://github.com/sergiopereez/erdos-273/commit/ed6ea538330d6f13715472b260fc74db45e1bc7d) deja 176 objetivos. De ellos este proyecto ha excluido `(10,34)` bajo sus cotas. No se ha eliminado un nuevo objetivo completo ni se ha enviado el trabajo a revisión externa.
 
 **Siguiente paso concreto.** En `555T-111` con 150 junto a 30 y 210 junto a 42, separar 420 según la progresión y su mitad respecto a 28. En la mitad de 420 conservar la misma posición para todos los precios de 210, 280 y 420 y el levantamiento de 150 al evaluar los cambios de fila. Intentar primero una desigualdad con ahorro en las casillas cuya fila no admita un segundo blanco. Si el signo se vuelve positivo, repetir en `101` y certificar ambos antes de extender a otras geometrías.
+
+## 30 de diciembre de 2026 · La alternativa de 126, 280 y 420 en 555T
+
+**Hipótesis de esta serie.** Se mantiene el marco de las doce parejas, la palabra `0100100` y las cotas externas de Pérez. En `555T` las clases de 150 y 210 están respectivamente en las progresiones de 30 y 42, denotadas por $R_0,R_1$. Se conservaron las dos cargas de 70.
+
+**Primer resultado.** De [126 en la progresión de 42, 280 impar y 420 impar](patterns/pairSmall/README.md) se cumplen al menos dos condiciones. Esto abarca las ocho orientaciones de 40, 60 y 100. Si 126 no está junto a 42, entonces tanto 280 como 420 tienen un privado. Los tres pares de condiciones alternativas se verificaron con 24 comparaciones y 1854 pruebas en cada aritmética. Los mínimos se alcanzaron en `111B`.
+
+**Segundo resultado.** Si 70 y 210 difieren módulo 5, [126 está junto a 42](patterns/union126/README.md). El precio de la unión usa ambos residuos y una condición módulo 7 sobre cada uno. Se verificaron ocho comparaciones y 530 pruebas por modo, con mínimo en `101`. Una revisión independiente reprodujo los dos cálculos enteros y las auditorías de ambos resultados.
+
+**Siguiente paso.** Bajo la hipótesis de que 126 no está junto a 42, aprovechar la coincidencia módulo 5 y fijar las posiciones necesarias de 250 y 270. Conservar también los levantamientos de 150 módulo 25 en la rama con 126 junto a 42.
