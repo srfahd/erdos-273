@@ -1,0 +1,11 @@
+case tests union active cells credit
+Xa 122 11 0 2160 0
+Xb 145 10 0 1584 0
+Xc 96 14 0 1404 0
+N0q 84 4 4 3150 14883607768
+N2q 99 5 5 3564 5660275996
+projections 2720 physical types 61
+records [('D', 717), ('H', 558), ('cells', 11862), ('eq', 505), ('p', 546), ('unions', 44)]
+fast minimum 301154550
+signed minimum 301154554
+PASS
