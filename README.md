@@ -8,9 +8,19 @@
 
 ### Three words remain for the twelve pairs represented by (10,6)
 
-**[88 must occur with an odd residue and a private point](patterns/finish0103/README.md)** under the [frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Its residue differs from that of 22 modulo 11. The latest proof excludes `0100103`. This leaves **`0100000`, `0100100` and `0101100`** in this family. The external count remains 175 rows.
+**[88 must occur with an odd residue and a private point](patterns/finish0103/README.md)** under the [frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Its residue differs from that of 22 modulo 11. The exclusion of `0100103` completes the parity argument at 88. This leaves **`0100000`, `0100100` and `0101100`** in this family. The external count remains 175 rows.
 
-Write $R_0$ and $R_1$ for the progressions modulo 6 containing the classes at 30 and 42 respectively. If 66 and 88 agree modulo 22, [private points of 22](patterns/finish0103/README.md#consequences-for-private-points) occur in both progressions and occupy at least two residues modulo 88. When 60 lies in $R_1$ as well, at least two such residues occur in $R_1$ itself.
+Write $R_0$ and $R_1$ for the progressions modulo 6 containing the classes at 30 and 42 respectively. If 66 and 88 agree modulo 22, [66 must lie in the progression of 42](patterns/exchange0000/README.md#the-three-projections-modulo-22). In that event 22 has a private point in $R_0$ and private points in at least two residues modulo 88 in $R_1$.
+
+### New restrictions in 0100000
+
+Under the same hypotheses, if 60 and 66 both lie in $R_0$, the word is `0100000`. Then **[88 has a private point in each progression](patterns/meet750/README.md)**. The digits of 22, 66 and 88 modulo 22 are pairwise distinct.
+
+* [100 and 250 are odd and 150 lies in the progression of 30](patterns/odd250Z/README.md).
+* [126 and 210 lie in the progression of 42](patterns/placeFZ/README.md). The class at 70 has [a private point there](patterns/exchange0000/README.md#the-digits-at-7).
+* [198](patterns/odd198Z/README.md), 270 and 330 each lie in one of the two progressions.
+
+The [proof guide and remaining cases](patterns/frontier0000/README.md) give the two chains of reasoning, the signed trials and the reproduction commands. On the eleven coordinates counted there, 16,384 nominal assignments remain. This word is still open.
 
 ### Proof of the exclusion of 0100103
 
