@@ -1,0 +1,4 @@
+addresses 144
+region 0 [('exchanges', 27720), ('omissions', 50400), ('projections', 4), ('proper masks', 29400), ('simultaneous cases', 4200)]
+region 1 [('omissions', 114240), ('projections', 4), ('proper masks', 85680), ('simultaneous cases', 28560)]
+PASS

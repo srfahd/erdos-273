@@ -1581,3 +1581,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Intento fallido en la otra rama.** En 555T con 210 junto a 42, 150 junto a 30 y 126 libre, las [comparaciones guardadas](patterns/tryR0/README.md) en `101` y `111` dan márgenes negativos. Son 243 pruebas por modo tras buscar pesos en doce rondas. Fijar además 126 junto a 42, 250 impar y 270 junto a 30 dejó también signos negativos en los ensayos de coma flotante. Esto limita los pesos encontrados, sin demostrar la factibilidad de la rama.
 
 **Siguiente paso.** Usar el dígito común en la rama de 210 junto a 30 para deducir la paridad de 420 y 280.
+
+## 29 de diciembre de 2026 · La mitad de 420
+
+**Resultado condicional.** En la rama de 210 junto a 30, [420 es impar y tiene un privado](patterns/odd420R/README.md). De las 14.692 pruebas regionales por modo, 2694 agrupan 70 y 210 en el dígito común. Las 280 comparaciones dan márgenes positivos. El mínimo en `1S-111` se repitió también sin el acelerador de agrupación. La prueba mantiene 280 libre.
+
+**Variación de los dígitos locales.** Si 420 está junto a 42, [hay privados de 70 y 420 congruentes entre sí](patterns/half420R/README.md) hasta cualquier profundidad binaria y ternaria prescrita. Si 420 está junto a 30, 210 tiene un privado en su mitad. Si además comparte el dígito común en 5, los tres tienen privados simultáneos. El argumento cambia los dígitos después de fijar las dos coordenadas, manteniendo los soportes y precios combinados. Las revisiones comprobaron el orden de condicionamiento, la conservación de las cargas y los 27.720 intercambios y 164.640 omisiones del control.
+
+**Siguiente paso.** Extender el método a 280 y permitir intercambiar blancos y dígitos individuales dentro de una misma clase binaria y ternaria.

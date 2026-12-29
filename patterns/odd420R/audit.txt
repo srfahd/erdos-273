@@ -1,0 +1,6 @@
+geometries 35 placements 2048 orientations 8
+fees 32864 projections 8834112 profiles 777
+comparisons 280 tests 14692 grouped 2694
+fast minimum 2379776457 1S 111
+signed minimum 2379776457 1S 111
+PASS
