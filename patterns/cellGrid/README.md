@@ -69,6 +69,8 @@ k-1\le 5-r.
 
 Hence **all** active eligible labels have private points in the witnessing fibre if $r\ge3$ and $k\ge4$. The same follows if any other active cell label outside the omitted label and the marked pair uses the digit at 5 of the omitted label or the common digit $G$.
 
+If instead the omitted label lies on $G$ and the witness is in $R_0$, the row $G$ contains $d\ge3$ cell labels, including 70, 210 and the omitted label. All $k$ cell labels have private points. Exchange $G$ in $X$ for any actual singleton row with $n$ cells of $U(B)$ over $Y$. Then $h=k-d+n\ge k-1$. Equality would give $n=d-1\ge2$, contradicting the distinct-row requirement for equality. Thus **each active singleton at 5 has at least $d$ private points with different residues at 7** on that fibre, including 10 and 30.
+
 ## Finite control
 
 The [check](audit.py) enumerates all row counts of a remaining grid, verifying the capacity formula for ordinary cells and for a required pair. It tests singleton exchanges for both axes and the supports for the four omissions. The [transcript](audit.txt) records the cases. No additional optimization or weight selection is needed.

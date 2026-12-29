@@ -1,0 +1,3 @@
+row vectors 32768 capacities 1114112
+row swaps 3852 column swaps 700 unique row cases 150
+PASS

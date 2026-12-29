@@ -1,0 +1,2 @@
+[('absent', 210), ('exchange', 87780), ('other lift', 210), ('same lift', 210)]
+PASS

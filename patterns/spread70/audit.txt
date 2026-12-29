@@ -1,0 +1,7 @@
+quarter lifts 980
+placements 2048 geometries 35
+projections 8834112 profiles 882 files 280
+comparisons 280 tests 21882 omissions 5414
+fast minimum 2296837686 1S 101
+signed minimum 2296837687 1S 101
+PASS
