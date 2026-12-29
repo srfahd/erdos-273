@@ -14,9 +14,19 @@ The 35 geometries cover [all 2,048 nominal placements](patterns/finish1100/audit
 
 ### Private points in the remaining word
 
-In `0100100` the class at 70 [needs a private point in each progression](patterns/both70/README.md) in `555T` and `553T`. A private point belongs only to that class. The [index](patterns/both70/index.txt) checks 244 comparisons across these two geometries. This leaves both geometries open with the private points present. [Restoring the charge of 70](patterns/both70/README.md#limit-of-the-comparison) makes the final twenty comparisons fail with the saved weights.
+**In `0100100` the private points of 70 occupy [at least two different residues modulo 8](patterns/spread70/README.md).** A private point belongs only to its own class. One of these residues is on the half modulo 4 of 28. In particular [70 differs from both 28 and 42 modulo 7](patterns/halfGrid/README.md). These conclusions hold across all 35 geometries under the assumptions above.
 
-In all 35 geometries, if a cover exists it can be chosen to avoid simultaneous agreement of 70 with 28 modulo 7 and with 40 modulo 5 when 28 and 40 lie on opposite halves. The [exchange at 280](patterns/both70/README.md#application-to-280) preserves the geometry.
+Write $R_0,R_1$ for the progressions of 30 and 42 respectively. The classes at [150](patterns/odd150all/README.md) and [210](patterns/even210/README.md) are necessary and each lies in one of these two progressions. The class at 70 [always has a private point in the progression of 42](patterns/near0100/README.md).
+
+| Additional hypothesis | Necessary consequences |
+|---|---|
+| 210 lies in the progression of 30 | [150 lies there and 126 lies with 42](patterns/jointR0/README.md). The classes at [70 and 210 agree modulo 5 and differ modulo 7](patterns/unionGrid/README.md). Both [280](patterns/odd280R/README.md) and [420](patterns/odd420R/README.md) are necessary and odd. The class at [210 differs from 28 modulo 7](patterns/share28/README.md). |
+| 70 has no private point in the progression of 30 | [210 lies with 42](patterns/near0100/README.md#consequences-at-210). Again [70 and 210 agree modulo 5 and differ modulo 7](patterns/unionFull/README.md). This hypothesis is excluded in [two T geometries](patterns/both70/README.md), [LSX and the six B geometries](patterns/twoWeak/README.md) and [00, 01 and 551O](patterns/groupPriv/README.md). |
+| 150 and 210 both lie with 42 in `555T` | [126 lies with 42](patterns/bothR1/README.md). |
+
+The [exchange at 280](patterns/quarter280/README.md#concentration-and-exchange-at-280) links the digits of 70 and 280 under a concentration hypothesis now excluded by the two-quarter result. The more general [grid argument](patterns/cellGrid/README.md) fixes the binary and ternary coordinates and keeps track of which of the 35 pairs of digits at 5 and 7 need coverage. This gives simultaneous private points, [a common row in the progression of 30](patterns/rowGrid/README.md) when 210 lies there, and [additional restrictions modulo 25](patterns/liftGrid/README.md). Some conclusions can require different choices of the fixed coordinates.
+
+The [combined index](patterns/spread70/index.txt) checks 3,120 positive comparisons with 196,902 regional tests per arithmetic mode across fifteen tables. The counts concern several different implications. **Both placements of 210 remain open.** In particular [two inconclusive comparisons](patterns/tryR0/README.md) give negative margins in `555T` with 210 in the progression of 42 and 150 in the progression of 30. The saved weights do not decide those cases.
 
 ### Geometries excluded in 0101100
 
