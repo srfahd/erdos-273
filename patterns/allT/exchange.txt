@@ -1,0 +1,6 @@
+m originals forbidden supports retained minimum
+112 112 224 256 121 4
+198 66 330 1024 676 4
+270 180 630 64 16 4
+exchanges at 336 3024
+PASS

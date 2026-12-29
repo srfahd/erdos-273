@@ -1,0 +1,53 @@
+frames 12 capacities 128 64 32 16 8 4 2 1
+333D 3n 5 0
+ region 3 trees 4 area 960 rows 14x48 18x16 22x0
+  depth 2 720 720 480 288 144 72 36 18
+ region 5 trees 1 area 1836 rows 27x36 27x32
+333D 3w 3n 0
+ region 3 trees 3 area 852 rows 5x48 9x32 27x12 13x0
+  depth 2 576 576 480 324 216 108 54 27
+  depth 3 288 288 288 144 72 36 18 9
+ region 5 trees 1 area 1944 rows 54x36
+333D 3w 5 0
+ region 3 trees 3 area 960 rows 5x48 9x32 27x16 13x0
+  depth 2 576 576 480 432 216 108 54 27
+  depth 3 288 288 288 144 72 36 18 9
+ region 5 trees 1 area 1836 rows 27x36 27x32
+333D 5 3n 0
+ region 3 trees 3 area 996 rows 14x48 27x12 13x0
+  depth 2 720 720 480 324 216 108 54 27
+ region 5 trees 1 area 1800 rows 45x36 9x20
+333D 5 5 0
+ region 3 trees 3 area 1104 rows 14x48 27x16 13x0
+  depth 2 720 720 480 432 216 108 54 27
+ region 5 trees 1 area 1692 rows 18x36 27x32 9x20
+  depth 2 864 864 864 432 216 108 54 27
+333D 5 5 9
+ region 3 trees 3 area 1104 rows 14x48 27x16 13x0
+  depth 2 720 720 480 432 216 108 54 27
+ region 5 trees 1 area 1692 rows 27x36 18x32 9x16
+555D 3w 3n 0
+ region 3 trees 1 area 828 rows 18x36 9x20 27x0
+ region 5 trees 6 area 1968 rows 41x48 13x0
+555D 3w 3w 9
+ region 3 trees 1 area 828 rows 18x32 9x16 27x4
+ region 5 trees 6 area 1968 rows 41x48 13x0
+555D 3w 5 0
+ region 3 trees 1 area 936 rows 18x36 9x20 27x4
+ region 5 trees 6 area 1860 rows 14x48 27x44 13x0
+  depth 2 1188 1188 864 432 216 108 54 27
+555D 5 3n 0
+ region 3 trees 1 area 972 rows 27x36 27x0
+ region 5 trees 15 area 1824 rows 32x48 9x32 13x0
+555D 5 3w 0
+ region 3 trees 1 area 972 rows 27x32 27x4
+ region 5 trees 15 area 1824 rows 32x48 9x32 13x0
+555D 5 5 0
+ region 3 trees 1 area 1080 rows 27x36 27x4
+ region 5 trees 7 area 1716 rows 5x48 27x44 9x32 13x0
+  depth 2 1188 1188 864 432 216 108 54 27
+555D 5 5 9
+ region 3 trees 1 area 1080 rows 27x36 27x4
+ region 5 trees 8 area 1716 rows 14x48 18x44 9x28 13x0
+  depth 2 1044 1044 828 432 216 108 54 27
+PASS
