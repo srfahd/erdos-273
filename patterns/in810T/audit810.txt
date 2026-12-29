@@ -1,0 +1,7 @@
+assignments 1350
+Y 150
+I 120
+J 480
+F 480
+G 120
+PASS
