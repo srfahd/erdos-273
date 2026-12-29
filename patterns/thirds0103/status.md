@@ -26,7 +26,7 @@ All statements here still assume the twelve pairs, the external estimates and 88
 * The [two small destinations](../smallpair/README.md) of 96 and 108 differ. The [comparison for 162](../extend355/README.md) puts it beside 108. The [six W comparisons](../extend355/vertical.md) and [five further comparisons](../extend355/pairs.md) put 192 beside 96. Each of the four classes has a private point and the four are pairwise disjoint.
 * In region 3, [108 and 162 must use the wide rows](../wide33/README.md), while [96 and 192 must have original residue 10 modulo 16](../wide33/ten16.md) whenever they are there.
 * **[256 must occur and have a private point](../private256/README.md).** If 256 is [odd](../pairs550/others.md), 486 lies with 108 and 162, has a private point and is disjoint from all four classes above. If 486 is absent or outside the region of 108, then 256 has even residue and a private point. The private points of each of 108 and 162 then occupy at least two residues modulo 243.
-* In `1010Y`, [100 cannot have digit $G$](../mark100/README.md). This comparison shortens the events of 70 and 210 together in region 1.
+* In `1010Y`, [100 cannot share the digit of 70](../mark100/README.md) modulo 5. This comparison shortens the events of 70 and 210 together in region 1.
 * In `333T` and `555T`, in cases `1010Y` and `1110Y`, [112 has a private point in the half of 28](../force112/README.md) and differs from 28 modulo 7. The [joint ternary comparison](README.md) gives a further exclusion in `333T` with the additional hypotheses stated there.
 
 ## Counting the remaining assignments

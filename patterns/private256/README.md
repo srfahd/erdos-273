@@ -23,11 +23,15 @@ In the [covering inequality](../rederive339/README.md) one can pay for a cell in
 The [verifier](verify.py) establishes the following three strict inequalities for every certificate.
 
 ```math
-\begin{aligned}
-N(C+D)&>71\max(W_3,W_5),\\
-N(C+D)&>48W_x+15\max(W_0,W_1),\\
-ND&>2W_x.
-\end{aligned}
+N(C+D)>71\max(W_3,W_5),
+```
+
+```math
+N(C+D)>48W_x+15\max(W_0,W_1),
+```
+
+```math
+ND>2W_x.
 ```
 
 ## Consequences
