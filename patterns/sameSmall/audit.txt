@@ -1,0 +1,10 @@
+geometries 35 placements 2048 orientations 8
+fees 864 projections 755328 profiles 619
+comparisons 24 tests 2026 grouped 678
+fast X 8424844936 555T 111X
+fast S 77468405761 555T 111S
+fast Z 464241047 555T 010Z
+signed X 8424844937 555T 111X
+signed S 77468405761 555T 111S
+signed Z 464241048 555T 010Z
+PASS

@@ -1,0 +1,7 @@
+geometries 35 placements 2048 orientations 8
+orientation and quarter pairs 32 representatives 16
+fees 864 projections 503552 profiles 378
+comparisons 16 tests 2012 grouped 441
+fast 10669198701 555T 1010
+signed 10669198701 555T 1010
+PASS

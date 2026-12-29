@@ -1633,3 +1633,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Segundo resultado.** Si 70 y 210 difieren módulo 5, [126 está junto a 42](patterns/union126/README.md). El precio de la unión usa ambos residuos y una condición módulo 7 sobre cada uno. Se verificaron ocho comparaciones y 530 pruebas por modo, con mínimo en `101`. Una revisión independiente reprodujo los dos cálculos enteros y las auditorías de ambos resultados.
 
 **Siguiente paso.** Bajo la hipótesis de que 126 no está junto a 42, aprovechar la coincidencia módulo 5 y fijar las posiciones necesarias de 250 y 270. Conservar también los levantamientos de 150 módulo 25 en la rama con 126 junto a 42.
+
+## 30 de diciembre de 2026 · 126 queda fijado en toda la geometría 555T
+
+**Resultado.** Bajo el mismo marco, palabra y cotas, [126 está en la progresión de 42](patterns/force126T/README.md), tiene un privado y difiere de 42 módulo 7. Ya no hace falta imponer dónde están 150 y 210. Esto vale para las ocho orientaciones de `555T`.
+
+**Prueba.** Las ramas con 210 en la progresión de 30 y con ambos en la de 42 estaban resueltas para esta implicación. En la otra rama, suponer que 126 falta o está fuera de la progresión de 42 fuerza que 280 y 420 sean impares y que 70 y 210 coincidan módulo 5. Con ese dígito común [250 es impar y 270 acompaña a 30](patterns/sameSmall/README.md). En la comparación final se conservan las dos columnas de 70 y 210, se cuenta 270 en un noveno y se distingue el cuarto de 88 solo donde hace falta. Se toma una sola vez la corrección por solapamiento.
+
+**Control.** Las 24 comparaciones de 250 y 270 y las 16 finales dan márgenes positivos en ambas aritméticas. Mínimos respectivos de 464241047 y 10669198701 en unidades de $10^{-15}$ en el modo rápido. En `1010` se repitió también el precio agrupado sin acelerador. Las auditorías y la revisión adversarial no dejaron objeciones abiertas.
+
+**Pendiente.** Esta implicación no excluye `555T`. Para 126 en su posición obligatoria hay que conservar las restricciones de los residuos módulo 25 y comprobar las direcciones comunes de 280 y 420.
