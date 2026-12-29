@@ -6,21 +6,19 @@
 
 ## Latest results
 
-### Three words remain for the twelve pairs represented by (10,6)
+### Two words remain for the twelve pairs represented by (10,6)
 
-**[88 must occur with an odd residue and a private point](patterns/finish0103/README.md)** under the [frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Its residue differs from that of 22 modulo 11. The exclusion of `0100103` completes the parity argument at 88. This leaves **`0100000`, `0100100` and `0101100`** in this family. The external count remains 175 rows.
+**[66 must lie in the progression of 42 modulo 6, and 22 and 66 each have a private point there](patterns/more198Z/README.md#exclusion-of-0100000).** This assumes the [frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Write $R_0,R_1$ for the progressions of 30 and 42 respectively. The two remaining [words](patterns/trim88/README.md#sixteen-exclusions) are **`0100100` and `0101100`**, differing only in the placement of 60. The external count stays at 175 rows.
 
-Write $R_0$ and $R_1$ for the progressions modulo 6 containing the classes at 30 and 42 respectively. If 66 and 88 agree modulo 22, [66 must lie in the progression of 42](patterns/exchange0000/README.md#the-three-projections-modulo-22). In that event 22 has a private point in $R_0$ and private points in at least two residues modulo 88 in $R_1$.
+The previous [necessity of an odd class at 88](patterns/finish0103/README.md) also gives a private point at 88, and its residue differs from that of 22 modulo 11. If 66 and 88 agree modulo 22, [22 has a private point in each progression](patterns/exchange0000/README.md#the-three-projections-modulo-22) and its private points in $R_1$ meet at least two residues modulo 88.
 
-### New restrictions in 0100000
+### Proof of the exclusion of 0100000
 
-Under the same hypotheses, if 60 and 66 both lie in $R_0$, the word is `0100000`. Then **[88 has a private point in each progression](patterns/meet750/README.md)**. The digits of 22, 66 and 88 modulo 22 are pairwise distinct.
+Suppose 66 lies in $R_0$. The earlier reductions leave just `0100000`. The following steps are confined to that word.
 
-* [100 and 250 are odd and 150 lies in the progression of 30](patterns/odd250Z/README.md).
-* [126 and 210 lie in the progression of 42](patterns/placeFZ/README.md). The class at 70 has [a private point there](patterns/exchange0000/README.md#the-digits-at-7).
-* [198](patterns/odd198Z/README.md), 270 and 330 each lie in one of the two progressions.
-
-The [proof guide and remaining cases](patterns/frontier0000/README.md) give the two chains of reasoning, the signed trials and the reproduction commands. On the eleven coordinates counted there, 16,384 nominal assignments remain. This word is still open.
+1. The [first location and private point arguments](patterns/frontier0000/README.md) leave 16,384 nominal assignments on eleven coordinates. Keeping the [row of 270](patterns/chain270Z/README.md) reduces this to 3,305. The [placements of 396](patterns/lifts396Z/README.md) leave 2,974, and [112 and 196 must both be odd](patterns/both28Z/README.md).
+2. The [digit shared by 70 and 210](patterns/digit0000/README.md) differs modulo 5 from the digits of [10 and 30](patterns/join0000/README.md) and [40](patterns/overlap0000/README.md#a-further-restriction-at-40). This improves the joint estimate at 5 and 7.
+3. The [final comparison](patterns/more198Z/README.md) also retains part of the [saving at rank one](patterns/more198Z/retained.md) after reserving overlap. Its [570 files](patterns/more198Z/audit.txt) with 56,211 regional tests exclude every remaining assignment. See the [reproduction commands](patterns/more198Z/README.md#replay).
 
 ### Proof of the exclusion of 0100103
 
@@ -30,7 +28,7 @@ Suppose 88 is absent or has an even residue. The [exclusion of `0101103`](patter
 * [The regional comparisons](patterns/loc198F/README.md) place 198 in $R_1$ and 270 in $R_0$, leaving 36 normalized assignments. The [comparison at 60](patterns/end100F/README.md) eliminates nine. The classes at [330](patterns/loc330F/README.md), [378](patterns/loc378F/README.md) and [396](patterns/loc396F/README.md) are forced into $R_1$.
 * If 40 agrees with 28 modulo 4, the [first three quarters of 112](patterns/quarter112F/README.md) and [last quarter](patterns/last112F/README.md) eliminate 18 assignments. If 40 differs, [the nine final assignments](patterns/end110F/README.md) are impossible. This is the contradiction.
 
-The [independent index audit](patterns/finish0103/audit.txt) covers all 73,728 nominal positions before normalizing the quarter of 40. The [proof guide and reproduction commands](patterns/thirds0103/status.md) give the supporting calculations. In the three remaining words the [earlier whole-region bounds](patterns/barrier66/README.md) still admit points in `555T` even for all real caps in the stated ranges.
+The [independent index audit](patterns/finish0103/audit.txt) covers all 73,728 nominal positions before normalizing the quarter of 40. The [proof guide and reproduction commands](patterns/thirds0103/status.md) give the supporting calculations. In the three words remaining at that stage the [earlier whole-region bounds](patterns/barrier66/README.md) still admit points in `555T` even for all real caps in the stated ranges.
 
 ### The class at 66 follows 60 when 60 lies in the progression of 42
 

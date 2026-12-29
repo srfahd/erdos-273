@@ -66,7 +66,7 @@ Use the [simultaneous pair bounds](../strong250/README.md#three-discounts-at-onc
  (U-v_5)(V'-v_7)+(M-v_5)(V-V').
 ~~~
 
-Thus before sorting, if both indicators vanish, subtract $B/(\alpha_5\alpha_7)$ from the product of the two relative weights, then multiply by the weight at 11. When either denominator factor vanishes, $B=0$ and there is no correction. The pure factor becomes $(UV-B)W$. Mixed prices receive no such correction. This improvement is used in regions disjoint from the high rank-one improvement below.
+Thus before sorting, if both indicators vanish, subtract $B/(\alpha_5\alpha_7)$ from the product of the two relative weights, then multiply by the weight at 11. When either denominator factor vanishes, $B=0$ and there is no correction. The pure factor becomes $(UV-B)W$. Mixed prices receive no such correction. This is compatible with the overlap credit and the retained saving in [the rank-one calculation](retained.md). Every physical cell with either of those credits has $L\ge800$, hence $U=M=v_5$ and $B=0$ there. This improvement is used in regions disjoint from the high rank-one improvement below.
 
 ## Retaining part of the saving at rank one
 

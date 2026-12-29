@@ -2,6 +2,8 @@
 
 **Fahd AfwAllah** · 29 December 2026 · [Attribution and review status](../../README.md#attribution-and-review-status)
 
+**Later result.** The [exclusion of `0100000`](../more198Z/README.md#exclusion-of-0100000) leaves just `0100100` and `0101100` in this family. Counts below describe the intermediate stage.
+
 ## Conditional theorem
 
 Consider a finite covering of the integers by single residue classes at distinct moduli $m=p-1$, with $p\ge5$ prime. Write $a_m$ for the residue at $m$. Assume the [numerical and high-stage hypotheses of Sergio Pérez](../high389/README.md) and the [preceding reductions in case 389](../trim88/README.md#conditional-theorem). In original coordinates let
