@@ -1437,3 +1437,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Comprobaciones.** Los pesos de B se trasladan directamente. Para O hicieron falta tres archivos nuevos. Las 84 comparaciones cubren otras 60 asignaciones nominales. El [control de proyecciones y perfiles](patterns/lostBO/audit.txt) y la revisión adversarial no dejaron objeciones abiertas. El peor caso, `331O-110`, da 4659576438 y 4659576439, también sin el evaluador agrupado rápido.
 
 **Siguiente paso.** Faltan 12 geometrías y 1.092 asignaciones nominales. En `0S` y `1S` un solo cálculo para la orientación `111` sigue dando signo negativo. Se descompone en A, B y C y luego por las posiciones de 270, 112 y 88.
+
+## 29 de diciembre de 2026 · Las doce últimas geometrías de 0101100
+
+**Resultado condicional.** [Las 252 comparaciones finales](patterns/lostRest/README.md) cubren 1.092 asignaciones nominales. De las 25.474 pruebas regionales, 6.345 usan precios agrupados. El mínimo está en `330-bQ2`, con 169282418 y 169282419 en unidades de $10^{-15}$. La repetición de ese caso sin el acelerador del par coincide en ambos modos.
+
+**Obstáculos y correcciones.** Para `0S` y `1S` separar 250, 126 y 198 todavía dejaba R con márgenes negativos. Separar también 112 y 88 resuelve esas dos transferencias. En `330-111C` el primer intento se quedó en −0,0223 en la escala del optimizador. Se reoptimizaron los pesos, ensayando por separado los tres destinos de 270. Bastó finalmente un archivo que permite todos esos destinos. En `551D-111C` reutilizar los pesos de `551T` daba −6820610057 en el cálculo rápido. Se sustituyeron por pesos propios y el resultado es 131591068151. Se volvieron a ejecutar las dos tablas completas y se comprobaron aparte las dos ramas 111C citadas con el cálculo de referencia.
+
+**Revisión.** La [auditoría independiente](patterns/lostRest/audit.txt) comprobó 7.955.724 proyecciones y 5.026 perfiles. Contrastó los precios en la cuadrícula original de las regiones pequeñas no recortadas. El manifiesto de 121 archivos, las ramas con 198 fuera y la conservación de las direcciones de 486 y 256 pasaron la revisión. El siguiente paso es comprobar que el conjunto de pruebas deja exactamente una palabra en la familia.
