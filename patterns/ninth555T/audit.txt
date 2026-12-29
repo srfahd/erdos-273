@@ -1,0 +1,6 @@
+addresses 5832 files 17 evaluations 28
+records [('D', 2023), ('H', 1902), ('eq', 1514), ('p', 1605)]
+evaluated [('D', 3387), ('H', 2958), ('eq', 2570), ('p', 2760)]
+physical types 160 ninth sums 992
+minimum 5577885023 5577885024 difference 0 1
+PASS
