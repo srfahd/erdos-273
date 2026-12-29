@@ -8,7 +8,7 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 
 ## The remaining positions
 
-Write $R_0,R_1$ for these progressions respectively. The [private point in $R_1$](../near0100/README.md) is known. Suppose there is none in $R_0$. By [the location of 270](../side101/README.md) and [the binary reduction](../right101/README.md) it suffices to treat the remaining case `Q3A3`. In the transformed coordinates put 270 on ninth 0 of region 0 and 126 on third 0 of region 1. Here 250 is on the large parity, 112 on eighth 0, 88 on quarter 3 and 352 on sixteenth 3. Use [the same compulsory classes](../other0100/README.md) and the [common-digit comparison](../demand270/README.md).
+Write $R_0,R_1$ for these progressions respectively. The [private point](../near0100/README.md) in $R_1$ is known. Suppose there is none in $R_0$. By [the location of 270](../side101/README.md) and [the binary reduction](../right101/README.md) it suffices to treat the remaining case `Q3A3`. In the transformed coordinates put 270 on ninth 0 of region 0 and 126 on third 0 of region 1. Here 250 is on the large parity, 112 on eighth 0, 88 on quarter 3 and 352 on sixteenth 3. Use [the same compulsory classes](../other0100/README.md) and the [common-digit comparison](../demand270/README.md).
 
 First separate the cases by membership in $R_1$. Outside $R_1$ includes absence. No restriction is imposed on 180, 336, 378 or 420.
 

@@ -10,7 +10,7 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 
 ## Cases
 
-By [the private point theorem](../near0100/README.md), 210 is in $R_1$, disjoint from 70. Also [126 is in $R_1$](../trace126/README.md), [100 is odd](../even100C/README.md), and [150 is in $R_0$](../traceOneFull/README.md). Omit 70 in $R_0$, where every one of its points already has other coverage. Suppose the digits of 70 and 210 at 5 are distinct.
+By [the private point theorem](../near0100/README.md), 210 is in $R_1$, disjoint from 70. Also [126 follows 42](../trace126/README.md), [100 is odd](../even100C/README.md), and [150 follows 30](../traceOneFull/README.md). Omit 70 in $R_0$, where every one of its points already has other coverage. Suppose the digits of 70 and 210 at 5 are distinct.
 
 Use the [transformed regions](../routes389/README.md#proof). Write $q$ for the binary eighth and $j$ for the ternary ninth. Use [orientation `shp`](../traceOneFull/README.md#proof). Put 28 on even $q$, 40 on quarter $s=0,1$, 60 on half $h$ in region 0, and 100 on half $p$ in both regions. Normalize 126 to third zero of region 1. For the seven orientations from `000` to `110` leave 250 and 270 unrestricted. For `111` use the following three cases. In case R put 270 on ninth zero of region 0.
 
@@ -40,7 +40,7 @@ Use the notation of the [enlarged event proof](../six/events.md). Write $U=1-H_5
 
 Enlarge $G$ to an event $E$ of mass $\min(m,T)$, splitting atoms with an auxiliary uniform coordinate if needed. Impose one extra condition at 7 throughout $E$, retaining the actual condition on $G$ and choosing any digit on $E\setminus G$. The initial interval bound for the full list still uses the same mass bound $T$ for this single event. All actual cylinders retain their upper bounds. The prices and the telescoping comparison on optional sublists are therefore unchanged.
 
-Outside $E$ the mass at 5 is at most $U-T$. Thus at zero rank of 7 take width $Y-d$ everywhere, with $Y=\alpha_7-H_7(b)$, and additional width $d$ off $E$. Use the [signed bound for mass below $v$](../six/events.md#high-and-pure-bounds) before clipping. At joint rank zero of 5 and 7 the resulting coefficient is
+Outside $E$ the mass at 5 is at most $U-T$. Thus at zero rank of 7 take width $Y-d$ everywhere, with $Y=\alpha_7-H_7(b)$, and additional width $d$ off $E$. Use the [signed bound](../six/events.md#high-and-pure-bounds) for mass below $v$ before clipping. At joint rank zero of 5 and 7 the resulting coefficient is
 
 ```math
 \max(0,(U-v)(Y-d)+(U-v-T)d)=\max(0,(U-v)Y-Td).
