@@ -1,0 +1,9 @@
+geometries 35 placements 2048 orientations 8
+relative cases [('000', 6), ('001', 6), ('010', 6), ('011', 6), ('100', 6), ('101', 6), ('110', 6), ('C', 3), ('R', 1), ('X', 2)]
+nominal choices 262
+fees 2912 residues 947760 profiles 1585
+comparisons 30 records [('D', 5121), ('H', 3362), ('eq', 3049), ('p', 2981)]
+grouped 902
+fast 01 101 275297113
+signed 01 101 275297114
+PASS

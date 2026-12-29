@@ -1555,3 +1555,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Consecuencia.** El intercambio con 280 transfiere esta desigualdad al residuo de 280 en las coberturas normalizadas en las que los puntos privados de 70 están en un único cuarto. La coincidencia simultánea con 28 y 40 que motivó el primer intercambio ya queda excluida por la desigualdad módulo 7.
 
 **Siguiente paso.** Someter a prueba las dos posiciones de 210, manteniendo su precio conjunto con 70.
+
+## 29 de diciembre de 2026 · Los dos residuos de 70 y 210 cuando 70 no tiene privado junto a 30
+
+**Resultado condicional.** Si 70 carece de punto privado junto a 30, entonces en las 35 geometrías de la familia [70 y 210 coinciden módulo 5 y difieren módulo 7](patterns/unionFull/README.md). Las dos trazas útiles están junto a 42. Las 192 comparaciones nuevas cubren las 24 geometrías que faltaban. Las 14.473 pruebas por modo dan un mínimo positivo en `35X-111`. Al colocar 30 sobre las trazas útiles se obtienen además restricciones de dispersión para los privados de 10 y para la zona que depende de 30, 70 y 210. Se verificaron 35.040 recolocaciones.
+
+**Más exclusiones de esta hipótesis.** [En 00, 01 y 551O](patterns/groupPriv/README.md), agrupando las dos condiciones coincidentes en 5, se necesitan puntos privados de 70 en ambas progresiones. Se añaden 262 asignaciones nominales a las 658 anteriores. En total son 920 de 2.048 asignaciones, repartidas en 12 de las 35 geometrías. Es una cuenta de casos con la propiedad demostrada, no de coberturas excluidas. La hipótesis de un único lado sigue abierta en 23 geometrías. La revisión de ambas pruebas y las auditorías de sus soportes y precios no dejaron objeciones.
+
+**Límite observado.** En `331O` quedan márgenes negativos con los pesos exploratorios en `101` y `X`. Los valores aproximados no deciden la factibilidad de esos casos. El siguiente paso es comparar las dos posiciones de 210 con ambos privados de 70 presentes.

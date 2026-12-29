@@ -1,0 +1,3 @@
+supports at 10 and 30 190 29
+replacements at 10 and 30 30400 4640
+PASS
