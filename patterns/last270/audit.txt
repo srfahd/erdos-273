@@ -1,0 +1,5 @@
+mixed labels 517
+pairs 81 representatives 12 cells 11664
+records [('D', 176), ('H', 109), ('eq', 97), ('p', 72)]
+margins 90735906116 90735906117
+PASS
