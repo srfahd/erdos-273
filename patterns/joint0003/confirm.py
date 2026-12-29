@@ -70,8 +70,8 @@ def request(row, D, tag):
 
 
 def check(cut, D, cert, B, prices, tag, branch=None, word="0100003", small100=False):
-    assert word in ("0100003", "0100103")
-    assert not small100 or word == "0100103"
+    assert (word, small100) in (("0100003", False), ("0100103", False),
+                               ("0100103", True), ("0100000", True))
     assert branch is None or word == "0100003"
     required, units = Q(0), 0
     F, R, X = Counter(), Counter(), Counter()
@@ -111,14 +111,14 @@ def check(cut, D, cert, B, prices, tag, branch=None, word="0100003", small100=Fa
         return max(C[m, 0] + C[m, 1], C[m, 3] + C[m, 5])
 
     shared = {m: (0, 1) for m in (10, 22, 28, 40, 70)}
-    shared[88] = (3, 5)
+    shared[88] = (0, 1) if word == "0100000" else (3, 5)
     direct = {30: (0,), 42: (1,), 60: (0,), 66: (0,)}
     if word == "0100103":
         direct[66] = (1,)
         direct[126] = (1,) if small100 else (0, 3, 5)
-        if small100:
-            assert tag == "J"
-            shared[100] = (3, 5)
+    if small100:
+        assert tag == "J"
+        shared[100] = (3, 5)
     if tag != "J":
         direct[150] = (1, 3, 5) if tag == "N" else (0,)
     if tag in "ABCF":
@@ -175,8 +175,8 @@ def check(cut, D, cert, B, prices, tag, branch=None, word="0100003", small100=Fa
 
 
 def run(here=here, word="0100003", small100=False):
-    assert word in ("0100003", "0100103")
-    assert not small100 or word == "0100103"
+    assert (word, small100) in (("0100003", False), ("0100103", False),
+                               ("0100103", True), ("0100000", True))
     note, update = map(Path, sys.argv[1:3])
     tables(note)
     B = revised(note, update)

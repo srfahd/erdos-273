@@ -57,12 +57,14 @@ def bounds(tag, r, d):
 
 
 def verify(cut, here=here, word="0100003", small100=False):
-    assert word in ("0100003", "0100103")
-    assert not small100 or word == "0100103"
-    addresses = (None,) if word == "0100003" else (0, 3, 5)
+    assert (word, small100) in (("0100003", False), ("0100103", False),
+                               ("0100103", True), ("0100000", True))
+    addresses = (0, 3, 5) if word == "0100103" else (None,)
     hundreds = (0, 3)
     if small100:
-        addresses, hundreds = (1,), (3,)
+        hundreds = (3,)
+        if word == "0100103":
+            addresses = (1,)
     cases = cuts()[cut]
     R = setup(cut)
     fixes = {fix(cut, case) for case in cases}
@@ -86,7 +88,7 @@ def verify(cut, here=here, word="0100003", small100=False):
                 60: 0,
                 66: int(word[4]),
                 70: 0,
-                88: 3,
+                88: int(word[6]),
                 100: x,
                 150: y,
                 250: z,
@@ -107,8 +109,8 @@ def verify(cut, here=here, word="0100003", small100=False):
 
 
 def run(here=here, word="0100003", small100=False):
-    assert word in ("0100003", "0100103")
-    assert not small100 or word == "0100103"
+    assert (word, small100) in (("0100003", False), ("0100103", False),
+                               ("0100103", True), ("0100000", True))
     print("leaf tuples checks tests H floor")
     records = []
     with ProcessPoolExecutor(max_workers=workers) as pool:

@@ -1,0 +1,5 @@
+placements ('J', 35)
+tuples checked 16384
+files checks tests H minimum1 minimum2
+35 512 1704 5241 212787480124 212787480125
+PASS

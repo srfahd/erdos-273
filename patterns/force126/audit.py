@@ -14,7 +14,8 @@ sys.path.insert(0, str(here.parent))
 from loss0100.confirm import key, regions
 
 
-def check(path=here, fixed100=False):
+def check(path=here, fixed100=False, expected_word="0100103"):
+    assert expected_word == "0100103" or (expected_word == "0100000" and fixed100)
     sizes = Counter()
     for choice in product(*(regions,) * 5, (0, 3)):
         cut = key(*choice)
@@ -23,8 +24,10 @@ def check(path=here, fixed100=False):
         placements = {p.stem[0] for p in path.glob(f"?-{cut}.gz")}
         menu = ("J", "NS") if fixed100 else ("J", "NS", "NAB", "NACF")
         assert placements in list(map(set, menu)), (cut, placements)
+        # When 126 is free, the fixed100 audit indexes only 100, 150 and 250.
+        addr = (None,) if expected_word == "0100000" else (1,)
         for x, y, z, t in product((3,) if fixed100 else (0, 3), regions,
-                                  (0, 3), (1,) if fixed100 else (0, 3, 5)):
+                                  (0, 3), addr if fixed100 else (0, 3, 5)):
             if "J" in placements:
                 tag = "J"
             elif y:
@@ -59,7 +62,7 @@ def check(path=here, fixed100=False):
                 total.update(checks=int(checks))
             else:
                 word, name, bound = line.split()
-                assert word == "0100103"
+                assert word == expected_word
             assert name not in scores and int(bound) > 0
             scores[name] = int(bound)
     assert left.keys() == right.keys() == sizes.keys()
