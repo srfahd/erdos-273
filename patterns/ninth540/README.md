@@ -26,8 +26,8 @@ In region 0 the resulting sum in thousandths is
 
 $$
 456+240[q\text{ odd}]+200[q\equiv1\bmod4]+40[q\equiv j\bmod8]
-+200[q\text{ even},\,y\equiv0\bmod3]
-+200[\text{540 marked here},\,q\equiv h\bmod2,\,y=Y].
++200[q\text{ even}, y\equiv0\bmod3]
++200[\text{540 marked here}, q\equiv h\bmod2, y=Y].
 $$
 
 In the marked odd half the two octants $q=1,5\bmod8$ have excess 96 on $Y$, raised to 136 in the one that contains 400 if $j=1$ or $5$. There is no other excess. These terms enter the demand with the same cap denominator as before. For the high and pure coefficients sort the binary values within each ninth, compute the mean on the indicated binary ranks and sort the nine means. Each ninth comprises nine rows, so the pure average uses all nine values and the outer high average uses the smallest six. The inner bound uses the maximum.

@@ -26,7 +26,7 @@ Consider each pair $(q,y)$ of a binary quarter and ternary ninth in region 0. Th
 On the 125 points of the 5-axis each whole digit occupies 25 points, each child occupies five and each leaf occupies one. Let $A$ be eight times the sum of those counts with multiplicity and $U$ eight times the size of their union, both in thousandths. Take
 
 $$
-s(q,y)=\min\{A-U,\max(0,A-800)\}.
+s(q,y)=\min\lbrace A-U,\max(0,A-800)\rbrace.
 $$
 
 By [truncation](../odd180Y/README.md#compatibility-with-the-price-bounds) this may replace the previous credit, leaving unchanged the high and pure bounds and the mixed discounts. In particular every positively credited cell retains at least 800 thousandths after subtraction. On the odd half the surviving measure still avoids $G$.
@@ -44,7 +44,7 @@ $$
 over tests in region 0 containing quarter $q$, with weight $v$ and cap $i/1000$ at 5. Let $h$ restrict the sum for $b_1$ to tests containing the whole odd half. Write $e=1$ if 750 is in region 0 and zero otherwise. The earlier total credit before normalization was
 
 $$
-B=(88+8e)b_1+\min\{(112-8e)b_1,80b_3+8h\}.
+B=(88+8e)b_1+\min\lbrace (112-8e)b_1,80b_3+8h\rbrace.
 $$
 
 Indeed, the first term is the ordinary excess and the minimum is the previous additional saving. The new total for the same vector is $B'=\sum_q b_q\sum_y s(q,y)$. For each of the four original rounded margins add
