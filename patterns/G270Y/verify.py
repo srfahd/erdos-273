@@ -17,7 +17,8 @@ from functools import cache
 
 
 @cache
-def prices(req, flag, pos):
+def prices(req, flag, pos, rows=72):
+    assert rows in (54, 72)
     z, l, u = pos
     first = finish.price(req, flag, pos, "G")
     if z or u % 2:
@@ -42,7 +43,7 @@ def prices(req, flag, pos):
         second = finish.independent(req, labels)
     assert first.keys() == second.keys()
     return {
-        m: (45 * v + (n - 72) * second[m] + (n - 28)) // (n - 27)
+        m: ((rows - 27) * v + (n - rows) * second[m] + (n - 28)) // (n - 27)
         for m, v in first.items()
     }
 

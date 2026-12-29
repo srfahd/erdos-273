@@ -325,6 +325,18 @@ def run():
     assert all(
         not w for tag, w in mass.items() if tag.endswith(("-1010Y", "-1011", "-1111"))
     )
+    data = lines("parityY/replay.txt")
+    assert [r.split()[1] for r in data if r.startswith("stage ")] == ["0", "750", "180"]
+    assert int(data[-2].split()[-1]) > 0 and data[-3].endswith("bounds 1260")
+    previous = sum(w * (8 - len(pairs[t])) for t, w in mass.items())
+    for g in sorted(g for g, n in qty.items() if n):
+        tag = g + "-1110Y"
+        assert mass[tag] == 1
+        pairs[tag] = set(pairs[tag]) | set(product((3, 5), (0, 1)))
+        assert len(pairs[tag]) == 4
+    removed = previous - sum(w * (8 - len(pairs[t])) for t, w in mass.items())
+    assert removed == 30
+    print("small positions of 420 in 1110Y removed", removed)
     print("surviving labels", sum(v > 0 for v in mass.values()))
     print("remaining normalized assignments", sum(mass.values()))
     print("with eight placements of 420", 8 * sum(mass.values()))

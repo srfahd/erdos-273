@@ -46,3 +46,9 @@ Run here with [the two external inputs](../choice389/README.md#replay). Optional
 ~~~sh
 python3 -Bu verify.py "$NOTE25" "$UPDATE"
 ~~~
+
+The [direct check](direct.py) inserts 70 on precisely the 72 compressed rows of the even half. It checks all 517 prices on each of 265 distinct region 0 requests, covering 807 tests before reuse of the octant vector. The [transcript](direct.txt) verifies that the two-kernel bound exceeds the directly rounded price by zero or one unit of the integer price scale. Run here with the same external inputs.
+
+~~~sh
+python3 -Bu direct.py "$NOTE25" "$UPDATE"
+~~~
