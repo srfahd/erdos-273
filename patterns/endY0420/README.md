@@ -16,6 +16,8 @@ In particular 420 differs from 70 modulo 7. If 420 lies in $R_1$, the three resi
 
 ## Proof
 
+We use the [necessary odd class at 88](../finish0103/README.md) whenever its physical length is counted.
+
 The [agreement of 70 and 210](../unionR1L/README.md) defines a digit $G$ at 5. All three labels have [private points](../twins555T/README.md). Suppose 420 uses a different digit. By [the exceptional half](../join420R1/README.md), 420 lies in $R_1$ and agrees with 28 modulo 4.
 
 Here is the reduction of the [four earlier trials](../limits420/README.md).

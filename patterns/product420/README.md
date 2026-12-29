@@ -10,6 +10,8 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 
 ## Proof
 
+We use the [necessary odd class at 88](../finish0103/README.md) whenever its physical length is counted.
+
 Assume the two digits differ. The [exceptional half result](../join420R1/README.md) puts 420 in $R_1$ on the half of 28. Suppose 198 is outside $R_1$ or absent. Apply [the ten preliminary comparisons](../locateN420/README.md). In the transformed coordinates these put 330, 336, 378 and 462 in region 1, 198 and 396 in small region 5, and 88 and 112 on the half of 28. Retain the locations and [orientation 111](../side555T/README.md) of [trial E](../join420R1/README.md#proof). No other location is needed.
 
 Write $q$ for the physical eighth and $j$ for the ninth as in [the coordinate definition](../unionR1L/README.md#locations). Exchange the two even quarters if necessary and then the two eighths in the chosen quarter. This places 112 at $q=0$ without moving the quarter of 40. The quarter $e$ of 88 is now 0 or 2. In region 1 put 126 on the first third. By permuting the ninths within each third, the ninth $k$ of 378 can be taken to be 0, 1 or 2. These permutations preserve the congruence partitions. We use only regional restrictions for 126 and 378 in the mixed prices.

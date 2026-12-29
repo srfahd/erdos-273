@@ -1,0 +1,3 @@
+N tests 161 double 51 margin 676263093
+A tests 124 double 26 margin 38892933002
+C tests 91 double 21 margin 12740168316

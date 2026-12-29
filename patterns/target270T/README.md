@@ -10,6 +10,8 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 
 ## Proof
 
+We use the [necessary odd class at 88](../finish0103/README.md) whenever its physical length is counted.
+
 By [the odd residue and private point at 270](../odd270T/README.md), it suffices to exclude 270 in $R_1$. With 420 in $R_0$ this has [already been done](../finish270/README.md). With 420 in $R_1$, the odd residue proof shows that for 270 to be in $R_1$, the class at 420 must agree with 60 modulo 4 and 198 must lie in $R_1$. Suppose this happens.
 
 Use the same [physical lengths as in the odd residue proof](../odd270T/README.md#proof) with the half $h=1$ of 420 and $y=0,1$ for the ninth of 270 according as it meets the third of 126 or misses it. File `A` excludes 330 outside $R_1$, including absence. It imposes no placement at 112 and allows 88 anywhere on the large parity.
