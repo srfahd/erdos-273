@@ -41,7 +41,7 @@ Whenever two quarters are lost, on first-test fibres in every quarter all active
 
 1. The digit of 150 at 5 avoids those of 10, 30, 40 and 60. That of 100 avoids those of 10, 30 and 40. The two lifts of 100 and 150 differ modulo 25.
 2. In `111`, **10, 30, 40 and 60 occupy four different rows and 100 and 150 share the fifth row**, by quarter 1. There every active type 5 position is one of these four.
-3. In `111` when $H_0$ is lost, the row of 70 must be that of 60 or 150. Indeed 70 avoids 10 and 30 by [its private point in $R_0$](../both70/README.md#conditional-theorem) and avoids 40 by the witness for $B$ in quarter 1.
+3. In `111` when $H_0$ is lost, the row of 70 must be that of 60 or 150. Indeed 70 avoids 10 and 30 by [its private point in the progression of 30](../both70/README.md#conditional-theorem) and avoids 40 by the witness for $B$ in quarter 1.
 
 ## Transferring 420 to 210
 

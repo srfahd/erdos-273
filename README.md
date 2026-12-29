@@ -1,10 +1,29 @@
 # Large prime factors in shifted-prime covering systems
 
-**Erdős #273 · Partial results · Fahd AfwAllah · Updated 29 December 2026**
+**Erdős #273 · Partial results · Fahd AfwAllah · Updated 30 December 2026**
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
 ## Latest results
+
+### Six quarters in orientations 101 and 111 of 555T
+
+Assume [the frame for the twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). In the remaining word `0100100` write $R_0,R_1$ for the progressions of 30 and 42 modulo 6 respectively. **In [geometry `555T`](patterns/loss0100/README.md#geometry), [126 must lie with 42](patterns/force126T/README.md) and must differ from it modulo 7.** This holds in every orientation, independently of 150 and 210.
+
+Now suppose 150 lies in $R_0$ and 210 lies in $R_1$. A quarter is one of the four odd residues modulo 8. Count separately for 150 and 210 the quarters containing a private point, an integer covered by that class alone. In all eight orientations [150 needs at least two quarters](patterns/quarters150/README.md), [210 needs at least two and the counts sum to at least five](patterns/fiveQuarters/README.md).
+
+**In `101` and `111` [the counts sum to at least six](patterns/sixQuarters/README.md)**, so at least two quarters have private points of both classes in their respective progressions. The proof gives the same bounds for the stronger [simultaneous tests modulo 25 and 7](patterns/liftR1/README.md#two-tests-on-the-same-grid).
+
+| Hypothesis in this placement of 150 and 210 | Consequence |
+|---|---|
+| Any orientation | [At least two of 250, 280 and 420 are odd](patterns/twoOdd/README.md). |
+| `101` or `111`, with 100 and 150 equal modulo 25 | [210 has witnesses in every quarter](patterns/sixDigits/README.md). Every odd 280 has a private point in the progression of 42. Every 420 there has private points in both of its quarters. |
+| `101` or `111`, with 70 and 210 different modulo 5 | [250](patterns/union250/README.md), [270, 280 and 420](patterns/unionOdd/README.md) are odd. [198](patterns/union198/README.md) and [330, 378 and 396](patterns/unionThree/README.md) lie with 42. |
+
+The [index](patterns/sixQuarters/index.txt) checks 266 positive comparisons using 28,374 regional tests per arithmetic mode across fifteen tables. These prove separate implications. Both orientations remain open. The [three quarters on each side](patterns/trySix/README.md) and [selected positions of 240](patterns/unionPilot/README.md) illustrate limitations of the saved weights.
+
+Run `python3 -B patterns/sixQuarters/index.py --audits` from the repository root to cross-check the tables and repeat the local audits. The individual proof directories give the replay commands for the weighted inequalities.
+
 
 ### Only one word remains in the twelve-pair family
 
@@ -22,7 +41,6 @@ Write $R_0,R_1$ for the progressions of 30 and 42 respectively. The classes at [
 |---|---|
 | 210 lies in the progression of 30 | [150 lies there and 126 lies with 42](patterns/jointR0/README.md). The classes at [70 and 210 agree modulo 5 and differ modulo 7](patterns/unionGrid/README.md). Both [280](patterns/odd280R/README.md) and [420](patterns/odd420R/README.md) are necessary and odd. The class at [210 differs from 28 modulo 7](patterns/share28/README.md). |
 | 70 has no private point in the progression of 30 | [210 lies with 42](patterns/near0100/README.md#consequences-at-210). Again [70 and 210 agree modulo 5 and differ modulo 7](patterns/unionFull/README.md). This hypothesis is excluded in [two T geometries](patterns/both70/README.md), [LSX and the six B geometries](patterns/twoWeak/README.md) and [00, 01 and 551O](patterns/groupPriv/README.md). |
-| 150 and 210 both lie with 42 in `555T` | [126 lies with 42](patterns/bothR1/README.md). |
 
 The [exchange at 280](patterns/quarter280/README.md#concentration-and-exchange-at-280) links the digits of 70 and 280 under a concentration hypothesis now excluded by the two-quarter result. The more general [grid argument](patterns/cellGrid/README.md) fixes the binary and ternary coordinates and keeps track of which of the 35 pairs of digits at 5 and 7 need coverage. This gives simultaneous private points, [a common row in the progression of 30](patterns/rowGrid/README.md) when 210 lies there, and [additional restrictions modulo 25](patterns/liftGrid/README.md). Some conclusions can require different choices of the fixed coordinates.
 
