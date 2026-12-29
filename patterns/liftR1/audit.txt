@@ -1,0 +1,10 @@
+lift and singleton column counts 103272 20342
+four singleton rows 461
+cell lift replacements 186
+101 agreement with 60 45 two quarters 12
+100 and 150 same / distinct row 6 6
+111 agreement with 60 90 two quarters 90
+exchange 150 600 odd / even 300 300
+exchange 210 420 odd / even 210 210
+exchange 210 280 odd / even 420 280
+PASS

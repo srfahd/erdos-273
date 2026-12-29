@@ -1643,3 +1643,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Control.** Las 24 comparaciones de 250 y 270 y las 16 finales dan márgenes positivos en ambas aritméticas. Mínimos respectivos de 464241047 y 10669198701 en unidades de $10^{-15}$ en el modo rápido. En `1010` se repitió también el precio agrupado sin acelerador. Las auditorías y la revisión adversarial no dejaron objeciones abiertas.
 
 **Pendiente.** Esta implicación no excluye `555T`. Para 126 en su posición obligatoria hay que conservar las restricciones de los residuos módulo 25 y comprobar las direcciones comunes de 280 y 420.
+
+## 30 de diciembre de 2026 · Los levantamientos de 150 y la columna de 126
+
+**Dos cuartos en vez de uno.** En `555T` con 150 en $R_0$ y 210 en $R_1$ se [necesitan al menos dos residuos módulo 8](patterns/quarters150/README.md) con privados de 150. Se pueden elegir dos fibras donde ni recolocando todas las filas, columnas, celdas y levantamientos de tipos 5, 7, 35 y 25 se puede ahorrar un levantamiento. El argumento acorta 150 a una clase auxiliar de módulo 600 sin consumir el 600 real. La verificación de 24 comparaciones y 2686 pruebas dio mínimos 427565417 y 427565418 en `1111`. La revisión independiente reprodujo ambos cálculos.
+
+**Consecuencias.** En [la cuadrícula módulo 25 y 7](patterns/liftR1/README.md), si 150 coincide con 60 módulo 5, `101` exige testigos en los cuartos 1 y 3. En el primero 100 y 150 tienen que usar levantamientos distintos módulo 25. En `111` con la misma igualdad se necesitan los cuartos 0 y 2. Al quitar [la columna de 126](patterns/column126/README.md) se obtiene otra fibra con privados simultáneos de 42 y 126. Los intercambios con 378 y 630 fortalecen la conclusión según sus posiciones. No se presupone que los distintos testigos coincidan.
+
+**Pendiente.** Al acortar solo 150 a una mitad las búsquedas iniciales no dieron contradicción. Acortar 150 y 210 simultáneamente y comprobar si alguno de los dos necesita al menos tres cuartos.

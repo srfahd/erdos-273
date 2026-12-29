@@ -1,0 +1,6 @@
+pair capacities 393153
+omitted column cases 1194734 resistant 370905
+3 distinguished labels 239
+4 distinguished labels 740
+exterior projections 1680 interior cells 1470 common projections 3150
+PASS
