@@ -29,13 +29,7 @@ Suppose further that the common digit modulo 5 is that of 30. Again the gaps in 
 
 ## A second way to free a column
 
-By [the parity theorem for 150](../odd150Z/README.md), 150 occurs with an odd residue and a private point. **If 100 and 150 agree modulo 50, then $P_{60}$ meets at least two residues modulo 300.** This does not require agreement of 100 with 30 modulo 5.
-
-If 150 is in $R_0$, it covers the whole trace of 100 there, since $\operatorname{lcm}(6,50)=150$. The gaps in $R_0$ after deleting 60 and 100 are exactly $P_{60}$. Apply the first test with $m=100$.
-
-If 150 is in $R_1$, its points in the half $a_{100}$ modulo 4 are covered by 100. Put 60 in $R_1$ with the digit of 150 modulo 5 and the other odd residue modulo 4. Such a class exists by the Chinese remainder theorem and covers the rest of the old 150. We can now place 150 in $R_0$ on any one column of $P_{60}$, since $\operatorname{lcm}(60,150)=300$. If a single column sufficed, this would give the same forbidden placement of 60 and 66.
-
-Suppose further that 40, 150 and 30 agree modulo 5. Then **each row of $P_{60}$ meets at least two columns**. Indeed 150 cannot be in $R_0$, since 30 would contain it. If 40 and 100 agree modulo 4, they agree modulo 20 and the simultaneous test applies. Otherwise the new 60 in $R_1$ also covers the entire trace of the old 40 there. The old 40 in $R_0$ is covered by 30. We can therefore place 40 on any one row and 150 on any one column of $P_{60}$. As before, if either row met at most one column, this would yield a contradiction.
+By [the location theorem for 150](../loc150Z/README.md), 150 lies in $R_0$. **If 100 and 150 agree modulo 50, then $P_{60}$ meets at least two residues modulo 300.** In this case 150 covers the whole trace of 100 in $R_0$, since $\operatorname{lcm}(6,50)=150$. The gaps in $R_0$ after deleting 60 and 100 are exactly $P_{60}$. Apply the first test with $m=100$.
 
 ## The three projections modulo 22
 

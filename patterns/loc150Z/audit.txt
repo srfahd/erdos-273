@@ -1,0 +1,5 @@
+geometries 35 vectors 64 tuples 16384
+branches ('E', 35) ('O', 34) ('O0', 1) ('O1', 1) ('O35', 1)
+checks tests H minimum1 minimum2
+512 3697 9000 677114587 677114588
+PASS
