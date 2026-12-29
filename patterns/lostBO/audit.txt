@@ -1,0 +1,15 @@
+geometries [('331B', 24), ('331O', 6), ('551B', 24), ('551O', 6)]
+nominal 46080 R 324
+nominal 5184
+residues 2651040 physical 6048 profiles 599
+files 76 records [('D', 13545), ('H', 8641), ('eq', 7670), ('p', 6787)]
+comparisons 84 tests 7589 grouped 1762
+fast 331B 67559117813 bS
+fast 551B 61576494468 bS
+fast 331O 4659576438 110
+fast 551O 11854956082 111C
+signed 331B 67559117813 bS
+signed 551B 61576494468 bS
+signed 331O 4659576439 110
+signed 551O 11854956083 111C
+PASS

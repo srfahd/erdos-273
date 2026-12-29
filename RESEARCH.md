@@ -1429,3 +1429,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Control.** La [prueba diferencial](patterns/pairedFast/audit.txt) compara 15.510 precios, incluidos casos de frontera. Se contrastaron además las tablas de las tres geometrías completas con la evaluación de Python. Estas comprobaciones detectan fallos de implementación. Las desigualdades siguen dependiendo de la demostración del precio agrupado y de los datos de Pérez.
 
 **Siguiente paso.** Aplicar las comparaciones de R y de las orientaciones anteriores cuando hay entre una y cuatro filas eliminadas en las regiones grandes.
+
+## 29 de diciembre de 2026 · Cuatro geometrías con una fila eliminada junto a 42
+
+**Resultado condicional.** En `0101100` quedan excluidas [331B, 551B, 331O y 551O](patterns/lostBO/README.md). Para 486 en la región 1 se conservan 80 filas allí. Los descuentos mixtos y los factores altos se acotan borrando la peor fila para cada coeficiente. Se comprueba cada media contra la lista completa de 81 entradas. En O se eliminan primero las columnas de 96. La comparación conserva entonces las restricciones de la posición de 192.
+
+**Comprobaciones.** Los pesos de B se trasladan directamente. Para O hicieron falta tres archivos nuevos. Las 84 comparaciones cubren otras 60 asignaciones nominales. El [control de proyecciones y perfiles](patterns/lostBO/audit.txt) y la revisión adversarial no dejaron objeciones abiertas. El peor caso, `331O-110`, da 4659576438 y 4659576439, también sin el evaluador agrupado rápido.
+
+**Siguiente paso.** Faltan 12 geometrías y 1.092 asignaciones nominales. En `0S` y `1S` un solo cálculo para la orientación `111` sigue dando signo negativo. Se descompone en A, B y C y luego por las posiciones de 270, 112 y 88.
