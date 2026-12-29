@@ -1,0 +1,5 @@
+placements 6144
+files checks tests omissions H minimum1 minimum2
+35 192 1380 309 3880 283944057 283944058
+difference 0 1
+PASS
