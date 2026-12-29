@@ -1,0 +1,7 @@
+placements 65536
+files tests H D eq
+168 12347 18930 25341 14441
+comparisons tests H D eq minimum1 minimum2
+280 17583 32447 25341 14441 225385267 225385269
+difference 0 3
+PASS
