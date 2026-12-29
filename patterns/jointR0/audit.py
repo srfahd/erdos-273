@@ -1,0 +1,155 @@
+"""Independent rank coefficients for the two positions of the extra target."""
+from collections import Counter
+from fractions import Fraction as Q
+from functools import cache
+from itertools import product
+from math import gcd,lcm
+from pathlib import Path
+import gzip
+import json
+
+if __package__:
+    from . import check
+else:
+    import check
+from even210.audit import diagram,partition
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+
+
+def supports(cut,tag):
+    code=check.code_for(tag)
+    s,h,p=map(int,tag[1:])
+    binary={10:(2,0),22:(2,0),28:(4,0),40:(8,2*s),60:(4,2*h),70:(2,0),
+            88:(2,0),100:(4,2*p)}
+    zones={30:{0},42:{4},60:{0},66:{4},210:{0}}
+    if tag[0]=="O":
+        zones[126]=set(range(6))-{4}
+    else:
+        zones[150]={4}
+    if cut=="LSX":
+        zones.update({108:{0,4},162:{3,5}})
+    if cut.endswith("S"):
+        zones[486]={3,5}
+    if cut.endswith(("B","O")):
+        zones[96 if cut[-1]=="B" else 192]={0,4,int(cut[0])}
+    if cut.endswith("D"):binary[256]=(2,0)
+    labels=set(check.core.mixed)|set(check.core.domain(cut)[0][1])
+    assert (set(binary)|set(zones))<=labels
+    total=0
+    for m in labels:
+        d,r=binary.get(m,(1,0))
+        choices=zones.get(m,range(6))
+        g=gcd(m,144)
+        expected={i%g for i in range(r,144,d) if i%6 in choices}
+        assert expected=={i for i in range(g) if check.allowed(m,i,code,None,cut)}
+        total+=g
+    return total
+
+
+@cache
+def physical(tag,z,q):
+    s,h,p=map(int,tag[1:])
+    points={10:(0,0),22:(0,0),28:(0,0),30:(0,0),40:(2*s,0),42:(0,1),
+            60:(2*h,0),66:(0,1),70:(0,0),100:(2*p,0)}
+    points[210]=(0,0)
+    if tag[0]=="P":
+        points[150]=(0,1)
+    active={m for m,(x,y) in points.items()
+            if (2*q-x)%gcd(m,16)==0 and (z-y)%gcd(m,3)==0}
+    assert 70 in active and (210 in active)==(z==0)
+    low=[gcd(m,385**3) for m in active-{70,210}]
+    row=sum(1000//w for w in low if w%5==0),low.count(7),low.count(11)
+    assert row==check.positions(z,q,(s,h,p,tag[0]))
+    return row+(int(210 in active),)
+
+
+@cache
+def direct(caps,entry):
+    a,b,c,extra=entry
+    d,e,f=(Q(x,1000) for x in caps)
+    v,r,s=(1/(p*(1-x)) for p,x in zip((5,7,11),(d,e,f)))
+    U=min(Q(1),max(v,(1-Q(a,1000))/(1-d)))
+    V=min(Q(1),r*(7-b))
+    Y=min(Q(1),r*(6-b))
+    W=min(Q(1),s*(11-c))
+    w=max(v/5,v-max(0,d-Q(a,1000))/(1-d))
+    assert 0<w<=v<=U and r<=Y<=V and s<=W
+    w2=max(v/5,v-max(0,d-Q(a,1000)-Q(4,25))/(1-d))
+    assert 0<w<=w2<=v
+    # In region 0 at most one ordinary condition precedes the two at 7.
+    assert 2*(V-Y)<=V-r or not extra
+    gain=(w+extra*w2)*(V-Y)
+    widths={}
+    for i,j,k in product(range(2),repeat=3):
+        q=Q(1)
+        if not (i or j) and (1-v)*(1-r)*(1-s):
+            signed=(U-v)*(V-r)-gain
+            q=max(Q(),signed)/((1-v)*(1-r))
+        else:
+            if not i and v<1:q*=(U-v)/(1-v)
+            if not j and r<1:q*=(V-r)/(1-r)
+        if not k and s<1:q*=(W-s)/(1-s)
+        widths[i,j,k]=q
+    return 1-U,widths,(U*V-gain)*W
+
+
+@cache
+def compare(z,l,u,caps,tag):
+    code=check.code_for(tag)
+    H,W,P=check.factors(z,l,u,caps,code)
+    if z>=3:
+        assert not W and not P and not any(H[0]+H[1])
+        return
+    row=[direct(caps,physical(tag,z,q)) for q in range(u,8,2**(l-1))]
+    def mean(v):
+        return sum(v,Q())/len(v)
+    def band(seq,a):
+        n=2**(4-a)
+        return mean(seq[n//2:n])
+    for a in range(l,5):
+        h=band(sorted(r[0] for r in row),a)
+        assert H[0][a-1]==H[1][a-1]==h
+        for bits in row[0][1]:
+            high=band(sorted((r[1][bits] for r in row),reverse=True),a)
+            assert W[bits,a,False]==W[bits,a,True]==high
+    if l==4:assert H[0][2]==H[0][3]
+    for a in range(1,5):
+        pure=mean(sorted((x[2] for x in row),reverse=True)[:2**(4-max(a,l))])
+        assert P[a,False]==P[a,True]==pure
+
+
+def run():
+    partition()
+    assert len(set(check.tags))==16
+    expected={}
+    records=Counter()
+    masks=fees=0
+    for cut in check.cuts:
+        fees+=diagram(cut)
+        certs=json.load(gzip.open(check.source(cut)))
+        for tag in check.tags:
+            masks+=supports(cut,tag)
+            cert=certs[tag]
+            assert all(k[0]!="p" or len(k)==8 for k,v in cert)
+            records.update(k[0] for k,v in cert)
+            keys=[key for key,w in cert if key[0]=="p"]
+            for _,z,l,u,d,e,f,order in keys:
+                compare(z,l,u,(d,e,f),tag)
+            expected[cut,tag]=len(keys)
+    print("fees",fees,"residues",masks,"profiles",compare.cache_info().currsize)
+    print("comparisons",len(expected),"records",sorted(records.items()))
+    for mode in ("fast","signed"):
+        path=check.here/(mode+".txt")
+        header,*rows=path.read_text().splitlines()
+        assert header=="geometry case tests margin"
+        data=[r.split() for r in rows]
+        assert list(expected)==[(c,t) for c,t,n,r in data]
+        assert all(expected[c,t]==int(n) and int(r)>0 for c,t,n,r in data)
+        print(mode,"minimum",*min((int(r),c,t) for c,t,n,r in data))
+    print("PASS")
+
+
+if __name__=="__main__":
+    run()

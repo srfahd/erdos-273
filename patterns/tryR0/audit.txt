@@ -1,0 +1,6 @@
+geometries 35 placements 2048 orientations 8
+fees 864 residues 62944 profiles 58
+comparisons 2 records [('D', 312), ('H', 156), ('eq', 206), ('p', 243)]
+fast maximum -530438082496 555T 101
+signed maximum -530438082496 555T 101
+PASS

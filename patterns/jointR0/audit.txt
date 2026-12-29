@@ -1,0 +1,6 @@
+geometries 35 placements 2048 orientations 8
+fees 32864 residues 17668224 profiles 863
+comparisons 560 records [('D', 58902), ('H', 55910), ('eq', 33210), ('p', 23514)]
+fast minimum 1685884012 333T P111
+signed minimum 1685884012 333T P111
+PASS

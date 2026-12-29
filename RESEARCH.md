@@ -1571,3 +1571,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **En 555T.** Si 150 y 210 están junto a 42, [126 también debe estar allí y tener un privado](patterns/bothR1/README.md). Se usan las dos condiciones separadas de 70 y 210 sin imponer coincidencia módulo 5. Las ocho comparaciones dan márgenes positivos en 481 pruebas por modo. Si, en cambio, 150 y 210 están junto a 30 y 126 junto a 42, [70 y 210 tienen el mismo residuo módulo 5](patterns/unionR0/README.md) y residuos distintos módulo 7. Son otras ocho comparaciones con 904 pruebas, conservando el precio de 70 en los dos lados. Las dos ramas fueron revisadas por separado.
 
 **Siguiente paso.** Demostrar que cuando 210 está junto a 30, las posiciones requeridas de 150 y 126 son necesarias, y extender la coincidencia módulo 5 a las demás geometrías.
+
+## 29 de diciembre de 2026 · La rama de 210 junto a 30 en las 35 geometrías
+
+**Resultado condicional.** Si 210 está junto a 30, [126 está junto a 42 y 150 junto a 30](patterns/jointR0/README.md). Con esas posiciones [70 y 210 coinciden módulo 5 y difieren módulo 7](patterns/unionGrid/README.md) sin suponer nada sobre 280 y 420. Se mantienen los dos precios de 70. Sus puntos privados deben estar representados en ambas progresiones por [el intercambio anterior](patterns/near0100/README.md#consequences-at-210).
+
+**Verificación.** Las dos exclusiones de posición usan 560 comparaciones con 23.514 pruebas por modo. Se repitió el mínimo en `333T-P111`. Para los dos dígitos se añaden a 555T 272 comparaciones con 22.191 pruebas por modo. En 53 se reutilizaron los pesos de 555T con los precios de la geometría correspondiente. El mínimo está en `553D-111`. Se reconstruyeron las listas físicas y se repitieron los dos mínimos de la unión por integración directa. La auditoría y revisión de texto y programas no dejaron objeciones.
+
+**Intento fallido en la otra rama.** En 555T con 210 junto a 42, 150 junto a 30 y 126 libre, las [comparaciones guardadas](patterns/tryR0/README.md) en `101` y `111` dan márgenes negativos. Son 243 pruebas por modo tras buscar pesos en doce rondas. Fijar además 126 junto a 42, 250 impar y 270 junto a 30 dejó también signos negativos en los ensayos de coma flotante. Esto limita los pesos encontrados, sin demostrar la factibilidad de la rama.
+
+**Siguiente paso.** Usar el dígito común en la rama de 210 junto a 30 para deducir la paridad de 420 y 280.
