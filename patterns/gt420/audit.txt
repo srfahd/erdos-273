@@ -1,0 +1,6 @@
+labels 544 digit choices 20
+records [('D', 175), ('H', 128), ('active', 25), ('at_cap', 72), ('cells', 3240), ('eq', 102), ('group_2', 23), ('group_3', 25), ('p', 169), ('positive', 594)]
+credit 283209999267
+fast 37794289932
+signed 37794289933
+PASS
