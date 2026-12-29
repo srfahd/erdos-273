@@ -1,0 +1,2 @@
+full 896 geometries 19 skipped 1152
+CRT permutations 24

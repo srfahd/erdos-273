@@ -1,0 +1,46 @@
+nominal 2304 [('000', 288), ('001', 288), ('010', 288), ('011', 288), ('100', 288), ('101', 288), ('110', 288), ('111A', 144), ('111B', 72), ('111C', 36), ('111D', 12), ('111E', 24)]
+full ['333B', '333D', '333O', '333T', '335B', '335D', '335O', '335T', '35X', '53X', '553B', '553D', '553O', '553T', '555B', '555D', '555O', '555T', 'LSX'] skipped ['00', '01', '0S', '10', '11', '1S', '330', '331B', '331D', '331O', '331T', '550', '551B', '551D', '551O', '551T']
+projections 124488 physical cells 139230
+files 87 records [('D', 12917), ('H', 9762), ('eq', 8104), ('p', 6316)]
+assignments 228 tests 18176
+fast minimum 359583439 101 335B
+fast 333B 4430659331 reuse 0
+fast 333D 115025452922 reuse 0
+fast 333O 8719723963 reuse 0
+fast 333T 22904586615 reuse 0
+fast 335B 359583439 reuse 0
+fast 335D 119796954214 reuse 0
+fast 335O 21747265094 reuse 0
+fast 335T 38839871783 reuse 0
+fast 35X 152064705975 reuse 0
+fast 53X 165326297327 reuse 0
+fast 553B 302248640145 reuse 2
+fast 553D 140524296441 reuse 12
+fast 553O 135609707734 reuse 10
+fast 553T 39686498147 reuse 12
+fast 555B 352918800320 reuse 3
+fast 555D 201805817432 reuse 12
+fast 555O 19556258467 reuse 11
+fast 555T 93901769015 reuse 12
+fast LSX 248188011099 reuse 0
+signed minimum 359583442 101 335B
+signed 333B 4430659334 reuse 0
+signed 333D 115025452926 reuse 0
+signed 333O 8719723966 reuse 0
+signed 333T 22904586618 reuse 0
+signed 335B 359583442 reuse 0
+signed 335D 119796954218 reuse 0
+signed 335O 21747265097 reuse 0
+signed 335T 38839871787 reuse 0
+signed 35X 152064705979 reuse 0
+signed 53X 165326297331 reuse 0
+signed 553B 302248640148 reuse 2
+signed 553D 140524296445 reuse 12
+signed 553O 135609707738 reuse 10
+signed 553T 39686498151 reuse 12
+signed 555B 352918800324 reuse 3
+signed 555D 201805817436 reuse 12
+signed 555O 19556258471 reuse 11
+signed 555T 93901769019 reuse 12
+signed LSX 248188011103 reuse 0
+PASS

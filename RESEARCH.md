@@ -1331,3 +1331,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Alcance.** Esto elimina una geometría de 35 en una de las dos palabras. No se descarta `555T` en `0100100`. Siguen abiertas ambas palabras y el recuento de filas de la lista externa no cambia. No se ha remitido el resultado a revisión externa. El siguiente paso es comprobar si el mismo método se extiende a las demás geometrías.
 
 **Primer intento de traslado.** Con los pesos originales de `111D` y `111E` para el supuesto de dos dígitos distintos de 70 y 210, [el recálculo exacto](patterns/transfer555/README.md) da márgenes negativos en las otras 18 geometrías con las dos regiones grandes completas. En `555D` son −57746194149 y −78046192513 en el modo rápido. El cambio en la paridad de 256 basta para invalidar estas comparaciones. Se están buscando nuevos pesos y comprobando la restricción de cada dirección.
+
+## 29 de diciembre de 2026 · Dígito común de 70 y 210 en toda la palabra 0101100
+
+**Resultado condicional.** Bajo las mismas hipótesis de Pérez y en la familia de los doce pares, 70 y 210 deben coincidir módulo 5 y diferir módulo 7 en `0101100`. El segundo enunciado se deduce del primero y del punto privado de 210. La coincidencia adicional módulo 7, junto con la paridad común, implicaría que 70 contiene a 210.
+
+**Método.** Para el supuesto de dos dígitos distintos acotamos simultáneamente la masa dentro y fuera de su unión. Conservamos las 12 divisiones por orientación y por los módulos 250, 126 y 198. Los primeros pesos de `555D` bastaron en las cuatro geometrías `553D,553T,555D,555T`. Reoptimizar los pesos para las demás dio [228 contradicciones en 19 geometrías](patterns/unionPortfolio/README.md). En las 16 con filas eliminadas se usa la lista ordenada de las filas supervivientes. Se promedia solo el rango ternario uno. Fue preciso sustituir los pesos en otras 38 comparaciones mediante 21 archivos nuevos. Así se obtuvieron [192 contradicciones más](patterns/unionLossR1/README.md).
+
+**Comprobación.** Las 420 comparaciones usan 31.575 pruebas regionales con multiplicidad por modo. Pasaron las dos evaluaciones exactas y la [integración directa de los dos mínimos](patterns/unionLossR1/minima.txt). Las particiones cubren 896 y 1.152 de las 2.048 elecciones nominales respectivamente. La revisión adversarial hizo precisar el uso del promedio en el rango exterior. Se comprobó que la cota anterior al promedio vale término a término.
+
+**Siguiente paso.** Usar el dígito común para agrupar los dos objetivos en la región de 42 y repetir la separación de 270, 112 y 88, empezando por `555D`. La palabra `0100100` no interviene en esta deducción.
