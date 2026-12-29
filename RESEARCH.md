@@ -1519,3 +1519,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Siguiente paso.** Para `0100100` y 555T, conservar ambas trazas de 70 con su mismo dígito módulo 5. Dividir según si 210 está con 30, con 42 o en la paridad pequeña, dejando libres 126 y 150. Aplicar primero la normalización de 280 en las orientaciones de mitades opuestas. Evitar sumar como independientes los descuentos sobre una misma clase de 70. En paralelo sigue pendiente determinar si la necesidad de los dos puntos privados se extiende a las otras 33 geometrías.
 
 **Alcance externo.** El [enunciado](https://www.erdosproblems.com/273) y [el foro](https://www.erdosproblems.com/forum/thread/273) se volvieron a consultar. No se halló una solución completa. Sigue excluido un solo objetivo de la lista de 176 de Pérez en este proyecto. No se envió nada a revisión externa.
+
+## 29 de diciembre de 2026 · La mitad de 70 que deja libre 28
+
+**Método.** En `0100100` el supuesto de coincidencia módulo 7 con 28 permite reemplazar 70 por un único levantamiento auxiliar a 140, exactamente en la mitad contraria a la de 28. Esta operación es una identidad de uniones. Al calcular la contribución mixta pasa de profundidad binaria uno a dos y, antes de comprimir, se conserva su posición en las dos progresiones. En la primera exploración sin recortar los ensayos de región entera fallaba la orientación `111` de 555T. Se sustituyó la etiqueta en la tabla de precios y se mantuvo el descuento de la mitad ocupada.
+
+**Resultado condicional.** En [555T y 553T](patterns/halve70/README.md) las clases de 70 y 28 deben diferir módulo 7, dejando libres las posiciones de 126, 150, 210, 250 y 270. Los 16 casos y las 2.007 pruebas regionales pasaron ambos cálculos enteros y la revisión adversarial. El intento de transferir directamente el archivo `111` de 555T a 553T dio −435309685 en unidades de $10^{-15}$ en el modo rápido. Con pesos propios se obtuvo 53289461712. El mínimo conjunto es 1904856071.
+
+**Siguiente paso.** Aplicar la misma sustitución a las 33 geometrías restantes. Comprobar por separado si 210 admite residuo par con 70 en las dos progresiones, y qué mantiene el intercambio con 280 si 210 se coloca junto a 30.

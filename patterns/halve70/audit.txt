@@ -1,0 +1,7 @@
+compatible pairs 70
+placements 2 geometries 2
+projections 503552 profiles 239 files 9
+comparisons 16 tests 2007 omissions 352
+fast minimum 1904856071 555T 111
+signed minimum 1904856071 555T 111
+PASS

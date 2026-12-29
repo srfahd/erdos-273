@@ -1,0 +1,3 @@
+compatible pairs 70
+projection tests 8960
+PASS
