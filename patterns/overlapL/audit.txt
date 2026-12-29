@@ -1,0 +1,6 @@
+caps7 rows quarters 858 5 64
+placements 2048
+files checks tests H minimum1 minimum2
+35 64 1315 4017 1570448792 1570448794
+difference 1 3
+PASS
