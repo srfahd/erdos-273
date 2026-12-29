@@ -6,39 +6,21 @@
 
 ## Latest results
 
-### Four words remain for the twelve pairs represented by (10,6)
+### Three words remain for the twelve pairs represented by (10,6)
 
-Assume the [frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Write $R_0$ and $R_1$ for the progressions modulo 6 containing the classes at 30 and 42 respectively.
+**[88 must occur with an odd residue and a private point](patterns/finish0103/README.md)** under the [frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Its residue differs from that of 22 modulo 11. The latest proof excludes `0100103`. This leaves **`0100000`, `0100100` and `0101100`** in this family. The external count remains 175 rows.
 
-* **If 60 lies in $R_1$, then 88 must have an odd residue and a private point.** The private points of 22, 66 and 88 in $R_1$ occupy at least three residues modulo 88.
-* **If 88 is absent or even, then 60 lies in $R_0$, [the class at 126](patterns/force126/README.md) lies in $R_1$ and [100 has an odd residue](patterns/force100/README.md).** All three have private points. There is also a [restriction on the positions of 180 and 240](patterns/quarters1103/README.md#a-restriction-on-180-and-240).
-* **Under the same assumption on 88, [150 lies in region 0](patterns/close150/README.md), [210 in region 1](patterns/close210/README.md), and [250 is odd](patterns/strong250/README.md).** All three have private points. This leaves only placement `F1` in [the table for `0100103`](patterns/locate210/README.md).
-* In `0100103`, [70 and 210 agree modulo 5 and differ modulo 7](patterns/more210/README.md) in all 35 geometries. The [four lifts of 40](patterns/more40/README.md), [three lifts of 60 and nine lifts of 30](patterns/private60/more/README.md) all contain private points in the indicated regions. This forces 180, 240 and 270. The [comparison at 70](patterns/more70/README.md) forces 420 as well.
+Write $R_0$ and $R_1$ for the progressions modulo 6 containing the classes at 30 and 42 respectively. If 66 and 88 agree modulo 22, [private points of 22](patterns/finish0103/README.md#consequences-for-private-points) occur in both progressions and occupy at least two residues modulo 88. When 60 lies in $R_1$ as well, at least two such residues occur in $R_1$ itself.
 
-**In F1, 9 of the 2,048 nominal assignments remain.** The [four classes at 96, 108, 162 and 192](patterns/extend355/pairs.md) are pairwise disjoint and each has a private point. The classes at 108 and 162 occupy one small region and those at 96 and 192 occupy the other. The [combined count](patterns/thirds0103/status.md#counting-the-remaining-assignments) lists the [nine tuples](patterns/opposite/coverage.txt) in the order 108, 162, 486, 96, 192, 256.
+### Proof of the exclusion of 0100103
 
-* If 108 and 162 lie in region 3, [their residues agree modulo 9 and differ modulo 27](patterns/wide33/README.md). Each of 96 and 192 in region 3 [must be 10 modulo 16](patterns/wide33/ten16.md) in original coordinates.
-* **[256 must occur and have a private point](patterns/private256/README.md).** If its residue is odd, [486 must lie with 108 and 162](patterns/pairs550/others.md). The class at 486 then has a private point and the five classes at 96, 108, 162, 192 and 486 are pairwise disjoint.
-* If 486 is absent or outside the region of 108, [the private points of each of 108 and 162](patterns/pairs550/others.md#moving-three-classes) occupy at least two residues modulo 243. Then 256 has even residue and a private point.
-* **[112 must have an odd residue and a private point](patterns/allT/README.md)** in all nine tuples. Compare residues modulo 4 with that of 28. If 40 agrees with 28, then 60 differs. If 40 differs, then 112 agrees with 28 modulo 4 and differs from it modulo 7. The [exchanges](patterns/allT/exchange.md) give further private points under additional assumptions.
-* If 256 is odd, [432 and 576 have even residues and private points](patterns/pure576/README.md) and the two classes are disjoint. In `555D`, [576 avoids the narrow rows of region 3](patterns/pure576/narrow.md).
+Suppose 88 is absent or has an even residue. The [exclusion of `0101103`](patterns/quarters1103/README.md) leaves just `0100103`. The [first reductions](patterns/thirds0103/status.md#what-is-forced-in-all-35-geometries) put 150 in $R_0$, 210 in $R_1$ and 250 on the original odd parity. This is placement `F1`. The [combined count](patterns/thirds0103/status.md#counting-the-remaining-assignments) reduces 2,048 tuples to nine, in the order 108, 162, 486, 96, 192, 256.
 
-**If 40 and 100 both differ from 28 modulo 4, then [256 is even](patterns/next180Y/README.md).** Under this extra hypothesis only `330T`, `331T`, `333T`, `335T` and `555T` remain. If 108 is in region 5, so is 486.
+* The [joint residues at 250, 400, 600 and 750](patterns/leaves600Y/README.md) and [both final codes for 180 in `333T-1110Y-ESL`](patterns/finishESL/README.md) enter the [disjunction modulo 4](patterns/end1110Y/README.md). At least one of 40 and 100 must agree with 28.
+* [The regional comparisons](patterns/loc198F/README.md) place 198 in $R_1$ and 270 in $R_0$, leaving 36 normalized assignments. The [comparison at 60](patterns/end100F/README.md) eliminates nine. The classes at [330](patterns/loc330F/README.md), [378](patterns/loc378F/README.md) and [396](patterns/loc396F/README.md) are forced into $R_1$.
+* If 40 agrees with 28 modulo 4, the [first three quarters of 112](patterns/quarter112F/README.md) and [last quarter](patterns/last112F/README.md) eliminate 18 assignments. If 40 differs, [the nine final assignments](patterns/end110F/README.md) are impossible. This is the contradiction.
 
-* The [orientation theorem](patterns/loc1110Y/README.md) excludes [`1010Y`](patterns/common180T/conclusion.md), [`1011`](patterns/finish1011/README.md) and [`1111`](patterns/ninth540/README.md) in all nine tuples. This forces 60 to differ from 28 modulo 4 and 270 to lie in $R_0$. Each of 198, 330, 378, 396 and [336](patterns/why336Y/README.md) has a private point in $R_1$. Also [330 differs from 198 modulo 11](patterns/lifts330Y/README.md).
-* [10, 30, 40, 70 and 100 have five distinct digits modulo 5](patterns/digit1110Y/README.md). The class of 60 shares the digit of 70. The classes of 100 and 150 agree modulo 5 and differ modulo 25. The [digit of 270](patterns/G270Y/README.md) is that of 40 or 100.
-* The [26 necessary classes](patterns/parityY/README.md) include 180, 420 and 750 with odd residues, and 432 and 576 with even residues. In $R_0$, [180 agrees with 28 modulo 4](patterns/odd180Y/README.md) and [has the digit of 40 or 100 modulo 5](patterns/G180Y/README.md). In $R_1$, [180 differs from 28 modulo 4](patterns/even180Y/README.md). An [exchange with 540](patterns/even180Y/exchange.md) restricts how the private points of 180 and 270 can be distributed.
-* [Both remaining positions of 180 in `333T-1110Y-ESL` are impossible](patterns/finishESL/README.md). In `333T` either 352 has an odd residue and a private point, or 448 has an even residue and a private point.
-
-In the earlier reduction to nine tuples, the last combination `1110Y-LSL` of `355T` is excluded both by [recovering an overlap at 5](patterns/t355/joint.md) and by [using the address of 112](patterns/t355/aligned/README.md). The [comparison at 70](patterns/fine70/README.md) removes the last two tuples with 162 outside the region of 108.
-
-The [finer count](patterns/thirds0103/status.md#counting-the-remaining-assignments) leaves **581 of 1,152** normalized assignments on these nine tuples after distinguishing 40, 60, 100, 198 and 270. This count concerns only `F1`.
-
-The [joint ternary comparison](patterns/thirds0103/README.md) rules out all five patterns for 126, 180 and 198 in the specified subcase of `333T`, allowing all placements of 378 and 396. A [separate argument](patterns/force112/README.md) locates 112 in four cases. The [scope and reproduction guide](patterns/thirds0103/status.md) lists the hypotheses and checks.
-
-The [exclusion of `0101103`](patterns/quarters1103/README.md) covers all 35 geometries. Its [audit](patterns/quarters1103/audit.txt) accounts for 315 certificates with 17,207 tests. In `0100103` the [whole-region comparison still admits a point](patterns/quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving) in `555T` even with the strengthened correction for overlaps. A [local realization of the point](patterns/thirds0103/example.md) satisfies the displayed private-point conditions and misses the integer 21.
-
-The remaining words are `0100000`, `0100100`, `0100103` and `0101100`. These are subdivisions of the twelve-pair family. The external count stays at 175 rows.
+The [independent index audit](patterns/finish0103/audit.txt) covers all 73,728 nominal positions before normalizing the quarter of 40. The [proof guide and reproduction commands](patterns/thirds0103/status.md) give the supporting calculations. In the three remaining words the [earlier whole-region bounds](patterns/barrier66/README.md) still admit points in `555T` even for all real caps in the stated ranges.
 
 ### The class at 66 follows 60 when 60 lies in the progression of 42
 

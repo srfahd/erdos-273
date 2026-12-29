@@ -368,20 +368,88 @@ def run():
         "555T",
     }
     print("1110Y removed 4 333D 555D 551T 553T")
+    data = lines("end1110Y/coverage.txt")
+    assert data[-2] == "tuples 9 positions 864"
+    for g in ("330", "331T", "333T", "335T", "555T"):
+        assert f"{'330T' if g=='330' else g} 96" in data
+        mass[g + "-1110Y"] = 0
+    assert sum(mass.values()) == 576
+    print("normalized assignments", sum(mass.values()))
+    print("1110Y removed 5 330T 331T 333T 335T 555T")
+    data = lines("loc198F/coverage.txt")
+    expected = {
+        ("330T" if g == "330" else g, k + "0Y")
+        for g, n in qty.items()
+        if n
+        for k in ("010", "011", "100", "110")
+    }
+    assert data[6] == "initial 576 removed 540 remaining 36"
+    assert len(data[7:-1]) == len(expected) == 36
+    assert {tuple(row.split()) for row in data[7:-1]} == expected
+    for t, w in mass.items():
+        if w:
+            assert w == 16 and t.split("-")[1] in ("0102", "0112", "1002", "1102")
+            mass[t] = 1
+    print("198 in region 1 and 270 in region 0", sum(mass.values()))
+    data = lines("end100F/replay.txt")
+    assert data[-3].startswith("files 17 ") and int(data[-2].split()[-1]) > 0
+    tested = Counter()
+    for r in data[:-3]:
+        g, k, parity, n, v = r.split()
+        assert int(v) > 0 and k == "1000Y"
+        for h in ("LS" if parity == "A" else parity):
+            tested[g, h] += 1
+    assert tested == Counter((g, h) for g, k in expected if k == "1000Y" for h in "LS")
+    for t in mass:
+        if t.endswith("-1002"):
+            mass[t] = 0
+    assert sum(mass.values()) == 27
+    print("normalized assignments", sum(mass.values()))
+    print("1000Y removed 9")
+    data = lines("quarter112F/replay.txt")
+    assert (
+        data[-2].split()[2:4] == ["comparisons", "54"] and int(data[-2].split()[-1]) > 0
+    )
+    assert {(r.split()[0], r.split()[1], r.split()[2]) for r in data[:-2]} == {
+        (g, k, j) for g, k in expected if k[0] == "0" for j in "013"
+    }
+    assert {t.split("-")[1] for t, w in mass.items() if w} == {"0102", "0112", "1102"}
+    for folder in ("loc330F", "loc378F", "loc396F"):
+        data = lines(folder + "/replay.txt")
+        assert int(data[-2].split()[-1]) > 0
+    data = lines("last112F/replay.txt")
+    assert len(data[:-2]) == 21
+    last = Counter()
+    for r in data[:-2]:
+        g, k, parity, n, d, v = r.split()
+        assert int(v) > 0
+        for h in ("LS" if parity == "A" else parity):
+            last[g, k, h] += 1
+    assert last == Counter((g, k, h) for g, k in expected if k[0] == "0" for h in "LS")
+    for t in mass:
+        if t.endswith(("-0102", "-0112")):
+            mass[t] = 0
+    assert sum(mass.values()) == 9
+    print("normalized assignments", sum(mass.values()))
+    print("0100Y and 0110Y removed 18")
+    data = lines("end110F/replay.txt")
+    assert len(data[:-2]) == 38
+    last = Counter()
+    for r in data[:-2]:
+        g, k, flags, branch, n, d, v = r.split()
+        assert k == "1100Y" and flags in ("ELA", "ESA") and int(v) > 0
+        for digit in ("HJG" if branch == "X" else branch):
+            last[g, flags[1], digit] += 1
+    assert last == Counter(
+        (g, h, b) for g, k in expected if k == "1100Y" for h in "LS" for b in "HJG"
+    )
+    for t in mass:
+        if t.endswith("-1102"):
+            mass[t] = 0
+    print("1100Y removed 9")
+    assert not any(mass.values())
     print("surviving labels", sum(v > 0 for v in mass.values()))
     print("remaining normalized assignments", sum(mass.values()))
-    print("with eight placements of 420", 8 * sum(mass.values()))
-    print(
-        "after individual projections",
-        sum(w * (8 - len(pairs[t])) for t, w in mass.items()),
-    )
-    # E and F denote the two large halves at 112. With s = 1 only E remains.
-    with112 = {t: w * (2 if t.split("-")[1][0] == "0" else 1) for t, w in mass.items()}
-    print("adding the half of 112", sum(with112.values()))
-    print(
-        "adding both 112 and 420",
-        sum(w * (8 - len(pairs[t])) for t, w in with112.items()),
-    )
     print("grid tuples assignments with_420")
     for g in sorted(qty):
         group = {g + "-" + k: mass[g + "-" + k] for k in hits}
@@ -391,7 +459,6 @@ def run():
             sum(group.values()),
             sum(v * (8 - len(pairs[t])) for t, v in group.items()),
         )
-    assert mass["555T-1110Y"] > 0 and (0, 0) not in pairs["555T-1110Y"]
     print("PASS")
 
 
