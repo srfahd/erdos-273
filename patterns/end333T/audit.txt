@@ -1,0 +1,5 @@
+333T nominal [('H1', 256), ('H3', 256), ('Q0', 128), ('Q1', 128), ('Q20', 8), ('Q21', 16), ('Q22', 16), ('Q23', 16), ('Q24', 8), ('Q2S', 64), ('Q3', 128), ('S', 1024)]
+projections 314720 cells 32850 tests 1497 grouped 443
+fast minimum 116621272 Q22
+signed minimum 116621272 Q22
+PASS

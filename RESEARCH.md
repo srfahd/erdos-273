@@ -1403,3 +1403,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Controles.** De 46.080 asignaciones nominales, las pruebas anteriores cubren 6.804, las nueve comparaciones nuevas cubren 38.952 y las 324 restantes corresponden a R. El mínimo está en `111A`, con 15632402303 y 15632402304 en los dos modos. La revisión de las orientaciones y el [control de proyecciones y celdas](patterns/aheadWide/audit.txt) no dejan objeciones abiertas.
 
 **Siguiente paso.** Completar el inventario de R. La posición S de 112 y la rama Q0 ya están excluidas. Faltan H1, H3, Q1, Q2 y Q3. Comprobar la transferencia a `333D`, `335T` y `335D` con sus propios diagramas pequeños.
+
+## 29 de diciembre de 2026 · Exclusión completa de 333T en 0101100
+
+**Resultado condicional.** [Las diez comparaciones finales](patterns/end333T/README.md) cubren H1, H3, Q1, Q3 y toda Q2. Junto con las exclusiones de [Q0](patterns/octQ0/README.md), [112 ausente o pequeño](patterns/expand333T/README.md) y [las ramas anteriores a R](patterns/aheadWide/README.md) agotan `333T`. Se pasa de 15 a 16 geometrías excluidas para la palabra `0101100`.
+
+**Pruebas que no bastaron.** En Q2, sin separar 352, los pesos exploratorios siguieron dando un margen negativo incluso tras 15 rondas. Al separar 352, la rama de su dieciseisavo 2 seguía en −0,0134 en la escala del optimizador. Se reoptimizaron por separado los tercios relativos de 198, los octavos de 336 y las posiciones de 420. Incorporando las pruebas locales obtenidas como candidatas para la comparación conjunta, bastó un solo certificado para ese dieciseisavo, sin restricciones adicionales en estos tres módulos. Los resultados decimales solo orientaron la selección de pesos.
+
+**Revisión.** Los dos cálculos enteros dan el mismo mínimo, 116621272 en unidades de $10^{-15}$ en Q22. El [control de las órbitas](patterns/end333T/audit.txt) comprobó 2.048 ternas nominales de 112, 88 y 352, con las permutaciones de prefijos y las 32.850 celdas físicas de las diez comparaciones. Se verifican los residuos del octavo de 112 módulo 16 aunque se permuten sus dos dieciseisavos. El examen adversarial del texto, las hipótesis y los cálculos no dejó objeciones abiertas.
+
+**Siguiente paso.** Repetir las etapas anterior y posterior a R en las tres geometrías completas restantes. Al eliminar filas hay que sustituir las medias de 81 filas por cotas para las supervivientes.
