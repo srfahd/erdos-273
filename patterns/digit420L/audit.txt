@@ -1,0 +1,6 @@
+placements 4096
+cap and orientation checks 3592
+files checks tests H minimum1 minimum2
+35 64 1341 4113 288790865731 288790865732
+difference 1 3
+PASS
