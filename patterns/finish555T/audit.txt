@@ -1,0 +1,14 @@
+normalized [('A', 1920), ('B', 1920), ('G', 1920), ('X0', 480), ('X1', 480), ('X2', 480), ('X3', 480)]
+G 117 26 17 0 0
+A 140 35 0 11 0
+B 141 34 0 3 0
+X0 129 31 0 0 13
+X1 118 26 0 0 8
+X2 129 28 0 0 10
+X3 134 33 0 0 5
+records [('D', 1282), ('H', 817), ('eq', 717), ('p', 908)]
+projections 220304 cells 10962
+independent prices 27401 higher by one 151
+fast minimum 13985675082
+signed minimum 13985675082
+PASS

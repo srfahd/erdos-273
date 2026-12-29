@@ -1,0 +1,12 @@
+nominal 5760 cases [('A', 1440), ('B', 1440), ('G', 1440), ('X0', 480), ('X2', 480), ('X3', 480)]
+case tests grouped with330 deleted shortened physical
+G 175 31 31 0 0 2772
+A 160 48 0 20 0 2520
+B 153 27 0 3 0 2214
+X0 124 16 0 0 11 1602
+X2 125 15 0 0 9 1386
+X3 145 17 0 0 4 1674
+records [('D', 1029), ('H', 648), ('eq', 606), ('labels', 3264), ('p', 882), ('physical', 12168)]
+fast minimum 409424510
+signed minimum 409424511
+PASS
