@@ -1,0 +1,8 @@
+geometries 35 placements 2048 orientations 8
+pairs of masks 36
+relative positions 8
+fees 864 residues 251776 profiles 165
+comparisons 8 records [('D', 313), ('H', 692), ('eq', 196), ('p', 532)]
+fast minimum 16598385738 001
+signed minimum 16598385739 001
+PASS

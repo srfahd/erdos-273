@@ -1661,3 +1661,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Intersecciones.** Si 280 y 210 coinciden módulo 70, 280 necesita un privado en la progresión de 30. Sus [testigos simultáneos](patterns/cellsOdd/README.md) excluyen el cuarto de 40 en `111`. Si lo ocupan en `101`, los dígitos de 10, 30, 40, 70 y 210 han de ser todos distintos módulo 5. También se restringe la coincidencia entre 280 y 420.
 
 **Pendiente.** Con 198 en la progresión forzada, conservar la posición de 330 y las de 378 y 396. En la otra rama, probar qué queda de las restricciones de paridad cuando los dos dígitos coinciden.
+
+## 30 de diciembre de 2026 · Cinco cuartos entre 150 y 210
+
+**Resultado.** En `555T` con 150 en $R_0$ y 210 en $R_1$ sean $A,B$ los conjuntos de cuartos con testigo de 150 y de 210 en la cuadrícula módulo 25 y 7. Los dos [tienen tamaño al menos dos y suman al menos cinco](patterns/fiveQuarters/README.md). Por tanto hay un mismo residuo módulo 8 que contiene privados de ambos en sus respectivas progresiones. Vale en las ocho orientaciones sin imponer coincidencias entre 70 y 210.
+
+**Método.** Para el segundo test se restringe 210 a un cuarto como clase auxiliar de módulo 840. Para la suma se restringe cada etiqueta a cualquier par de cuartos. La longitud binaria máxima es 1/4 del eje total incluso si los cuartos pertenecen a mitades distintas. Bastan ocho comparaciones para los 36 pares de máscaras por orientación. El cálculo de una sola etiqueta usa 24 comparaciones. Se verificaron los dos juegos con ambos métodos y de forma independiente, con mínimos rápidos de 163024339 y 16598385738.
+
+**Dígitos.** Si 210 coincide con 28 módulo 7, los [dos testigos de 210](patterns/fiveDigits/README.md) están en los cuartos 1 y 3. Entonces 150 debe tener testigos en al menos tres cuartos. En particular 150 difiere de 100 módulo 25 y de 60 módulo 5. Una igualdad en sentido contrario exige al menos tres cuartos con testigo de 210.
+
+**Siguiente ensayo.** En `101` y `111` evaluar exactamente máscaras de dos y tres cuartos a la vez. Comprobar la media de los precios del primer rango binario cuando se retienen tres cuartos y el descuento físico no es constante.
