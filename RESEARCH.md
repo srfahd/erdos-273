@@ -1537,3 +1537,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Control.** La revisión precisó que en la tercera recolocación se retiran todos los auxiliares seleccionados al medir los puntos a cubrir. Se verificaron las intersecciones módulo 840 y se repitió [el control finito](patterns/move210/audit.txt). El lema es independiente de las exclusiones numéricas de paridad de 210.
 
 **Siguiente paso.** Contrastar la posición junto a 30 con una comparación que conserve simultáneamente 70 y 210, sin suponer de antemano el quinto dígito ni la disponibilidad de los auxiliares.
+
+## 29 de diciembre de 2026 · La paridad de 210 en toda la familia
+
+**Resultado condicional.** En las doce parejas se necesita [una clase impar en 210 con punto privado](patterns/even210/README.md). Debe estar junto a 30 o junto a 42. Para probarlo se deja libre la posición de 150 y la de 126 y se mantiene el blanco de 70 en las dos progresiones. Los dos cálculos enteros dieron 280 comparaciones positivas con 15.518 pruebas cada uno. Los menores márgenes en unidades de $10^{-15}$ son 2411764604 y 2411764605 en `35X` con orientación `011`. Se separó el caso par antes de utilizar cualquier restricción que depende de su exclusión. Las consecuencias para un 210 par de la normalización anterior ya no hacen falta en esta familia.
+
+**Dos blancos separados.** En [LSX y las seis geometrías B](patterns/twoWeak/README.md) se requieren puntos privados de 70 en ambas progresiones. Son 656 asignaciones además de las dos de 555T y 553T. En 333T y 335T se demuestra la coincidencia módulo 5 de 70 y 210 si falta el punto privado de 70 junto a 30. El argumento usa dos blancos en 7 sin imponer inicialmente su coincidencia en 5. Se comprobaron los costes, las posiciones y las eliminaciones de filas. Las dos pruebas pasaron revisión adversarial.
+
+**Siguiente paso.** Localizar 126 y 150 si 210 se encuentra junto a 30. Comprobar si en esa rama es forzosa la coincidencia módulo 5 de 70 y 210 con independencia de 280 y 420.

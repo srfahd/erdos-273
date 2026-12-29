@@ -1,0 +1,24 @@
+geometries 35 placements 2048 orientations 8
+relative cases [('000', 6), ('001', 6), ('010', 6), ('011', 6), ('100', 6), ('101', 6), ('110', 6), ('C', 3), ('R', 1), ('X', 2)]
+placements [('both', '331B', 24), ('both', '333B', 24), ('both', '335B', 24), ('both', '551B', 24), ('both', '553B', 24), ('both', '555B', 24), ('both', 'LSX', 512), ('union', '333T', 1), ('union', '335T', 1)]
+fees 8544 residues 2841040 profiles 1722
+files 80 comparisons 90 records [('D', 16882), ('H', 9452), ('eq', 9216), ('p', 6858)]
+fast 331B 1912121750 X
+fast 333B 2369404641 101
+fast 335B 2072671850 101
+fast 551B 9390466624 101
+fast 553B 1041239138 101
+fast 555B 697559525 X
+fast LSX 1232462231 101
+fast 333T 1767269031 101
+fast 335T 5809001078 100
+signed 331B 1912121751 X
+signed 333B 2369404642 101
+signed 335B 2072671851 101
+signed 551B 9390466625 101
+signed 553B 1041239139 101
+signed 555B 697559526 X
+signed LSX 1232462232 101
+signed 333T 1767269034 101
+signed 335T 5809001082 100
+PASS
