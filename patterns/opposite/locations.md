@@ -1,6 +1,6 @@
 # Locating 162 and 192 after separating 96 and 108
 
-**Fahd AfwAllah** · 28 December 2026 · [Attribution and review status](../../README.md#attribution-and-review-status)
+**Fahd AfwAllah** · 29 December 2026 · [Attribution and review status](../../README.md#attribution-and-review-status)
 
 ## Conditional theorem
 
@@ -12,7 +12,7 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 * If $e\ne d$, then $y=x$ and 486 has a private point outside region 0. In particular $e=x$ forces $y=z=x$.
 * If 486 is absent or in region 0, then $y=x$ and $e=d$.
 
-At this stage 36 nominal assignments remain. Later comparisons [reduce the list to fourteen](../thirds0103/status.md#counting-the-remaining-assignments). By the destinations of 108 and 162 their numbers are
+At this stage 36 nominal assignments remain. Later comparisons [reduce the list to nine](../thirds0103/status.md#counting-the-remaining-assignments). By the destinations of 108 and 162 their numbers are
 
 | 108 | 162 in 0 | 162 in 1 | 162 in 3 | 162 in 5 |
 |---|---:|---:|---:|---:|

@@ -42,6 +42,16 @@ stages = (
     "large192",
     "zero192",
     "force112",
+    "third180",
+    "odd180",
+    "extra180",
+    "double1111",
+    "pairs550",
+    "lift331",
+    "lift1111",
+    "lift335",
+    "next180",
+    "mark336",
 )
 
 

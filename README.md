@@ -1,6 +1,6 @@
 # Large prime factors in shifted-prime covering systems
 
-**Erdős #273 · Partial results · Fahd AfwAllah · Updated 28 December 2026**
+**Erdős #273 · Partial results · Fahd AfwAllah · Updated 29 December 2026**
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
@@ -15,10 +15,11 @@ Assume the [frame for the twelve pairs](patterns/trim88/README.md#conditional-th
 * **Under the same assumption on 88, [150 lies in region 0](patterns/close150/README.md), [210 in region 1](patterns/close210/README.md), and [250 is odd](patterns/strong250/README.md).** All three have private points. This leaves only placement `F1` in [the table for `0100103`](patterns/locate210/README.md).
 * In `0100103`, [70 and 210 agree modulo 5 and differ modulo 7](patterns/more210/README.md) in all 35 geometries. The [four lifts of 40](patterns/more40/README.md), [three lifts of 60 and nine lifts of 30](patterns/private60/more/README.md) all contain private points in the indicated regions. This forces 180, 240 and 270. The [comparison at 70](patterns/more70/README.md) forces 420 as well.
 
-**In F1, 14 of the 2,048 nominal assignments remain.** The [four classes at 96, 108, 162 and 192](patterns/extend355/pairs.md) are pairwise disjoint and each has a private point. The classes at 108 and 162 occupy one small region and those at 96 and 192 occupy the other. The [combined count](patterns/thirds0103/status.md#counting-the-remaining-assignments) lists the [14 tuples](patterns/opposite/coverage.txt) in the order 108, 162, 486, 96, 192, 256.
+**In F1, 9 of the 2,048 nominal assignments remain.** The [four classes at 96, 108, 162 and 192](patterns/extend355/pairs.md) are pairwise disjoint and each has a private point. The classes at 108 and 162 occupy one small region and those at 96 and 192 occupy the other. The [combined count](patterns/thirds0103/status.md#counting-the-remaining-assignments) lists the [nine tuples](patterns/opposite/coverage.txt) in the order 108, 162, 486, 96, 192, 256.
 
 * If 108 and 162 lie in region 3, [their residues agree modulo 9 and differ modulo 27](patterns/wide33/README.md). Each of 96 and 192 in region 3 [must be 10 modulo 16](patterns/wide33/ten16.md) in original coordinates.
-* If 486 lies in the region of 30, [256 must have an even residue and a private point](patterns/fine70/short.md). Equivalently, if 256 is absent or odd, 486 has a private point outside the region of 30.
+* If 256 is absent or has odd residue, [486 must lie with 108 and 162](patterns/pairs550/others.md). It has a private point and the five classes at 96, 108, 162, 192 and 486 are pairwise disjoint.
+* If 486 is absent or outside the region of 108, [the private points of each of 108 and 162](patterns/pairs550/others.md#moving-three-classes) occupy at least two residues modulo 243. Then 256 has even residue and a private point.
 * The last combination `1110Y-LSL` of `355T` is excluded both by [recovering an overlap at 5](patterns/t355/joint.md) and by [using the address of 112](patterns/t355/aligned/README.md). The [comparison at 70](patterns/fine70/README.md) removes the last two tuples with 162 outside the region of 108.
 
 The [joint ternary comparison](patterns/thirds0103/README.md) rules out all five patterns for 126, 180 and 198 in the specified subcase of `333T`, allowing all placements of 378 and 396. A [separate argument](patterns/force112/README.md) locates 112 in four cases. The [scope and reproduction guide](patterns/thirds0103/status.md) lists the hypotheses and checks.

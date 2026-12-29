@@ -254,6 +254,33 @@ elif args.word == "0100103":
         ]
     )
     final = "thirds0103"
+recent = [
+    ("tail355", "audit", "audit", None),
+    ("tail355", "replay", "replay", "--fast --paired"),
+    ("third180", "normal", "normal", None),
+    ("third180", "replay", "verify", "--fast --paired"),
+    ("odd180", "replay", "confirm", "--fast --paired"),
+    ("extra180", "replay", "confirm", "--fast --paired"),
+    ("double1111", "replay", "verify", "--fast --paired"),
+    *[
+        ("pairs550", g + "/replay", "plain", g + " --fast --paired")
+        for g in ("331D", "335D", "550T", "551D", "553D")
+    ],
+    ("pairs550", "finish", "finish", "--fast --paired"),
+    ("pairs550", "others", "others", "--fast --paired"),
+    ("lift1111", "replay", "confirm", "--fast --paired"),
+    ("lift331", "replay", "confirm", "--fast --paired"),
+    ("lift331", "transfer", "transfer", "--fast --paired"),
+    ("lift335", "replay", "confirm", "--fast --paired"),
+    ("next180", "contrast", "contrast", "--fast --paired"),
+    *[
+        ("next180", g + "/replay", "verify", g + " --fast --paired")
+        for g in ("331D", "553D", "335D")
+    ],
+    ("mark336", "replay", "confirm", "--fast --paired"),
+]
+if args.word == "0100103":
+    jobs.extend(recent)
 if args.placements_only:
     jobs = [
         j
@@ -273,6 +300,7 @@ if args.placements_only:
             "wide33",
         )
         or j[:2] == ("thirds0103", "remaining")
+        or j in recent
     ]
 with ThreadPoolExecutor(max_workers=args.parallel) as pool:
     list(pool.map(replay, jobs))

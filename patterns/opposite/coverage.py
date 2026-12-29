@@ -10,6 +10,7 @@ if not __debug__:
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from more70.check import grids
+from pairs550.cells import residual
 
 locations = (0, 1, 3, 5)
 ranges = [locations] * 5 + [(0, 3)]
@@ -18,6 +19,7 @@ last = ("313T", "353T")
 vertical = ("331W", "333W", "335W", "551W", "553W", "555W")
 pairs = ("333O", "555O", "333U", "555U", "333V")
 short = ("330D", "550D")
+latest = ("550T", "551D", "331D", "553D", "335D")
 stages = {
     "by112": "350O 351O 530O 531O 330W 550W 330U 550U 335V 331V 555V 551V 553V 353V 355V 533V 535V 350D 351D 353D 355D 530D 531D 533D 535D 350T 351T 530T 531T 533T".split(),
     "zero192": "330O 331O 333O 335O 550O 551O 553O 555O".split(),
@@ -64,6 +66,8 @@ def first(x, y, z, d, e, t):
         return "extend355" if f"{x}{y}{z}T" in extensions else "fine70"
     assert x in (3, 5) and d == 8 - x
     prefix = f"{x}{y}{z}"
+    if e == d and prefix + ("T" if t else "D") in latest:
+        return "latest"
     if prefix + "D" in short and e == d and t == 0:
         return "short"
     if x == y == z and (e == 1 and t == 0 or e == x and (t == 0 or x == 3)):
@@ -101,7 +105,51 @@ def first(x, y, z, d, e, t):
     return None
 
 
+def check_latest():
+    # The five first partitions and their complementary cells.
+    def checked(folder, name="replay"):
+        lines = (root / folder / (name + ".txt")).read_text().splitlines()
+        assert lines[-1] == "PASS"
+        return [r.split() for r in lines[:-1]]
+
+    extras = {g: set() for g in latest}
+    for folder, g in [("third180", "551D")] + [
+        ("next180/" + g, g) for g in ("331D", "553D", "335D")
+    ]:
+        for r in checked(folder):
+            if r[0].startswith("E"):
+                extras[g].add(("1010Y", r[0]))
+    checked("mark336")
+    extras["335D"].add(("1010Y", "ESS"))
+    for folder in ("double1111", "lift331", "lift335", "lift1111"):
+        for r in checked(folder):
+            if r[0] in latest:
+                extras[r[0]].add(("1111", r[1]))
+    checked("odd180")
+    extras["550T"].add(("1010Y", "ESS"))
+    for r in checked("extra180"):
+        if r[0].startswith("550T-1010Y-"):
+            extras["550T"].add(("1010Y", r[0].split("-")[2]))
+    for r in checked("pairs550", "finish"):
+        if r[0] in ("1102", "1110Y") and len(r[1]) == 3:
+            extras["550T"].add((r[0], r[1]))
+    for r in checked("pairs550", "others"):
+        if r[0] in latest:
+            extras[r[0]].add(("1110Y", "ESL"))
+
+    # plain.py checks each omitted set against the actual 168 cells.
+    for g, n in zip(latest, (12, 6, 8, 7, 7)):
+        assert len(extras[g]) == n and extras[g] == residual(g)
+        rows = checked("pairs550/" + g)
+        assert rows[-2][:2] == ["cells", str(168 - n)]
+        assert {r[0] for r in rows[:-2]} == {
+            path.stem for path in (root / "pairs550" / g).glob("*.gz")
+        }
+    return extras
+
+
 def records():
+    check_latest()
     for g in ("35", "53"):
         assert (root / "opposite" / g / "replay.txt").read_text().splitlines()[
             -1
@@ -205,6 +253,7 @@ def records():
     assert counts["fine70"] == 2 and counts["vertical"] == len(vertical)
     assert counts["pair"] == 5
     assert counts["short"] == 2
+    assert counts["latest"] == len(latest)
     return result
 
 
@@ -217,7 +266,7 @@ def run():
     assert set(alive) == {
         (x, x, z, 8 - x, 8 - x, t)
         for x, z, t in product((3, 5), locations, (0, 3))
-        if z or t
+        if (t == 0 and z == x) or (t == 3 and (z != 0 or x == 3))
     }
     print("first exclusion on each tuple")
     for key, n in sorted(Counter(v for v in data.values() if v).items()):
