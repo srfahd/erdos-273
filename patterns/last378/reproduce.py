@@ -360,6 +360,8 @@ recent = [
     ("next1011", "replay", "verify", "--fast --paired"),
     ("why336Y", "replay", "verify", "--fast --paired"),
     ("why336Y", "audit", "audit", None),
+    ("odd180Y", "replay", "verify", None),
+    ("G270Y", "replay", "verify", "--fast --paired"),
     ("digit1110Y", "replay", "verify", "--fast --paired"),
     ("ninth540", "replay", "verify", "--fast --paired"),
     ("ninth540", "audit", "audit", None),

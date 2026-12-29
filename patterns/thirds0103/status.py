@@ -86,6 +86,7 @@ stages = (
     "lifts330",
     "why336Y",
     "digit1110Y",
+    "G270Y",
     "ninth540",
     "loc1110Y",
     "oddTwins1111",
