@@ -1,0 +1,10 @@
+case residues32 tests depth4 grouped
+S 16 117 19 41
+Q0 2 120 20 28
+Q1 4 143 36 38
+Q2 4 130 26 42
+Q3 4 145 32 42
+Q4 2 140 42 31
+projected residues 188832 physical cells with multiplicity 18486
+records [('D', 1354), ('H', 647), ('eq', 627), ('p', 795)]
+PASS

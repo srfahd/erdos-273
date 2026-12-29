@@ -1387,3 +1387,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Intento fallido y recuperación.** En el dieciseisavo 4 de 352 con el octavo 2 de 336, los mismos pesos sin el ahorro mixto dan −41200084595 en unidades de $10^{-15}$. El ahorro suma 41475035860. La comparación queda en 274951265 y la versión de precios con signo en 274951266. Se revisaron la supresión, el recorte de los coeficientes altos y las órbitas. Una segunda ejecución independiente comprobó el caso crítico. Ninguna objeción quedó abierta para esta restricción.
 
 **Siguiente paso.** Usar pruebas locales en un solo octavo de las regiones grandes. Así se puede comparar la misma posición de 352 con todos los precios de 336, 180, 330, 396 y 420 sin fijarlos uno a uno.
+
+## 29 de diciembre de 2026 · Exclusión completa de Q0 en 333T
+
+**Resultado condicional.** En la misma familia, [Q0 es imposible](patterns/octQ0/README.md). Si 112 está en la mitad de 28, 88 no puede ocupar su mismo cuarto. Ya no se fija ninguna posición de 180, 330, 336, 378, 396 o 420. En lugar de enumerarlas se suma el coste de todas las pruebas compatibles con una misma dirección de cada módulo y luego se toma el máximo.
+
+**Método y comprobaciones.** De las 795 pruebas, 175 se aplican a un octavo individual de la región grande y 222 usan precios agrupados. Las 32 posiciones de 352 módulo 32 caen en seis órbitas. Los dos cálculos enteros dan el mismo mínimo, 611233465 en unidades de $10^{-15}$, con 352 en el dieciseisavo 4. Aquí basta el margen base. El [control independiente](patterns/octQ0/audit.txt) comprueba 188.832 proyecciones y 18.486 entradas físicas. La revisión detectó que el evaluador rápido juntaba las bandas de rango 3 y de rango al menos 4. A profundidad 4 el histograma da masa cero al rango 3. Se comprueba antes de asignar el coeficiente común. También se aclaró el uso de las diferencias crecientes en los incrementos altos.
+
+**Siguiente paso.** Completar los otros cinco casos con 112 en la paridad grande y 270 junto a 30. El primer barrido sin fijar 352 no basta en Q2 y Q3. Comprobar por separado las orientaciones y localizaciones anteriores a esta rama.
