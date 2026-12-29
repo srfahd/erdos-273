@@ -1,0 +1,3 @@
+quarter112F parameters 861 with 80 rows 335 octant checks 1722
+last112F parameters 560 with 80 rows 139 octant checks 1120
+PASS

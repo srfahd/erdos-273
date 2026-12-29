@@ -27,7 +27,7 @@ For region $z=0,1$, take the ninth of 270 in region 0 at $y=0$ and the third of 
 $$
 \begin{aligned}
 1000a &= 208+240[z=0]+200[q\equiv0\bmod4]
- +200[z=0,\ q\text{ odd}]+40[q\equiv p\bmod2]+200[z=y=0],\\
++200[z=0,\ q\text{ odd}]+40[q\equiv p\bmod2]+200[z=y=0],\\
 7b &= z+[q\text{ even}]+[q\equiv j\bmod8]+[z=1,\ y\equiv0\bmod3],\\
 11c &= 1+z+[z=1,\ y\equiv t\bmod3].
 \end{aligned}

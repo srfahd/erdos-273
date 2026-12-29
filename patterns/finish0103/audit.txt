@@ -1,0 +1,24 @@
+330T addresses 8192
+331T addresses 8192
+333D addresses 8192
+333T addresses 8192
+335T addresses 8192
+551T addresses 8192
+553T addresses 8192
+555D addresses 8192
+555T addresses 8192
+allT-112 46080
+allT-60 9216
+end100F 144
+end110F 144
+end1110Y 4608
+large100F 1008
+large1102 1008
+last112F 144
+one198F 3456
+quarter112F 432
+small270E 2304
+small270F 4608
+where270F 576
+tuples 9 addresses 73728 remaining 0
+PASS
