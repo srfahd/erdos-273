@@ -1,0 +1,9 @@
+placements [('H1', 4608), ('H3', 4608), ('Q0A', 1152), ('Q0C', 1152), ('Q1', 2304), ('Q2A', 1152), ('Q2C', 1152), ('Q3A0', 72), ('Q3A1', 144), ('Q3A2', 144), ('Q3A3', 144), ('Q3A4', 72), ('Q3As', 576), ('Q3C', 1152), ('SA', 9216), ('SC', 9216)]
+projections 944160 physical cells with multiplicity 101520
+records [('D', 5417), ('H', 2666), ('eq', 3064), ('p', 4370)]
+omissions 982 grouped 1357
+fast 555T 2295614712 Q1
+fast 553T 3361942801 H3
+signed 555T 2295614713 Q1
+signed 553T 3361942802 H3
+PASS

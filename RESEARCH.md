@@ -1491,3 +1491,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Comprobación cruzada.** Las 48 comparaciones nuevas y las 42 anteriores pasan [el control conjunto](patterns/side101/coverage.py) de 442.368 asignaciones nominales. Se revisó cada prueba por separado y se reprodujeron los dos nuevos mínimos en el modo con signo sin aceleración.
 
 **Siguiente paso.** Resolver las cuatro ramas con 270 junto a 30 y estudiar en `101` la compatibilidad de los cuartos de 88 y los dieciseisavos de 352.
+
+## 29 de diciembre de 2026 · La orientación 101 y el cuarto de 352
+
+**Reducción.** Siempre en `0100100` y suponiendo que 70 no tiene punto privado junto a 30, las pruebas de [555T](patterns/residual270/README.md) y [553T](patterns/residual553/README.md) dejan solo la orientación `101`. Son 26 y 40 comparaciones nuevas. Para 553T falló la transferencia directa de seis archivos, que se sustituyeron por pesos propios.
+
+**Posiciones en 101.** La [comparación de 30 casos](patterns/right101/README.md) coloca 112 en el octavo 0, 88 en el cuarto 3 y 352 en ese mismo cuarto. Se puede tomar el dieciseisavo 3. También se necesita 250 impar. Se enumeraron las 32 permutaciones relevantes, con verificación independiente de las 16 asignaciones binarias de 4096 que llegan a este paso antes de fijar el noveno de 270. Dos de los pesos de 555T necesitaron sustitución en 553T, en Q2A y Q3A2.
+
+**Siguiente paso.** Resolver `Q3A3`. Separar 180 según su mitad y tercio no bastó en las pruebas exploratorias. Se probará en su lugar la intersección asociada a 330, 198 y 396.
