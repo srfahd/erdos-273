@@ -17,21 +17,21 @@ Apply the [comparison on ninths](../ninth555T/README.md) with the following chan
 Within each third we can permute the last ternary digit. Send the ninth of 378 to the first in its third. If 270 is in a different third, send it to the first ninth there. If both are in the same third, their ninths may coincide or be different. In the latter case send 270 to the second ninth in that third. This leaves exactly the following list of representatives for this normalization.
 
 $$
- k\in\{0,1,2\},\qquad t\in\{0,1,2,k+3\}.
+ k\in\lbrace 0,1,2\rbrace,\qquad t\in\lbrace 0,1,2,k+3\rbrace.
 $$
 
 ### Physical widths
 
 Use lengths $L/1000,b/7,c/11$ at 5, 7 and 11. For large region $z$ put
 
-~~~math
+```math
 \begin{aligned}
- L &=208+240[z=0]+40[q\text{ odd}]+200[q\equiv1\bmod4]\\
- &\quad+200[z=1,\ q\text{ odd}]+200[z=1,\ j=t],\\
- b &=[q\text{ even}]+[z=1]\big(1+[j\equiv0\bmod3]+[j=k]\big),\\
+ L &=208+240[z=0]+40[q\text{ odd}]+200[q\equiv1\bmod4]\\[1pt]
+ &\quad+200[z=1,\ q\text{ odd}]+200[z=1,\ j=t],\\[1pt]
+ b &=[q\text{ even}]+[z=1]\big(1+[j\equiv0\bmod3]+[j=k]\big),\\[1pt]
  c &=1+[z=1].
 \end{aligned}
-~~~
+```
 
 These count 10, 250, 30, 150, 100, 40, 60 and 270 at 5, then 28, 42, 126 and 378 at 7, and 22 and 66 at 11. We omit the physical discounts from 88, 112, 198 and 396. All labels retain their ordinary mixed prices.
 

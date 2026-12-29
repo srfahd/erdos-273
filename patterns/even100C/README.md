@@ -12,35 +12,35 @@ Write $R_0,R_1$ for the original progressions modulo 6 containing the classes at
 
 By [the first placement comparison](../even100A/README.md), 150 lies in $R_0$ and 250 has odd residue. By [the simultaneous placement comparison](../even100B/README.md), 126, 198, 210, 330 and 396 lie in $R_1$. Also [70 has private points in both progressions](../trace100/README.md). Hence its digit $G$ at 5 differs from those of both 10 and 30. The latter two differ by the [private point of 30](../routes389/README.md). Keep the charges of all these labels. In particular there is no restriction on 270 or on the digit of 210 at 5.
 
-Use the [transformed regions and 35 geometries](../loss0100/README.md#geometry), so $R_0,R_1$ correspond to the two large regions $z=0,1$. Use whole regions and on the large parity also [binary halves and quarters](../quarters0100/README.md). With $q=\lfloor x/2\rfloor\bmod8$ on that parity, normalize 28 to even $q$ and 40 to $q\equiv s\bmod 4$, where $s\in\{0,1\}$. This is a translation of the binary coordinates on the large parity. Let $h$ denote the parity of $q$ for 60. The two digits of each filename are $sh$. Number the three thirds modulo 9 within region 1 so that 126 occupies third $y=0$. Let 198 occupy third $y=j$, allowing all three choices.
+Use the [transformed regions and 35 geometries](../loss0100/README.md#geometry), so $R_0,R_1$ correspond to the two large regions $z=0,1$. Use whole regions and on the large parity also [binary halves and quarters](../quarters0100/README.md). With $q=\lfloor x/2\rfloor\bmod8$ on that parity, normalize 28 to even $q$ and 40 to $q\equiv s\bmod 4$, where $s\in\lbrace 0,1\rbrace$. This is a translation of the binary coordinates on the large parity. Let $h$ denote the parity of $q$ for 60. The two digits of each filename are $sh$. Number the three thirds modulo 9 within region 1 so that 126 occupies third $y=0$. Let 198 occupy third $y=j$, allowing all three choices.
 
 ## Discounts before compression
 
 In each small region use the [constant discount at 5](../loss0100/README.md#constant-term-at-rank-zero) with mandatory length $1/25$ from 100 at every physical point, including 100 itself in the mixed list. In each large region use [three simultaneous discounts](../strong250/README.md#three-discounts-at-once) with lengths
 
-~~~math
+```math
 \begin{aligned}
-1000 w_5&=208+240[z=0]+200[q\equiv s\bmod4]+200[z=0,\ q\equiv h\bmod2],\\
-7w_7&=[q\equiv0\bmod2]+[z=1](1+[y=0]),\\
-11w_{11}&=1+[z=1](1+[y=j]).
+1000 w_5&=208+240[z=0]+200[q\equiv s\bmod4]+200[z=0,\ q\equiv h\bmod2],\\[1pt]
+7w_7&=[q\equiv0\bmod2]+[z=1]\big(1+[y=0]\big),\\[1pt]
+11w_{11}&=1+[z=1]\big(1+[y=j]\big).
 \end{aligned}
-~~~
+```
 
 At 5 the terms come from 10 and 250, 30 and 150, 40, and 60. At 7 use 28, 42 and 126. At 11 use 22, 66 and 198. Mixed prices use only the rank-zero discount at 5. An unlisted group prime to 5 uses the minimum such discount within the test.
 
 For each cap $\delta_p$ put $\gamma_p=(1-\delta_p)^{-1}$, $v_p=\gamma_p/p$, $\alpha_p=1-v_p$ and $H_p(w)=\min(\alpha_p,\gamma_p(w-\delta_p)_+)$. For the high and pure bounds only, apply the [digit argument](../more198Z/README.md#the-common-digit-at-five) with 70 alone. Outside $G$ at most $e=2+z$ digits remain after deleting 10 and, in region 0, also 30. On $G$ the class at 70 contributes a further $1/7$ at 7. Put
 
-~~~math
+```math
  U=1-H_5(w_5),\quad V=1-H_7(w_7),\quad W=1-H_{11}(w_{11}),\quad
  V'=1-H_7(w_7+1/7),\qquad M=\min(U,ev_5).
-~~~
+```
 
 The mass at 5 is bounded by $U$ in total and by $M$ off $G$. Split the available zero-rank width at 7 into $V'-v_7$ everywhere and $V-V'$ off $G$. The positive ranks at 5 keep their ordinary bounds in both terms. The joint zero-rank width at 5 and 7 becomes
 
-~~~math
+```math
  (U-v_5)(V'-v_7)+(M-v_5)(V-V')
  =(U-v_5)(V-v_7)-B,\qquad B=(U-M)(V-V').
-~~~
+```
 
 Both terms on the left are nonnegative. Before sorting, subtract $B/(\alpha_5\alpha_7)$ from the product of the relative factors at 5 and 7 when both indicators vanish, then multiply by the relative factor at 11. The ordinary relative factor is $1-H_p(w_p)/\alpha_p$ on indicator zero and 1 on indicator one. If $\alpha_p=0$ the ordinary zero-rank term vanishes and we can use relative factor 1 there. If $\alpha_5\alpha_7=0$ also $B=0$ and there is no correction. The pure factor becomes $(UV-B)W$.
 
@@ -50,9 +50,9 @@ Apply [binary compression followed by row compression](../more198Z/README.md#row
 
 In the large regions the selected rows have full binary width within the test. Before deletions each third accounts for 27 of the 81 rows modulo 243. For each binary strip order the three high values $v_1\ge v_2\ge v_3$. With $n$ rows retained, use $v_1$ in the innermost 27 rows and bound the outer average by
 
-~~~math
+```math
 \frac{27v_2+(n-54)v_3}{n-27}.
-~~~
+```
 
 Indeed the ordered surviving list is bounded termwise by the first $n$ entries of the undeleted list. Mixed discounts are independent of the third. For a pure label order the three binary means the same way, using $v_1$ if $9\mid m$ and $(27v_1+27v_2+(n-54)v_3)/n$ otherwise. Take maxima over $j$ separately for each upper bound. The cases $j=1,2$ give the same lists up to permutation.
 

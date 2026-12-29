@@ -24,7 +24,7 @@ In the notation of the [intersection calculation](../pair555T/README.md#prices),
 
 ```math
 \begin{aligned}
-1000L={}&208+200[z=0]+40[z=0,\ q\text{ even}]+40[q\text{ odd}]\\
+1000L={}&208+200[z=0]+40[z=0,\ q\text{ even}]+40[q\text{ odd}]\\[1pt]
 &+200[q\equiv1\bmod4]+200[z=0,\ q\text{ odd}]
  +200[z=0,\ j=0,\ q\text{ even}].
 \end{aligned}

@@ -36,10 +36,10 @@ Put $s=0$ for the first word and $s=1$ for the second. Use the [simultaneous dis
 
 ```math
 \begin{aligned}
-1000w_5={}&208+200[z=0]+40[z=0][s=1\ \text{or}\ q\text{ even}]\\
-&+40[q\text{ odd}][s=0\ \text{or}\ q\equiv3\bmod4]+200[q\equiv1\bmod4]\\
-&+200[z=s][q\text{ odd}]+200[z=0][j=0],\\
-7w_7={}&[q\text{ even}]+[z=1](1+[j\equiv0\bmod3]),\\
+1000w_5={}&208+200[z=0]+40[z=0][s=1\ \text{or}\ q\text{ even}]\\[1pt]
+&+40[q\text{ odd}][s=0\ \text{or}\ q\equiv3\bmod4]+200[q\equiv1\bmod4]\\[1pt]
+&+200[z=s][q\text{ odd}]+200[z=0][j=0],\\[1pt]
+7w_7={}&[q\text{ even}]+[z=1]\big(1+[j\equiv0\bmod3]\big),\\[1pt]
 11w_{11}={}&1+[z=1].
 \end{aligned}
 ```

@@ -71,9 +71,9 @@ A label with binary and ternary depths $a,b$ can meet a rectangle only when all 
 
 Put $s=0,1$ according to the region of 60 and let $z=0,1$ denote the region of the rectangle. Take
 
-~~~math
+```math
 L=208+240[z=0]+40[q\text{ odd}]+200[q=1]+200[z=s,\ q\text{ odd}].
-~~~
+```
 
 These are the individual lengths at 5, in thousandths, of 10 and 250, 30 and 150, 100, 40 and 60. Every one counted is active everywhere on the two physical axes of its rectangle. With the cap $i/1000$ use the constant [rank-zero saving](../loss0100/README.md#constant-term-at-rank-zero)
 

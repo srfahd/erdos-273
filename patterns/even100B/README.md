@@ -10,10 +10,10 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 
 The [previous step](../even100A/README.md) puts 150 in $R_0$ and 250 on the odd parity. Use its same 35 geometries and fix all its displayed charges, now placing 250 on the two large regions. Continue to use the binary discount of branch `A` from that step, counting the mandatory lengths at 5 from 10, 30, 40, 60 and 150. In particular do not need a compulsory length from 250 or a placement hypothesis on 270.
 
-Let $E=\{126,198,210,330,396\}$. An exceptional assignment puts some $m\in E$ outside region 1. Assign an absent label a nominal small destination. For a fixed file write $F(m,z)$ for the combined charge of $m$ in region $z$ and $U_m$ for its maximum over all four live regions. Then the maximum contribution of $E$ over all exceptional assignments is
+Let $E=\lbrace 126,198,210,330,396\rbrace$. An exceptional assignment puts some $m\in E$ outside region 1. Assign an absent label a nominal small destination. For a fixed file write $F(m,z)$ for the combined charge of $m$ in region $z$ and $U_m$ for its maximum over all four live regions. Then the maximum contribution of $E$ over all exceptional assignments is
 
 $$
-\sum_{m\in E}U_m-\min_{m\in E}\left(U_m-\max_{z\in\{0,3,5\}}F(m,z)\right).
+\sum_{m\in E}U_m-\min_{m\in E}\left(U_m-\max_{z\in\lbrace 0,3,5\rbrace}F(m,z)\right).
 $$
 
 Indeed select a witness $m$ to the exception and independently maximize the charges of the other four. The formula maximizes over the choice of witness. It also covers assignments with several witnesses.

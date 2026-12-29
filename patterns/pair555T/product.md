@@ -49,7 +49,7 @@ where, writing $\lambda=4/25$ and $T=(\delta_5-L)_+/\lambda$,
 \begin{aligned}
 A&=\gamma_5\sum_{i=1}^{n}
 \left(\frac15-\lambda\min(1,(T-n+i)_+)\right)
-\left(h_7(b_0+i/7)-h_7(b_0+(i-1)/7)\right),\\
+\left(h_7(b_0+i/7)-h_7(b_0+(i-1)/7)\right),\\[1pt]
 C&=\frac{\gamma_5}{5}\left(h_{11}(c_0+m/11)-h_{11}(c_0)\right).
 \end{aligned}
 ```

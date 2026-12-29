@@ -24,7 +24,13 @@ b=208+240[z=0],
 \qquad n_q=b+200[q=s]+200[z=1,\ q\equiv h\pmod2]+40[q\equiv k\pmod2].
 $$
 
-For a cap $d/1000$ set $H(n)=(\min(800,n)-d)_+/(1000-d)$. Use the [binary rule](../joint0003/README.md#the-binary-calculation) with $L=H(b)$ and $D=\tfrac12\min_{h,k}\sum_q H(n_q)-L$ for fixed $s$. These ordinary discounts are used throughout for high, pure and unlisted costs. Both small regions keep their usual prices.
+For a cap $d/1000$ and fixed $s$ use the [binary rule](../joint0003/README.md#the-binary-calculation) with the following parameters.
+
+$$
+H(n)=(\min(800,n)-d)_+/(1000-d),\qquad L=H(b),\qquad D=\tfrac12\min_{h,k}\sum_q H(n_q)-L.
+$$
+
+These ordinary discounts are used throughout for high, pure and unlisted costs. Both small regions keep their usual prices.
 
 ## The mixed comparison in region 0
 

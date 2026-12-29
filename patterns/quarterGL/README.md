@@ -9,7 +9,7 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 **The common residue $G$ of 70 and 210 modulo 5 differs from that of 40.** Together with the [first digit theorem](../digitL/README.md) and [two private halves of 70](../half70L/README.md), this gives
 
 $$
-G\notin\{a_{10},a_{30},a_{40},a_{60}\}\pmod5.
+G\notin\lbrace a_{10},a_{30},a_{40},a_{60}\rbrace\pmod5.
 $$
 
 ## Placements and the quarter of 40
@@ -22,14 +22,14 @@ Number the large regions by $z=0,1$. Each has $77\le n\le81$ retained rows modul
 
 The compulsory lengths at 5 in thousandths and the individual lengths at 7 and 11 are
 
-~~~math
+```math
 L=208+240[z=0]+200[q=1]+40[q\equiv k\bmod 2]
   +200[z=1,\ q\equiv h\bmod 2]+200[z=0,\ j=1,\ \mathrm{suffix}=0],
-~~~
+```
 
-~~~math
+```math
 b=(z(1+j)+[q\equiv0\bmod2])/7,\qquad c=(1+z)/11.
-~~~
+```
 
 The terms at 5 use 10, 250, 30, 150, 40, 100, 60 and possibly 270. At 7 use 42, 126 and 28, and at 11 use 22 and 66.
 
@@ -53,10 +53,10 @@ In region 0 the digits of 10 and 30 are distinct and both differ from $G$. In re
 
 Put
 
-~~~math
+```math
 U=1-H_5(L/1000),\quad V=1-H_7(b),\quad W=1-H_{11}(c),
 \quad V'=1-H_7(b+(2-z)/7),\quad M=\min(U,e v_5).
-~~~
+```
 
 Off the quarter of 40, the conditions on $G$ add two individual requirements at 7 in region 0 and one in region 1. At rank zero of 7 split the upper width into $V'-v_7$ everywhere and $V-V'$ off $G$. Apply the initial interval bound at 5 separately, with upper masses $U,M$ respectively and identical positive-depth bounds. The saving at joint rank zero of 5 and 7 is $B=(U-M)(V-V')$. **On the omitted quarter $B=0$**, since $L/1000\ge1-e/5$ there, giving $U\le e v_5$. Thus the same formula works on this quarter even with both extra requirements dropped.
 
@@ -76,7 +76,7 @@ $$
 ((P_4-P_2)/2,\ P_2-P_1,\ P_1,\ P_1)
 $$
 
-in order of binary ranks $1,2,3,\ge4$. Denote the two vectors by $I,M_*$ respectively. Use $I$ at ternary ranks at least two and $(nM_*-27I)/(n-27)$ at ternary rank one. This rule controls the sum on each upper rectangle of ranks. A binary prefix either lies in the first quarter or comprises two or four quarters. A ternary prefix either lies in the inner 27 rows or comprises all $n$ rows. The weights on each strip are checked to lie in $[0,1]$.
+in order of binary ranks $1,2,3,\ge4$. Denote the two vectors by $I,M_{\ast}$ respectively. Use $I$ at ternary ranks at least two and $(nM_{\ast}-27I)/(n-27)$ at ternary rank one. This rule controls the sum on each upper rectangle of ranks. A binary prefix either lies in the first quarter or comprises two or four quarters. A ternary prefix either lies in the inner 27 rows or comprises all $n$ rows. The weights on each strip are checked to lie in $[0,1]$.
 
 To see why these rectangle bounds suffice, condition on the other ranks. The high cost on compressed binary and ternary ranks is increasing and supermodular by the [mixed difference argument](../trim162/README.md#improving-the-high-cost-on-partial-rows). It is therefore a nonnegative linear combination of indicators of upper rectangles. Applying the prefix bound to each term proves the inequality before the high charges are pooled. This preserves the common reference table and its error allowance.
 

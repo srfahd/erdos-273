@@ -23,9 +23,9 @@ Take the [intersection comparison](../pair555T/README.md#prices), with physical 
 
 ```math
 \begin{aligned}
-1000L={}&208+240[z=0]+40[q\text{ odd}]+200[q\equiv1\bmod4]\\
- &+200[z=s,\ q\text{ odd}]+200[z=0,\ j=0],\\
-7b_0={}&[q\text{ even}]+[z=1]\big(1+[j\equiv0\bmod3]\big)+[q=3],\\
+1000L={}&208+240[z=0]+40[q\text{ odd}]+200[q\equiv1\bmod4]\\[1pt]
+ &+200[z=s,\ q\text{ odd}]+200[z=0,\ j=0],\\[1pt]
+7b_0={}&[q\text{ even}]+[z=1]\big(1+[j\equiv0\bmod3]\big)+[q=3],\\[1pt]
 11c_0={}&1+[z=1]+[q\equiv t\bmod4].
 \end{aligned}
 ```

@@ -15,14 +15,14 @@ Follow the [quarter comparison](../even100C/README.md#reduction-to-quarter-tests
 * Use three binary digits $shk$ in the filenames. After normalizing 28 to even $q$ and 40 to $q\equiv s\bmod 4$, the other two digits are the parities of $q$ for 60 and 100. In region 1 put 126 on third $y=0$. There is no restriction on the third of any other label.
 * On the two small regions keep the original prices for each geometry without any discounts. On the large regions the compulsory lengths are
 
-~~~math
+```math
 \begin{aligned}
-1000 w_5&=200+200[z=0]+40[z=1]+40[q\equiv k\bmod 2]\\
-&\qquad+200[q\equiv s\bmod4]+200[z=0,\ q\equiv h\bmod2],\\
-7w_7&=[q\equiv0\bmod2]+[z=1](1+[y=0]),\\
+1000 w_5&=200+200[z=0]+40[z=1]+40[q\equiv k\bmod 2]\\[1pt]
+&\qquad+200[q\equiv s\bmod4]+200[z=0,\ q\equiv h\bmod2],\\[1pt]
+7w_7&=[q\equiv0\bmod2]+[z=1]\big(1+[y=0]\big),\\[1pt]
 11w_{11}&=1+[z=1].
 \end{aligned}
-~~~
+```
 
 At 5 use 10, 30, 150, 100, 40 and 60. At 7 use 28, 42 and 126. At 11 use 22 and 66.
 
