@@ -1,0 +1,14 @@
+geometries [('333O', 6), ('335O', 6), ('553O', 6), ('555O', 6)]
+nominal 46080 R 324
+nominal 5184
+files 43 records [('D', 7660), ('H', 4737), ('eq', 4352), ('p', 4057)]
+checks 100 totals [('cells', 175626), ('grouped', 2149), ('residues', 3153600), ('tests', 9657)]
+fast 333O minimum 24817692473 bQ0 4 0
+fast 335O minimum 5022665248 bQ0 4 0
+fast 553O minimum 111512110947 bS 4 0
+fast 555O minimum 15812212300 a111C 3 0
+signed 333O minimum 24817692474 bQ0 4 0
+signed 335O minimum 5022665248 bQ0 4 0
+signed 553O minimum 111512110948 bS 4 0
+signed 555O minimum 15812212300 a111C 3 0
+PASS

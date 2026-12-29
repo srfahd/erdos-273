@@ -1,0 +1,14 @@
+geometries [('333B', 24), ('335B', 24), ('553B', 24), ('555B', 24)]
+nominal 46080 R 324
+nominal 5184
+files 38 records [('D', 6795), ('H', 4449), ('eq', 3820), ('p', 3232)]
+checks 100 totals [('cells', 165096), ('grouped', 2044), ('residues', 3158400), ('tests', 8612)]
+fast 333B minimum 121401374164 a000 0 0
+fast 335B minimum 87103575452 bS 4 0
+fast 553B minimum 78544772709 bS 4 0
+fast 555B minimum 124229695666 a000 0 0
+signed 333B minimum 121401374165 a000 0 0
+signed 335B minimum 87103575452 bS 4 0
+signed 553B minimum 78544772709 bS 4 0
+signed 555B minimum 124229695666 a000 0 0
+PASS

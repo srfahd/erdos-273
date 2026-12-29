@@ -1,0 +1,8 @@
+grid [(0, 24), (1, 24), (3, 4), (5, 6)]
+nominal 32 orientations 8
+records [('D', 1434), ('H', 902), ('eq', 821), ('p', 615)]
+residues 253248 physical cells 14976
+tests 615 grouped 173
+fast minimum 2489967956 000
+signed minimum 2489967957 000
+PASS
