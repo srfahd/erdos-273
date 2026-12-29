@@ -1,0 +1,6 @@
+word data classes points q112 first_gap
+0100100 old 557 653 3 9
+0100100 new 557 657 0 9
+0101100 old 557 654 3 11
+0101100 new 557 656 0 11
+PASS
