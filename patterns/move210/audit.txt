@@ -1,0 +1,4 @@
+even-to-odd exchanges 22050
+disjoint quarter exchanges 38640
+replacements of P0, P1 and D 3594 2396 1198
+PASS

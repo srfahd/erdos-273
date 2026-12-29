@@ -1527,3 +1527,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Resultado condicional.** En [555T y 553T](patterns/halve70/README.md) las clases de 70 y 28 deben diferir módulo 7, dejando libres las posiciones de 126, 150, 210, 250 y 270. Los 16 casos y las 2.007 pruebas regionales pasaron ambos cálculos enteros y la revisión adversarial. El intento de transferir directamente el archivo `111` de 555T a 553T dio −435309685 en unidades de $10^{-15}$ en el modo rápido. Con pesos propios se obtuvo 53289461712. El mínimo conjunto es 1904856071.
 
 **Siguiente paso.** Aplicar la misma sustitución a las 33 geometrías restantes. Comprobar por separado si 210 admite residuo par con 70 en las dos progresiones, y qué mantiene el intercambio con 280 si 210 se coloca junto a 30.
+
+## 29 de diciembre de 2026 · Recolocación simultánea de 70, 210, 280 y 420
+
+**Normalización.** Fijadas las demás clases, [se prioriza para 210](patterns/move210/README.md) la progresión de 42, después la de 30 y por último la paridad pequeña. Solo a igualdad de prioridad se minimiza el número de módulos empleados. Esto permite añadir un módulo ausente si se mejora la ubicación. La conclusión sobre la dispersión de los puntos privados se aplica a una cobertura elegida de esta manera.
+
+**Consecuencia.** Si 210 queda junto a 30 y tanto 280 como 420 faltan o coinciden con 210 módulo 70, los puntos privados de 70 junto a 30 ocupan los cuatro cuartos binarios. La traza de 210 necesita asimismo los cuatro cuartos tras retirar los auxiliares disponibles. Si 10, 30, 40 y 60 ocupan cuatro dígitos distintos módulo 5, entonces 70 y 210 necesariamente utilizan el quinto. Si todos los puntos privados de 70 se concentran en un único cuarto, se puede intercambiar 70 con la proyección de 280 en conjunto y transferir al antiguo 280 las restricciones demostradas sobre el nuevo 70 con las demás etiquetas fijas.
+
+**Control.** La revisión precisó que en la tercera recolocación se retiran todos los auxiliares seleccionados al medir los puntos a cubrir. Se verificaron las intersecciones módulo 840 y se repitió [el control finito](patterns/move210/audit.txt). El lema es independiente de las exclusiones numéricas de paridad de 210.
+
+**Siguiente paso.** Contrastar la posición junto a 30 con una comparación que conserve simultáneamente 70 y 210, sin suponer de antemano el quinto dígito ni la disponibilidad de los auxiliares.
