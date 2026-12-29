@@ -9,12 +9,13 @@ six keys 54 additional 54 486 330-0002 330-0012 330-1010N 330-1013 330-1110N 330
 1111 2 additional 2 8 333D-1111 555D-1111
 1010Y 2 additional 2 2 333D-1010Y 555D-1010Y
 1010Y-T 5 additional 5 5 330-1010Y 331T-1010Y 335T-1010Y 551T-1010Y 553T-1010Y
-surviving labels 63
-remaining normalized assignments 651
-with eight placements of 420 5208
-after individual projections 4274
-adding the half of 112 939
-adding both 112 and 420 6226
+1010Y-last 2 additional 2 2 333T-1010Y 555T-1010Y
+surviving labels 61
+remaining normalized assignments 649
+with eight placements of 420 5192
+after individual projections 4258
+adding the half of 112 937
+adding both 112 and 420 6210
 grid tuples assignments with_420
 00 0 0 0
 01 0 0 0
@@ -30,7 +31,7 @@ grid tuples assignments with_420
 333B 0 0 0
 333D 1 69 416
 333O 0 0 0
-333T 1 74 584
+333T 1 73 576
 335B 0 0 0
 335D 0 0 0
 335O 0 0 0
@@ -49,6 +50,6 @@ grid tuples assignments with_420
 555B 0 0 0
 555D 1 69 414
 555O 0 0 0
-555T 1 74 576
+555T 1 73 568
 LSX 0 0 0
 PASS

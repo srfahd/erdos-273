@@ -159,7 +159,40 @@ def restrictions():
         five.add(("330" if g == "330T" else g) + "-1010Y")
     assert (common | last | both | five) <= valid
     assert {g + "-1010Y" for g in active} - both - five == {"333T-1010Y", "555T-1010Y"}
-    return hits, qty, pairs, (a40, a60, a70, a420, common, last, both, five)
+    # In 333T and 555T the additional tests force 180 into region 0,
+    # then put 280 on G. The last split is by the location of 540.
+    for transcript, n in (
+        ("odd180T/333T/replay", 152),
+        ("odd180T/555T/replay", 152),
+        ("odd180T/end", 96),
+        ("last240T/333T", 416),
+        ("last240T/555T", 304),
+        ("locate280T/replay", 64),
+        ("locate420T/333T/replay", 134),
+        ("locate420T/555T/replay", 128),
+        ("child280T/replay", 36),
+        ("hG555T/replay", 32),
+        ("bands810T/replay", 32),
+        ("last810T/S/replay", 32),
+        ("last810T/R/replay", 64),
+        ("g540T/replay", 32),
+        ("away810T/replay", 8),
+        ("in810T/replay", 56),
+        *((f"force750T/{g}/replay", 144) for g in ("333T", "555T")),
+        *(
+            (f"p240T/{g}/{kind}", n)
+            for g in ("333T", "555T")
+            for kind, n in (("replay", 256), ("child", 128))
+        ),
+    ):
+        data = lines(transcript + ".txt")
+        assert any(row.split()[2:4] == ["comparisons", str(n)] for row in data[-4:])
+        assert int(data[-2].split()[-1]) > 0
+    for audit in ("odd180T/digits", "last240T/audit240", "in810T/audit810"):
+        lines(audit + ".txt")
+    final = {"333T-1010Y", "555T-1010Y"}
+    assert both | five | final == {g + "-1010Y" for g in active}
+    return hits, qty, pairs, (a40, a60, a70, a420, common, last, both, five, final)
 
 
 def run():
@@ -169,7 +202,18 @@ def run():
     mass = {g + "-" + k: n * w for g, n in qty.items() for k, w in hits.items()}
     print("after geometry tests", sum(mass.values()))
     for reason, step in zip(
-        ("40", "60", "70", "projections", "six keys", "1111", "1010Y", "1010Y-T"), steps
+        (
+            "40",
+            "60",
+            "70",
+            "projections",
+            "six keys",
+            "1111",
+            "1010Y",
+            "1010Y-T",
+            "1010Y-last",
+        ),
+        steps,
     ):
         extra = sorted(t for t in step if mass[t] > 0)
         removed = sum(mass[t] for t in extra)
@@ -177,6 +221,7 @@ def run():
             mass[t] = 0
         print(reason, len(step), "additional", len(extra), removed, *extra)
     assert all(not qty[g] for g in ("11", "1S", "35X", "53X"))
+    assert all(not w for tag, w in mass.items() if tag.endswith("-1010Y"))
     print("surviving labels", sum(v > 0 for v in mass.values()))
     print("remaining normalized assignments", sum(mass.values()))
     print("with eight placements of 420", 8 * sum(mass.values()))

@@ -325,6 +325,49 @@ recent = [
     ("pure576", "audit400", "audit400", None),
     ("transfer400", "replay", "verify", "--fast --paired"),
     *[
+        ("force750T", g + "/replay", "verify", g + " --fast --paired")
+        for g in ("333T", "555T")
+    ],
+    ("odd180T", "555T/replay", "verify", "555T --fast --paired"),
+    ("odd180T", "333T/replay", "three", "--fast --paired"),
+    ("odd180T", "digits", "digits", None),
+    ("last240T", "audit240", "audit240", None),
+    *[
+        ("last240T", g, "verify", g + " --fast --paired")
+        for g in ("333T", "555T")
+    ],
+    ("locate280T", "replay", "verify", "--fast --paired"),
+    *[
+        ("locate420T", g + "/replay", "verify", g + " --fast --paired")
+        for g in ("333T", "555T")
+    ],
+    ("odd180T", "end", "end", "--fast --paired"),
+    *[
+        ("p240T", g + "/" + transcript, script, g + " --fast --paired")
+        for g in ("333T", "555T")
+        for transcript, script in (("replay", "verify"), ("child", "child"))
+    ],
+    *[
+        (folder, "replay", "verify", "--fast --paired")
+        for folder in ("child280T", "hG555T", "bands810T", "g540T", "away810T")
+    ],
+    *[
+        ("last810T", group + "/replay", "verify", group + " --fast --paired")
+        for group in ("S", "R")
+    ],
+    ("in810T", "replay", "verify", "--fast --paired"),
+    ("in810T", "audit810", "audit810", None),
+    ("next1011", "replay", "verify", "--fast --paired"),
+    ("where180T", "replay", "verify", "--fast --paired"),
+    ("inside180T", "partition", "partition", None),
+    ("inside180T", "replay", "verify", "--fast --paired"),
+    ("outside180T", "partition", "partition", None),
+    ("outside180T", "replay", "verify", "--fast --paired"),
+    *[
+        ("common180T", g + "/replay", "verify", g + " --fast --paired")
+        for g in ("330T", "331T", "335T", "551T", "553T")
+    ],
+    *[
         ("bothD", g + "/replay", "confirm", g + " --fast --paired")
         for g in ("333D", "555D")
     ],
