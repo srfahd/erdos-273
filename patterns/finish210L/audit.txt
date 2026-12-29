@@ -1,0 +1,5 @@
+files 335 cases 560 [('end270L', 14), ('finish210L', 4), ('last270', 1), ('ninth555T', 1), ('other210L', 533), ('other270', 7)]
+addresses 23328 files 28 evaluations 46
+evaluated [('D', 4820), ('H', 4765), ('eq', 4078), ('p', 3930)]
+minimum 62578827 62578827
+PASS

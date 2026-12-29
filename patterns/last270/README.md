@@ -35,7 +35,7 @@ Use lengths $L/1000,b/7,c/11$ at 5, 7 and 11. For large region $z$ put
 
 These count 10, 250, 30, 150, 100, 40, 60 and 270 at 5, then 28, 42, 126 and 378 at 7, and 22 and 66 at 11. We omit the physical discounts from 88, 112, 198 and 396. All labels retain their ordinary mixed prices.
 
-Keep the [joint correction at ranks zero of 5 and 7](../more198Z/README.md#the-common-digit-at-five) for high and pure bounds. The [common digit $G$](../digitL/README.md) of 70 and 210 at 5 contributes two extra conditions of length $1/7$ in region 0 and one in region 1. Off $G$ there are at most two available digits in region 0 because 10 and 30 exclude distinct digits different from $G$. In region 1 at most three remain by 10, and at most two on odd $q$ by [the difference between 60 and $G$](../half70L/README.md). The digits of 30 and 60 differ from that of 10 by their [private points](../routes389/README.md), since 10 divides both. These upper bounds remain valid whatever the digit of 270.
+Keep the [joint correction at ranks zero of 5 and 7](../more198Z/README.md#the-common-digit-at-five) for high and pure bounds. The [common digit](../digitL/README.md) of 70 and 210 at 5, denoted by $G$, contributes two extra conditions of length $1/7$ in region 0 and one in region 1. Off $G$ there are at most two available digits in region 0 because 10 and 30 exclude distinct digits different from $G$. In region 1 at most three remain by 10, and at most two on odd $q$ by [the separation from 60](../half70L/README.md). The digits of 30 and 60 differ from that of 10 by their [private points](../routes389/README.md), since 10 divides both. These upper bounds remain valid whatever the digit of 270.
 
 ### Combining the twelve possibilities
 
@@ -45,7 +45,7 @@ The [certificate](111.gz) contains 72 regional tests and 382 further records (10
 
 ## Elimination of the branch
 
-Still assuming `0101100` in `555T`, suppose 210 is in $R_0$. The [other seven orientations](../end270L/README.md) force `111`. By [the location of 270](../chain462L/README.md) it is in one of the two large progressions. [The comparison with 270 in $R_0$](../ninth555T/README.md) and the present one exclude these two alternatives. Thus **210 must lie in the progression of 42** by [its parity and private point](../odd210L/README.md).
+Still assuming `0101100` in `555T`, suppose 210 is in $R_0$. The [other seven orientations](../end270L/README.md) force `111`. By [the location of 270](../chain462L/README.md) it is in one of the two large progressions. [The comparison with 270 in the progression of 30](../ninth555T/README.md) and the present one exclude these two alternatives. Thus **210 must lie in the progression of 42** by [its parity and private point](../odd210L/README.md).
 
 ## Reproduction
 
