@@ -1475,3 +1475,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Consecuencia en las 35 geometrías.** La nueva ubicación obligada de 60 permite intercambios con múltiplos de 60 que tengan una misma proyección junto a 42. En particular, si 180 está ausente o junto a 42, los puntos privados de 60 ocupan al menos dos elevaciones módulo 180. La afirmación análoga vale para 420. Si ambos se pueden proyectar a la misma clase de 60 junto a 42 o se pueden añadir allí, tampoco basta una fila y una columna en la cuadrícula de tres por siete.
 
 **Siguiente paso.** Decidir dónde puede estar 270 cuando 250 tiene la paridad grande y la orientación es `111`. Hay que separar el noveno de 270 con relación al tercio de 126 junto a 42, así como el octavo de 112 y el cuarto de 88.
+
+## 29 de diciembre de 2026 · La paridad de 250 en la orientación 111
+
+**Obstáculo y solución.** En `0100100`, manteniendo la hipótesis sobre 70, [tres elecciones de pesos](patterns/try270wide/README.md) no dan el signo necesario. La separación en siete clases para 112 y 88, cruzadas con las tres posiciones relativas de 270, permite excluir el residuo impar de 250 en [555T](patterns/close270/README.md) y [553T](patterns/close553/README.md) para `111`. El mínimo en 555T es 170160608 en unidades de $10^{-15}$. En esa comparación RQ3 resulta decisivo cobrar los 88 milésimos de solapamiento forzoso por la presencia de 270.
+
+**Control.** Las 42 comparaciones en los dos modos enteros, con 2855 y 2584 pruebas regionales respectivamente, pasaron la revisión independiente. El mínimo de 555T también se reprodujo sin el acelerador de precios agrupados. Los resultados no suponen que 112 esté presente.
+
+**Siguiente paso.** Completar el caso de 250 par o ausente. Estudiar en paralelo la orientación `101`, donde 60 y 40 están en mitades opuestas y ya no se dispone del solapamiento anterior.

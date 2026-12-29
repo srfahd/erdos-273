@@ -1,0 +1,7 @@
+placements [('L0H1', 24), ('L0H3', 24), ('L0Q0', 12), ('L0Q1', 12), ('L0Q2', 12), ('L0Q3', 12), ('L0S', 96), ('L1H1', 48), ('L1H3', 48), ('L1Q0', 24), ('L1Q1', 24), ('L1Q2', 24), ('L1Q3', 24), ('L1S', 192), ('RH1', 72), ('RH3', 72), ('RQ0', 36), ('RQ1', 36), ('RQ2', 36), ('RQ3', 36), ('RS', 288)]
+projections 660912 physical cells with multiplicity 70740
+records [('D', 4664), ('H', 2172), ('eq', 2230), ('p', 2584)]
+omissions 575 grouped 678
+fast 39717694247 RQ3
+signed 39717694247 RQ3
+PASS
