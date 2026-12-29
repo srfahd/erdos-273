@@ -1,0 +1,9 @@
+compatible pairs 70
+placements 2046 geometries 33
+projections 8330560 profiles 1091 files 259
+comparisons 264 tests 21898 omissions 4739
+fast minimum 1047407434 35X 111
+signed minimum 1047407435 35X 111
+PASS
+fast 280 tests 23905 omitted 5091 minimum 1047407434 35X 111
+signed 280 tests 23905 omitted 5091 minimum 1047407435 35X 111

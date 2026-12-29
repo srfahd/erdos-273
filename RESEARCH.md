@@ -1545,3 +1545,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Dos blancos separados.** En [LSX y las seis geometrías B](patterns/twoWeak/README.md) se requieren puntos privados de 70 en ambas progresiones. Son 656 asignaciones además de las dos de 555T y 553T. En 333T y 335T se demuestra la coincidencia módulo 5 de 70 y 210 si falta el punto privado de 70 junto a 30. El argumento usa dos blancos en 7 sin imponer inicialmente su coincidencia en 5. Se comprobaron los costes, las posiciones y las eliminaciones de filas. Las dos pruebas pasaron revisión adversarial.
 
 **Siguiente paso.** Localizar 126 y 150 si 210 se encuentra junto a 30. Comprobar si en esa rama es forzosa la coincidencia módulo 5 de 70 y 210 con independencia de 280 y 420.
+
+## 29 de diciembre de 2026 · El dígito de 70 módulo 7 en las 35 geometrías
+
+**Resultado condicional.** En toda la familia de doce parejas [70 difiere de 28 y de 42 módulo 7](patterns/halfGrid/README.md). La prueba de la primera desigualdad usa la identidad con el levantamiento a 140. Se verificaron las 2048 asignaciones nominales en 280 comparaciones y 23.905 pruebas regionales por modo, de las que 5091 omiten el levantamiento por encontrarse completamente en la mitad contraria. La segunda desigualdad procede del punto privado de 70 junto a 42.
+
+**Comprobación.** En el primer barrido de `111` quedaron signos negativos en 333T, 333D y 1S. Reoptimizando a partir de sus pruebas activas y las de geometrías próximas fueron positivos los tres. La revisión separada reprodujo las dos tablas en el mínimo de 35X y las nueve transferencias de pesos a 555D, 553D y 551T. Las comprobaciones de posiciones y de precios no usan ninguna restricción adicional de 210.
+
+**Consecuencia.** El intercambio con 280 transfiere esta desigualdad al residuo de 280 en las coberturas normalizadas en las que los puntos privados de 70 están en un único cuarto. La coincidencia simultánea con 28 y 40 que motivó el primer intercambio ya queda excluida por la desigualdad módulo 7.
+
+**Siguiente paso.** Someter a prueba las dos posiciones de 210, manteniendo su precio conjunto con 70.
