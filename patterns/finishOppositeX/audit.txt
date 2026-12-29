@@ -1,0 +1,12 @@
+nominal 46080 R 324
+nominal 5184
+35X area numerators [10368, 10368, 1296, 2448]
+53X area numerators [10368, 10368, 1584, 2160]
+files 38 records [('D', 7070), ('H', 4462), ('eq', 3840), ('p', 3110)]
+checks 50 residues 1580100 physical cells 80460
+tests 4222 grouped 995
+fast 35X minimum 9324627626 a111C 3 0
+fast 53X minimum 21415152457 a111C 3 0
+signed 35X minimum 9324627626 a111C 3 0
+signed 53X minimum 21415152457 a111C 3 0
+PASS

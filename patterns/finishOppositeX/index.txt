@@ -1,0 +1,14 @@
+finish555T 555T 1
+finish555D 555D 1
+near555D 553D 553T 2
+fourB 333B 335B 553B 555B 96
+fourO 333O 335O 553O 555O 24
+finishX LSX 512
+finishOppositeX 35X 53X 256
+fast common digit checks 420
+signed common digit checks 420
+excluded 15 892
+remaining 20 1156
+remaining full 333D 333T 335D 335T
+remaining with lost rows 00 01 0S 10 11 1S 330 331B 331D 331O 331T 550 551B 551D 551O 551T
+PASS
