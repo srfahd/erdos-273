@@ -1,0 +1,2 @@
+assignments 10000 octant minima 5 5 survivors 40
+PASS

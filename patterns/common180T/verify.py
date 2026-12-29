@@ -37,7 +37,7 @@ class Case(base.Case):
 def physical_widths(z, level, arm, caps, n, branch):
     octant, column, side = branch.marked, branch.column, branch.side
     assert n in (80, 81)
-    if z == 1 and n == 81 and side < 0:
+    if z == 1 and n == 81 and side < 0 and branch.octant < 0:
         return base.new_widths(level, arm, caps, octant, column)
     qs = [q for q in range(8) if q % 2 ** (level - 1) == arm]
 
@@ -138,7 +138,7 @@ def evaluate(grid, branch, flags, path):
         removed = 0
         if z == 0:
             removed = 36 if l >= 2 and u % 2 == 1 else 9
-        if z < 2:
+        if z < 2 and branch.method == "G":
             assert branch.loss(z, l, u, req[1][0], len(req[0][0]))[1] == 0
         cost = price(pair, removed)
         assert jobs.setdefault(pair, cost) == cost

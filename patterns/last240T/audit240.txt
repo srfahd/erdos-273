@@ -1,0 +1,6 @@
+P0 assignments 8200 minimum 1
+P1 assignments 8200 minimum 1
+Y0 assignments 26040 minimum 5
+even assignments 173600 minimum 25
+odd assignments 34720 minimum 40
+PASS
