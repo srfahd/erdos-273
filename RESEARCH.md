@@ -1483,3 +1483,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Control.** Las 42 comparaciones en los dos modos enteros, con 2855 y 2584 pruebas regionales respectivamente, pasaron la revisión independiente. El mínimo de 555T también se reprodujo sin el acelerador de precios agrupados. Los resultados no suponen que 112 esté presente.
 
 **Siguiente paso.** Completar el caso de 250 par o ausente. Estudiar en paralelo la orientación `101`, donde 60 y 40 están en mitades opuestas y ya no se dispone del solapamiento anterior.
+
+## 29 de diciembre de 2026 · Orientación 111 y posición de 270 en 101
+
+**Resultado condicional.** En `0100100`, manteniendo la hipótesis sobre 70, [la rama de 250 par o ausente](patterns/prefix270/README.md) acaba de excluir `111` tanto en 555T como en 553T. En 555T se excluyen también `000` y `001`. Para las cuatro orientaciones `010`, `011`, `100` y `110` de 555T se necesita 270 junto a 30. La [separación por octavos en 101](patterns/side101/README.md) exige esta última ubicación en ambas geometrías.
+
+**Comprobación cruzada.** Las 48 comparaciones nuevas y las 42 anteriores pasan [el control conjunto](patterns/side101/coverage.py) de 442.368 asignaciones nominales. Se revisó cada prueba por separado y se reprodujeron los dos nuevos mínimos en el modo con signo sin aceleración.
+
+**Siguiente paso.** Resolver las cuatro ramas con 270 junto a 30 y estudiar en `101` la compatibilidad de los cuartos de 88 y los dieciseisavos de 352.
