@@ -38,17 +38,17 @@ For each vector let $W_z$ be the sum of test weights in region $z$ and $W$ their
 
 The [base comparison](../join210/check.py) maximizes this pure charge independently over all 24 addresses. Omitting its final charge, with all other terms fixed, gives the following lower bound on the unnormalized margin.
 
-~~~math
+```math
 B_m = Wd/10^{15}+ U + \max_r C_m(r).
-~~~
+```
 
 In every case $B_m-\max_{r\ {\rm even}} C_m(r)>0$. Thus the class must occur on the transformed odd parity, originally even. Indeed, absence or redundancy could be charged at any even address. Both conclusions concern the same cover, since the argument for each label allows the other its full price.
 
 Now omit the class of $m$ and allow its private points as exceptions. The original cover supplies all the digit and location hypotheses. As in the [comparison with exceptions](../more70/density.md#exceptional-sets), the projection onto the initial binary and ternary coordinates suffices. Each residue modulo $N$ has initial uniform mass $1/N$ and later sieving preserves or decreases its mass. Restricting the grid can only remove points. The exceptions occur in one small region, so their total weighted charge is at most $\max(W_3,W_5)/N$ per represented residue. Consequently the number of such residues is at least
 
-~~~math
+```math
 \left\lceil N B_m/\max(W_3,W_5)\right\rceil .
-~~~
+```
 
 ## Disjointness
 

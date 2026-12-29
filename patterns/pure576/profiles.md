@@ -50,15 +50,15 @@ Keep the actual row tree as well. In `profiles.py`, `combined(x)` returns the tw
 
 For another pure modulus $m$ put $c=256/\gcd(256,m)$ and $b=\min(5,v_3(m))$. If $b\ge2$, a single address of $m$ meets at most one band modulo $3^b$. On the trimmed grid its count of compatible cells is at most
 
-~~~math
+```math
 \min\left\{
 \sum_{i=1}^{243/3^b}\min(w_i,c),
 \quad
 \max_{T,B}\sum_{r\in B}\min(T_r,c)
 \right\},
-~~~
+```
 
-where $T$ ranges over the enumerated physical trees and $B$ over their depth-$b$ bands. The first bound permits any rows of the trimmed grid. For the second, trimming can only decrease each physical width. Maximizing over the physical trees avoids attributing a particular ternary arrangement to the sorted lower widths. Divide the resulting count by $\operatorname{lcm}(m,62208)$ for an upper bound on the uniform mass in that region, by the Chinese remainder theorem.
+where $T$ ranges over the enumerated physical trees and $B$ over their bands at depth $b$. The first bound permits any rows of the trimmed grid. For the second, trimming can only decrease each physical width. Maximizing over the physical trees avoids attributing a particular ternary arrangement to the sorted lower widths. Divide the resulting count by $\operatorname{lcm}(m,62208)$ for an upper bound on the uniform mass in that region, by the Chinese remainder theorem.
 
 For example, in `333D` with 432 in `3w` and 576 in `3n`, use region 3 and $c=64$. The sorted profile gives 684 cells at depth 2 and 368 at depth 3. The physical band limits give 576 and 288, respectively. For a retained pure label take $m=1152$ in region 3 of `333D` with 432 in `3n` and 576 in `5`. Here $c=2$ and $b=2$. At most 18 nonempty rows lie in either block modulo 9. Thus 36 cells suffice in place of 54, before maximizing over the possible regions. These bounds concern one class at a time. No compatibility across several independently maximized bands is assumed.
 

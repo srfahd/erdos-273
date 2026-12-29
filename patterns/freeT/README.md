@@ -19,7 +19,7 @@ In particular, when none of the rows applies, **198 and 330 both lie in region 1
 
 ## Proof
 
-Write $x=2q$ on the transformed large parity. In [orientation 1111](../double1111/README.md) the class of 28 has even $q$, 40 has $q=1\bmod4$, 60 and 100 have odd $q$, and 270 lies in region 1. The letter `E` places 112 in the half of 28, [normalized to $q=0\bmod8$](../t355/aligned/README.md#address-of-112). Use [the positions of 180](../double1111/README.md#partition), writing `300` for either small region, independently of 198.
+Write $x=2q$ on the transformed large parity. In [orientation 1111](../double1111/README.md) the class of 28 has even $q$, 40 has $q=1\bmod4$, 60 and 100 have odd $q$, and 270 lies in region 1. The letter `E` places 112 in the half of 28, [normalized](../t355/aligned/README.md#address-of-112) to $q=0\bmod8$. Use [the positions of 180](../double1111/README.md#partition), writing `300` for either small region, independently of 198.
 
 Apply [the simultaneous deletions](../extend355/README.md#proof-of-the-comparison). Remove 13 of the widest rows in the common region of 108, 162 and 486, twelve columns for 96 and 192 in the opposite small region, and one column in each small region for 256. The two large regions each retain 81 rows of width 128. In the following table the first factor is the number of rows.
 

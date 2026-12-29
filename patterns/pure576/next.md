@@ -22,15 +22,15 @@ Choose a new vector for each of the eight branches. Include the H1 gain only on 
 
 For an address $r$ write $z(r)=3(r\bmod 2)+(r\bmod 3)$. Define
 
-~~~math
+```math
 D_m(z)=\frac{S}{W}\left(\max_r C_m(r)-\max_{r:\,z(r)=z} C_m(r)\right).
-~~~
+```
 
 The unrestricted comparison charges the three maxima separately. Each restriction changes only that label's contribution. Consequently for a triple of regions $(i,j,k)$ we have the following lower bound on the same integer scale.
 
-~~~math
+```math
 b+\left\lfloor D_{768}(i)+D_{1152}(j)+D_{1296}(k)\right\rfloor .
-~~~
+```
 
 For one absent label replace just its restricted maximum by zero and leave the other two unrestricted. Every such lower bound is positive. Deleting a redundant class at any of the three moduli preserves this profile, the split at 5 and the parity letters. Hence each class has a private point.
 
