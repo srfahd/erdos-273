@@ -370,6 +370,7 @@ def check(
     in_one=None,
     ninth=None,
     short_row=None,
+    tail_grid=False,
 ):
     X, D, L, R = Counter(), Counter(), Counter(), Counter()
     slopes = {}
@@ -559,6 +560,9 @@ def check(
         )
         - sum(high_total(X, *B))
     )
+    if tail_grid:
+        from tail355.prices import saving
+        gap += saving(cut, R, geometry, positions)
     assert weight > 0 and gap > 0, (key, gap)
     return gap * 10**15 // weight
 

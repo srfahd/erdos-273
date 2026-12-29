@@ -1,0 +1,21 @@
+individual moduli 4474
+addresses 56
+330T-1010Y-ESS verified
+331D-1010Y-ESS verified
+331T-1010Y-ESS verified
+333D-1010Y-ESS verified
+333T-1010Y-ESS verified
+335D-1010Y-ESS verified
+335T-1010Y-ESS verified
+550T-1010Y-ESS verified
+551D-1010Y-ESS verified
+551T-1010Y-ESS verified
+553D-1010Y-ESS verified
+553T-1010Y-ESS verified
+555D-1010Y-ESS verified
+555T-1010Y-ESS verified
+550T-1010Y-ESS-00 verified
+550T-1010Y-ESS-01 verified
+551D-1010Y-ESS-00 verified
+551D-1010Y-ESS-10 verified
+PASS
