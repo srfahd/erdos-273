@@ -1,0 +1,29 @@
+previous 15 892
+common digit 35 geometries 420 comparisons in each mode
+end333T 1 1 333T
+endWide 3 3 333D 335D 335T
+lostBO 4 60 331B 331O 551B 551O
+lostRest 12 1092 00 01 0S 10 11 1S 330 331D 331T 550 551D 551T
+fast comparisons tests minimum
+expand333T 9 945 2903167666
+aheadWide 9 853 15632402303
+octQ0 6 795 611233465
+end333T 10 1497 116621272
+ahead3 39 3740 1038010824
+endWide 21 2334 2978867856
+lostBO 84 7589 4659576438
+lostRest 252 25474 169282418
+fast total 430 43227
+signed comparisons tests minimum
+expand333T 9 945 2903167667
+aheadWide 9 853 15632402304
+octQ0 6 795 611233465
+end333T 10 1497 116621272
+ahead3 39 3740 1038010824
+endWide 21 2334 2978867856
+lostBO 84 7589 4659576439
+lostRest 252 25474 169282419
+signed total 430 43227
+excluded 35 2048
+remaining 0
+PASS

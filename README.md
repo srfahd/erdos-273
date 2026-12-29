@@ -6,16 +6,22 @@
 
 ## Latest results
 
-### Common residue modulo 5 in all 35 geometries of 0101100
+### Only one word remains in the twelve-pair family
 
-Under [the frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), **the residues of 70 and 210 must agree modulo 5 and differ modulo 7** in the word `0101100`. In this word 60 lies in the progression of 42 modulo 6. The proof uses [228 comparisons with both large regions full](patterns/unionPortfolio/README.md) and [192 comparisons after row deletions](patterns/unionLossR1/README.md). Together they account for all 2,048 nominal choices of the six geometry labels. The other word, `0100100`, remains open.
+**The residue of 60 must agree with that of 30 modulo 6.** Under [the frame for the twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), the [proof for all 35 geometries](patterns/finish1100/README.md) excludes `0101100`. The [previous reduction](patterns/more198Z/README.md#exclusion-of-0100000) then leaves only `0100100`. In this word 30 and 60 are in one progression modulo 6, and 42 and 66 are in the other. The progressions are 3 and 5 in some order.
+
+The 35 geometries cover [all 2,048 nominal placements](patterns/finish1100/audit.txt) of six auxiliary labels. The [index](patterns/finish1100/index.txt) checks the original fifteen exclusions and the 430 positive comparisons for the other twenty geometries in both arithmetic modes. The counts apply to a single word in this family. The family remains open and the external list still has 175 unresolved targets in this project.
 
 ### Geometries excluded in 0101100
 
-**[Fifteen of the 35 geometries are excluded](patterns/finishOppositeX/index.txt)** under the same hypotheses. The [index check](patterns/finishOppositeX/index.py) accounts for 892 nominal assignments in the excluded geometries and 1,156 in the remaining twenty. These numbers only describe the six geometry labels within this word.
+The key common-digit comparison puts 70 and 210 together modulo 5 and apart modulo 7. It applies to [the nineteen full geometries](patterns/unionPortfolio/README.md) and [the sixteen with deleted rows](patterns/unionLossR1/README.md). See the [complete proof and dependencies](patterns/finish1100/README.md#proof).
 
 | Excluded geometries | Proof |
 |---|---|
+| `333T` | [The Q0 obstruction](patterns/octQ0/README.md) and [the remaining positions](patterns/end333T/README.md) |
+| `333D,335D,335T` | [Locating 270](patterns/ahead3/README.md) and [seven positions of 112 and 88](patterns/endWide/README.md) |
+| `331B,551B,331O,551O` | [One deleted row with 96 or 192 restricted](patterns/lostBO/README.md) |
+| `00,01,0S,10,11,1S,330,550,331D,331T,551D,551T` | [The other deleted-row comparisons](patterns/lostRest/README.md) |
 | `555T` | [Intersection and common digit at 420](patterns/finish555T/README.md) |
 | `555D` | [The ninth of 270 and binary addresses of 112 and 88](patterns/finish555D/README.md) |
 | `553D,553T` | [Moving 486 to region 3](patterns/near555D/README.md) |
@@ -24,21 +30,15 @@ Under [the frame for the twelve pairs](patterns/trim88/README.md#conditional-the
 | `LSX` | [Eight binary orientations](patterns/finishX/README.md) |
 | `35X,53X` | [108 and 162 in opposite small regions](patterns/finishOppositeX/README.md) |
 
-For `555D` the common digit lets us count 70 and 210 together. [Locating 270](patterns/common555D/README.md) leaves just two branches, both excluded by [distinguishing the eighth of 112 and the quarter of 88](patterns/finish555D/README.md).
+In `333T`, [nine comparisons](patterns/expand333T/README.md) and [the reduction to R](patterns/aheadWide/README.md) force 270 to lie with 30. The [sixteenth of 352 and eighth of 336](patterns/six/README.md) give an intersection bound in a subcase. Testing one binary eighth at a time then resolves [all of Q0](patterns/octQ0/README.md), leaving the positions of 180, 330, 336, 378, 396 and 420 free.
 
-For `555T` the proof fixes the common residue of 70, 210 and 420 modulo 5, then uses all five residues to restrict 330. The [last six comparisons with 420 in the progression of 42](patterns/finishNG/README.md) and [last seven with 420 in the progression of 30](patterns/finish555T/README.md#verification) rule out every possible digit of 330.
+### Restrictions used in the reduction
 
-### Open branches in 333T
-
-Of the twenty remaining geometries, only `333D,333T,335D,335T` retain all rows in both large regions. In `333T` the [enlargement lemma](patterns/q0180/enlargement.md) improves the high and pure bounds while preserving the mixed price. [Nine comparisons change sign](patterns/expand333T/README.md), excluding orientation `110` and restricting the locations of 198, 270 and 112 in parts of `111`. The two trials at Q0 and Q3 remain negative. Neither [restoring the third of 198 and separating 352](patterns/q0333T/README.md) nor [splitting the positions of 180](patterns/q0180/README.md) resolves Q0.
-
-### Two words remain for the twelve pairs represented by (10,6)
-
-**[66 must lie in the progression of 42 modulo 6, and 22 and 66 each have a private point there](patterns/more198Z/README.md#exclusion-of-0100000).** This assumes the [frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Write $R_0,R_1$ for the progressions of 30 and 42 respectively. The two remaining [words](patterns/trim88/README.md#sixteen-exclusions) are **`0100100` and `0101100`**, differing only in the placement of 60. The external count stays at 175 rows.
+Write $R_0,R_1$ for the progressions of 30 and 42 respectively. The [class at 66 lies in the progression of 42](patterns/more198Z/README.md#exclusion-of-0100000), and 22 and 66 each have a private point there.
 
 The previous [necessity of an odd class at 88](patterns/finish0103/README.md) also gives a private point at 88, and its residue differs from that of 22 modulo 11. If 66 and 88 agree modulo 22, [22 has a private point in each progression](patterns/exchange0000/README.md#the-three-projections-modulo-22) and its private points in $R_1$ meet at least two residues modulo 88.
 
-### Current restrictions on the two words
+### The last two words before excluding 0101100
 
 Throughout the twelve pairs, **100 has odd residue and a private point**, by [excluding an even or missing 100](patterns/even100A/README.md), [restricting five locations](patterns/even100B/README.md) and [the final four orientations](patterns/even100C/README.md) in `0100100`, together with [the earlier parity proof](patterns/odd100L/README.md) in `0101100`. Also 70 has a private point in the progression of 42. The class at 210 must occur and have a private point. It is disjoint from 70. All these statements are conditional on the same frame and estimates.
 
@@ -47,7 +47,7 @@ Throughout the twelve pairs, **100 has odd residue and a private point**, by [ex
 | `0100100` | If 70 has [no private point in the progression of 30](patterns/near0100/README.md), [150 lies with 30](patterns/traceOneFull/README.md) and [126](patterns/trace126/README.md) and 210 lie with 42. The private points of 100 then meet [at least three residues modulo 2100](patterns/lifts100/README.md). |
 | `0101100` | [70 has private points in both progressions](patterns/trace70allL/README.md). [210 lies with 42](patterns/finish210L/README.md). [70 and 210 agree modulo 5 and differ modulo 7](patterns/unionLossR1/README.md). [The private points of 30](patterns/finish210L/exchange.md) occupy both odd residues modulo 4 and at least two residues modulo 7. [150 lies with 30 and has a private point](patterns/loc150allL/README.md). If 28 or 60 covers one binary half of 210 then [420 lies with 42 and has a private point](patterns/finish210L/README.md#consequences-for-multiples-of-210). |
 
-### Why 210 must follow 42 in the second word
+### Why 210 must follow 42 in 0101100
 
 Assume `0101100` and suppose 210 lies with 30. The argument works in all 35 geometries.
 

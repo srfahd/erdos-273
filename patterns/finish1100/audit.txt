@@ -1,0 +1,14 @@
+finish555T ['555T'] 1
+finish555D ['555D'] 1
+finishX ['LSX'] 512
+near555D ['553D', '553T'] 2
+fourB ['333B', '335B', '553B', '555B'] 96
+fourO ['333O', '335O', '553O', '555O'] 24
+finishOppositeX ['35X', '53X'] 256
+end333T ['333T'] 1
+endWide ['333D', '335D', '335T'] 3
+lostBO ['331B', '331O', '551B', '551O'] 60
+lostRest ['00', '01', '0S', '10', '11', '1S', '330', '331D', '331T', '550', '551D', '551T'] 1092
+fast index rows 1196 geometries 35 placements 2048
+signed index rows 1196 geometries 35 placements 2048
+PASS
