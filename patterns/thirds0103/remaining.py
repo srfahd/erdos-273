@@ -138,8 +138,28 @@ def restrictions():
         transcript = lines("pure576/" + test + ".txt")
         assert any(row.startswith(f"comparisons {n} ") for row in transcript)
     both = {"333D-1010Y", "555D-1010Y"}
-    assert (common | last | both) <= valid
-    return hits, qty, pairs, (a40, a60, a70, a420, common, last, both)
+    # Exhaust 300 and the four positions in region 1, then 000, 010,
+    # 001 and every branch of 011 in the five listed T tuples.
+    for folder, n in (("where180T", 162), ("inside180T", 272), ("outside180T", 172)):
+        transcript = lines(folder + "/replay.txt")
+        assert any(f"comparisons {n}" in row for row in transcript)
+    for folder in ("inside180T", "outside180T"):
+        lines(folder + "/partition.txt")
+    five = set()
+    for g, n in (
+        ("330T", 16),
+        ("331T", 176),
+        ("335T", 176),
+        ("551T", 20),
+        ("553T", 20),
+    ):
+        transcript = lines(f"common180T/{g}/replay.txt")
+        assert transcript[-3].split()[2:4] == ["comparisons", str(n)]
+        assert int(transcript[-2].split()[1]) > 0
+        five.add(("330" if g == "330T" else g) + "-1010Y")
+    assert (common | last | both | five) <= valid
+    assert {g + "-1010Y" for g in active} - both - five == {"333T-1010Y", "555T-1010Y"}
+    return hits, qty, pairs, (a40, a60, a70, a420, common, last, both, five)
 
 
 def run():
@@ -149,7 +169,7 @@ def run():
     mass = {g + "-" + k: n * w for g, n in qty.items() for k, w in hits.items()}
     print("after geometry tests", sum(mass.values()))
     for reason, step in zip(
-        ("40", "60", "70", "projections", "six keys", "1111", "1010Y"), steps
+        ("40", "60", "70", "projections", "six keys", "1111", "1010Y", "1010Y-T"), steps
     ):
         extra = sorted(t for t in step if mass[t] > 0)
         removed = sum(mass[t] for t in extra)
