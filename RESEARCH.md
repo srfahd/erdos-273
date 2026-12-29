@@ -1377,3 +1377,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Siguiente paso.** En la rama Q0, fijar por separado el octavo de 336 y el dieciseisavo de 352. Conviene empezar por 420 en la mitad opuesta a 28 de la región 1, con 330 y 378 en esa región y 396 en la mitad de 28. Hay que ampliar el cálculo de las bandas de octavos a dieciseisavos, conservar las direcciones compartidas de 352 y verificar todas las ramas complementarias. La búsqueda numérica de estas subdivisiones es exploratoria. No se atribuye ninguna exclusión a esos ensayos.
 
 **Estado global.** Permanecen 20 geometrías en `0101100`. La otra palabra `0100100` no se elimina. El problema 273 permanece abierto y no se ha enviado ninguna actualización externa.
+
+## 29 de diciembre de 2026 · Los dieciseisavos de 352 y los octavos de 336 en 333T-Q0
+
+**Hipótesis.** [Marco de las doce parejas](patterns/trim88/README.md#conditional-theorem) y estimaciones externas de Pérez. Trabajamos en `0101100`, geometría `333T` y [rama Q0](patterns/q0333T/README.md#scope) de la orientación `111`, con 250 en la paridad grande, 126 y 198 junto a 42, 270 junto a 30, 112 en el octavo 0 y 88 en el cuarto 0.
+
+**Primera restricción.** Si 330, 378, 396 y 420 están junto a 42, con 396 en la mitad de 28 y 420 en la otra, los tercios de 126, 198 y 396 no pueden ser los tres distintos. La [prueba](patterns/six/README.md) deja libre 180. La [ampliación simultánea de sucesos](patterns/six/events.md) permite conservar las intersecciones con 330 y 420 incluso si se desconoce la relación entre sus residuos módulo 5. La auditoría comprueba las 1.536 combinaciones de residuos de 352 módulo 32 y 336 módulo 48.
+
+**Intento fallido y recuperación.** En el dieciseisavo 4 de 352 con el octavo 2 de 336, los mismos pesos sin el ahorro mixto dan −41200084595 en unidades de $10^{-15}$. El ahorro suma 41475035860. La comparación queda en 274951265 y la versión de precios con signo en 274951266. Se revisaron la supresión, el recorte de los coeficientes altos y las órbitas. Una segunda ejecución independiente comprobó el caso crítico. Ninguna objeción quedó abierta para esta restricción.
+
+**Siguiente paso.** Usar pruebas locales en un solo octavo de las regiones grandes. Así se puede comparar la misma posición de 352 con todos los precios de 336, 180, 330, 396 y 420 sin fijarlos uno a uno.

@@ -1,0 +1,5 @@
+orbits 1536 [('A0', 96), ('A1', 192), ('A2', 192), ('A3', 192), ('B0', 2), ('B1', 4), ('B2', 4), ('B3', 4), ('B4', 2), ('Bx', 80), ('S', 768)]
+residues 346192 tests 1094 grouped 177 entries 37944
+fast minimum 274951265 B2
+signed minimum 274951266 B2
+PASS
