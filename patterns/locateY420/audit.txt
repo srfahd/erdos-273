@@ -1,0 +1,6 @@
+first failures [('112', 6144), ('330', 49152), ('336', 192), ('378', 3072), ('396', 4096), ('462', 768), ('88', 16), ('H', 32), ('N0q', 8), ('N2q', 8), ('survives', 2048)]
+records [('D', 1970), ('H', 1141), ('eq', 1018), ('p', 968)]
+projections 2100 cells 15480 union tests 51
+fast minimum 1777173809
+signed minimum 1777173812
+PASS
