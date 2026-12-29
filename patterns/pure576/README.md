@@ -63,7 +63,7 @@ In the first row of the theorem both classes have at most 35 nonprivate residues
 
 Whenever 108 and 162 lie in region 3, [their residues agree modulo 9](../wide33/README.md). The residues of 108 and 576 are both 2 modulo 4 by their private points and the frame at 4. Thus intersection of 576 with either class implies intersection with both, by the greatest common divisors 36 and 18. Those two classes are disjoint, so the total cost would be $36+12=48$. This is impossible in both rows.
 
-For the D tuples, the [physical enumeration](profiles.md) uses these disjointness conclusions to give six pairs of lower row profiles in `333D` and seven in `555D` after both classes are deleted.
+For the D tuples, the [physical enumeration](profiles.md) uses these disjointness conclusions to give six pairs of lower row profiles in `333D` and seven in `555D` after both classes are deleted. The [comparison on narrow rows](narrow.md) then excludes two profiles in `555D`. On the first profile in `333D`, [three simultaneous charges](next.md) restrict the regions of 768, 1152 and 1296 in `1010Y`.
 
 ## Reproduction
 
