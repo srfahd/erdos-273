@@ -19,7 +19,7 @@ Throughout the twelve pairs, **100 has odd residue and a private point**, by [ex
 | Word | Additional information |
 |---|---|
 | `0100100` | If 70 has [no private point in the progression of 30](patterns/near0100/README.md), [150 lies with 30](patterns/traceOneFull/README.md) and [126](patterns/trace126/README.md) and 210 lie with 42. The private points of 100 then meet [at least three residues modulo 2100](patterns/lifts100/README.md). |
-| `0101100` | [70 has private points in both progressions](patterns/trace70allL/README.md). [210 lies with 42](patterns/finish210L/README.md). [The private points of 30](patterns/finish210L/exchange.md) occupy both odd residues modulo 4 and at least two residues modulo 7. [150 has odd residue and a private point](patterns/odd150L/README.md). If 28 or 60 covers one binary half of 210 then [420 lies with 42 and has a private point](patterns/finish210L/README.md#consequences-for-multiples-of-210). |
+| `0101100` | [70 has private points in both progressions](patterns/trace70allL/README.md). [210 lies with 42](patterns/finish210L/README.md). [The private points of 30](patterns/finish210L/exchange.md) occupy both odd residues modulo 4 and at least two residues modulo 7. [150 lies with 30 and has a private point](patterns/loc150allL/README.md). If 28 or 60 covers one binary half of 210 then [420 lies with 42 and has a private point](patterns/finish210L/README.md#consequences-for-multiples-of-210). |
 
 ### Why 210 must follow 42 in the second word
 

@@ -24,7 +24,7 @@ On the old class of 30, the modulus 60 can cover any one row, 210 any one column
 
 One further case needs no agreement with 210. If 420 lies in $R_1$ with the digit of 60 modulo 5, use just 60 and 420. Again each row has at least two columns, since otherwise one row and one cell would cover the entire set.
 
-If $A$ holds then [420 must occur in $R_1$](README.md#consequences-for-multiples-of-210), though this alone does not force its digit to be $g$. The [finite check](exchange.py) enumerates all $2^{14}$ subsets and computes the sharp minima for just these relocation tests.
+If $A$ holds then [420 must lie in the progression of 42](README.md#consequences-for-multiples-of-210), though this alone does not force its digit to be $g$. The [finite check](exchange.py) enumerates all $2^{14}$ subsets and computes the sharp minima for just these relocation tests.
 
 ## A different exchange at 42
 
