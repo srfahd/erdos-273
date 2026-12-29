@@ -1465,3 +1465,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Consecuencia.** El [intercambio para múltiplos de 210](patterns/other0100/exchange.md) controla todas las elevaciones salvo una de cualquiera de las dos clases. En particular, si 28 coincide con 70 o 210 módulo 7, se necesita 420 junto a 42, con el mismo dígito módulo 5 y otro distinto de ambos módulo 7. Se comprobó el intercambio en 707.280 configuraciones módulo 420.
 
 **Siguiente paso.** Localizar 270 bajo la misma hipótesis en 555T y 553T. No se ha descartado 70 con puntos privados en las dos progresiones.
+
+## 29 de diciembre de 2026 · La clase de 270 en la última palabra
+
+**Resultado condicional.** En `0100100`, si 70 carece de punto privado junto a 30, las pruebas de [555T](patterns/demand270/README.md) y [553T](patterns/demand553/README.md) obligan a que exista 270, bien junto a 30, bien junto a 42. Las nueve comparaciones por geometría incluyen las ocho orientaciones. Los mínimos de 555T y 553T en el modo rápido son 2150145654 y 21945039912 respectivamente. Los controles de las posiciones, los perfiles y el cambio de precios entre geometrías pasaron la revisión adversarial.
+
+**Intercambio.** En las dos geometrías y bajo la misma hipótesis, [es posible escoger una cobertura](patterns/demand270/exchange.md) en la que 28 evite los dos residuos de 70 y 210 módulo 7 y 270 tenga un punto privado. Se trata de una elección tras recolocar clases. Quitar un 270 redundante sin más podría devolver a 70 un punto privado junto a 30. El argumento usa los puntos privados después de omitir localmente la clase de 70.
+
+**Consecuencia en las 35 geometrías.** La nueva ubicación obligada de 60 permite intercambios con múltiplos de 60 que tengan una misma proyección junto a 42. En particular, si 180 está ausente o junto a 42, los puntos privados de 60 ocupan al menos dos elevaciones módulo 180. La afirmación análoga vale para 420. Si ambos se pueden proyectar a la misma clase de 60 junto a 42 o se pueden añadir allí, tampoco basta una fila y una columna en la cuadrícula de tres por siete.
+
+**Siguiente paso.** Decidir dónde puede estar 270 cuando 250 tiene la paridad grande y la orientación es `111`. Hay que separar el noveno de 270 con relación al tercio de 126 junto a 42, así como el octavo de 112 y el cuarto de 88.

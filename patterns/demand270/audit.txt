@@ -1,0 +1,7 @@
+placements [('000', 8), ('001', 8), ('010', 8), ('011', 8), ('100', 8), ('101', 8), ('110', 8), ('C', 4), ('X', 4)]
+projections 283248 physical cells with multiplicity 30222
+records [('D', 1697), ('H', 886), ('eq', 912), ('p', 850)]
+omissions 200 grouped 229
+fast 2150145654 X
+signed 2150145654 X
+PASS
