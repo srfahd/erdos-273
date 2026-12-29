@@ -45,7 +45,7 @@ The cells used for the leaves have length sum $888+8e$ before subtraction. In `0
 Use the [charge at 810](../odd540Y/README.md#using-the-charge-of-810). Let $L_i$ be its accumulated charge at address $i$ modulo 6, $M$ their maximum and $S$ the price scale. Add
 
 $$
-\min\left(\frac{M-\max_{i\ne0} L_i}{S},\
+\min\left(\frac{M-\max_{i\ne0} L_i}{S},
 \frac{M-L_0}{S}+\frac{88+8e}{3}b_1\right).
 $$
 
