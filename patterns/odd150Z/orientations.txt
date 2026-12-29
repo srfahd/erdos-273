@@ -1,0 +1,3 @@
+orientations with caps 25632
+assignments 2048 vectors 20
+PASS

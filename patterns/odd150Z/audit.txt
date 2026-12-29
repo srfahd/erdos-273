@@ -1,0 +1,4 @@
+geometries 35 vectors 20 tuples 8192
+checks tests H minimum1 minimum2
+256 1928 5377 26468121726 26468121727
+PASS
