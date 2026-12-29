@@ -34,8 +34,8 @@ from joint0003.confirm import (
 )
 
 
-def check(
-    cut, D, cert, B, prices, label, omit=0, extra=None, name=None, order_cost=request
+def signed_floor(
+    cut, D, cert, B, prices, label, omit=0, extra=None, order_cost=request
 ):
     assert omit in (0, 1) or (omit is None and label == "F")
     tag = label[0]
@@ -127,7 +127,13 @@ def check(
     assert units > 0
     gap = required - Q(cost, S) - rem - sum(high_total(X, *B))
 
-    floor = gap * 10**15 // units
+    return gap * 10**15 // units
+
+
+def check(
+    cut, D, cert, B, prices, label, omit=0, extra=None, name=None, order_cost=request
+):
+    floor = signed_floor(cut, D, cert, B, prices, label, omit, extra, order_cost)
     print("0100000", name or (label + "-" + cut), floor, flush=True)
     assert floor > 0
     return floor

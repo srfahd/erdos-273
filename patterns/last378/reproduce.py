@@ -14,7 +14,7 @@ parser.add_argument(
     "--parallel", type=int, default=2, help="concurrent replay commands"
 )
 parser.add_argument(
-    "--word", choices=("0101000", "0101103", "0100103"), default="0101000"
+    "--word", choices=("0101000", "0101103", "0100103", "0100000"), default="0101000"
 )
 parser.add_argument(
     "--placements-only",
@@ -254,6 +254,24 @@ elif args.word == "0100103":
         ]
     )
     final = "thirds0103"
+elif args.word == "0100000":
+    regions = (
+        "placeFZ", "second88", "col88", "odd198Z", "odd250Z",
+        "loc150Z", "odd150Z", "odd100Z",
+    )
+    other = ("quarter0000", "expand88", "meet750")
+    jobs = [(stage, "replay", "check", "2 --fast") for stage in regions]
+    jobs.append(("transfer0000", "replay", "verify", ("--fast",)))
+    jobs.extend((stage, "replay", "check", "--fast") for stage in other)
+    jobs.extend((stage, "confirm", "confirm", "1 --fast") for stage in regions + other)
+    for stage in ("odd150Z", "loc150Z"):
+        jobs.append((stage, "orientations", "orientations", "1 --fast"))
+    jobs.extend((stage, "audit", "audit", None) for stage in regions + ("expand88",))
+    jobs.append(("meet750", "restored", "restore", ("--fast",)))
+    jobs.append(("frontier0000", "signed", "compare", "--fast"))
+    jobs.append(("frontier0000", "confirm", "confirm", "2 --fast"))
+    jobs.append(("meet750", "audit", "audit", None))
+    final = "frontier0000"
 recent = [
     ("tail355", "audit", "audit", None),
     ("tail355", "replay", "replay", "--fast --paired"),

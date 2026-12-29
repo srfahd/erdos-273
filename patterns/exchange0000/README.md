@@ -74,7 +74,7 @@ In particular, if 352 is absent or has an even residue, $P_{88}$ meets at least 
 
 Suppose $k$ distinct admissible moduli $m_1,\ldots,m_k$ are absent and their insertion preserves the word and frame. Set $L=\operatorname{lcm}(264,m_1,\ldots,m_k)$. In **each** of $R_0,R_1$ the private points of 88 occupy at least $k+1$ residues modulo $L$. Otherwise assign a different missing modulus to each of at most $k$ occupied residues in that progression, covering the whole residue by projection. Inserting these classes removes every private point of 88 in the progression, contrary to [the theorem](../meet750/README.md).
 
-For instance, absence of 198 requires at least two residues modulo 792 in each progression. Simultaneous absence of 352 and 616 requires at least three modulo 7392 in each. The two progressions are distinct modulo 6, so these lower bounds add across them.
+For instance, absence of 396 requires at least two residues modulo 792 in each progression. Simultaneous absence of 352 and 616 requires at least three modulo 7392 in each. The two progressions are distinct modulo 6, so these lower bounds add across them.
 
 ## The digits at 7
 

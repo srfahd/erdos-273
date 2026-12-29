@@ -24,7 +24,14 @@ Deleting a redundant class at 198 preserves the pair, frame, word and previous p
 
 ## A restriction on the private points of 66
 
-Suppose 198 lies in $R_0$ and agrees with 88 modulo 22. Then the private points of 66 occupy at least two residues modulo 198. Otherwise put 198 over them and 66 on the projection of the old 198 modulo 66. The two old classes were disjoint, so unchanged classes cover all nonprivate points of the old 66. The new 66 covers the entire old 198. This preserves the word but makes 66 agree with 88 modulo 22, contradicting [the private point of 88 in the progression of 30](../col88/README.md). The argument uses the location of 198 in $R_0$ to preserve the word.
+Let $m$ be 198 or 330 and $n$ the other. Suppose $m$ lies in $R_0$. The private points of 66 occupy at least two residues modulo $m$ if either of the following holds.
+
+* The class at $m$ agrees with 88 modulo 22.
+* The class at $n$ also lies in $R_0$ and agrees with $m$ modulo 22.
+
+Indeed both $m$ and $n$ occur with private points, by this theorem and [the result for 330](../placeFZ/README.md). Their classes are disjoint from 66 because both moduli are multiples of 66. If the private points of 66 fit in one residue modulo $m$, put $m$ there and 66 on the projection of the old $m$ modulo 66. Unchanged classes cover all nonprivate points of the old 66. The new 66 covers the entire old $m$. This preserves the word. In the first case it makes 66 agree with 88 modulo 22, contradicting [the private point of 88 in the progression of 30](../col88/README.md). In the second case the new 66 contains the entire class at $n$, again impossible.
+
+If both 198 and 330 lie in $R_0$ and agree with 88 modulo 22, mark the private points $a_{66}+66t$ of 66 by $t$ modulo 3 and modulo 5. One row and one column cannot cover all marks. Otherwise assign 198 and 330 to that row and column, respectively, and put 66 over both old classes on their common projection. This again makes 66 agree with 88 modulo 22. As in [the analogous array at 42](../exchange0000/README.md#a-simultaneous-test), the marks therefore occupy at least three cells, here giving **at least three residues modulo 990**.
 
 ## Reproduction
 
