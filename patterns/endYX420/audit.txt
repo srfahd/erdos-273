@@ -1,0 +1,10 @@
+nominal 1944 representatives 16
+case placements tests union cells
+00 324 107 2 2610
+02 324 122 2 2772
+10 648 107 2 2610
+12 648 109 2 2502
+records [('D', 835), ('H', 425), ('cells', 10494), ('eq', 409), ('p', 445), ('union', 8)]
+fast minimum 57166424176
+signed minimum 57166424180
+PASS
