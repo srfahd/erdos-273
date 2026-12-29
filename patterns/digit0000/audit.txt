@@ -1,0 +1,6 @@
+caps x orientations 1672
+placements 16384
+files checks tests unions H minimum1 minimum2
+35 512 2009 459 3847 60116058560 60116058563
+difference 2 4
+PASS
