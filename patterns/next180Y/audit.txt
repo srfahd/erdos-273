@@ -1,0 +1,7 @@
+750 digit270 assignments min_extra_q1 min_extra_q3 min_extra_both
+unmarked 3 125 1008 0 1008
+unmarked 4 125 0 720 792
+R0 3 15625 936 0 936
+R0 4 15625 0 720 864
+assignments 31500 cell profiles 126000
+PASS

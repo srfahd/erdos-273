@@ -1,0 +1,6 @@
+files 61 comparisons 88
+checks 2830
+region 0 rows 81 checks 971
+region 1 rows 80 checks 412
+region 1 rows 81 checks 1447
+PASS

@@ -87,6 +87,7 @@ stages = (
     "why336Y",
     "digit1110Y",
     "parityY",
+    "next180Y",
     "even180Y",
     "G180Y",
     "lifts330Y",

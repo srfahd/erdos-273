@@ -337,6 +337,37 @@ def run():
     removed = previous - sum(w * (8 - len(pairs[t])) for t, w in mass.items())
     assert removed == 30
     print("small positions of 420 in 1110Y removed", removed)
+    for name in (
+        "loc1110Y",
+        "why336Y",
+        "digit1110Y",
+        "G270Y",
+        "G180Y",
+        "even180Y",
+        "odd180Y",
+    ):
+        lines(name + "/replay.txt")
+    data = lines("next180Y/replay.txt")
+    totals = {
+        g: (int(n), int(lo), int(hi))
+        for tag, g, n, lo, hi in (
+            row.split() for row in data if row.startswith("tuple ")
+        )
+    }
+    assert set(totals) == {"333T", "333D", "555D", "551T", "553T"}
+    for g, n in (("333D", 18), ("555D", 12), ("551T", 17), ("553T", 17)):
+        assert totals[g][0] == n and totals[g][1] > 0
+        assert mass[g + "-1110Y"] == 1
+        mass[g + "-1110Y"] = 0
+    assert totals["333T"][0] == 24 and totals["333T"][2] < 0
+    assert {t.split("-")[0] for t, v in mass.items() if v and t.endswith("-1110Y")} == {
+        "330",
+        "331T",
+        "333T",
+        "335T",
+        "555T",
+    }
+    print("1110Y removed 4 333D 555D 551T 553T")
     print("surviving labels", sum(v > 0 for v in mass.values()))
     print("remaining normalized assignments", sum(mass.values()))
     print("with eight placements of 420", 8 * sum(mass.values()))
