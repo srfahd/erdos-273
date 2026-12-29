@@ -1,0 +1,6 @@
+traces 70
+placements 4096
+files checks tests H minimum1 minimum2
+35 64 1355 3910 2291618665 2291618666
+difference 1 3
+PASS
