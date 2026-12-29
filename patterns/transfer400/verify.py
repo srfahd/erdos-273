@@ -19,6 +19,7 @@ def run():
     original = base.grid, core.weights, core.low
     paths = set()
     results = []
+    positive = set()
     try:
         core.weights, core.low = widths, restrict
         for grid in ("333T", "335T", "553T", "555T"):
@@ -30,10 +31,14 @@ def run():
                 path = here / (grid + "-" + flags + ".gz")
                 paths.add(path)
                 row = comparison(branch, flags, path, set())
+                assert row[2] != 0
+                if row[2] > 0:
+                    positive.add((grid, flags))
                 results.append(row)
                 print(grid, flags, *row, flush=True)
     finally:
         base.grid, core.weights, core.low = original
+    assert positive == {("335T", "ESL"), ("553T", "ESL"), ("553T", "ESS")}
     assert paths == set(here.glob("*.gz")) and len(results) == 8
     print(
         "tests",
