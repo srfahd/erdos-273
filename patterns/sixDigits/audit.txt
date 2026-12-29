@@ -1,0 +1,5 @@
+quarter sets 37 two losses 6
+101 all quarters / opposite half / avoid 60 72 48 36
+111 all quarters / opposite half / avoid 60 18 12 6
+transfers 9800 280 on either half 280 280
+PASS

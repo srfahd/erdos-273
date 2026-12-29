@@ -1,0 +1,3 @@
+files 56 averages 232 0 distinct 81
+exact 41858 rounded up by one 19
+PASS
