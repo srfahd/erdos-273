@@ -1,0 +1,6 @@
+addresses 144 CRT fibres 24
+projections 1645
+region 0 [('duplicate', 210), ('replacement', 36750), ('witness', 18690)]
+region 1 [('replacement', 21420), ('witness', 7140)]
+exchanges 19040
+PASS

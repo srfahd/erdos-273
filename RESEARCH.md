@@ -1589,3 +1589,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Variación de los dígitos locales.** Si 420 está junto a 42, [hay privados de 70 y 420 congruentes entre sí](patterns/half420R/README.md) hasta cualquier profundidad binaria y ternaria prescrita. Si 420 está junto a 30, 210 tiene un privado en su mitad. Si además comparte el dígito común en 5, los tres tienen privados simultáneos. El argumento cambia los dígitos después de fijar las dos coordenadas, manteniendo los soportes y precios combinados. Las revisiones comprobaron el orden de condicionamiento, la conservación de las cargas y los 27.720 intercambios y 164.640 omisiones del control.
 
 **Siguiente paso.** Extender el método a 280 y permitir intercambiar blancos y dígitos individuales dentro de una misma clase binaria y ternaria.
+
+## 29 de diciembre de 2026 · La clase de 280 y una cuadrícula de 35 casillas
+
+**Resultado condicional.** En la rama de 210 junto a 30, [280 es impar y tiene un privado](patterns/odd280R/README.md). Se permite cualquier ubicación de 420. Las 280 comparaciones, 15.058 pruebas por modo, dan mínimo 1.998.130.555 en `1S-101`. Fue necesario reoptimizar en `333T`, `11`, `1S` y `331T`. La primera auditoría detectó que en `551T-000` dos búsquedas habían generado ficheros distintos. Se volvieron a evaluar ambos modos sobre el mismo fichero, se verificó la tabla completa y se repitió el mínimo de los dos modos sin acelerador.
+
+**Intercambio.** En esta rama, si todos los privados de 70 estuvieran en un cuarto, [280 debería estar en ese mismo cuarto](patterns/quarter280/README.md#concentration-and-exchange-at-280), compartir su residuo módulo 5 y usar un tercer residuo módulo 7. El argumento combina el intercambio global con la sustitución local de los dígitos. El control incluye 19.040 intercambios.
+
+**Método general.** [Una cuadrícula de cinco filas y siete columnas](patterns/cellGrid/README.md) permite conservar las clases con otros factores, incluidos todos los primos altos. Para cada par de coordenadas binaria y ternaria se prueban simultáneamente las posibles recolocaciones locales de las clases que actúan como filas, columnas o casillas. Esto da, en las 35 geometrías, privados simultáneos de 70 y 28 en la mitad de 28 y de 70 y 210 en la progresión de 210, posiblemente en fibras distintas. Si 210 está junto a 30, 10 y 30 tienen dos privados distintos módulo 7 en la segunda fibra. La revisión cubrió las hipótesis de las cuatro aplicaciones y el control de las capacidades.
+
+**Siguiente paso.** Descartar directamente la concentración de los privados de 70 en un único cuarto y forzar una fibra simultánea de 70 y 210 sobre la mitad de 28 cuando 210 está junto a 30.

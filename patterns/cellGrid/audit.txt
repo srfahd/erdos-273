@@ -1,0 +1,5 @@
+row vectors 32768 ordinary capacities 1179648 pair capacities 1114112
+swaps 5 7 8400
+swaps 7 5 8862
+large addresses 48 omission supports 11
+PASS
