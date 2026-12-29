@@ -1,0 +1,2 @@
+leaf projections 141 tables 18 nominal choices 39487500
+PASS

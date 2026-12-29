@@ -1,0 +1,6 @@
+001 checks 1812 positive 423872790 negative 137727210
+110 checks 1812 positive 442971960 negative 118628040
+profiles 131 checks 3624
+positive 866844750 minimum 70515979
+negative 256355250 maximum -112659208
+PASS
