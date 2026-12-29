@@ -23,11 +23,13 @@ Absence or a class hitting no retained region may be assigned the outside or sma
 Where a large position is marked, add $200$ to the sum at 5 in thousandths precisely on its half and ninth. The term is an individual length even when digits coincide. Use this addition in both the [mixed discount and excess](../double1111/README.md#widths-for-the-two-ternary-marks) and the high and pure terms. The [count of forbidden children off the common digit](../twins1111/README.md#the-last-comparisons) continues to use the previous labels only.
 
 In region 0 the resulting sum in thousandths is
+
 $$
 456+240[q\text{ odd}]+200[q\equiv1\bmod4]+40[q\equiv j\bmod8]
 +200[q\text{ even},\,y\equiv0\bmod3]
 +200[\text{540 marked here},\,q\equiv h\bmod2,\,y=Y].
 $$
+
 In the marked odd half the two octants $q=1,5\bmod8$ have excess 96 on $Y$, raised to 136 in the one that contains 400 if $j=1$ or $5$. There is no other excess. These terms enter the demand with the same cap denominator as before. For the high and pure coefficients sort the binary values within each ninth, compute the mean on the indicated binary ranks and sort the nine means. Each ninth comprises nine rows, so the pure average uses all nine values and the outer high average uses the smallest six. The inner bound uses the maximum.
 
 In region 1 the mixed sum at 5 depends on the two ninths only through equality or inequality, so take $X=0$ and $Y=0$ or $1$ in the mixed calculation. For high and pure bounds maximize each coefficient over **all** compatible $X,Y$, independently placing 378 on any ninth, and 198 and 396 on any thirds. The [width computation](../odd1111T/verify.py) uses `ninth=True` only for 540 in region 1. This marks one ninth instead of one third, with no length for 180 in this region. At $X=Y$ both 270 and 540 contribute in the marked half. The sum is at most 888 in thousandths.

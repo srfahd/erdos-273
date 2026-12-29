@@ -17,16 +17,18 @@ In region 1 take the [individual lengths of the earlier calculation](../why336Y/
 $$
 \begin{aligned}
 1000a &=208+40[q\text{ odd}]+200[q\equiv1\bmod4]
-                 +200[q\text{ even},\ y\equiv T\bmod3],\\
++200[q\text{ even},\ y\equiv T\bmod3],\\
 7b&=1+[q\text{ even}]+[q\equiv0\bmod8]+[y\equiv0\bmod3]+[y=W],\\
 11c&=2+[y\equiv t\bmod3].
 \end{aligned}
 $$
 
 For the [width outside the common digit](../case000/README.md#a-sharper-upper-bound-off-the-common-digit) $G$ of 70 and 210, use at least
+
 $$
 5+5[q\equiv1\bmod4]+[q\text{ odd}]
 $$
+
 forbidden children modulo 25. Indeed 10 and 40 contribute distinct digits outside $G$ wherever active. On odd $q$, 100 excludes another child in a third digit outside $G$ by [the five distinct residues](../digit1110Y/README.md#conditional-theorem). This count needs no assumption on the digit of 180.
 
 Compute the high and pure coefficients before sorting as in the earlier calculation. For each placement sort the binary coefficients within each ninth, compute the indicated band mean and sort the nine means. Each appears nine times. With 80 rows discard one copy of the least value. The maximum bounds the inner contribution, the smallest $n-27$ retained values give the high outer average and the pure average uses all $n$. Then maximize each bound over the placements. This gives a positive margin for each tuple, contradicting the nonpositive bound required of a cover.

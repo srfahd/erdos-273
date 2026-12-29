@@ -14,13 +14,13 @@ Each of these six classes has a private point. The conclusion holds on all [nine
 
 ## The binary choices and the two progressions
 
-The [orientation theorem](../allT/README.md) fixes 112 in the half of 28 and locates 270 in $R_0$ or $R_1$. Both [60 and 270 are necessary](../private60/more/README.md). If 60 agreed with 28, [the exclusion of 1010Y](../common180T/conclusion.md) would put 270 in $R_1$. This would be `1011`. In this case [198 is in $R_1$](../zero1011/README.md), the [first seven tuples](../one1011/README.md) are impossible and [the last comparison](../finish1011/README.md) eliminates the two others. This proves the assertion about 60.
+The [orientation theorem](../allT/README.md) fixes 112 in the half of 28 and locates 270 in $R_0$ or $R_1$. Both [60 and 270 are necessary](../private60/more/README.md). If 60 agreed with 28, [the exclusion of 1010Y](../common180T/conclusion.md) would put 270 in $R_1$. This would be `1011`. In this case [198 is in region 1](../zero1011/README.md), the [first seven tuples](../one1011/README.md) are impossible and [the last comparison](../finish1011/README.md) eliminates the two others. This proves the assertion about 60.
 
-Suppose 270 is in $R_1$. This gives `1111`. The [D exclusions](../bothD/README.md) eliminate both tuples with odd 256. In all seven T tuples [198 lies in $R_1$](../zero1111/README.md) and [330, 378 and 396 do too](../loc1111/README.md). Now use the following partition.
+Suppose 270 is in $R_1$. This gives `1111`. The [D exclusions](../bothD/README.md) eliminate both tuples with odd 256. In all seven T tuples [198 lies in region 1](../zero1111/README.md) and [330, 378 and 396 do too](../loc1111/README.md). Now use the following partition.
 
 1. For `330T`, `331T`, `335T`, `551T` and `553T` the [six alternative positions at 180](../odd1111T/README.md) and [position 000](../even1111T/README.md) exhaust all choices.
 2. In `333T` and `555T` the [digit of 60](../twins1111/README.md) is that of 70. In `555T` [the half of 396](../last555T/README.md) eliminates the last possibility.
-3. In `333T` [180 must lie in the half of 28 in $R_0$](../oddTwins1111/README.md). The [remaining addresses](../evenTwins333/README.md) leave sixteen pairs of octants of 336 and 400. For each pair [the ninth of 540](../ninth540/README.md) gives a contradiction, including absence and both coincident and distinct ninths in region 1.
+3. In `333T` [180 must lie in the half of 28 in region 0](../oddTwins1111/README.md). The [remaining addresses](../evenTwins333/README.md) leave sixteen pairs of octants of 336 and 400. For each pair [the ninth of 540](../ninth540/README.md) gives a contradiction, including absence and both coincident and distinct ninths in region 1.
 
 This proves that 270 lies in $R_0$. The [earlier result for 198](../allT/README.md) puts 198 in $R_1$ with a private point.
 

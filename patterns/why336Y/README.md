@@ -13,6 +13,7 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 Apply [the preceding regional comparisons](../loc1110Y/README.md#conditional-theorem). The orientation is `1110Y`. In transformed coordinates on the large parity $x=2q$ we have 112 at octant zero and 28 on even $q$. Keep 270 in region 0 and 198, 330, 378 and 396 in region 1. Use [the same domains and estimates](../loc1110Y/README.md) with the full price of 70 in region 0, the double event for 70 and 210 in region 1 when applicable, and the same tail bound. At 5 retain the [overlap saving in region 0](../t355/joint.md#recovering-the-overlap-at-5) when there are 81 rows. In `330T` use the ordinary excess bound for the 80 retained rows. Neither 180 nor 240 nor 420 is restricted.
 
 The price of 336 is the maximum over a **single** compatible residue $r\bmod24$ of its weighted sum across the tests. To test the complement of the asserted location, admit $r$ when
+
 $$
 r\not\equiv4\pmod6\quad\text{or}\quad r\not\equiv0\pmod4.
 $$

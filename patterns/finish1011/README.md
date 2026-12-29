@@ -18,12 +18,12 @@ By [the comparison on the third of 180](../third1011/README.md), 330 is in regio
 
 The [physical sums at 5](../third1011/README.md#the-physical-addresses) use 180 on the first third at odd $q$ in region 0. Take the third of 126 to be zero in region 1. In that region let $X$ be the ninth of 270 and $t$ the third of 198. Consider all 27 pairs. With $y$ indexing ninths, the high and pure bounds use the following compulsory lengths $b,c$ at 7 and 11.
 
-```math
+$$
 \begin{aligned}
 7b&=[q\text{ even}]+[q=0]+z(1+[y\equiv0\pmod3]),\\
 11c&=1+z+[z=1,\ y\equiv t\pmod3].
 \end{aligned}
-```
+$$
 
 Here $q$ ranges from 0 to 7. The term from 198 is available because $198=2\cdot9\cdot11$ and the class is necessary in region 1. It is a single cylinder at 11 throughout one third of that region. In particular it differs from 22 and 66 modulo 11. The ordinary mixed charge of 198 is retained.
 

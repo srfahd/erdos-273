@@ -23,6 +23,7 @@ Include the last term both in high and pure bounds and in the sorted mixed disco
 ## Overlap
 
 By [the comparison at 270](../G270Y/README.md) it uses either the digit of 40 or that of 100. Use the ordinary credit of 88 on $Y$ in quarter 1 and compute **two totals** of additional credit. For a test in region 0 with weight $v$, cap $i/1000$ at 5 and binary support $B$, set
+
 $$
 w=\frac{(n-72)v}{24\cdot81\cdot(1000-i)}.
 $$

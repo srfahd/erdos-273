@@ -26,25 +26,31 @@ For each label choose one compatible residue across all tests. For 750 use zero 
 Use [the comparison F](../twins1111/README.md#the-last-comparisons). In region 0, 60 covers $G$ on odd $q$. Omit 70 there, taking binary depth two for 70 on a whole test. Keep the double event for 70 and 210 in region 1, and the same [tail bound](../tail355/README.md).
 
 Let $a,b,c$ be the individual singleton sums at 5, 7 and 11. In region 0 use
+
 $$
 \begin{aligned}
 1000a &=448+240[q\text{ odd}]+200[q\equiv1\bmod4]
-                 +8[\text{750 in region 0}]+40[q=j\bmod8],\\
++8[\text{750 in region 0}]+40[q=j\bmod8],\\
 b &=\frac{[q\text{ even}]+[q\equiv0\bmod8]}7+\frac{[q=h\bmod2]}{49},
 \qquad c=\frac1{11}.
 \end{aligned}
 $$
+
 Omit each term whose index $j$ or $h$ is unmarked. In region 1 take [the three sums for 180 in the odd half](../odd1111T/README.md#further-physical-lengths-in-region-1) and add
+
 $$
 \frac{[q=j\bmod8]}{25}\quad\text{to }a,\qquad
 \frac{[q=v\bmod8]}7+\frac{[q=h\bmod2]}{49}\quad\text{to }b,
 $$
+
 again omitting unmarked terms. Indeed $750=6\cdot125$, $400=16\cdot25$, $336=16\cdot3\cdot7$ and $196=4\cdot49$. Use the changed sums at 5 for the sorted mixed discounts. The nominal sum at 5 never exceeds $936/1000$ in region 0 or $888/1000$ in region 1, so there is no excess correction.
 
 For high and pure terms use [the bound off the common digit](../case000/README.md#a-sharper-upper-bound-off-the-common-digit). In region $z$ count at least
+
 $$
 5(2-z+[q\equiv1\bmod4])+[q\text{ odd}]+[z=0]
 $$
+
 forbidden children modulo 25 outside $G$, from 10, 30, 40, 100 and 150 where present. This lower bound does not require the digits of the newly marked labels. Compute the physical coefficients before sorting. The ternary rows in region 0 are identical. In region 1 maximize each coefficient over all ninths of 270 and 378, all thirds of 198 and all compatible thirds of 180. No further length from 396 is used.
 
 ## Reproduction

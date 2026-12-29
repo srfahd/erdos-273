@@ -16,14 +16,14 @@ The [private point result](../private60/more/README.md) requires 180. If it is o
 
 Use the high and pure bounds of the same comparison unchanged in region 0. In region 1 let $y=0,\ldots,8$ index ninths with 126 on $y=0\bmod3$. Take **all** placements of the ninths $X,W$ of 270 and 378, and the third $t_{198}$ of 198. For `1ht` let $T$ range over the thirds with $[T\ne X\bmod3]=t$. The physical sums at 5, 7 and 11 are
 
-```math
+$$
 \begin{aligned}
 1000a &=208+40[q\text{ odd}]+200[q\equiv1\bmod4]+200[y=X]\\
 &\qquad+200[\text{180 in region 1},\ q\equiv h\bmod2,\ y\equiv T\bmod3],\\
 7b&=1+[q\text{ even}]+[q\equiv0\bmod8]+[y\equiv0\bmod3]+[y=W],\\
 11c&=2+[y\equiv t_{198}\bmod3].
 \end{aligned}
-```
+$$
 
 Indeed $378=2\cdot27\cdot7$ and $198=2\cdot9\cdot11$. Their individual singleton lengths apply throughout the indicated rows regardless of repeated digits. These lengths enter only the [physical upper bounds](../digit210/README.md#the-physical-lengths). Use the [ordinary bound off the common digit](../full331/README.md#an-additional-discount-off-the-common-digit), excluding 10 throughout region 1 and 40 in quarter 1. No physical length from 396 is needed here.
 

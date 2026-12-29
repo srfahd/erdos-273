@@ -22,13 +22,15 @@ First take 336 outside even $q$ in region 1. Then take each remaining octant $u=
 For 196 outside even $q$ on the large parity, maximize its charge over the three nonzero residues modulo 4. Both 352 and 448 are free. The comparisons exclude this possibility, so retain residue zero modulo 4 at 196. As $196=4\cdot49$, add $1/49$ to the sum of singleton lengths at 7 throughout even $q$ in **both** large regions. This affects the high and pure terms by [the same rule as for 1010Y](../common180T/README.md#marking-196-at-7).
 
 For 400 outside odd $q$ on the large parity, maximize its charge over residues $r\bmod8$ with $r\not\equiv2\bmod4$. All four parity strings give positive margins. Thus 400 occupies an octant $j=1,3,5,7$. Give it residue $2j\bmod8$ and include its individual length $1/25$ at 5 throughout that octant in both regions. The sums at 5, in thousandths, become
-```math
+
+$$
 \begin{aligned}
 1000a_0&=456+240[q\text{ odd}]+200[q\equiv1\bmod4]+40[q\equiv j\bmod8]\\
 &\qquad+200[q\text{ even},\ y\equiv0\bmod3],\\
 1000a_1&=208+40[q\text{ odd}]+200[q\equiv1\bmod4]+40[q\equiv j\bmod8]+200[y=X],
 \end{aligned}
-```
+$$
+
 where the third of 180 is normalized to zero in region 0 and the ninth of 270 is $X$ in region 1. The maxima are at most 936 and 688. Use these lengths in the mixed discounts and in high and pure prices. In region 0 only the third matters. Sort the three resulting binary band means with equal multiplicity, taking the two smallest for the outer high average and all three for the pure average.
 
 Every pair of octants excludes ELL, ELS and ESS. For ESL, separate the even half of $q$ at 396 in region 1. There are just two compatible residues modulo 12 for 396 in that region, namely 4 for the even half and 10 for the odd half. Subtract the difference between the maximum over these two and the charge for residue 4. On the even half of region 1 add the length $1/11$ of 396 at its ternary third, since $396=4\cdot9\cdot11$. Use all three choices of this third in the [physical calculation](../odd1111T/README.md#further-physical-lengths-in-region-1) before taking maxima over the placements. This gives another positive comparison in every pair of octants.

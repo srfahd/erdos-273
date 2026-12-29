@@ -15,10 +15,12 @@ Use [the comparison F](../digit1110Y/README.md) with its domains, parity strings
 On $Y$ and odd $q$, 60 and 270 repeat a whole digit. In units of $1/1000$ on the 5-axis the compulsory sums at 5 in quarters 1 and 3 of $q$ are respectively 1088 and 888. In each quarter the overlap is at least 200. Take **total credits of 200 and 88**, leaving at least 800 in each cell. Thus [the truncated overlap argument](../t355/joint.md#recovering-the-overlap-at-5) applies with the old high and pure bounds and the old mixed discounts. In particular the surviving measure at a credited point avoids the compulsory classes and has mass at most $\gamma_5/5$, where $\gamma_5=(1-\delta_5)^{-1}$.
 
 Start with the ordinary excess of 88 on $Y$ in quarter 1, omitting the stronger whole-region and half correction. For a test in region 0 with weight $v$, cap $i/1000$ at 5 and binary support $B$, add the following credit to the margin before normalization.
+
 $$
 \frac{v(n-72)\big(112[1\in B]+88[3\in B]\big)}
- {24\cdot81\cdot(1000-i)}.
+{24\cdot81\cdot(1000-i)}.
 $$
+
 Here $[s\in B]$ means that the entire quarter $s\bmod4$ is tested. A full quarter in region 0 has absolute mass $1/24$ before division into 81 rows.
 
 ## The support of 70
@@ -26,9 +28,11 @@ Here $[s\in B]$ means that the entire quarter $s\bmod4$ is tested. A full quarte
 On odd $q$ in region 0, 60 covers the whole digit $G$. On even $q$ and $Y$, 270 does so. Therefore 70 is unnecessary on this union. It retains only the product of the even half and at most 72 rows. The overlap credit above does not restore mass on $G$.
 
 On tests contained in the odd half omit 70. For all other region 0 tests use binary depth two at 70 in a whole test and depth one within the even half. Use the [two-support calculation](../g333/README.md#the-digit-of-180-in-000) with the [one-row convention](../fine70/short.md#the-even-half-of-60). After compression the 72 rows consist of 27 inner rows and 45 of the $n-27$ outer rows. On the outer strip every other compressed membership indicator is constant at each binary position, and the rank-zero correction omits 70. Thus use kernels of ternary depths zero and two at 70, with the same order and the indicated binary depth, and respective weights
+
 $$
 \frac{45}{n-27},\qquad \frac{n-72}{n-27}.
 $$
+
 The verifier rounds the weighted prices up. Neither region 1 nor its grouped price is changed.
 
 ## The octants of 336

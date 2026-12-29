@@ -24,9 +24,11 @@ In quarter 1 this is immediate from the compulsory sum $1088+200[y\in Y]$ and, i
 ## Compatibility with the price bounds
 
 Return to ordinary units. At a credited point let $a$ be the sum of all individual singleton lengths at 5, $O$ their overlap (sum minus union length) and $u$ the total credit specified above. The calculation proves
+
 $$
 O\ge u,\qquad a-u\ge 4/5.
 $$
+
 It is enough to use the [truncated overlap argument](../quarters1103/octaves.md#how-much-can-enter-a-certificate) without increasing any of the physical widths in the signed comparisons. Indeed, put $\gamma=1/(1-\delta_5)$ with $\delta_5\le4/5$. The full union has length at most $a-u$, so we can take mass $\gamma(1-a+u)_+$ in its complement with density at most $\gamma$. Its loss is at most $\gamma(a-\delta_5)-\gamma u$. No spare capacity or target suppression is required there. Since the mass is at most $\gamma/5$, the old capped survival bound, which allows at least $\gamma/5$, still applies. In particular the mixed prices retain their old discounts and 70 remains omitted on odd $q$ because the measure avoids the digit of 60.
 
 For the high and pure bounds the [width outside the common digit](../full331/README.md#an-additional-discount-off-the-common-digit) also allows at least $\gamma/5$. At this mass the extra discount is zero. Increasing the survival bound to its old value with the outside restriction retained cannot decrease the resulting upper bound. In the [two-layer calculation](../full331/audit.py), the term involving the ordinary survival width is nondecreasing, and the term involving its minimum with the outside bound is nondecreasing with nonnegative multiplier. The positive-rank factor at 5 is constant. Thus the original physical bounds suffice throughout. Only the fixed integral of the credit is subtracted before compression.
@@ -34,13 +36,17 @@ For the high and pure bounds the [width outside the common digit](../full331/REA
 ## Reusing the signed comparisons
 
 There are $n=81$ retained rows of region 0 except in `330T`, where $n=80$. At least $n-54$ of these rows are in $T$. For $s=1,3$ let
+
 $$
 b_s=\sum \frac{v}{24\cdot81\cdot(1000-i)}
 $$
+
 over the region 0 tests containing quarter $s$, with weight $v$ and cap $i/1000$ at 5. Let $b_1^*$ restrict this sum to depths 1 and 2. A quarter has absolute mass $1/24$ before division into 81 rows. Starting from the **F** margin before normalization, change it by at least
+
 $$
 (n-54)\min(200b_1,88b_1+80b_3)-[n=81]\cdot88\cdot9 b_1^*.
 $$
+
 The minimum takes one digit choice across all tests. The subtracted term removes exactly the extra credit for whole-region and half tests at 81 rows. At 80 rows the original comparison used only the ordinary excess.
 
 The [verifier](verify.py) uses the [signed transcript](../digit1110Y/replay.txt) and the same weight files. As in that transcript, divide by the total test weight and scale by $10^{15}$. Round the change down separately before adding it to the old rounded bound. This gives a valid lower bound since the sum of two floors is at most the floor of the sum. The [36 new lower bounds](replay.txt) are all positive, with minimum **164,682,619,230**. This contradicts the required nonpositive margin for a cover.

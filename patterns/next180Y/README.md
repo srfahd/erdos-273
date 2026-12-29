@@ -20,7 +20,7 @@ The class at 180 has a private point and is on the large parity, so it avoids th
 | `001` | Region 0, even $q$, in either of the other thirds |
 | `110` | Region 1, odd $q$, in any third |
 
-In the first two cases [180 has digit $C$ or $D$](../G180Y/README.md). Its charge address modulo 12 is 0. In the last case the address is 10. Only the half of 60 is omitted from the support of 70 in region 0. No omission is made on the third of 180.
+In the first two cases [180 uses the digit of 40 or 100](../G180Y/README.md). Its charge address modulo 12 is 0. In the last case the address is 10. Only the half of 60 is omitted from the support of 70 in region 0. No omission is made on the third of 180.
 
 ## Physical calculation
 
@@ -83,7 +83,7 @@ Every tuple below uses ELL, ELS, ESL and ESS and all three codes. The two region
 
 All 64 margins are positive. Each contradicts the required nonpositive margin for a cover in the corresponding case. This excludes both D tuples and two T tuples. The [tuple table](../thirds0103/status.md#counting-the-remaining-assignments) gives the conclusions about 256 and 486.
 
-For comparison, in `333T-ESL` split **each** code by both regions of 750 and all four even octants of 336. All 24 margins with the supplied vectors are negative. The closest to zero is in `110` with 750 in region 1 and octant zero at 336. These tests do not establish feasibility or exclude any other choice of weights.
+For comparison, in `333T-ESL` split **each** code by both regions of 750 and all four even octants of 336. All 24 margins with the supplied vectors are negative. The closest to zero is in `110` with 750 in region 1 and octant zero at 336. These tests do not establish feasibility or exclude any other choice of weights. The [calculation on 125 points](transfer.md) strengthens these results using the same six vectors and excludes `000` in this string.
 
 ## Verification
 
