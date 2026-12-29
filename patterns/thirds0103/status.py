@@ -52,6 +52,8 @@ stages = (
     "lift335",
     "next180",
     "mark336",
+    "mark100",
+    "g333",
 )
 
 

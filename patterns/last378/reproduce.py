@@ -278,6 +278,12 @@ recent = [
         for g in ("331D", "553D", "335D")
     ],
     ("mark336", "replay", "confirm", "--fast --paired"),
+    ("private256", "replay", "verify", "--fast --paired"),
+    ("mark100", "replay", "confirm", "--fast --paired"),
+    ("g333", "replay", "confirm", "--fast --paired"),
+    ("g333", "same", "same", "--fast --paired"),
+    ("g333", "direct", "direct", "--fast --paired"),
+    ("mark100", "partition", "partition", None),
 ]
 if args.word == "0100103":
     jobs.extend(recent)

@@ -1,0 +1,4 @@
+choices 78125
+overlap 75625
+distinct 2500
+PASS

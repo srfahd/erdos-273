@@ -25,7 +25,8 @@ All statements here still assume the twelve pairs, the external estimates and 88
 * If 420 is in region 1 in the half opposite 28, [its digit at 5](../more420/README.md) is $G$. There are also [restrictions from exchanging 30 and 60](../more70/exchange.md).
 * The [two small destinations](../smallpair/README.md) of 96 and 108 differ. The [comparison for 162](../extend355/README.md) puts it beside 108. The [six W comparisons](../extend355/vertical.md) and [five further comparisons](../extend355/pairs.md) put 192 beside 96. Each of the four classes has a private point and the four are pairwise disjoint.
 * In region 3, [108 and 162 must use the wide rows](../wide33/README.md), while [96 and 192 must have original residue 10 modulo 16](../wide33/ten16.md) whenever they are there.
-* [If 256 is absent or odd](../pairs550/others.md), 486 lies with 108 and 162, has a private point and is disjoint from all four classes above. If 486 is absent or outside the region of 108, then 256 has even residue and a private point. The private points of each of 108 and 162 then occupy at least two residues modulo 243.
+* **[256 must occur and have a private point](../private256/README.md).** If 256 is [odd](../pairs550/others.md), 486 lies with 108 and 162, has a private point and is disjoint from all four classes above. If 486 is absent or outside the region of 108, then 256 has even residue and a private point. The private points of each of 108 and 162 then occupy at least two residues modulo 243.
+* In `1010Y`, [100 cannot have digit $G$](../mark100/README.md). This comparison shortens the events of 70 and 210 together in region 1.
 * In `333T` and `555T`, in cases `1010Y` and `1110Y`, [112 has a private point in the half of 28](../force112/README.md) and differs from 28 modulo 7. The [joint ternary comparison](README.md) gives a further exclusion in `333T` with the additional hypotheses stated there.
 
 ## Counting the remaining assignments
@@ -73,9 +74,11 @@ These are counts on stated projections of the search space. They do not measure 
 
 The [original failed comparison in 355T](../t355/probe.txt) now succeeds with [a sharper overlap bound](../t355/joint.md). The [original negative margins in 551D](../trials355/README.md#additional-information-from-180-and-240) become positive with the [support bound for unlisted moduli](../tail355/README.md). In `333D-1111` the [transfer of 331D weights](../lift331/transfer.txt) succeeds in fifteen of 24 comparisons. The three positions `000`, `110` and `111` have negative margins for all three tested parity strings. These signs concern the specified weights.
 
+In those nine cases a [second comparison](../g333/README.md) forces 60 to use $G$. Five branches survive that comparison. Position `000` remains for `ELL`, `ESL` and `ESS`, with [two digits left for 180](../g333/README.md#the-digit-of-180-in-000). Positions `110` and `111` remain for `ESL`. This count only concerns these three parity strings of `333D-1111`.
+
 The [local example](example.md) extends the old `555T` whole-region point to 557 congruences meeting the indicated private-point and digit conditions. Its first uncovered nonnegative integer is 21. The all-cap result for that point uses the [earlier whole-region price rules](../quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving). Whether `555T-1110Y` can be excluded by combining finer comparisons is open here.
 
-The [inventory](status.txt) counts 8,188 archived certificates and 607,961 regional tests, including alternative proofs. The inventory excludes the failed weights in `trials355` and the separate JSON comparison in `t355`. In the three indexed archives `more40`, `more70` and `more420` a test reference is counted once each time it is used.
+The [inventory](status.txt) counts 8,212 archived certificates and 610,716 regional tests, including alternative proofs. The inventory excludes the failed weights in `trials355` and the separate JSON comparison in `t355`. In the three indexed archives `more40`, `more70` and `more420` a test reference is counted once each time it is used.
 
 
 ## Reproduction
@@ -88,5 +91,7 @@ python3 -B status.py | diff -u status.txt -
 ~~~
 
 To recheck the placement comparisons and their union, append `--placements-only` to the first command. This includes the new address, overlap and width calculations, the signed experiments and the combined count. It uses archived results for the earlier inputs to the count.
+
+The [rank-one calculation at 100](../mark100/README.md#verification) is an additional independent check. Run it separately from `--placements-only`.
 
 Run the additional independent price comparisons separately for [distinct digits](../digit210/README.md#exact-checks), [a shared digit](../join210/README.md#reproduction) and [nested events](../third420/README.md#reproduction), on both `333T` and `555T`.
