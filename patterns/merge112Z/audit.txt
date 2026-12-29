@@ -1,0 +1,5 @@
+assignments 2974 files 52
+residue pairs 392
+files tests minima 52 3178 242766774722 242766774725
+prefix inequalities 640800
+PASS

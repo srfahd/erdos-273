@@ -1,0 +1,6 @@
+different cap pairs 48
+placements 16384
+files checks tests corrections H minimum1 minimum2
+35 512 3047 540 3729 40568084629 40568084630
+difference 1 2
+PASS
