@@ -72,7 +72,7 @@ class Mark(Physical):
 
 
 def audit(branch, z, level, arm, caps, n):
-    assert n == 80 + z
+    assert n in (80, 81)
     mixed, excess = branch.loss(z, level, arm, caps[0], n)
     qs = [q for q in range(8) if q % (2 ** (level - 1)) == arm]
     grid = []

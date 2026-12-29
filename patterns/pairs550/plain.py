@@ -3,6 +3,7 @@
 from collections import Counter
 from itertools import product
 from pathlib import Path
+from cells import residual
 import gzip, json, sys
 
 if not __debug__:
@@ -12,17 +13,8 @@ sys.path.insert(0, str(here.parent / "extend355"))
 from confirm import core, verifier, decode, shapes, audit
 
 
-def residual(grid):
-    out = {("1010Y", "E" + u + v) for u, v in product("LS", repeat=2)}
-    out.update(("1111", "E" + u + "L") for u in "LS")
-    if grid == "550T":
-        out.update(("1102", "E" + u + "L") for u in "LS")
-        out.update(("1110Y", "E" + u + v) for u, v in product("LS", repeat=2))
-    return out
-
-
 def files(grid):
-    assert grid in ("551D", "550T")
+    assert grid in ("551D", "550T", "331D", "553D", "335D")
     shapes(grid)
     paths = sorted((here / grid).glob("*.gz"))
     counts = Counter()
@@ -77,7 +69,7 @@ def run():
             parity112=a,
             parity352=b,
             parity448=c,
-            extra44=grid == "551D",
+            extra44=grid != "550T",
             tail_grid=True,
         )
         assert margin > 0

@@ -161,6 +161,8 @@ def weights(
         if physical is not None:
             assert key in ("1010", "1110", "1111") and align112
             a += physical.extra(z, q, (y - X) % 9)
+            if z == 1 and q == getattr(physical, "q336", None):
+                b += 1
         if align112 and q == 0:
             b += 1
         c = 1 + z
@@ -266,6 +268,8 @@ def low(
             assert cut in ("551D", "550T") and key == "1010Y" and physical is None
             assert in_one in ("00", "01", "10", "11")
             return (z == 1) == (in_one[int(m == 240)] == "1")
+        if m == 336 and getattr(physical, "q336", None) is not None:
+            return physical.admitted(m, r, z)
         if physical is not None and m in (180, 240):
             return physical.admitted(m, r, z)
         if m == 396 and location396 is not None:
@@ -413,10 +417,13 @@ def check(
             demand += v * Q(sum(shape[0]), 256 * 243)
             if z == 0 and short_row is not None:
                 assert (
-                    cut in ("330D", "550D", "550T")
-                    and len(shape[0]) == 80
-                    and parity112 == "E"
-                )
+                    (cut in ("330D", "550D", "550T") and len(shape[0]) == 80)
+                    or (
+                        cut in ("331D", "553D", "335D")
+                        and len(shape[0]) == 81
+                        and short_row == "H1"
+                    )
+                ) and parity112 == "E"
                 assert not extra44 and ninth is physical is omit40 is shorten is None
                 assert (key, short_row) in {
                     ("1010Y", "H0"),

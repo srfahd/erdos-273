@@ -17,7 +17,7 @@ Together with the [exclusion of `550D`](../fine70/short.md), this rules out regi
 
 ## First partition
 
-Use [the fourteen orientation keys and three parity letters](../extend355/README.md#proof-of-the-comparison). A missing 112 may receive code S. The other missing classes may be assigned nominal positions. In each comparison take the [support bound for unlisted moduli](../tail355/README.md). Use the same binary and ternary deletions as in the [width calculation](../extend355/confirm.py). At resolution $256\cdot243$ the retained widths are as follows. Multiplicity precedes width.
+Use [the fourteen orientation keys and three parity letters](../extend355/README.md#proof-of-the-comparison). A missing 112 may receive code S. The other missing classes may be assigned nominal positions. In these comparisons use the [support bound for unlisted moduli](../tail355/README.md). Use the same binary and ternary deletions as in the [width calculation](../extend355/confirm.py). At resolution $256\cdot243$ the retained widths are as follows. Multiplicity precedes width.
 
 | Tuple | Region 0 | Region 1 | Region 3 | Region 5 |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ The [first verifier](plain.py) checks that the stored files cover each of the 16
 | | | `1102-ELL`, `1102-ESL` | [The three alternatives below](#key-1102) |
 | | | `1110Y-E`, all four suffixes | [The quarter comparisons below](#key-1110y) |
 
-Every remaining cell has 112 on the large parity in the half of 28. Use [the normalization at 112](../t355/aligned/README.md). In the large coordinate $x=2q$ the class of 112 has $q=0\bmod8$. Both 40 and 60 are active on quarter $q=1\bmod4$ of region 0.
+Every remaining cell has 112 on the large parity in the half of 28. Use [the normalization at 112](../t355/aligned/README.md). In the large coordinate $x=2q$ the class of 112 has $q=0\bmod8$. In keys `1102` and `1110Y`, both 40 and 60 are active on quarter $q=1\bmod4$ of region 0.
 
 ## Key 1102
 
@@ -70,3 +70,5 @@ python3 -Bu finish.py "$NOTE25" "$UPDATE"
 ~~~
 
 The [optional integer accelerators](../digit210/README.md#exact-checks) use `--fast --paired`. Add `--cross` to the accelerated third command to compare the changed mixed prices against Python. The [last calculation](finish.txt) covers 13,824 combinations including the choice of overlap case and addresses before normalization. It checks 48 comparisons with 6,033 regional tests, including 2,220 double events. Its minimum normalized margin times $10^{15}$ rounded down is **1,276,202,193**. The first two runs use 42 and 41 certificates, respectively. The other rows of the partition have their own verifiers linked above.
+
+The [three further exclusions](others.md) force 486 into the region of 108 whenever 256 is absent or odd.

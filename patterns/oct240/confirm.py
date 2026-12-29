@@ -137,6 +137,8 @@ def audit(branch, z, level, arm, caps, n):
         for q in qs:
             a, b, c = lengths(z, q % 4, y, 1, 0, 1, 0, 0)
             b += Q(q == 0, 7)
+            if z == 1 and q == getattr(branch, "q336", None):
+                b += Q(1, 7)
             if z == branch.region240 and q == branch.octant:
                 a += Q(1, 5)
             if z == branch.region and q % 2 == branch.half and y % 3 == branch.third:
