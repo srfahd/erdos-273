@@ -12,8 +12,8 @@ import sys
 if not __debug__:
     raise RuntimeError("Enable assertions")
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from ninth555T import check
 
 here = check.here
 

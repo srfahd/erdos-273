@@ -108,7 +108,8 @@ def physical(z, q, j, caps, params):
     return H, U, V, joint, saving
 
 
-def one(z, level, u, caps, params):
+def one(z, level, u, caps, params, lost=0):
+    assert 0 <= lost <= 4
     aa = [1 - Q(1000, p * (1000 - v)) for p, v in zip(core.P, caps)]
     rows = [
         [physical(z, q, j, caps, params) for q in columns(level, u)] for j in range(9)
@@ -117,7 +118,7 @@ def one(z, level, u, caps, params):
     for a in range(1, 5):
         seq = sorted(core.band(sorted(v[0] for v in row), a) for row in rows)
         assert seq[0] == seq[2]
-        H.append((seq[0], sum(seq[3:], Q()) / 6))
+        H.append((seq[0], (9 * sum(seq[3:]) - lost * seq[-1]) / (54 - lost)))
 
     def high(bits, r):
         F = [1 - v / a if a and not bit else Q(1) for v, a, bit in zip(r, aa, bits)]
@@ -133,7 +134,7 @@ def one(z, level, u, caps, params):
         for a in range(level, 5):
             values = sorted(core.band(row, a) for row in work)
             W[bits, a, False] = values[-1]
-            W[bits, a, True] = sum(values[:6], Q()) / 6
+            W[bits, a, True] = (9 * sum(values[:6]) - lost * values[0]) / (54 - lost)
     pure = {}
     for a in range(1, 5):
         size = 2 ** (4 - max(level, a))
@@ -149,8 +150,9 @@ def one(z, level, u, caps, params):
             for row in rows
         ]
         pure[a, False] = max(values)
-        pure[a, True] = sum(values, Q()) / 9
-    return tuple(zip(*H)), W, pure, sum(r[4] for row in rows for r in row) / 432
+        pure[a, True] = (9 * sum(values) - lost * min(values)) / (81 - lost)
+    credits = [sum((r[4] for r in row), Q()) for row in rows]
+    return tuple(zip(*H)), W, pure, (9 * sum(credits) - lost * max(credits)) / 3888
 
 
 @cache
