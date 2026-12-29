@@ -304,8 +304,27 @@ def run():
     )
     data = lines("evenTwins333/replay.txt")
     assert data[0] == "cells 2144 residual 16" and int(data[-2].split()[-1]) > 0
+    data = lines("ninth540/replay.txt")
+    assert (
+        data[-3].split()[2:4] == ["comparisons", "112"]
+        and int(data[-2].split()[-1]) > 0
+    )
+    lines("ninth540/audit.txt")
+    assert mass["333T-1111"] == 1
+    mass["333T-1111"] = 0
+    print("333T-1111 removed", 1)
+    assert {t.split("-")[1] for t, w in mass.items() if w} == {
+        "0102",
+        "0112",
+        "1002",
+        "1102",
+        "1110Y",
+    }
+    assert all(mass[g + "-1110Y"] == 1 for g, n in qty.items() if n)
     assert all(not qty[g] for g in ("11", "1S", "35X", "53X"))
-    assert all(not w for tag, w in mass.items() if tag.endswith(("-1010Y", "-1011")))
+    assert all(
+        not w for tag, w in mass.items() if tag.endswith(("-1010Y", "-1011", "-1111"))
+    )
     print("surviving labels", sum(v > 0 for v in mass.values()))
     print("remaining normalized assignments", sum(mass.values()))
     print("with eight placements of 420", 8 * sum(mass.values()))

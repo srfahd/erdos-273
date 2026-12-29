@@ -24,7 +24,17 @@ grids = ("330T", "331T", "335T", "551T", "553T")
 
 @cache
 def structure(
-    l, u, half, third, extra, h396, q336=None, fractional=False, q400=None, h196=None
+    l,
+    u,
+    half,
+    third,
+    extra,
+    h396,
+    q336=None,
+    fractional=False,
+    q400=None,
+    h196=None,
+    ninth=False,
 ):
     """Deduplicate identical cells, row multisets and matrices in region 1."""
     assert (half, third) == (-1, -1) or (half in (0, 1) and third in (0, 1))
@@ -33,14 +43,14 @@ def structure(
     rows, cells, matrices = {}, {}, set()
 
     @cache
-    def cell(q, at270, at126, at378, at198, at180, at396):
+    def cell(q, at270, at126, at378, at198, at_mark, at396):
         a = Q(
             208
             + 40 * (q == q400)
             + 40 * (q % 2)
             + 200 * (q % 4 == 1)
             + 200 * at270
-            + 200 * (q % 2 == half and at180),
+            + 200 * (q % 2 == half and at_mark),
             1000,
         )
         b = Q(1 + (q % 2 == 0) + (q == 0) + at126 + at378 + (q == q336), 7)
@@ -54,14 +64,17 @@ def structure(
         line = tuple(sorted(cell(q, *features) for q in qs))
         return rows.setdefault(line, len(rows))
 
+    # When marking 540 instead of 180, T is a ninth and the same flag
+    # distinguishes coincidence with X from a different ninth.
+    pieces = 9 if ninth else 3
     for X, W, t, T, V in product(
         range(9),
         range(9 if extra else 1),
         range(3),
-        range(3 if half >= 0 else 1),
+        range(pieces if half >= 0 else 1),
         range(3 if h396 >= 0 else 1),
     ):
-        if half >= 0 and int(T != X % 3) != third:
+        if half >= 0 and int(T != X % pieces) != third:
             continue
         matrix = tuple(
             sorted(
@@ -70,7 +83,7 @@ def structure(
                     y % 3 == 0,
                     extra and y == W,
                     y % 3 == t,
-                    y % 3 == T,
+                    y % pieces == T,
                     y % 3 == V,
                 )
                 for y in range(9)
@@ -94,11 +107,12 @@ def physical(
     fractional=False,
     q400=None,
     h196=None,
+    ninth=False,
 ):
     """Rank widths after all placements, with n retained ternary rows."""
     assert n in (80, 81)
     cells, rows, matrices = structure(
-        l, u, half, third, extra, h396, q336, fractional, q400, h196
+        l, u, half, third, extra, h396, q336, fractional, q400, h196, ninth
     )
     high, pure = Counter(), Counter()
     values = [entry(counts, caps, 1, banned) for counts, banned in cells]
