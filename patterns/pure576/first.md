@@ -29,6 +29,8 @@ To check that these suffice, apply the [two overlap tests](../fine70/README.md#t
 
 In `011`, in the absence of overlap on quarter 1 of $T$, the four digits of 10, 30, 40 and 180 must be distinct. Both 100 and 150 must be on the remaining digit, which differs from $G$. Hence 180 uses $G$ and 150 does not. If 270 does not use $G$ either, neither of the two cells on $Y$ can avoid overlap. In the even half none of 10, 30, 60, 270, 150 uses $G$. In quarter 1 none of 10, 30, 40, 270, 100, 150 uses $G$. This proves the alternatives.
 
+An [independent partition check](partition.py) normalizes 10, 30 and $G$ to 0, 1 and 2, respectively. It tests [100,000 assignments per half](partition.txt) of the digits for 40, 60, 180 and 270 and the two children for 100 and 150. It ignores 250 when testing for overlap, which can only lower the estimated loss. T takes priority when the smaller list already contains an overlap of size at least $1/25$. To reproduce this check run `python3 -B partition.py` in this directory.
+
 ## Credits and prices
 
 For T and Y the physical sum $a$ on the cell is $106/125$ in the even half or $111/125$ in quarter 1. In either case $a-1/25\ge 4/5$. The [truncated overlap estimate](../t355/joint.md#recovering-the-overlap-at-5) therefore adds the credit $\gamma_5/25$ on the cell while retaining the ordinary width bounds. In particular the required mass on the complement of the union is at most $\gamma_5/5$. The two cells of method Y have disjoint binary coordinates.

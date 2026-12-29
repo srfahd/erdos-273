@@ -2,6 +2,12 @@
 
 **Fahd AfwAllah** · 29 December 2026 · [Attribution and review status](../../README.md#attribution-and-review-status)
 
+## Subsequent results in 1010Y
+
+The [complete D comparison](oct400.md) excludes this orientation in both `333D` and `555D`, without specifying the locations of 432 and 576. It uses [the region](whole180.md), [the third](inside180.md) and [the digit](outside180.md) of 180. The final calculations treat [555D](G180.md), then [352 and 750 in 333D](G333.md) and [the octant of 400](oct400.md#one-octant-across-both-large-regions).
+
+An independent route for the first profile in `333D` starts with [three destinations](next.md), [the joint profiles for 553 and 555](triple.md), [private points and the position of 378](companions.md) and [the necessity of 88](mandatory88.md). The [restriction on 180](odd180.md) and [four positions in region 0](first.md) exclude that entire profile. The [transfer to the other profiles](remaining.md) records why we needed new weights.
+
 ## Conditional theorem
 
 Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-theorem) with 88 absent or even. Use [the nine tuples and fourteen keys](../thirds0103/status.md#counting-the-remaining-assignments). A private point belongs to just one class of the cover. Count the distinct original residues modulo $N=256\cdot243=62208$ represented by private points of each indicated class.
