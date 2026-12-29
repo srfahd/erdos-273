@@ -33,7 +33,7 @@ $$
 \min\left((112-8e)b_1,\ 80 b_3+8(1+e)\min(7 b_1,b_3)\right).
 $$
 
-Indeed, [270 uses $C$ or $D$](../G270Y/README.md). If it uses $C$, it repeats 40 in quarter 1 on $Y$, giving total credit 200 there. If it uses $D$, it covers the distinct children at 100 and 150 in quarter 3 on $Y$, for a credit of 80. For each leaf use the following additional overlap in this second case.
+Indeed, [the digit at 270](../G270Y/README.md) is $C$ or $D$. If it uses $C$, it repeats 40 in quarter 1 on $Y$, giving total credit 200 there. If it uses $D$, it covers the distinct children at 100 and 150 in quarter 3 on $Y$, for a credit of 80. For each leaf use the following additional overlap in this second case.
 
 * A leaf with digit different from $C$ repeats one of 10, 30, 60 and 270 in quarter 3 on $Y$. It adds 8 even if it is in a child already covered by 270, since the overlapping length is counted with multiplicity.
 * A leaf with digit $C$ repeats 40 in quarter 1 on each of at least seven ninths outside $Y$ and the ninth, if any, containing the support of 810 in this region. This gives $7\cdot8$ on the scale of $b_1$.
