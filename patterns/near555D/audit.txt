@@ -1,0 +1,9 @@
+nominal 46080 R 324
+nominal 5184
+files 28 new 14 records [('D', 4883), ('H', 3064), ('eq', 2830), ('p', 3470)]
+checks 50 totals [('cells', 105012), ('grouped', 1295), ('residues', 1574000), ('tests', 6448)]
+fast 553D reused positive 20 minimum 2284832201 a111C 3 0
+fast 553T reused positive 11 minimum 1990687574 bQ0 4 0
+signed 553D reused positive 20 minimum 2284832202 a111C 3 0
+signed 553T reused positive 11 minimum 1990687574 bQ0 4 0
+PASS
