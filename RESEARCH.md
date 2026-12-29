@@ -1455,3 +1455,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Alcance.** La reducción de palabras no elimina todavía una fila adicional entre los 176 objetivos de Pérez. Solo se ha eliminado por completo la de `(10,34)`. El problema 273 permanece abierto. No se envía el resultado parcial a revisión externa.
 
 **Siguiente paso.** En `0100100` separar las coberturas en las que 70 carece de punto privado junto a 30. Ahí se puede omitir su coste en esta progresión y estudiar si los residuos de 70 y 210 deben coincidir módulo 5.
+
+## 29 de diciembre de 2026 · La unión ampliada en la palabra 0100100
+
+**Hipótesis adicional.** Suponemos que 70 no tiene punto privado en la progresión de 30. Ello permite ignorar su clase en esa progresión. La ubicación de 210 con 42, la de 150 con 30 y la de 126 con 42 se usan solo bajo esta hipótesis.
+
+**Resultado condicional.** En [555T](patterns/other0100/README.md) y [553T](patterns/other553T/README.md), 70 y 210 deben coincidir módulo 5 y diferir módulo 7. Para excluir dos dígitos distintos se amplía la unión de sucesos en 5 hasta la masa admisible y se impone una condición en 7 en toda la unión. Las ocho orientaciones se cubren con diez comparaciones en cada geometría. La transferencia directa a 553T daba siete signos positivos. Los tres archivos de 010, 011 y X se sustituyeron por pesos propios. Las dos verificaciones exactas y las revisiones independientes coinciden.
+
+**Consecuencia.** El [intercambio para múltiplos de 210](patterns/other0100/exchange.md) controla todas las elevaciones salvo una de cualquiera de las dos clases. En particular, si 28 coincide con 70 o 210 módulo 7, se necesita 420 junto a 42, con el mismo dígito módulo 5 y otro distinto de ambos módulo 7. Se comprobó el intercambio en 707.280 configuraciones módulo 420.
+
+**Siguiente paso.** Localizar 270 bajo la misma hipótesis en 555T y 553T. No se ha descartado 70 con puntos privados en las dos progresiones.
