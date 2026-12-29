@@ -1,0 +1,9 @@
+placements 4194304 remaining 8
+multiplicities (0, 8) (1, 2883736) (2, 1180896) (3, 5792) (4, 16688) (5, 30864) (6, 36576) (7, 26784) (8, 11016) (9, 1944)
+moduli 112 196 352 448 330 396 462 126 210 336 378 180
+remaining per geometry 0 0 0 0 0 0 0 1 1 1 1 0
+remaining per geometry 0 0 0 0 0 0 0 1 1 1 1 1
+region1 tests with88beforeanother 547 113
+files checks tests H minimum1 minimum2
+48 108 3269 4504 665411910 665411911
+PASS

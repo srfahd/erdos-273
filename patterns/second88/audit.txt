@@ -1,0 +1,10 @@
+files 171 covered 32764 remaining 4
+branches ('C', 35) ('F0', 31) ('F1', 35) ('F35', 35) ('N', 35)
+remaining 3 3 3 5 5 0 0 0 0
+remaining 3 3 3 5 5 3 0 0 0
+remaining 5 5 5 3 3 0 0 0 0
+remaining 5 5 5 3 3 3 0 0 0
+region1 tests with88beforeanother 2010 115
+checks tests H minimum1 minimum2
+444 9068 18529 414809568 414809568
+PASS

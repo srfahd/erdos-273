@@ -13,8 +13,10 @@ sys.path.insert(0, str(here.parent))
 from joint0003.check import cuts, fix, setup, live, install, workers, bounds
 
 
-def restrict(R, tag, omit):
-    install(R, bounds=lambda r, d: bounds(tag, r, d))
+def restrict(R, tag, omit, loss=None):
+    if loss is None:
+        loss = lambda r, d: bounds(tag, r, d)
+    install(R, bounds=loss)
     price = R.make
     slot = R.l.index(88)
 

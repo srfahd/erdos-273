@@ -50,6 +50,28 @@ There is a bijection between the following two families of covers.
 * Word `0100000` with $P_{22}$ missing $R_0$.
 * Word `0100100` with $P_{22}$ missing $R_1$.
 
-In either direction suppose 66 is in $R_i$. Put 22 on $B$ and 66 on the intersection of $A$ with $R_{1-i}$. Keep every other class, including 88. The new 22 covers the old 66, and the new 66 covers all private points of the old 22. Disjointness again preserves coverage of its nonprivate points. The new 22 has no private point in $R_{1-i}$ because its old trace there at projection $B$ was covered entirely by unchanged classes. Applying the same operation again recovers the original classes. Thus in either family all three projections are distinct and 88 has a private point in $R_0$, since the exchange does not affect any point of 88 when $C$ differs from both $A$ and $B$.
+In either direction suppose 66 is in $R_i$. Put 22 on $B$ and 66 on the intersection of $A$ with $R_{1-i}$. Keep every other class, including 88. The new 22 covers the old 66, and the new 66 covers all private points of the old 22. Disjointness again preserves coverage of its nonprivate points. The new 22 has no private point in $R_{1-i}$ because its old trace there at projection $B$ was covered entirely by unchanged classes. Applying the same operation again recovers the original classes. Thus in either family all three projections are distinct and 88 has [a private point in each progression](../meet750/README.md), since the exchange does not affect any point of 88 when $C$ differs from both $A$ and $B$.
 
 This last transfer permits omitting one family when testing existence in the union. It does not exclude either family.
+
+## Two lifts of 22 and 66
+
+Return to `0100000`. We now use that **88 has a private point in each of $R_0$ and $R_1$** by [the first comparison](../col88/README.md) and [the second comparison](../meet750/README.md).
+
+**If $P_{22}$ misses either progression, it meets at least two residues modulo 88 in the other.** Otherwise all of $P_{22}$ lies in one residue modulo 88. This residue projects to $A$ modulo 22 since $P_{22}$ is nonempty. Put 22 on $C$ and 88 on that one residue. The new 22 covers the old 88 and the new 88 covers $P_{22}$. The old classes were disjoint, so nonprivate points of the old 22 are covered by unchanged classes. The word is unchanged and the private points of the new 88 are exactly the old $P_{22}$, a contradiction.
+
+**If $P_{22}$ misses $R_1$, then $P_{66}$ also meets at least two residues modulo 88 in $R_0$.** Put 22 on $B$ and 66 on the intersection of $A$ with $R_0$. This interchanges the traces in $R_0$. In $R_1$ the old 22 was unnecessary and the old 66 was absent. The third odd progression is covered by 6. The new cover still has word `0100000`, and the private points of its 22 are exactly the old $P_{66}$. Apply the preceding result. In this case the union of the original private points of 22, 66 and 88 in $R_0$ meets **at least five residues modulo 88**, since $A,B,C$ are distinct.
+
+## Proper multiples of 88
+
+Let $m$ be an allowed proper multiple of 88. Assume $m$ is absent or its class is disjoint from the class at 88. **If $P_{88}$ lies in one residue modulo $m$, then $m$ is present with an odd residue and has a private point in each of $R_0$ and $R_1$.**
+
+The residue containing $P_{88}$ projects to $a_{88}$ modulo 88. If $m$ were absent we could replace 88 by this class at $m$, contradicting the [necessity of 88](../finish0103/README.md). In the disjoint case put $m$ on this residue and 88 on the projection of the old $m$ modulo 88. This covers the old $P_{88}$ and the whole old $m$. Nonprivate points of the old 88 are covered by unchanged classes, by disjointness. The new 88 must be odd by the same necessity theorem, hence the old $m$ was odd. The word is therefore unchanged. The new 88 has no private points outside the old $m$ because these points belonged to neither old class. Within the old $m$ its private points are precisely the old $P_m$. The two required private points of 88 in the new cover give the conclusion.
+
+In particular, if 352 is absent or has an even residue, $P_{88}$ meets at least two of its four lifts modulo 352. The argument does not address a class at 352 contained in 88.
+
+## Inserting missing classes
+
+Suppose $k$ distinct admissible moduli $m_1,\ldots,m_k$ are absent and their insertion preserves the word and frame. Set $L=\operatorname{lcm}(264,m_1,\ldots,m_k)$. In **each** of $R_0,R_1$ the private points of 88 occupy at least $k+1$ residues modulo $L$. Otherwise assign a different missing modulus to each of at most $k$ occupied residues in that progression, covering the whole residue by projection. Inserting these classes removes every private point of 88 in the progression, contrary to [the theorem](../meet750/README.md).
+
+For instance, absence of 198 requires at least two residues modulo 792 in each progression. Simultaneous absence of 352 and 616 requires at least three modulo 7392 in each. The two progressions are distinct modulo 6, so these lower bounds add across them.

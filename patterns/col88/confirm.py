@@ -34,7 +34,9 @@ from joint0003.confirm import (
 )
 
 
-def check(cut, D, cert, B, prices, label, omit=0):
+def check(
+    cut, D, cert, B, prices, label, omit=0, extra=None, name=None, order_cost=request
+):
     assert omit in (0, 1)
     tag = label[0]
     required, units = Q(0), 0
@@ -50,7 +52,7 @@ def check(cut, D, cert, B, prices, label, omit=0):
                 X[group(z, i)] += mul * sign
             continue
         units += mul
-        req = request(k, D, tag)
+        req = order_cost(k, D, tag)
         shape, pr = D[z]
         required += Q(mul * sum(shape[0]), 256 * 3 ** shape[1])
         gamma = [Q(1000, 1000 - a) for a in req[1]]
@@ -100,6 +102,17 @@ def check(cut, D, cert, B, prices, label, omit=0):
         if cut[3] == "D":
             shared[256] = (0, 1)
 
+    if extra is not None:
+        assert label == "F0" and omit == 1
+        for m, dest in extra.items():
+            assert m not in direct and m not in shared and dest
+            if m % 3 == 0:
+                assert set(dest) <= set(regions)
+                direct[m] = dest
+            else:
+                assert dest in ((0,), (3,))
+                shared[m] = (0, 1) if dest == (0,) else (3, 5)
+
     def price(m):
         if m in shared:
             return sum(F[m, z] for z in shared[m])
@@ -115,7 +128,7 @@ def check(cut, D, cert, B, prices, label, omit=0):
     gap = required - Q(cost, S) - rem - sum(high_total(X, *B))
 
     floor = gap * 10**15 // units
-    print("0100000", label + "-" + cut, floor, flush=True)
+    print("0100000", name or (label + "-" + cut), floor, flush=True)
     assert floor > 0
     return floor
 

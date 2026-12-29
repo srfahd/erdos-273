@@ -1,0 +1,5 @@
+files tuples 12 32
+region1 tests with88beforeanother 150 9
+tests H minimum1 minimum2 990 1168 218080808 218080809
+binary orientations with caps 76896
+PASS
