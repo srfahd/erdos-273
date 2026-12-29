@@ -43,14 +43,7 @@ In `F`, if the cap $i/1000$ at 5 exceeds $448/1000$, keep the ordinary depth of 
 ```
 Between the two endpoints all other positive-depth event indicators in the initial-interval calculation are constant. On that interval the contribution of the target at 280 is present for three quarters of its length. This gives the [two-endpoint calculation](../fine70/README.md#when-100-and-150-have-digit-g), with 280 in place of 70. Each endpoint can use its own rule for the shorter lists in the telescoping step. On $Y$ the event of 70 is absent in both endpoints.
 
-Apply the shortening of 70 separately to each endpoint. In order of ordinary or deep ternary depth at 70 and ordinary or deep 5-depth at 280, the weights of the four kernels are
-```math
- \frac1{24}
- \begin{pmatrix}
-  15&5\\
-  3&1
- \end{pmatrix}.
-```
+Apply the shortening of 70 separately to each endpoint. With ordinary ternary depth at 70 the weights are $15/24$ and $5/24$ for ordinary and deep 5-depth at 280 respectively. With deep ternary depth at 70 the weights are $3/24$ and $1/24$ in the same order.
 These are successive averages of upper bounds. They require no independence of the two targets.
 
 ## Verification

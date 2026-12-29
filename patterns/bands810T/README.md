@@ -4,7 +4,7 @@
 
 ## Conditional theorem
 
-Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-theorem) with **88 absent or even**. In `333T-1010Y` and `555T-1010Y` suppose 180 lies in region 0, the progression of 30 modulo 6. Write $G$ for the common digit modulo 5 of 70 and 210. Assume [280 has digit $G$](../child280T/README.md).
+Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-theorem) with **88 absent or even**. In `333T-1010Y` and `555T-1010Y` suppose 180 lies in region 0, the progression of 30 modulo 6. Write $G$ for the common digit modulo 5 of 70 and 210. Assume [280 has the common digit](../child280T/README.md).
 
 **If 540 lies in region 1, the progression of 42, then 540 is in the half opposite 28 and 810 has a private point in region 0.** The conclusion is conditional on the location of 540.
 
