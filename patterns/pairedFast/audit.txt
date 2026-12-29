@@ -1,0 +1,3 @@
+requests [('archived', 10), ('shuffled', 20)]
+grouped prices 15510
+PASS

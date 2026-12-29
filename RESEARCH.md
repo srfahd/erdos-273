@@ -1421,3 +1421,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Correcciones y revisión.** La primera transferencia dejaba signos negativos en `110`, `111A` y `111C` de `335T` y `111B` de `335D`. La reoptimización requirió cuatro archivos propios. Se evaluaron de nuevo los dos modos enteros. El mínimo conjunto es 1038010824 en `333D-111B`. En L la posición de 198 solo se restringe a la región 1. Se pueden intercambiar los dos tercios ajenos a 126, lo que deja dos representantes para el noveno de 270. Se comprobó que la clase de 256 permanece en los precios en D y se descuenta una columna de cada zona pequeña en T. Las auditorías y la revisión adversarial no dejaron objeciones abiertas.
 
 **Siguiente paso.** Resolver las dieciséis geometrías con una o más filas eliminadas en una región grande. El caso `330-111C` tiene un margen de búsqueda pequeño y conviene calcularlo directamente.
+
+## 29 de diciembre de 2026 · Reproducción de precios agrupados
+
+**Método.** La [implementación entera opcional](patterns/pairedFast/README.md) calcula el mismo precio para el par 70 y 210 que el evaluador de Python. El producto de los denominadores se conserva en aritmética entera. Se justifican los límites de los acumuladores y el redondeo hacia arriba. El código de referencia sigue disponible para reproducir todos los certificados sin este acelerador.
+
+**Control.** La [prueba diferencial](patterns/pairedFast/audit.txt) compara 15.510 precios, incluidos casos de frontera. Se contrastaron además las tablas de las tres geometrías completas con la evaluación de Python. Estas comprobaciones detectan fallos de implementación. Las desigualdades siguen dependiendo de la demostración del precio agrupado y de los datos de Pérez.
+
+**Siguiente paso.** Aplicar las comparaciones de R y de las orientaciones anteriores cuando hay entre una y cuatro filas eliminadas en las regiones grandes.
