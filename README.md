@@ -12,16 +12,28 @@
 
 The previous [necessity of an odd class at 88](patterns/finish0103/README.md) also gives a private point at 88, and its residue differs from that of 22 modulo 11. If 66 and 88 agree modulo 22, [22 has a private point in each progression](patterns/exchange0000/README.md#the-three-projections-modulo-22) and its private points in $R_1$ meet at least two residues modulo 88.
 
-### Necessary conditions in the two remaining words
+### Current restrictions on the two words
 
-In either word **70 has a private point in the progression of 42, and 210 is necessary and has a private point**. In fact the trace of 70 in this progression is one residue modulo 210. If 210 were absent or redundant, putting it there would contradict the private point assertion. The proofs use the same frame and external estimates as above.
+Throughout the twelve pairs, **100 has odd residue and a private point**, by [excluding an even or missing 100](patterns/even100A/README.md), [restricting five locations](patterns/even100B/README.md) and [the final four orientations](patterns/even100C/README.md) in `0100100`, together with [the earlier parity proof](patterns/odd100L/README.md) in `0101100`. Also 70 has a private point in the progression of 42. The class at 210 must occur and have a private point. It is disjoint from 70. All these statements are conditional on the same frame and estimates.
 
 | Word | Additional information |
 |---|---|
-| `0100100` | [70 has a private point in region 1](patterns/near0100/README.md). If none lies in region 0 then 210 is in region 1, [100 is odd](patterns/trace100/README.md), and its private points meet [at least three residues modulo 2100](patterns/lifts100/README.md). |
-| `0101100` | [100 is odd](patterns/odd100L/README.md), [70 has a private point in region 1](patterns/point70L/README.md), and [150](patterns/odd150L/README.md) and [210](patterns/odd210L/README.md) are both odd. Each of 100, 150 and 210 has a private point. |
+| `0100100` | If 70 has [no private point in the progression of 30](patterns/near0100/README.md), [150 lies with 30](patterns/traceOneFull/README.md) and [126](patterns/trace126/README.md) and 210 lie with 42. The private points of 100 then meet [at least three residues modulo 2100](patterns/lifts100/README.md). |
+| `0101100` | [70 has private points in both progressions](patterns/trace70allL/README.md). [210 lies with 42](patterns/finish210L/README.md). [The private points of 30](patterns/finish210L/exchange.md) occupy both odd residues modulo 4 and at least two residues modulo 7. [150 has odd residue and a private point](patterns/odd150L/README.md). If 28 or 60 covers one binary half of 210 then [420 lies with 42 and has a private point](patterns/finish210L/README.md#consequences-for-multiples-of-210). |
 
-The [combined replay](patterns/lift555T/README.md#reproducing-the-restrictions-on-both-words) covers 245 files. The [exact small-region unions in `555T`](patterns/lift555T/README.md) expose a limitation of the whole-region method. Even after accounting for the unavoidable overlaps of the pure labels, both points still satisfy all comparisons of that method. Each point has a partial realization with private points at 557 distinct moduli. Neither covers all integers. The [binary trials](patterns/lift555T/README.md#testing-binary-quarters) show where the direct transfer of the earlier multipliers fails.
+### Why 210 must follow 42 in the second word
+
+Assume `0101100` and suppose 210 lies with 30. The argument works in all 35 geometries.
+
+1. [150 follows 30 and 250 is odd](patterns/pin210L/README.md). The labels [70 and 210 share a digit modulo 5](patterns/digitL/README.md). [126 follows 42](patterns/loc126L/README.md), and the [restrictions at 7](patterns/overlapL/README.md) and [private points in both halves](patterns/half70L/README.md) separate this digit from those of 10, 30 and 60. The [quarter comparison](patterns/quarterGL/README.md) separates it from 40.
+2. [420 is odd](patterns/odd420L/README.md). The [locations of 198, 330 and 396](patterns/three11L/README.md) and [of 270, 462 and 378](patterns/chain462L/README.md) leave two progressions for 270. All other labels in those two lists follow 42.
+3. The [intersection term for 7 and 11](patterns/pair555T/product.md) keeps part of the saving before compressing rows. The [ninth of 378](patterns/ninth555T/README.md), [seven other orientations](patterns/end270L/README.md) and [joint ninths of 270 and 378](patterns/last270/README.md) exclude `555T`. The [extension to 34 geometries](patterns/other210L/README.md) and [seven joint comparisons](patterns/other270/README.md) leave four cases. The [last four comparisons and index audit](patterns/finish210L/README.md) give the contradiction. The audit covers all 560 triples of geometry, binary orientation and region of 270.
+
+### What changed in 555T
+
+The [earlier partial realizations](patterns/lift555T/README.md) have private points at 557 moduli each. They do not cover the integers. Keeping the [27 wide rows](patterns/wide555T/README.md) excludes their original high tables. [Thinning 150 or 100](patterns/clip555T/README.md) excludes the given realizations even with variable high tables. Under the placements specified in those comparisons, the [private quarter of 100](patterns/pair555T/README.md) and [joint deletion at 150 and 270](patterns/double555T/README.md) hold without fixing 112.
+
+The [binary comparison](patterns/address555T/README.md) rules out both original assignments without fixing the digits at 5, 7 and 11. Moving 112 to the opposite half produces two new assignments that resist the same multipliers. Recalculating [mixed prices separately on quarters](patterns/grid555T/README.md) rules out both new assignments too. These are exclusions of specified configurations, leaving both words open.
 
 ### Proof of the exclusion of 0100000
 

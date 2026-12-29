@@ -1,0 +1,5 @@
+A B sets min_cells min_per_row min_columns
+0 0 16122 2 1 2
+0 1 15996 3 1 2
+1 0 14400 4 2 2
+1 1 9801 6 3 3

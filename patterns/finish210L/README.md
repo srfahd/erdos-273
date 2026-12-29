@@ -32,6 +32,8 @@ One cannot simply delete a redundant class contained in 210 in the disjointness 
 
 **In particular, if 210 agrees with 28 modulo 7 or with 60 modulo 5, then 420 is necessary, lies in the progression of 42 and has a private point.** The agreeing label covers all of one binary half of 210 since 60 is in the same progression. The other half is a single residue modulo 420. The restriction persists after deleting a redundant 420, so the absence argument applies. Conversely, if 420 is absent or outside this progression, private points of 210 occupy both odd residues modulo 4.
 
+The [relocation argument at 30 and 42](exchange.md) also forces private points of 30 in both halves and in at least two residues modulo 7.
+
 ## Reproduction
 
 Use the [external inputs](../choice389/README.md#replay) and [accelerators](../more198Z/README.md#replay). From `patterns` run the six terminal checks with assertions enabled.

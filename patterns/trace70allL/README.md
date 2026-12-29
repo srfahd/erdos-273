@@ -8,7 +8,7 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 
 ## Proof
 
-The [earlier private point theorem](../point70L/README.md) already gives a private point in $R_1$. Suppose 70 has no private point in $R_0$. Then [210 must be in $R_1$](../point70L/README.md#consequences-at-210-and-420). Also [100 has odd residue](../odd100L/README.md) and [150 lies in a large region](../odd150L/README.md).
+The [earlier private point theorem](../point70L/README.md) already gives a private point in $R_1$. Suppose 70 has no private point in $R_0$. Then [210 must lie in the progression of 42](../point70L/README.md#consequences-at-210-and-420). Also [100 has odd residue](../odd100L/README.md) and [150 lies in a large region](../odd150L/README.md).
 
 In the [transformed regions](../routes389/README.md#proof) charge 10, 22, 28, 40, 88 and 100 in both large regions. Charge 30 in region 0, and 42, 60, 66, 70 and 210 in region 1. In region 0 every point of 70 has other coverage, so apply the [sublist bound](../rederive339/README.md#compression-and-one-hand-calculation) without 70. This removes no compulsory length at 5. Use the [35 geometries](../loss0100/README.md#geometry). There are no additional restrictions on 126, 180, 198, 270, 330, 396 or 420.
 
