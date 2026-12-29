@@ -26,12 +26,13 @@ class Physical:
     region: int = -1
     half: int = -1
     third: int = -1
+    region240 = 0
 
     def admitted(self, m, r, z):
         if m == 240:
             if self.octant == -1:
                 return z != 0
-            return z == 0 and (r // 2) % 4 == self.octant % 4
+            return z == self.region240 and (r // 2) % 4 == self.octant % 4
         assert m == 180
         if self.region == -1:
             return True
@@ -40,13 +41,13 @@ class Physical:
         return z == self.region and (r // 2) % 2 == self.half
 
     def extra(self, z, q, y):
-        return 200 * (z == 0 and q == self.octant) + 200 * (
+        return 200 * (z == self.region240 and q == self.octant) + 200 * (
             z == self.region and q % 2 == self.half and y % 3 == self.third
         )
 
     @cache
     def loss(self, z, level, arm, cap, n):
-        assert z in (0, 1) and n == 81 - 3 * z
+        assert z in (0, 1) and n in (81 - 3 * z, 80, 81)
         qs = [q for q in range(8) if q % (2 ** (level - 1)) == arm]
         rows = []
         excess = []
@@ -127,7 +128,7 @@ def addresses():
 
 
 def audit(branch, z, level, arm, caps, n):
-    assert n == (81, 78)[z]
+    assert n in (81 - 3 * z, 80, 81)
     mixed, excess = branch.loss(z, level, arm, caps[0], n)
     qs = [q for q in range(8) if q % (2 ** (level - 1)) == arm]
     grid = []
@@ -136,7 +137,7 @@ def audit(branch, z, level, arm, caps, n):
         for q in qs:
             a, b, c = lengths(z, q % 4, y, 1, 0, 1, 0, 0)
             b += Q(q == 0, 7)
-            if z == 0 and q == branch.octant:
+            if z == branch.region240 and q == branch.octant:
                 a += Q(1, 5)
             if z == branch.region and q % 2 == branch.half and y % 3 == branch.third:
                 a += Q(1, 5)

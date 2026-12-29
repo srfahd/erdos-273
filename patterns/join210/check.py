@@ -410,7 +410,9 @@ def check(
             demand += v * Q(sum(shape[0]), 256 * 243)
             if z == 0 and short_row is not None:
                 assert (
-                    cut in ("330D", "550D") and len(shape[0]) == 80 and parity112 == "E"
+                    cut in ("330D", "550D", "550T")
+                    and len(shape[0]) == 80
+                    and parity112 == "E"
                 )
                 assert not extra44 and ninth is physical is omit40 is shorten is None
                 assert (key, short_row) in {
