@@ -1341,3 +1341,9 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Comprobación.** Las 420 comparaciones usan 31.575 pruebas regionales con multiplicidad por modo. Pasaron las dos evaluaciones exactas y la [integración directa de los dos mínimos](patterns/unionLossR1/minima.txt). Las particiones cubren 896 y 1.152 de las 2.048 elecciones nominales respectivamente. La revisión adversarial hizo precisar el uso del promedio en el rango exterior. Se comprobó que la cota anterior al promedio vale término a término.
 
 **Siguiente paso.** Usar el dígito común para agrupar los dos objetivos en la región de 42 y repetir la separación de 270, 112 y 88, empezando por `555D`. La palabra `0100100` no interviene en esta deducción.
+
+## 29 de diciembre de 2026 · Exclusión de 555D para 0101100
+
+**Resultado condicional.** También queda excluida `555D` en la palabra `0101100`. [La ubicación de 270](patterns/common555D/README.md) se deduce agrupando 70 y 210 en el mismo dígito a 5 y utilizando una novena parte de la región donde se coloca 270. Solo queda la orientación `111` con 250 impar, 126 y 198 junto a 42 y 270 junto a 30. El mínimo positivo fue 168774051. Las dos comparaciones con 270 junto a 30 quedaron en −54153032409.
+
+**Refinamiento y revisión.** En esas dos ramas se utilizó únicamente la región de 198, sin fijar su tercio. Se distinguieron la ausencia o paridad pequeña de 112, los dos octavos posibles en la mitad opuesta a 28 y los cuatro cuartos de 88 al normalizar 112 dentro de la mitad de 28. [Las siete contradicciones](patterns/finish555D/README.md) tienen mínimos 839210005 y 839210006 en los dos modos. Las auditorías revisaron la exhaustividad y reconstruyeron 45.324 y 11.538 celdas físicas. La revisión adversarial no dejó objeciones. Siguiente paso, trasladar estas 25 comparaciones a `553D` y `553T` y después a los sufijos B y O.

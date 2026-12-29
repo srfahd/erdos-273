@@ -1,0 +1,15 @@
+nominal 5184
+tag nominal tests grouped
+S 2592 96 17
+H1 648 99 17
+H3 648 111 20
+Q0 324 135 23
+Q1 324 126 23
+Q2 324 139 31
+Q3 324 153 28
+records [('D', 1206), ('H', 803), ('eq', 697), ('p', 859)]
+projected residues 220416 physical cells 11538
+tests 859 grouped 159
+fast minimum 839210005
+signed minimum 839210006
+PASS
