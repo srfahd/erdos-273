@@ -20,13 +20,13 @@ We prove both B cases impossible. The A and F files record unsuccessful comparis
 
 Use the [cap and length conventions](../unionR1L/README.md#physical-bounds) with $q$ the physical eighth, $j$ the ninth and $z=0,1$ the large region. For F put 126 on the first third of region 1. In all six tests leave 198 unrestricted. The compulsory lengths are
 
-~~~math
+```math
 \begin{aligned}
-L=1000a &=200+240[z=0]+8[B\text{ or } F]+40[q\text{ odd}]\\
-&\qquad+200[q\bmod4=1]+200[z=1][q\text{ odd}],\\
+L=1000a &=200+240[z=0]+8[B\text{ or } F]+40[q\text{ odd}]\\[1pt]
+&\qquad+200[q\bmod4=1]+200[z=1][q\text{ odd}],\\[1pt]
 7b&=[q\text{ even}]+z+[F][z=1][3\mid j],\qquad 11c=1+z .
 \end{aligned}
-~~~
+```
 
 Set $U=1-H_5(a)$, $v=\gamma_5/5$, $n=1+z$ and $\Delta=H_7(b+n/7)-H_7(b)$. There are $n$ extra individual conditions of length $1/7$ on $G$, from 70 and in region 1 also from 210. The number of digits still available outside $G$ is at most
 
@@ -39,7 +39,7 @@ Indeed remove 10, remove 30 in region 0 or 60 in its half in region 1, and remov
 In `NG` on $q\bmod4=3$, 100 removes a further child modulo 25 outside $G$. Its digit differs from 10, 30 and 60 by [the two traces of 100](../both555T/README.md#digit-consequences). Thus the mass off $G$ is bounded by
 
 $$
-M=\min\{U,\ (d_*-[\mathrm{NG}][q\bmod4=3]/5)v\}.
+M=\min(U, (d_*-[\mathrm{NG}][q\bmod4=3]/5)v).
 $$
 
 On the quarter of 40 we forgo this extra reduction in order to retain $M\ge v$. Use the [joint rank-zero correction](../side555T/README.md#files-and-physical-bounds) $(U-M)\Delta$ in the high and pure bounds, before including the factor at 11.

@@ -27,7 +27,7 @@ For a test contained in that half the omission holds throughout. For a whole-reg
 Let $C_1$ be the [pair loss](../rederive339/README.md#pair-loss) at 7 and 11 for labels with valuation at most one at 5 and a positive valuation at 7 or 11. Let $C_1^-$ be the same loss omitting 70 and 210. In the affected binary ranks replace a piece of width $\eta$ carrying $C_1$ by a piece of width $\eta$ carrying $C_1^-$. Equivalently the change in the mixed price vector is
 
 $$
--\eta\,\operatorname{price}(C_1)+\eta\,\operatorname{price}(C_1^-)
+-\eta \operatorname{price}(C_1)+\eta \operatorname{price}(C_1^-)
 $$
 
 on these ranks. Each price uses the stored relative order. In particular the change applies also to increments of the other pair labels. No assertion about supermodularity of the difference is needed. The ordinary rank-zero discount at 5 is unchanged.
@@ -38,6 +38,8 @@ The [verifier](check.py) evaluates both pair terms with zero exponent of 5 on th
 
 The [audit](audit.txt) checks all mandatory prefixes, the affected rank widths and both transcripts. The file contains 148 tests, 105 shape inequalities, 158 increment inequalities and 100 signed coefficients. The 52 refined tests consist of 15 whole-region tests, 3 halves and 34 quarters. The normalized floors in units of $10^{-15}$ are **22745796619** and **22745796620** in the [fast](fast.txt) and [signed](signed.txt) runs. They are positive, contradicting the nonpositive comparison required by a cover.
 
+In addition, the [integer cross-check](direct.py) computes all 26,884 potential price changes directly on the grid of 25 pairs of breakpoints. Of these, 11,247 change after rounding. Both the [fast](direct-fast.txt) and [signed](direct-signed.txt) replays overestimate each adjusted fee by at most two units relative to the original rounded fee with the exact adjustment applied.
+
 ## Reproduction
 
 Use the [external inputs](../choice389/README.md#replay) and [accelerators](../more198Z/README.md#replay). In this directory run with assertions enabled.
@@ -47,5 +49,6 @@ python3 -B audit.py | diff -u audit.txt -
 for mode in fast signed
 do
     python3 -Bu check.py "$NOTE25" "$UPDATE" "--$mode" | diff -u "$mode.txt" -
+    python3 -Bu direct.py "$NOTE25" "$UPDATE" "--$mode" | diff -u "direct-$mode.txt" -
 done
 ~~~
