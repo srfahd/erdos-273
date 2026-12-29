@@ -1,0 +1,4 @@
+grid files lower bounds times 1000 for joint, 256 odd, 486 with 256 odd
+330D 45 71827 15916 2647
+550D 42 71107 15293 2753
+PASS
