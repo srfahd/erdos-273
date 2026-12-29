@@ -1671,3 +1671,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Dígitos.** Si 210 coincide con 28 módulo 7, los [dos testigos de 210](patterns/fiveDigits/README.md) están en los cuartos 1 y 3. Entonces 150 debe tener testigos en al menos tres cuartos. En particular 150 difiere de 100 módulo 25 y de 60 módulo 5. Una igualdad en sentido contrario exige al menos tres cuartos con testigo de 210.
 
 **Siguiente ensayo.** En `101` y `111` evaluar exactamente máscaras de dos y tres cuartos a la vez. Comprobar la media de los precios del primer rango binario cuando se retienen tres cuartos y el descuento físico no es constante.
+
+## 30 de diciembre de 2026 · La paridad de 250, 280 y 420 y tres posiciones en la progresión de 42
+
+**Para todos los dígitos.** Bajo las mismas hipótesis de `555T` con 150 en $R_0$ y 210 en $R_1$, [al menos dos entre 250, 280 y 420 son impares](patterns/twoOdd/README.md). De faltar una clase o ser par, las otras dos tienen privados. Además del resultado anterior para 280 y 420, se excluyó la paridad pequeña simultánea de 250 y 280 con [un dígito común](patterns/evenPair/README.md) y [sin la restricción de dígitos](patterns/both250/README.md), y se repitió para 250 y 420. Las 30 comparaciones nuevas se reprodujeron en los dos modos.
+
+**Para dígitos diferentes.** En `101` y `111`, si 70 y 210 difieren módulo 5, [330, 378 y 396 también están en la progresión de 42](patterns/unionThree/README.md). La prueba usa los cuartos de 88 y la posición de 270 respecto del tercio de 126. Las 24 comparaciones reutilizan 18 archivos de pesos y 2529 pruebas, con mínimos de 266241710 y 266241714 en `101L3-396`. Se revisaron las pruebas y se repitieron los cálculos sin objeciones abiertas.
+
+**Pendiente.** Combinar las posiciones de estos tres módulos con la de 240 y las nuevas restricciones de los testigos de 150 y 210. La condición de dígitos distintos sigue siendo una hipótesis en el segundo resultado.

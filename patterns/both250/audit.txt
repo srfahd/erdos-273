@@ -1,0 +1,5 @@
+projections 188832 profiles 199
+comparisons 6 tests 567
+fast minimum 2215546396 1104
+signed minimum 2215546398 1104
+PASS
