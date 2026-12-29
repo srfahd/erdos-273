@@ -1,0 +1,5 @@
+placements 65536
+files ('0', 10) ('0135', 25) ('1', 10) ('35', 10)
+files checks tests H minimum1 minimum2
+55 824 3141 5508 1291356050 1291356052
+PASS
