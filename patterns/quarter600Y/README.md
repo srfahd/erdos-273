@@ -19,7 +19,7 @@ When testing 240 outside region 0, allow every charge address outside that regio
 
 ## Credits and widths
 
-Use thousandths for lengths at 5. Denote the ninth of 270 by $Y$. Write $b_i$ for the sum of $v/(216(1000-a))$ over tests in region 0 containing quarter $i$, with weight $v$ and cap $a/1000$ at 5. Let $b_*$ be the corresponding sum for tests containing both odd quarters. Thus a credit of 8 on one octant in a single ninth contributes $4b_i$ for that quarter. Credits below are **additional** to ordinary excess. Use the minimum over alternatives when the same comparison covers several. Every credited cell retains at least 800 thousandths, so [truncation](../odd180Y/README.md#compatibility-with-the-price-bounds) applies.
+Use thousandths for lengths at 5. Denote the ninth of 270 by $Y$. Write $b_i$ for the sum of $v/(216(1000-a))$ over tests in region 0 containing quarter $i$, with weight $v$ and cap $a/1000$ at 5. Let $b_{\ast}$ be the corresponding sum for tests containing both odd quarters. Thus a credit of 8 on one octant in a single ninth contributes $4b_i$ for that quarter. Credits below are **additional** to ordinary excess. Use the minimum over alternatives when the same comparison covers several. Every credited cell retains at least 800 thousandths, so [truncation](../odd180Y/README.md#compatibility-with-the-price-bounds) applies.
 
 We use [the two possible digits](../G270Y/README.md) of 270. At least one of the leaves of 250 and 750 belongs to $F$ by [the leaf comparison](../next180Y/transfer.md). These leaves differ by necessity of 750 and divisibility by 250.
 
@@ -37,17 +37,21 @@ For $u=1$ with $p\equiv3\bmod4$, [the residue test](../leaves600Y/README.md#cons
 ## The position of 240
 
 Now $u=2,3$. For 240 outside region 0 use the ordinary additional credit
+
 $$
-\min\big((104-20[p\equiv1\bmod4])b_1,\ 80b_3+16b_*\big).
+\min\big((104-20[p\equiv1\bmod4])b_1,\ 80b_3+16b_{\ast}\big).
 $$
+
 For $t=1,5$ in region 0 use **no additional credit**.
 
 It remains to consider $t=3,7$. If 270 uses $C$, keep the same additional credit in quarter 1 as for 240 outside region 0. If 270 uses $D$ and 240 differs from $C$, then on octant $t$ in each of the eight ninths outside $Y$, 240 repeats a whole digit of 10, 30 or 60 or covers the two children at 100 and 150. This yields at least $320b_3$ from 80 on each such cell, with length at least 896 before subtraction.
 
-Suppose 270 uses $D$ and 240 uses $C$. On $Y$ in the other octant of quarter 3 the two children and at least one leaf overlap 270. This gives $44b_3$. In a test containing both odd quarters add $4b_*$ in total for the other leaf. If its digit is $C$, take the saving against 40 on a different ninth of quarter 1. Otherwise count it against a whole digit in the same cell as the first leaf. When $u=3$ also add $20b_3$. Indeed, if the digit at 600 is $D$, its child is covered by 270 in the octant without 240 on $Y$. Otherwise use a ninth outside $Y$ in octant $t$, where 600 repeats part of 10, 30, 60 or 240 and the sum is at least 936. Thus the credit for the $D$ alternative may always be taken as
+Suppose 270 uses $D$ and 240 uses $C$. On $Y$ in the other octant of quarter 3 the two children and at least one leaf overlap 270. This gives $44b_3$. In a test containing both odd quarters add $4b_{\ast}$ in total for the other leaf. If its digit is $C$, take the saving against 40 on a different ninth of quarter 1. Otherwise count it against a whole digit in the same cell as the first leaf. When $u=3$ also add $20b_3$. Indeed, if the digit at 600 is $D$, its child is covered by 270 in the octant without 240 on $Y$. Otherwise use a ninth outside $Y$ in octant $t$, where 600 repeats part of 10, 30, 60 or 240 and the sum is at least 936. Thus the credit for the $D$ alternative may always be taken as
+
 $$
-(44+20[u=3])b_3+4b_*.
+(44+20[u=3])b_3+4b_{\ast}.
 $$
+
 This suffices unless $u=2$ and $p\equiv3\bmod4$.
 
 ## The last pair of octants

@@ -14,7 +14,7 @@ Write $x=2q$ on the transformed large parity, with 112 in octant zero and 40 in 
 
 ## Proof
 
-Use the [code `001`](../next180Y/transfer.md) of 180, the [location of 750](../away750Y/README.md), the [positions of 400 and 600](../first600Y/README.md), [196 on even $q$](../next196Y/README.md) and [240 in region 0 at odd $q$](../out240Y/README.md). In particular $p$ is odd. The earlier [locations](../loc1110Y/README.md) put 396 in region 1. Let $j$ be the even octant of 336 in region 1.
+Use the [code `001`](../next180Y/transfer.md) of 180, the [location of 750](../away750Y/README.md), the [positions of 400 and 600](../first600Y/README.md), [the even half at 196](../next196Y/README.md) and [the odd half at 240 in region 0](../out240Y/README.md). In particular $p$ is odd. The earlier [locations](../loc1110Y/README.md) put 396 in region 1. Let $j$ be the even octant of 336 in region 1.
 
 Apply the following comparisons, each of which gives a positive lower bound for a margin that must be nonpositive in a cover.
 

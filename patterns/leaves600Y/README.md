@@ -47,9 +47,11 @@ Use the [signed comparisons](../next180Y/README.md#exhaustion-and-obstruction) w
 In all 20 cells counted by $P$ and $Q$, four whole digits are present before adding children and leaves, except that in quarter 1 on $Y$ there are five with multiplicity. There are at least four **distinct** digits in each cell. Thus the union contains at least 100 points and the [truncated credit](../odd180Y/README.md#compatibility-with-the-price-bounds) allows the entire overlap. Indeed, after subtracting the overlap the nominal length is the union length, at least $4/5$. The surviving measure at a credited point has mass at most $\gamma_5/5$, preserving the old bounds, and it avoids the digit of 60. On the other eight ninths of quarter 3 the nominal length in thousandths is at most $696+80=776$. We claim no saving there or on even quarters.
 
 With the [quarter coefficients](../next180Y/transfer.md#updating-the-signed-bounds) $b_1,b_3$ and earlier credit $B$, the increase in the unnormalized margin is
+
 $$
 4(Pb_1+Qb_3)-B.
 $$
+
 One point occupies eight thousandths of the 5-axis in one octant, half that amount averaged over the quarter. The two quarter coefficients are used **separately** in the calculation. The unweighted sum in the table describes the resulting signs on the finite set of attainable pairs.
 
 ### Addresses
