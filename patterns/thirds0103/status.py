@@ -54,6 +54,14 @@ stages = (
     "mark336",
     "mark100",
     "g333",
+    "all1111",
+    "odd333",
+    "case000",
+    "case555",
+    "freeT",
+    "bothD",
+    "allT",
+    "pure576",
 )
 
 

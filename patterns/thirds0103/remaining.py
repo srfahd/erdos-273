@@ -91,7 +91,35 @@ def restrictions():
     a70 = excluded()
     a420 = {k for k, p in pairs.items() if len(p) == len(PLACES)}
     assert (a40 | a60 | a70 | a420) <= valid
-    return hits, qty, pairs, (a40, a60, a70, a420)
+    direct = {"0002", "0012", "1010N", "1013", "1110N", "1113"}
+    active = {g for g, v in qty.items() if v}
+    assert len(active) == 9
+    for g in active:
+        is_d = g in ("333D", "555D")
+        folder = "bothD" if is_d else "allT"
+        # The older geometry groups both values of 256 under 330. Only T survives.
+        case = "330T" if g == "330" else g
+        transcript = lines(f"{folder}/{case}/replay.txt")
+        assert transcript[-3].split()[:2] == ["cells", "120" if is_d else "128"]
+        assert {row.split("-")[1] for row in transcript[:-3]} == set(hits) - (
+            {"1111"} if is_d else set()
+        )
+    for directory in (
+        "all1111",
+        "all1111/twin",
+        "case000",
+        "case555",
+        "odd333",
+        "g333",
+        "lift331",
+    ):
+        lines(f"{directory}/replay.txt")
+    lines("g333/same.txt")
+    lines("lift331/transfer.txt")
+    common = {f"{g}-{k}" for g in active for k in direct}
+    last = {"333D-1111", "555D-1111"}
+    assert (common | last) <= valid
+    return hits, qty, pairs, (a40, a60, a70, a420, common, last)
 
 
 def run():
@@ -100,7 +128,9 @@ def run():
     print("normalized assignments before", 2048 * sum(hits.values()))
     mass = {g + "-" + k: n * w for g, n in qty.items() for k, w in hits.items()}
     print("after geometry tests", sum(mass.values()))
-    for reason, step in zip(("40", "60", "70", "projections"), steps):
+    for reason, step in zip(
+        ("40", "60", "70", "projections", "six keys", "1111"), steps
+    ):
         extra = sorted(t for t in step if mass[t] > 0)
         removed = sum(mass[t] for t in extra)
         for t in extra:
@@ -113,6 +143,13 @@ def run():
     print(
         "after individual projections",
         sum(w * (8 - len(pairs[t])) for t, w in mass.items()),
+    )
+    # E and F denote the two large halves at 112. With s = 1 only E remains.
+    with112 = {t: w * (2 if t.split("-")[1][0] == "0" else 1) for t, w in mass.items()}
+    print("adding the half of 112", sum(with112.values()))
+    print(
+        "adding both 112 and 420",
+        sum(w * (8 - len(pairs[t])) for t, w in with112.items()),
     )
     print("grid tuples assignments with_420")
     for g in sorted(qty):

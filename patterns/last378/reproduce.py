@@ -284,6 +284,30 @@ recent = [
     ("g333", "same", "same", "--fast --paired"),
     ("g333", "direct", "direct", "--fast --paired"),
     ("mark100", "partition", "partition", None),
+    ("all1111", "replay", "confirm", "--fast --paired"),
+    ("all1111", "twin/replay", "twin", "--fast --paired"),
+    ("odd333", "replay", "confirm", "--fast --paired"),
+    ("odd333", "diagnose", "diagnose", "--fast --paired"),
+    ("odd333", "free333", "free333", "--fast --paired"),
+    ("case000", "replay", "confirm", "--fast --paired"),
+    ("case000", "contrast", "contrast", "--fast --paired"),
+    ("case555", "replay", "confirm", "--fast --paired"),
+    ("freeT", "replay", "confirm", "--fast --paired"),
+    ("pure576", "replay", "confirm", "--fast --paired"),
+    ("allT", "exchange", "exchange", None),
+    ("pure576", "profiles", "profiles", None),
+    ("pure576", "transfer", "transfer", "--fast --paired"),
+    ("pure576", "wide/replay", "narrow", "wide --fast --paired"),
+    ("pure576", "strip/replay", "narrow", "strip --fast --paired"),
+    ("pure576", "next", "next", "--fast --paired"),
+    *[
+        ("bothD", g + "/replay", "confirm", g + " --fast --paired")
+        for g in ("333D", "555D")
+    ],
+    *[
+        ("allT", g + "/replay", "verify", g + " --fast --paired")
+        for g in ("330T", "331T", "333T", "335T", "551T", "553T", "555T")
+    ],
 ]
 if args.word == "0100103":
     jobs.extend(recent)

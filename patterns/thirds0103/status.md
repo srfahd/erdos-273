@@ -27,7 +27,10 @@ All statements here still assume the twelve pairs, the external estimates and 88
 * In region 3, [108 and 162 must use the wide rows](../wide33/README.md), while [96 and 192 must have original residue 10 modulo 16](../wide33/ten16.md) whenever they are there.
 * **[256 must occur and have a private point](../private256/README.md).** If 256 is [odd](../pairs550/others.md), 486 lies with 108 and 162, has a private point and is disjoint from all four classes above. If 486 is absent or outside the region of 108, then 256 has even residue and a private point. The private points of each of 108 and 162 then occupy at least two residues modulo 243.
 * In `1010Y`, [100 cannot share the digit of 70](../mark100/README.md) modulo 5. This comparison shortens the events of 70 and 210 together in region 1.
-* In `333T` and `555T`, in cases `1010Y` and `1110Y`, [112 has a private point in the half of 28](../force112/README.md) and differs from 28 modulo 7. The [joint ternary comparison](README.md) gives a further exclusion in `333T` with the additional hypotheses stated there.
+* [112 has an odd residue and a private point](../allT/README.md). If 40 agrees with 28 modulo 4 then 60 differs. If 40 differs, then 112 agrees with 28 modulo 4 and differs from 28 modulo 7. The [exchanges with two larger moduli](../allT/exchange.md) give conditional lower bounds on the number of different residues occupied by private points.
+* If 40 and 100 both differ from 28 modulo 4, [270 lies in one of the two large regions](../allT/README.md). A location in region 0 then forces 198 into region 1 with a private point. If 60 also differs from 28 modulo 4 and 256 is odd, [270 must lie in region 0](../bothD/README.md). If 40, 60 and 100 all differ from 28 modulo 4 and 270 lies in region 1, then 256 is even and [additional restrictions](../freeT/README.md) hold on `333T` and `555T`.
+* If 256 is odd or the key is `1010Y`, [432 and 576 have even residues](../pure576/README.md). Their private points occupy at least 97 and 61 residues modulo 62,208 respectively. For odd 256 the bounds increase to 109 and 73. In that case the two classes are disjoint. Of the [six and seven pairs of lower row profiles](../pure576/profiles.md), [two in 555D are excluded](../pure576/narrow.md).
+* In `333T` and `555T` the [earlier calculation at 112](../force112/README.md) gives another proof for `1010Y` and `1110Y`. The [joint ternary comparison](README.md) gives a further exclusion in `333T` with the additional hypotheses stated there.
 
 ## Counting the remaining assignments
 
@@ -66,19 +69,31 @@ Here $x$ is either small region, $z$ is any of the four regions and $t$ is 0 for
 
 For a finer count, append the normalized quarter of 40 relative to 28, the halves of 60 and 100 and the destinations of 198 and 270. A swap of the two quarters in a half gives two normalized choices for 40. There are $8\cdot4^2=128$ extensions per tuple. Use the [fourteen keys](../join210/README.md#omission-in-one-region) as a partition of these extensions, weighted by their actual multiplicities. In particular `1013` and `1113` each allow both small destinations of 270 and all four destinations of 198.
 
-The [union calculation](remaining.py) takes the positive full-charge bounds at [40](../more40/README.md#results), [60](../private60/more/README.md#exclusions-with-the-full-class-of-60) and [70](../more420/restore.txt) and the [excluded locations](../more420/projections.txt) of 420. None of the earlier full exclusions removes an additional normalized assignment among the nine tuples. This leaves **1,152 of the initial 262,144**. Distinguishing region and half of 420 gives 9,216 before the individual projections and **7,016 of the initial 2,097,152** afterwards. See [the complete table](remaining.txt).
+The [union calculation](remaining.py) takes the positive full-charge bounds at [40](../more40/README.md#results), [60](../private60/more/README.md#exclusions-with-the-full-class-of-60) and [70](../more420/restore.txt) and the [excluded locations](../more420/projections.txt) of 420. None of these earlier full exclusions removes an additional normalized assignment among the nine tuples.
 
-These are counts on stated projections of the search space. They do not measure progress on the full problem. They do not assert that every listed tuple admits compatible choices of the other digits. Restrictions involving other coordinates, such as the half of 112 or the conditional joint comparison of 180 and 240, are left out of the count.
+The [seven T comparisons](../allT/README.md) and [two D comparisons](../bothD/README.md) remove the same six keys in every tuple. The keys `0002` and `0012` have weight 16 each, `1010N` and `1110N` have weight 3 each, and `1013` and `1113` have weight 8 each. Thus they remove $9(32+6+16)=486$ assignments. The two D tuples lose four more each by the exclusion of `1111` in [333D](../all1111/README.md) and [555D](../all1111/twin.md).
+
+| Coordinates | Before these comparisons | Remaining |
+|---|---:|---:|
+| Normalized assignments on nine tuples | 1,152 | **658** |
+| With eight possible placements of 420 | 9,216 | 5,264 |
+| After applying the individual projections at 420 | 7,016 | **4,326** |
+
+This leaves 74 normalized assignments per T tuple and 70 per D tuple, out of 262,144 initially over all 2,048 tuples. The [complete table](remaining.txt) retains the older label `330` for `330T`. If we also record the half of 112, each assignment with 40 in the half of 28 contributes two choices, and the rest one each. This yields 946 assignments, or 6,278 when also recording the remaining placements of 420.
+
+These counts concern projections of the search space. They do not measure progress on the full problem. They do not assert that every listed tuple admits compatible choices of the other digits. Restrictions involving other coordinates, such as the joint positions of 180 and 240 or the widths after 432 and 576, are left out of the count.
 
 ## An obstruction
 
 The [original failed comparison in 355T](../t355/probe.txt) now succeeds with [a sharper overlap bound](../t355/joint.md). The [original negative margins in 551D](../trials355/README.md#additional-information-from-180-and-240) become positive with the [support bound for unlisted moduli](../tail355/README.md). In `333D-1111` the [transfer of 331D weights](../lift331/transfer.txt) succeeds in fifteen of 24 comparisons. The three positions `000`, `110` and `111` have negative margins for all three tested parity strings. These signs concern the specified weights.
 
-In those nine cases a [second comparison](../g333/README.md) forces 60 to use $G$. Five branches survive that comparison. Position `000` remains for `ELL`, `ESL` and `ESS`, with [two digits left for 180](../g333/README.md#the-digit-of-180-in-000). Positions `110` and `111` remain for `ESL`. This count only concerns these three parity strings of `333D-1111`.
+In those nine cases a [second comparison](../g333/README.md) forces 60 to use $G$. Five branches survive that comparison. The [split by 198, 330 and 336](../odd333/README.md) now excludes `110` and `111` in `ESL`. For `000` the [count modulo 25](../case000/README.md) excludes `ELL`, `ESL` and `ESS` as well as `ELS`. This completes the [exclusion of 1111 in 333D](../all1111/README.md). The [other D assignment](../all1111/twin.md) also excludes `1111`.
+
+In `333D-1010Y-ESS`, keeping the [physical row profiles](../pure576/profiles.md) and the previous orders and multipliers gives [negative margins on all six profiles](../pure576/transfer.txt) in both H1 and G270. In `555D` two profiles with the same failure now have [a separate positive comparison](../pure576/narrow.md). A negative sign only diagnoses the tested vector. In `333D-1010Y` with 432 on narrow rows of region 3 and 576 in region 5, [a new comparison](../pure576/next.md) forces 768, 1152 and 1296 and leaves thirteen triples of regions. The triples `553` and `555` remain for both alternatives at 5 and all four parity strings.
 
 The [local example](example.md) extends the old `555T` whole-region point to 557 congruences meeting the indicated private-point and digit conditions. Its first uncovered nonnegative integer is 21. The all-cap result for that point uses the [earlier whole-region price rules](../quarters1103/octaves.md#a-limit-to-whole-region-tests-even-after-this-saving). Whether `555T-1110Y` can be excluded by combining finer comparisons is open here.
 
-The [inventory](status.txt) counts 8,212 archived certificates and 610,716 regional tests, including alternative proofs. The inventory excludes the failed weights in `trials355` and the separate JSON comparison in `t355`. In the three indexed archives `more40`, `more70` and `more420` a test reference is counted once each time it is used.
+The [inventory](status.txt) counts 8,620 archived certificates and 646,666 regional tests, including alternative proofs. The inventory excludes the failed weights in `trials355` and the separate JSON comparison in `t355`. In the three indexed archives `more40`, `more70` and `more420` a test reference is counted once each time it is used.
 
 
 ## Reproduction

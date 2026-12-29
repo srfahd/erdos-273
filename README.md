@@ -20,8 +20,13 @@ Assume the [frame for the twelve pairs](patterns/trim88/README.md#conditional-th
 * If 108 and 162 lie in region 3, [their residues agree modulo 9 and differ modulo 27](patterns/wide33/README.md). Each of 96 and 192 in region 3 [must be 10 modulo 16](patterns/wide33/ten16.md) in original coordinates.
 * **[256 must occur and have a private point](patterns/private256/README.md).** If its residue is odd, [486 must lie with 108 and 162](patterns/pairs550/others.md). The class at 486 then has a private point and the five classes at 96, 108, 162, 192 and 486 are pairwise disjoint.
 * If 486 is absent or outside the region of 108, [the private points of each of 108 and 162](patterns/pairs550/others.md#moving-three-classes) occupy at least two residues modulo 243. Then 256 has even residue and a private point.
+* **[112 must have an odd residue and a private point](patterns/allT/README.md)** in all nine tuples. Compare residues modulo 4 with that of 28. If 40 agrees with 28, then 60 differs. If 40 differs, then 112 agrees with 28 modulo 4 and differs from it modulo 7. The [exchanges](patterns/allT/exchange.md) give further private points under additional assumptions.
+* If 40 and 100 both differ from 28 modulo 4, then 270 lies in $R_0$ or $R_1$. In the first case [198 has a private point in $R_1$](patterns/allT/README.md). If 60 also differs from 28 modulo 4 and 256 is odd, the [exclusions in 333D](patterns/all1111/README.md) and [555D](patterns/all1111/twin.md) force that first case.
+* If 256 is odd or the key is `1010Y`, [432 and 576 have even residues and private points](patterns/pure576/README.md). When 256 is odd the two classes are disjoint. In `555D`, [576 avoids the narrow rows of region 3](patterns/pure576/narrow.md).
 * In `1010Y`, [100 differs modulo 5 from both 70 and 210](patterns/mark100/README.md) in all nine assignments.
 * The last combination `1110Y-LSL` of `355T` is excluded both by [recovering an overlap at 5](patterns/t355/joint.md) and by [using the address of 112](patterns/t355/aligned/README.md). The [comparison at 70](patterns/fine70/README.md) removes the last two tuples with 162 outside the region of 108.
+
+The [finer count](patterns/thirds0103/status.md#counting-the-remaining-assignments) leaves **658 of 1,152** normalized assignments on these nine tuples after distinguishing 40, 60, 100, 198 and 270. This count concerns only `F1`.
 
 The [joint ternary comparison](patterns/thirds0103/README.md) rules out all five patterns for 126, 180 and 198 in the specified subcase of `333T`, allowing all placements of 378 and 396. A [separate argument](patterns/force112/README.md) locates 112 in four cases. The [scope and reproduction guide](patterns/thirds0103/status.md) lists the hypotheses and checks.
 
