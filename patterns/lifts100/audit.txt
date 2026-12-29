@@ -1,0 +1,5 @@
+placements 2048
+files checks tests omissions H minimum1 minimum2
+35 64 1374 219 3842 24870154884 24870154884
+difference 0 1
+PASS

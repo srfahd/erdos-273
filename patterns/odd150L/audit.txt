@@ -1,0 +1,5 @@
+placements 4096
+files checks tests H minimum1 minimum2
+35 128 1910 4248 1041913134 1041913134
+difference 0 1
+PASS
