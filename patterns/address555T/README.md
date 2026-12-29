@@ -51,6 +51,8 @@ For each word there is a partial assignment with that change in the tested posit
 
 **Neither list covers the integers.** Their first nonnegative gaps are 9 and 11, respectively. They do not specify feasible high tables. Indeed the [27-row comparison](../wide555T/README.md) shows that the old high tables cannot be reused with these destinations.
 
+The [quarter comparison](../grid555T/README.md) now excludes both new lists even with variable high tables and free digits at 5, 7 and 11.
+
 ## Reproduction
 
 Use the [external inputs](../choice389/README.md#replay) and [accelerators](../more198Z/README.md#replay) and run here. The optional generator checks its deterministic construction against both saved lists.
