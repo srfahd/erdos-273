@@ -1,0 +1,7 @@
+files regional quarter 140 12
+tuples regional quarter 65520 16
+regional branches ('C', 33) ('F', 2) ('F0', 16) ('F035', 11) ('F1', 27) ('F35', 16) ('J', 2) ('N', 33)
+region0 tests with88beforeanother 1270 30
+checks tests H minimum1 minimum2
+667 7043 15591 2055203353 2055203355
+PASS
