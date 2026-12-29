@@ -12,9 +12,25 @@ Under [the frame for the twelve pairs](patterns/trim88/README.md#conditional-the
 
 ### Geometries excluded in 0101100
 
-The exclusions of [555T](patterns/finish555T/README.md) and [555D](patterns/finish555D/README.md) leave 33 geometries to address in this word. For `555D` the common digit lets us count 70 and 210 together. [Locating 270](patterns/common555D/README.md) leaves just two branches, both excluded by [distinguishing the eighth of 112 and the quarter of 88](patterns/finish555D/README.md).
+**[Fifteen of the 35 geometries are excluded](patterns/finishOppositeX/index.txt)** under the same hypotheses. The [index check](patterns/finishOppositeX/index.py) accounts for 892 nominal assignments in the excluded geometries and 1,156 in the remaining twenty. These numbers only describe the six geometry labels within this word.
+
+| Excluded geometries | Proof |
+|---|---|
+| `555T` | [Intersection and common digit at 420](patterns/finish555T/README.md) |
+| `555D` | [The ninth of 270 and binary addresses of 112 and 88](patterns/finish555D/README.md) |
+| `553D,553T` | [Moving 486 to region 3](patterns/near555D/README.md) |
+| `333B,335B,553B,555B` | [Four cases with 96 outside the opposite region](patterns/fourB/README.md) |
+| `333O,335O,553O,555O` | [Four cases with 96 inside and 192 outside](patterns/fourO/README.md) |
+| `LSX` | [Eight binary orientations](patterns/finishX/README.md) |
+| `35X,53X` | [108 and 162 in opposite small regions](patterns/finishOppositeX/README.md) |
+
+For `555D` the common digit lets us count 70 and 210 together. [Locating 270](patterns/common555D/README.md) leaves just two branches, both excluded by [distinguishing the eighth of 112 and the quarter of 88](patterns/finish555D/README.md).
 
 For `555T` the proof fixes the common residue of 70, 210 and 420 modulo 5, then uses all five residues to restrict 330. The [last six comparisons with 420 in the progression of 42](patterns/finishNG/README.md) and [last seven with 420 in the progression of 30](patterns/finish555T/README.md#verification) rule out every possible digit of 330.
+
+### Open branches in 333T
+
+Of the twenty remaining geometries, only `333D,333T,335D,335T` retain all rows in both large regions. In `333T` the [enlargement lemma](patterns/q0180/enlargement.md) improves the high and pure bounds while preserving the mixed price. [Nine comparisons change sign](patterns/expand333T/README.md), excluding orientation `110` and restricting the locations of 198, 270 and 112 in parts of `111`. The two trials at Q0 and Q3 remain negative. Neither [restoring the third of 198 and separating 352](patterns/q0333T/README.md) nor [splitting the positions of 180](patterns/q0180/README.md) resolves Q0.
 
 ### Two words remain for the twelve pairs represented by (10,6)
 
