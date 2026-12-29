@@ -119,7 +119,7 @@ def request(cut, k, key, omit40=None, shared40=False, shorten=None, physical=Non
     shape = geometry(cut, z, l, u)[0]
     H = bands(z, l, u, key[:4], i, omit40, shorten, n=len(shape[0]))
     if physical is not None and z < 2:
-        assert key in ("1010Y", "1110Y", "1111", "1111N", "1111Y")
+        assert key in ("1010Y", "1011Y", "1110Y", "1111", "1111N", "1111Y")
         assert omit40 is shorten is None and not shared40
         H, _ = physical.loss(z, l, u, i, len(shape[0]))
     flag = z == 1 and j <= 714 and not (shared40 and l == 3 and u == int(key[0]))
@@ -159,7 +159,7 @@ def weights(
         )
         b = (q % 2 == 0) + z * (1 + (y % 3 == 0))
         if physical is not None:
-            assert key in ("1010", "1110", "1111") and align112
+            assert key in ("1010", "1011", "1110", "1111") and align112
             a += physical.extra(z, q, (y - X) % 9)
             if z == 1 and q == getattr(physical, "q336", None):
                 b += 1

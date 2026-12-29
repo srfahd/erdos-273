@@ -14,6 +14,8 @@ from collections import Counter
 
 
 class Fixed(Position):
+    half60 = 1
+
     @cache
     def loss(self, z, level, arm, cap, n):
         assert z in (0, 1) and n in (81 - 3 * z, 80, 81)
@@ -25,7 +27,7 @@ class Fixed(Position):
                 208
                 + 240 * (z == 0)
                 + 200 * (q % 4 == 1)
-                + 200 * (z == 0 and q % 2 == 1)
+                + 200 * (z == 0 and q % 2 == self.half60)
                 + 40 * (q % 2 == 1)
                 + 200 * (z == 1 and y == 0)
                 + self.extra(z, q, y)
@@ -60,13 +62,13 @@ def physical_grids(branch, z, level, arm):
             for y in range(9):
                 row = []
                 for q in qs:
-                    a, b, c = lengths(z, q % 4, y, 1, 1, 1, 1, X)
+                    a, b, c = lengths(z, q % 4, y, 1, branch.half60, 1, 1, X)
                     b += Q(q == 0, 7)
                     if z == 1 and q == getattr(branch, "q336", None):
                         b += Q(1, 7)
                     if z == branch.region and q % 2 == branch.half and y % 3 == T:
                         a += Q(1, 5)
-                    blocked = 2 - z + (q % 4 == 1)
+                    blocked = 2 - z + (q % 4 == 1) + (z == branch.half60 == q % 2 == 0)
                     if getattr(branch, "fractional", False):
                         # Count forbidden children modulo 25 outside G.
                         children = 5 * blocked + (q % 2) + (z == 0)
@@ -116,7 +118,7 @@ def audit(branch, z, level, arm, caps, n):
         z,
         level,
         arm,
-        "1111",
+        f"1{branch.half60}11",
         caps,
         n,
         keep70=True,

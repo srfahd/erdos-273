@@ -10,7 +10,7 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 333D  555D  330T  331T  335T  551T  553T
 ~~~
 
-**there is no cover.** This comparison leaves `333T` and `555T` untreated.
+**no cover exists.** This comparison leaves `333T` and `555T` untreated.
 
 ## Proof
 

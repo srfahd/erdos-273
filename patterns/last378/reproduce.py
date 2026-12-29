@@ -358,6 +358,13 @@ recent = [
     ("in810T", "replay", "verify", "--fast --paired"),
     ("in810T", "audit810", "audit810", None),
     ("next1011", "replay", "verify", "--fast --paired"),
+    ("loc1111", "replay", "verify", "--fast --paired"),
+    ("finish1011", "replay", "verify", "--fast --paired"),
+    *[
+        ("third1011", g + "/replay", "verify", g + " --fast --paired")
+        for g in ("333T", "555T")
+    ],
+    ("finish1011", "audit", "audit", None),
     ("one1011", "replay", "verify", "--fast --paired"),
     ("small1011", "replay", "verify", "--fast --paired"),
     ("zero1011", "replay", "verify", "--fast --paired"),
