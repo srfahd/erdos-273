@@ -35,7 +35,7 @@ The terms at 5 use 10, 250, 30, 150, 40, 100, 60 and possibly 270. At 7 use 42, 
 
 ## Reducing the mixed prices on one quarter
 
-On quarter 1 in region 0, 40 covers both 70 and 210. In region 1 it covers 70. Remove those requirements there. The 5 conditions counted in $L$ do not include either removed label. In every retained row, the resulting binary support of each affected label occupies three quarters.
+On quarter 1 in region 0, 40 covers both 70 and 210. In region 1 it covers 70. Remove those requirements there. The individual conditions at 5 counted in $L$ do not include either removed label. In every retained row, the resulting binary support of each affected label occupies three quarters.
 
 For the [mixed upper bound](../loss0100/README.md#a-sharper-comparison), the initial interval argument requires only the length of each support. This follows by telescoping the increasing supermodular upper bound, so the support can be a union of cylinders. In particular it need not be a single class. The affected labels are all present on the inner half, present together on one half of exact binary rank one and absent on the other half of that rank. Every other mixed label is constant in the binary direction on exact rank one after compression. Consequently one can **average two ordinary price vectors in the same order**, either retaining the original binary depths or raising the affected depths from one to two. The average is exact before rounding. The 210 entry in region 1 is unused.
 
