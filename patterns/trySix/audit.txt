@@ -1,0 +1,4 @@
+marks and counts [(1, 5112), (2, 1746), (3, 2472), (4, 1200)]
+positions 576 with multiplicity 10530
+physical profiles 51
+PASS

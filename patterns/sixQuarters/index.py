@@ -92,7 +92,7 @@ for name,prefix,expected in specs:
     tests+=count
 print("per mode",len(specs),"tables",total,"comparisons",tests,"tests")
 if sys.argv[1:]==["--audits"]:
-    extra=["liftR1","column126","cellsOdd","fiveDigits","sixDigits","unionPilot"]
+    extra=["liftR1","column126","cellsOdd","fiveDigits","sixDigits","unionPilot","trySix"]
     for name,prefix in [(d,p) for d,p,_ in specs]+[(d,"") for d in extra]:
         cmd=[sys.executable,"-B","audit.py"]+(["--both"] if prefix else [])
         got=subprocess.check_output(cmd,cwd=root/name)

@@ -35,3 +35,34 @@ do
     python3 -Bu check.py "$NOTE25" "$UPDATE" "--$mode" | diff -u "$mode.txt" -
 done
 ~~~
+
+## Retaining the positions of 126, 280 and 420
+
+The [second calculation](marks.py) keeps exactly the same weights. Include the column of 126 in the third $j\equiv0\bmod3$ of region 1, using the ternary ninth $j$. Mark 280 on quarter 0 in both regions and 420 on half 0 in region 1. In this example both labels are active in region 1 in quarter 0. Write $q$ for the binary eighth. With the notation of [the physical calculation](../sixQuarters/README.md#physical-lengths), keep $a,c$ and take
+
+```math
+\begin{aligned}
+7b&=[q\text{ even}]+z(1+[3\mid j]),\\[1pt]
+n&=\min\big(6-7b,\ 1+z[q\bmod4\ne3]+[q\bmod4=0]+z[q\text{ even}]\big),\\[1pt]
+J&=\big(H_7(b+1/7)-H_7(b)\big)\sum_{i=1}^{n} w_i(a).
+\end{aligned}
+```
+
+Here the initial 1 counts 70, followed by 210, 280 and 420 when active. At the maximum of four active targets with three ordinary columns, mark just the first three. Charge all of them in the ordinary mixed calculation. The truncation keeps the bound within the convex portion of the discount at 7. As in [the ordinary suppression argument](../six/events.md#suppression-order-and-events), successive targets of the same type use successive widths. All compulsory columns count with multiplicity. Apply the high and pure bounds with these values before averaging the sorted ternary strips.
+
+| Orientation | [Fast](marks-fast.txt) | [Signed](marks-signed.txt) |
+|---|---:|---:|
+| `101` | −99219730866 | −99219730866 |
+| `111` | −124033774179 | −124033774178 |
+
+Both numbers improve but remain negative. This is a diagnostic on the same pair of masks, outside the proof of the six-quarter result.
+
+The [independent audit](audit.txt) reconstructs the projected positions by divisibility and expands the bounds using complementary masses.
+
+~~~sh
+python3 -B audit.py | diff -u audit.txt -
+for mode in fast signed
+do
+    python3 -Bu marks.py "$NOTE25" "$UPDATE" "--$mode" | diff -u "marks-$mode.txt" -
+done
+~~~
