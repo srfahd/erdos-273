@@ -1395,3 +1395,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Método y comprobaciones.** De las 795 pruebas, 175 se aplican a un octavo individual de la región grande y 222 usan precios agrupados. Las 32 posiciones de 352 módulo 32 caen en seis órbitas. Los dos cálculos enteros dan el mismo mínimo, 611233465 en unidades de $10^{-15}$, con 352 en el dieciseisavo 4. Aquí basta el margen base. El [control independiente](patterns/octQ0/audit.txt) comprueba 188.832 proyecciones y 18.486 entradas físicas. La revisión detectó que el evaluador rápido juntaba las bandas de rango 3 y de rango al menos 4. A profundidad 4 el histograma da masa cero al rango 3. Se comprueba antes de asignar el coeficiente común. También se aclaró el uso de las diferencias crecientes en los incrementos altos.
 
 **Siguiente paso.** Completar los otros cinco casos con 112 en la paridad grande y 270 junto a 30. El primer barrido sin fijar 352 no basta en Q2 y Q3. Comprobar por separado las orientaciones y localizaciones anteriores a esta rama.
+
+## 29 de diciembre de 2026 · La reducción previa a R en 333T
+
+**Resultado condicional.** Para `0101100` y `333T` se impone la orientación `111`. Son necesarios 250 en la paridad grande, 126 y 198 junto a 42 y 270 junto a 30. Esta última afirmación incluye ahora la exclusión de 270 ausente o pequeño. La [prueba de las nueve ramas](patterns/aheadWide/README.md) utiliza las implicaciones de [expand333T](patterns/expand333T/README.md) en `110`, `111C` y L. La rama S de esta etapa se refiere a 270. En la etapa siguiente, la letra S se refiere a 112.
+
+**Controles.** De 46.080 asignaciones nominales, las pruebas anteriores cubren 6.804, las nueve comparaciones nuevas cubren 38.952 y las 324 restantes corresponden a R. El mínimo está en `111A`, con 15632402303 y 15632402304 en los dos modos. La revisión de las orientaciones y el [control de proyecciones y celdas](patterns/aheadWide/audit.txt) no dejan objeciones abiertas.
+
+**Siguiente paso.** Completar el inventario de R. La posición S de 112 y la rama Q0 ya están excluidas. Faltan H1, H3, Q1, Q2 y Q3. Comprobar la transferencia a `333D`, `335T` y `335D` con sus propios diagramas pequeños.

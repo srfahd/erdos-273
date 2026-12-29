@@ -1,0 +1,19 @@
+nominal 46080 R 324
+outside R 45756
+earlier cases 6804
+remaining cases 38952
+case placements tests depth4 grouped
+000 5760 107 1 23
+001 5760 85 0 11
+010 5760 96 0 26
+011 5760 96 0 27
+100 5760 79 0 17
+101 5760 82 0 16
+111A 2880 112 2 38
+111B 1440 79 0 19
+S 72 117 0 28
+projected residues 283248 physical cells with multiplicity 34830
+records [('D', 1700), ('H', 1047), ('eq', 924), ('p', 853)]
+fast minimum 15632402303 111A
+signed minimum 15632402304 111A
+PASS
