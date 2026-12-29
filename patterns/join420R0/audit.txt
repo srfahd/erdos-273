@@ -1,0 +1,6 @@
+nominal 8 [('F0N', 3), ('F0Y', 1), ('F1', 4)]
+records [('D', 439), ('H', 310), ('eq', 301), ('p', 374)]
+union tests 44 cells 1170
+fast (6945198736, 'F0Y')
+signed (6945198738, 'F0Y')
+PASS
