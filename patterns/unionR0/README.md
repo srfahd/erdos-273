@@ -29,7 +29,7 @@ These count 10, 30, 150, 100, 40 and 60 at 5, 28, 42 and 126 at 7, and 22 and 66
 In both regions let $V=1-H_7(b)$, $Y=1-H_7(b+1/7)$ and $W=1-H_{11}(c)$. Use the pure coefficient $((U-T)V+TY)W$. For joint rank zero of 5 and 7 take the signed width
 
 $$
-\max\{0,(U-v)(V-v_7)-T(V-Y)\}
+\max\big(0,(U-v)(V-v_7)-T(V-Y)\big)
 $$
 
 before the factor at 11. Keep the separate bounds for positive rank of either 5 or 7. Apply the [binary and ternary compression](../octQ0/README.md#tests-at-depth-four) with the actual `555T` diagrams. No mixed intersection credit, overlap correction or extra location hypotheses enter these inequalities.

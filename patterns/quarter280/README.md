@@ -4,7 +4,7 @@
 
 ## Conditional theorem
 
-Assume [the frame, twelve pairs and estimates](../finish1100/README.md#conditional-theorem) and word `0100100`. Use the original progressions $R_0,R_1$ of 30 and 42 modulo 6 respectively. Assume 210 lies in $R_0$, so that [150 lies in $R_0$ and 126 in $R_1$](../jointR0/README.md). Write $A,D$ for the classes at 70 and 210. They have a [common digit $G$ at 5 and distinct digits at 7](../unionGrid/README.md). By [the location theorem](../near0100/README.md#consequences-at-210), $A$ has private points in both progressions.
+Assume [the frame, twelve pairs and estimates](../finish1100/README.md#conditional-theorem) and word `0100100`. Use the original progressions $R_0,R_1$ of 30 and 42 modulo 6 respectively. Assume 210 lies in $R_0$, so that [150 lies in the progression of 30 and 126 in the progression of 42](../jointR0/README.md). Write $A,D$ for the classes at 70 and 210. Write $G$ for their [common digit at 5](../unionGrid/README.md). Their digits at 7 differ. By [the location theorem](../near0100/README.md#consequences-at-210), $A$ has private points in both progressions.
 
 Fix $n=280$ or $420$. By the [comparison for 280](../odd280R/README.md) or [the one for 420](../odd420R/README.md), the class $F$ at $n$ exists, is odd and has a private point. It is disjoint from $A$ since otherwise it is contained in $A$. At 420 it is also disjoint from $D$. At 280 the possible intersection with $D$ needs separate treatment.
 

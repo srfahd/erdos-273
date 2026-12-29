@@ -13,7 +13,7 @@ Under the same supposition the following two restrictions hold.
 
 ## Proof of agreement
 
-The [point in the progression of 42](../near0100/README.md) is already known. Suppose throughout that 70 has no private point in $R_0$. Then [210 is in $R_1$ and disjoint from 70](../near0100/README.md#consequences-at-210), [126 lies in $R_1$](../trace126/README.md), [150 lies in $R_0$](../traceOneFull/README.md) and [100 is odd](../even100C/README.md).
+The [point in the progression of 42](../near0100/README.md) is already known. Suppose throughout that 70 has no private point in $R_0$. Then [210 is in the progression of 42 and disjoint from 70](../near0100/README.md#consequences-at-210), [126 lies in the progression of 42](../trace126/README.md), [150 lies in the progression of 30](../traceOneFull/README.md) and [100 is odd](../even100C/README.md).
 
 The supposition has been excluded in [555T and 553T](../both70/README.md) and [LSX and the six B geometries](../twoWeak/README.md). In [333T and 335T](../twoWeak/README.md) the agreement is already proved. This leaves 24 geometries with 1,388 nominal placement choices.
 

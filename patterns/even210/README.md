@@ -38,7 +38,7 @@ In the full list at each physical point, suppress the target of 70 first among i
 ((U-w)V+w(V-d))W.
 ```
 
-At joint rank zero of 5 and 7 take width $V-v_7-d$ throughout and width $d$ additionally off the event. Apply the [signed bound](../six/events.md#high-and-pure-bounds) for mass below $v_5 to both terms before clipping the result. The coefficient at these two ranks becomes
+At joint rank zero of 5 and 7 take width $V-v_7-d$ throughout and width $d$ additionally off the event. Apply the [signed bound for short parts](../six/events.md#high-and-pure-bounds) to both terms before clipping the result. The coefficient at these two ranks becomes
 
 ```math
 \max\big(0,(U-v_5)(V-v_7)-wd\big).
