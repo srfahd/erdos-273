@@ -4,22 +4,22 @@ Fix a physical binary and ternary cell. Suppose a test has $g=1$ or $g=2$ compul
 
 Let $a,b,c$ be compulsory sums of individual lengths for 5, 7 and 11. The $g$ targets are additional to these sums. Write $`H_i(x)=\min(1-\gamma_i/i,\gamma_i(x-\delta_i)_+)`$ and
 
-$$
- U=1-H_5(a),\quad v=\gamma_5/5,\quad V=1-H_7(b),\quad V'=1-H_7(b+g/7),
- \qquad W=1-H_{11}(c).
-$$
+```math
+U=1-H_5(a),\quad v=\gamma_5/5,\quad V=1-H_7(b),\quad V'=1-H_7(b+g/7),
+\qquad W=1-H_{11}(c).
+```
 
 Set $\lambda=4/25$ and
 
-$$
- w(x)=v-\gamma_5\min\{\lambda,(\delta_5-x)_+\}.
-$$
+```math
+w(x)=v-\gamma_5\min\{\lambda,(\delta_5-x)_+\}.
+```
 
 In the [joint high and pure correction](../digit210/README.md#using-the-digits-in-the-high-and-pure-bounds), **one may use**
 
-$$
- J=\min(U-v,w(a))(V-V').
-$$
+```math
+J=\min(U-v,w(a))(V-V').
+```
 
 In particular, if $a\ge2/5$, the coefficient $\min(U-v,w(a))$ is at least $`(U-2v)_+`$. For $a\ge\delta_5$ this follows from $w(a)=v$ and $U\le 3v$. For $a<\delta_5$, use $U=1$ and $w(a)\ge\gamma_5(3/5-\delta_5)$.
 
@@ -29,9 +29,9 @@ Use the full physical list of active labels in this cell. Write $A\ge a$ for the
 
 Enlarge the event $G$ to an event $E$ with
 
-$$
- \mu(E)=\min(m,w(A)).
-$$
+```math
+\mu(E)=\min(m,w(A)).
+```
 
 This is possible since $\mu(G)$ is at most both bounds. If the coordinate is discrete, attach a uniform auxiliary variable and split one atom at the desired fraction. All actual residue conditions ignore the auxiliary variable. This does not move mass between residues. In particular every other upper bound on a cylinder is unchanged.
 
@@ -41,9 +41,9 @@ At every point of $E$ impose the $g$ individual requirements at 7 from the compu
 
 Condition on the point at 5, including its auxiliary coordinate when used. The pair loss sees $g$ extra individual inputs of length $1/7$ precisely on $E$. Write $B_E$ for the [pair cut bound](../rederive339/README.md#pair-loss) with those inputs. The modified subprobability loses at most
 
-$$
- 1-m+\int B_E\,d\mu .
-$$
+```math
+1-m+\int B_E\,d\mu .
+```
 
 Indeed each conditional flow loses at most its own cut bound. Projecting away the auxiliary variable preserves every marginal and joint density upper bound on the real cylinders, since those bounds hold pointwise before averaging. The actual high labels ignore the auxiliary variable, so the reference law and high functional are unchanged.
 
@@ -55,16 +55,16 @@ Only the full list at the physical cell is needed in this construction. The func
 
 Use [the conditional pair flow and three discounts](../strong250/README.md#three-discounts-at-once) on the modified list. Enlarge the two individual deleted sets at 7 and 11 separately up to the sums of individual lengths capped at one, even for overlapping restrictions. At rank zero of 7 take width $`V'-\gamma_7/7`$ throughout and additional width $`V-V'`$ off $E$. The latter part now has total available mass at 5 bounded by
 
-$$
- \mu(E^c)=(m-w(A))_+\le (U-w(a))_+\le M,\qquad
- M=\max(v,U-w(a)).
-$$
+```math
+\mu(E^c)=(m-w(A))_+\le (U-w(a))_+\le M,\qquad
+M=\max(v,U-w(a)).
+```
 
 Both $U,M$ are at least $v$. The positive-depth cylinders at 5 have unchanged upper bounds on each part. In particular $\mu(E^c\cap C)\le\mu(C)\le\gamma_5/5^k$ for every cylinder $C$ of depth $k>0$, even if $E$ splits it. The separate initial interval comparisons therefore give at joint rank zero of 5 and 7 the width
 
-$$
- (U-v)(V'-\gamma_7/7)+(M-v)(V-V')=(U-v)(V-\gamma_7/7)-J.
-$$
+```math
+(U-v)(V'-\gamma_7/7)+(M-v)(V-V')=(U-v)(V-\gamma_7/7)-J.
+```
 
 All coefficients are nonnegative. The pure factor $(UV-J)W$ is valid since $v\le U$ and $`J\le w(a)(V-V')`$. For the high comparison take the same joint correction before multiplying by the factor for 11. The original unlisted bounds continue to hold by the marginal and joint density bounds. All post-compression coefficients depend only on the compulsory lengths and caps.
 
