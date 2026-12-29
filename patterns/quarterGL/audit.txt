@@ -1,0 +1,5 @@
+files placements 70 8192
+tests minima 2778 525855479 525855480
+distinct factors 144
+prefix inequalities [('high', 27648), ('mixed', 3456), ('pure', 3456)]
+PASS
