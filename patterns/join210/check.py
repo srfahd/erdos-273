@@ -119,7 +119,8 @@ def request(cut, k, key, omit40=None, shared40=False, shorten=None, physical=Non
     shape = geometry(cut, z, l, u)[0]
     H = bands(z, l, u, key[:4], i, omit40, shorten, n=len(shape[0]))
     if physical is not None and z < 2:
-        assert key == "1010Y" and omit40 is shorten is None and not shared40
+        assert key in ("1010Y", "1110Y", "1111", "1111N", "1111Y")
+        assert omit40 is shorten is None and not shared40
         H, _ = physical.loss(z, l, u, i, len(shape[0]))
     flag = z == 1 and j <= 714 and not (shared40 and l == 3 and u == int(key[0]))
     return (shape, (i, j, d), tuple(order), H), flag
@@ -158,8 +159,8 @@ def weights(
         )
         b = (q % 2 == 0) + z * (1 + (y % 3 == 0))
         if physical is not None:
-            assert key == "1010" and align112 and X == 0
-            a += physical.extra(z, q, y)
+            assert key in ("1010", "1110", "1111") and align112
+            a += physical.extra(z, q, (y - X) % 9)
         if align112 and q == 0:
             b += 1
         c = 1 + z
@@ -182,7 +183,9 @@ def weights(
         return A, B, C, bonus
 
     ans, fees = Counter(), Counter()
-    for X in range(1 + int(z == j == 1)):
+    # With a marked third of 180 retain all three positions relative to 126.
+    options = 3 if physical is not None else 2
+    for X in range(options if z == j == 1 else 1):
         rows = [[cell(q, y, X) for q in qs] for y in range(9)]
         for bits in product(range(2), repeat=3):
             i, k, t = bits
@@ -417,6 +420,7 @@ def check(
                 assert not extra44 and ninth is physical is omit40 is shorten is None
                 assert (key, short_row) in {
                     ("1010Y", "H0"),
+                    ("1102", "H1"),
                     ("1110Y", "H1"),
                     ("1110Y", "Q1"),
                     ("1110Y", "Q3"),
@@ -459,6 +463,7 @@ def check(
                     demand += v * Q(sum(shape[0]), 256 * 243) * excess
             if (
                 not shorten
+                and physical is None
                 and omit40 != 0
                 and key[3] == "0"
                 and key[0] == key[1]
@@ -564,6 +569,7 @@ def check(
     )
     if tail_grid:
         from tail355.prices import saving
+
         gap += saving(cut, R, geometry, positions)
     assert weight > 0 and gap > 0, (key, gap)
     return gap * 10**15 // weight

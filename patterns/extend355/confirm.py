@@ -86,7 +86,7 @@ def shapes(grid):
         )
         assert w == tuple(v - loss for v in full[removed:])
         if z == 0:
-            assert len(w) == 81 - (grid in short)
+            assert len(w) == 81 - int(r == 0)
         if z == 1:
             assert 77 <= len(w) <= 81
 
