@@ -1,0 +1,13 @@
+333D nominal [('H1', 256), ('H3', 256), ('Q0', 128), ('Q1', 128), ('Q2', 128), ('Q3', 128), ('S', 1024)]
+projections 220416 cells 19602 tests 777 grouped 209
+fast minimum 2978867856 Q2
+signed minimum 2978867856 Q2
+335T nominal [('H1', 256), ('H3', 256), ('Q0', 128), ('Q1', 128), ('Q2', 128), ('Q3', 128), ('S', 1024)]
+projections 220304 cells 21420 tests 812 grouped 226
+fast minimum 10085167183 Q2
+signed minimum 10085167184 Q2
+335D nominal [('H1', 256), ('H3', 256), ('Q0', 128), ('Q1', 128), ('Q2', 128), ('Q3', 128), ('S', 1024)]
+projections 220416 cells 20844 tests 745 grouped 201
+fast minimum 61920547818 Q2
+signed minimum 61920547819 Q2
+PASS

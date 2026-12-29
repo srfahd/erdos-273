@@ -1413,3 +1413,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Revisión.** Los dos cálculos enteros dan el mismo mínimo, 116621272 en unidades de $10^{-15}$ en Q22. El [control de las órbitas](patterns/end333T/audit.txt) comprobó 2.048 ternas nominales de 112, 88 y 352, con las permutaciones de prefijos y las 32.850 celdas físicas de las diez comparaciones. Se verifican los residuos del octavo de 112 módulo 16 aunque se permuten sus dos dieciseisavos. El examen adversarial del texto, las hipótesis y los cálculos no dejó objeciones abiertas.
 
 **Siguiente paso.** Repetir las etapas anterior y posterior a R en las tres geometrías completas restantes. Al eliminar filas hay que sustituir las medias de 81 filas por cotas para las supervivientes.
+
+## 29 de diciembre de 2026 · Las diecinueve geometrías sin pérdida de filas grandes
+
+**Resultado condicional.** [Las 39 comparaciones previas a R](patterns/ahead3/README.md) y [las 21 comparaciones de R](patterns/endWide/README.md) excluyen `333D`, `335D` y `335T` para `0101100`. Junto con `333T` y las quince geometrías anteriores ya no queda ninguna de las diecinueve geometrías que conservan las 81 filas de cada región grande.
+
+**Correcciones y revisión.** La primera transferencia dejaba signos negativos en `110`, `111A` y `111C` de `335T` y `111B` de `335D`. La reoptimización requirió cuatro archivos propios. Se evaluaron de nuevo los dos modos enteros. El mínimo conjunto es 1038010824 en `333D-111B`. En L la posición de 198 solo se restringe a la región 1. Se pueden intercambiar los dos tercios ajenos a 126, lo que deja dos representantes para el noveno de 270. Se comprobó que la clase de 256 permanece en los precios en D y se descuenta una columna de cada zona pequeña en T. Las auditorías y la revisión adversarial no dejaron objeciones abiertas.
+
+**Siguiente paso.** Resolver las dieciséis geometrías con una o más filas eliminadas en una región grande. El caso `330-111C` tiene un margen de búsqueda pequeño y conviene calcularlo directamente.

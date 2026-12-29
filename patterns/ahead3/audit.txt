@@ -1,0 +1,24 @@
+nominal 46080 R 324
+outside R 45756 per geometry
+case ninth placements
+000 0 5760
+001 0 5760
+010 0 5760
+011 0 5760
+100 0 5760
+101 0 5760
+110 0 5760
+111A 0 2880
+111B 0 1440
+111C 0 720
+S 0 72
+L 0 108
+L 1 216
+stats [('depth4', 0), ('grouped', 920), ('physical', 150912), ('projections', 1227824), ('tests', 3740)]
+fast 333D minimum 1038010824 111B 0
+fast 335D minimum 40709873533 110 0
+fast 335T minimum 9590755516 000 0
+signed 333D minimum 1038010824 111B 0
+signed 335D minimum 40709873533 110 0
+signed 335T minimum 9590755516 000 0
+PASS
