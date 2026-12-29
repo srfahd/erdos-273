@@ -62,6 +62,11 @@ stages = (
     "bothD",
     "allT",
     "pure576",
+    "pair330",
+    "marks378",
+    "all396",
+    "all336",
+    "lifts330",
 )
 
 

@@ -118,8 +118,28 @@ def restrictions():
     lines("lift331/transfer.txt")
     common = {f"{g}-{k}" for g in active for k in direct}
     last = {"333D-1111", "555D-1111"}
-    assert (common | last) <= valid
-    return hits, qty, pairs, (a40, a60, a70, a420, common, last)
+    # The D exclusions use the original grids, without removing 432 or 576.
+    for transcript in (
+        "pair330/replay",
+        "pair330/locate",
+        "marks378/replay",
+        "all396/replay",
+        "all336/replay",
+    ):
+        lines(transcript + ".txt")
+    for test, n in (
+        ("whole180", 128),
+        ("inside180", 68),
+        ("outside180", 56),
+        ("G180", 20),
+        ("G333", 16),
+        ("oct400", 72),
+    ):
+        transcript = lines("pure576/" + test + ".txt")
+        assert any(row.startswith(f"comparisons {n} ") for row in transcript)
+    both = {"333D-1010Y", "555D-1010Y"}
+    assert (common | last | both) <= valid
+    return hits, qty, pairs, (a40, a60, a70, a420, common, last, both)
 
 
 def run():
@@ -129,7 +149,7 @@ def run():
     mass = {g + "-" + k: n * w for g, n in qty.items() for k, w in hits.items()}
     print("after geometry tests", sum(mass.values()))
     for reason, step in zip(
-        ("40", "60", "70", "projections", "six keys", "1111"), steps
+        ("40", "60", "70", "projections", "six keys", "1111", "1010Y"), steps
     ):
         extra = sorted(t for t in step if mass[t] > 0)
         removed = sum(mass[t] for t in extra)

@@ -52,7 +52,7 @@ On the common digit $G$ at 5 add $2/7$ as usual for 70 and 210. This uses the [c
  3-[q\equiv1\bmod4]-\tfrac15[q\equiv3\bmod4].
 ```
 
-Indeed [100 differs from 10](../force100/README.md) modulo 5 and [also differs from $G$](../mark100/README.md). In quarter 3 it excludes an additional child modulo 25 outside $G$, leaving at most 14 children. In quarter 1 count only 10 and 40. The resulting bound on the outside width is still at least $\gamma_5/5$, so the positive ranks retain their old widths.
+Indeed [100 differs from 10](../force100/README.md) modulo 5 and [also differs](../mark100/README.md) from $G$. In quarter 3 it excludes an additional child modulo 25 outside $G$, leaving at most 14 children. In quarter 1 count only 10 and 40. The resulting bound on the outside width is still at least $\gamma_5/5$, so the positive ranks retain their old widths.
 
 Compute the [two layers](../full331/audit.py) before binary and ternary sorting, using every value of $t$. Both large regions keep all 81 rows. Each ninth comprises nine identical rows, so after binary sorting the outer ternary average for high terms uses the six smallest ninth values. Maximize each coefficient over $t$. Leave the mixed and unlisted prices unchanged.
 

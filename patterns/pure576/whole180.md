@@ -22,7 +22,7 @@ In region 1 label the ninths by $y$ with 126 on $y\equiv0\bmod3$. Use [the physi
 
 to the nominal singleton length at 5 in the mixed discount and the high and pure bounds.
 
-For `110` and `111` in `333D` distinguish the actual octant $s\in\{0,2,4,6\}$ of 336. Since $336=16\cdot3\cdot7$, require $r\equiv2s\bmod8$ for its low charge. Its additional singleton length in the high and pure bounds gives
+For `110` and `111` in `333D` distinguish the actual octant $`s\in\{0,2,4,6\}`$ of 336. Since $336=16\cdot3\cdot7$, require $r\equiv2s\bmod8$ for its low charge. Its additional singleton length in the high and pure bounds gives
 
 ```math
 7b_7=1+[y\equiv0\bmod3]+[q\text{ even}]+[q=0\bmod8]+[y=t]+[q=s\bmod8].

@@ -7,12 +7,13 @@ after geometry tests 1152
 projections 5 additional 0 0
 six keys 54 additional 54 486 330-0002 330-0012 330-1010N 330-1013 330-1110N 330-1113 331T-0002 331T-0012 331T-1010N 331T-1013 331T-1110N 331T-1113 333D-0002 333D-0012 333D-1010N 333D-1013 333D-1110N 333D-1113 333T-0002 333T-0012 333T-1010N 333T-1013 333T-1110N 333T-1113 335T-0002 335T-0012 335T-1010N 335T-1013 335T-1110N 335T-1113 551T-0002 551T-0012 551T-1010N 551T-1013 551T-1110N 551T-1113 553T-0002 553T-0012 553T-1010N 553T-1013 553T-1110N 553T-1113 555D-0002 555D-0012 555D-1010N 555D-1013 555D-1110N 555D-1113 555T-0002 555T-0012 555T-1010N 555T-1013 555T-1110N 555T-1113
 1111 2 additional 2 8 333D-1111 555D-1111
-surviving labels 70
-remaining normalized assignments 658
-with eight placements of 420 5264
-after individual projections 4326
-adding the half of 112 946
-adding both 112 and 420 6278
+1010Y 2 additional 2 2 333D-1010Y 555D-1010Y
+surviving labels 68
+remaining normalized assignments 656
+with eight placements of 420 5248
+after individual projections 4310
+adding the half of 112 944
+adding both 112 and 420 6262
 grid tuples assignments with_420
 00 0 0 0
 01 0 0 0
@@ -26,7 +27,7 @@ grid tuples assignments with_420
 331O 0 0 0
 331T 1 74 488
 333B 0 0 0
-333D 1 70 424
+333D 1 69 416
 333O 0 0 0
 333T 1 74 584
 335B 0 0 0
@@ -45,7 +46,7 @@ grid tuples assignments with_420
 553O 0 0 0
 553T 1 74 436
 555B 0 0 0
-555D 1 70 422
+555D 1 69 414
 555O 0 0 0
 555T 1 74 576
 LSX 0 0 0
