@@ -14,12 +14,12 @@ Use [the half of 420](../even420R0/README.md), [the placement of 270](../finish2
 
 Use [comparison F](../caseB555T/README.md#joint-width-at-5-and-7) with [250 odd](../finishA555T/README.md) and [126 in region 1](../need126L/README.md). Include the known physical positions of 270 and 112. With $z=0,1$ the large region and $j$ the ninth, take
 
-~~~math
+```math
 \begin{aligned}
-1000a &=208+240[z=0]+40[q\text{ odd}]+200[q\bmod4=1]+200z[q\text{ odd}]+200[z=0][j=0],\\
+1000a &=208+240[z=0]+40[q\text{ odd}]+200[q\bmod4=1]+200z[q\text{ odd}]+200[z=0][j=0],\\[1pt]
 7b&=[q\text{ even}]+[q=0]+z(1+[3\mid j]),\qquad 11c=1+z .
 \end{aligned}
-~~~
+```
 
 Cap the discount at 5 as usual, including at $1000a=888$. Use the common outside bound at 5 for either digit choice at 100. At the [common digit](../endY0420/README.md) of 70, 210 and 420 modulo 5 use the $n=1+z+[z=0][q\text{ even}]$ additional individual conditions at 7 for the joint correction in the high and pure bounds. Here $7b+n\le6$. No physical length from 198, 330 or 396 is used.
 

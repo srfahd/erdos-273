@@ -29,7 +29,7 @@ The singleton at 100 forbids one child of $G$ modulo 25. Thus the available mass
 
 $$
 \eta\big(h_7(b+n/7)-h_7(b)\big),\qquad
-h_7(x)=\max\{0,(x-\delta_7)/(1-\delta_7)\}.
+h_7(x)=\max\lbrace 0,(x-\delta_7)/(1-\delta_7)\rbrace.
 $$
 
 Apply this credit on the full physical list before compression. Telescope the original grouped upper bound on the optional labels. There is no assumption of zero spare capacity on its prefixes. The ordinary discount at rank zero of 5 and the joint high and pure bounds are unchanged. Take no other mixed credit.

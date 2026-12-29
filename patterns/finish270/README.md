@@ -16,13 +16,13 @@ In the same transformed coordinates put 28 on even $q$ and 40 on quarter 1. Exch
 
 Keep the same lengths and joint correction as in the address exclusions, adding the physical contributions at 7 and 11 of 112 and 88. In thousandths at 5 and counts at 7 and 11 these give
 
-~~~math
+```math
 \begin{aligned}
-L&=208+240[z=0]+40[q\text{ odd}]+200[q\bmod4=1]+200z[q\text{ odd}]+200z[j=y],\\
-b&=[q\text{ even}]+z(1+[3\mid j])+[q=0],\\
+L&=208+240[z=0]+40[q\text{ odd}]+200[q\bmod4=1]+200z[q\text{ odd}]+200z[j=y],\\[1pt]
+b&=[q\text{ even}]+z(1+[3\mid j])+[q=0],\\[1pt]
 c&=1+z+[q\bmod4=u].
 \end{aligned}
-~~~
+```
 
 At the common digit modulo 5 of 70, 210 and 420 use $n=1+z+[z=0][q\text{ even}]$ extra conditions of length $1/7$. We have $b+n\le6$. Keep the common outside bound and ordinary mixed prices. The [verifier](check.py) also computes the [intersection credit](../pair555T/product.md#the-saving-before-compression), including 330 in region 1. Every such credit is zero. Only the base comparison is needed.
 

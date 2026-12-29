@@ -16,18 +16,18 @@ Use [orientation 111](../side555T/README.md) with $z=0,1$ denoting a large regio
 
 The compulsory individual lengths $a,b,c$ at 5, 7 and 11 are given by
 
-~~~math
+```math
 \begin{aligned}
 1000a &=208+240[z=0]+40[q\text{ odd}]+200[q\bmod4=1]+200z[q\text{ odd}],\\[1pt]
 7b&=[q\text{ even}]+z(1+[3\mid j]),\qquad 11c=1+z .
 \end{aligned}
-~~~
+```
 
-For caps $\delta_p$ write $\gamma_p=1/(1-\delta_p)$ and $H_p(x)=\min(1-\gamma_p/p,\gamma_p(x-\delta_p)_+)$. The number of additional individual requirements at 7 on $G$ is $n=1+z+z[q\text{ even}]$. In particular 420 contributes in region 1 on each even eighth. Off $G$ at most $d_*=2+z[q\text{ even}]-[q\bmod4=1]$ digits at 5 remain available by case F. Thus the [split-measure argument](../digit210/README.md#using-the-digits-in-the-high-and-pure-bounds) gives the correction
+For caps $\delta_p$ write $\gamma_p=1/(1-\delta_p)$ and $`H_p(x)=\min(1-\gamma_p/p,\gamma_p(x-\delta_p)_+)`$. The number of additional individual requirements at 7 on $G$ is $n=1+z+z[q\text{ even}]$. In particular 420 contributes in region 1 on each even eighth. Off $G$ at most $`d_*=2+z[q\text{ even}]-[q\bmod4=1]`$ digits at 5 remain available by case F. Thus the [split-measure argument](../digit210/README.md#using-the-digits-in-the-high-and-pure-bounds) gives the correction
 
 $$
 J=\big(1-H_5(a)-d_*\gamma_5/5\big)_+
-   \big(H_7(b+n/7)-H_7(b)\big).
+\big(H_7(b+n/7)-H_7(b)\big).
 $$
 
 Use it in the high and pure bounds before sorting by the [ninth comparison](../ninth555T/README.md#compression-and-verification). Here $7b+n\le6$. No quarter refinement from 100 or mixed intersection credit is used. Keep the ordinary unlisted and small-region comparisons.
@@ -40,17 +40,17 @@ $$
 g\gamma_7/7\le1 .
 $$
 
-Treat these $g$ compulsory labels as a single event. For each physical list of optional labels, let $A$ be the sum of its singleton lengths at 5 and $C$ the number of its ordinary targets of low type $5\cdot7$. Put $\lambda=4/25$ and $t=(\delta_5-A)_+/\lambda$. During [singleton suppression](../rederive339/README.md#singleton-loss-and-spare-capacity) first spend $\gamma_5\lambda\min(1,t)$ on the common digit. Use any remaining budget on the $C$ other targets one at a time, by at most $\gamma_5\lambda$ each. These are upper mass reductions. The total is at most the available spare capacity when $A<\delta_5$, and repeated reductions on a digit require only the strongest individual restriction. If $A\ge\delta_5$ there is no reduction. This uses the actual singleton list at each step, including on prefixes.
+Treat these $g$ compulsory labels as a single event. For each physical list of optional labels, let $A$ be the sum of its singleton lengths at 5 and $C$ the number of its ordinary targets of low type $5\cdot7$. Put $\lambda=4/25$ and $`t=(\delta_5-A)_+/\lambda`$. During [singleton suppression](../rederive339/README.md#singleton-loss-and-spare-capacity) first spend $\gamma_5\lambda\min(1,t)$ on the common digit. Use any remaining budget on the $C$ other targets one at a time, by at most $\gamma_5\lambda$ each. These are upper mass reductions. The total is at most the available spare capacity when $A<\delta_5$, and repeated reductions on a digit require only the strongest individual restriction. If $A\ge\delta_5$ there is no reduction. This uses the actual singleton list at each step, including on prefixes.
 
 The upper mass of the grouped event stays at least $\gamma_5/25$. Its $g$ targets are therefore included throughout ranks at least two of the [initial interval comparison](../rederive339/README.md#compression-and-one-hand-calculation). Grouping preserves increasing differences because the event adds $g$ copies of the same type together. Let $f(x)$ interpolate the [pair loss](../rederive339/README.md#pair-loss) at integer counts of the target at rank one, with all other pair inputs there fixed. The rank-one integral divided by its width $\gamma_5\lambda$ is
 
-~~~math
+```math
 F(C,t)=
 \begin{cases}
-(1-t)f(C+g)+t f(C),&0\le t\le1,\\
+(1-t)f(C+g)+t f(C),&0\le t\le1,\\[1pt]
 f((C+1-t)_+),&t\ge1.
 \end{cases}
-~~~
+```
 
 In the first case only the common interval is shortened. In the second the common interval has disappeared from rank one. The other targets now have the ordinary interpolated count.
 
