@@ -67,7 +67,7 @@ In geometry `555T` and all eight orientations there are first-test fibres in **a
 In particular, for `555T` and `101` the hypothesis $a_{150}=a_{60}$ modulo 5 forces witnesses in **both** $q=1$ and $q=3$. The quarter $q=1$ therefore gives the following stronger conclusions.
 
 * The digits of 10, 30 and 40 at 5 are distinct. Neither 100 nor 150 can use any of them, and 100 and 150 have different residues modulo 25.
-* If 100 and 150 have different digits at 5, **10, 30, 40, 60 and 100 then use all five digits**. No other type 5 position can be active on this witnessing fibre. The digit of 70 at 5 lies among those of 40, 60 and 100 by [its private point in $R_0$](../both70/README.md#conditional-theorem).
+* If 100 and 150 have different digits at 5, **10, 30, 40, 60 and 100 then use all five digits**. No other type 5 position can be active on this witnessing fibre. The digit of 70 at 5 lies among those of 40, 60 and 100 by [its private point in the progression of 30](../both70/README.md#conditional-theorem).
 
 In `111`, if $a_{150}=a_{60}$ modulo 5, both $q=0$ and $q=2$ must have such a witness since the other quarters contain 60.
 

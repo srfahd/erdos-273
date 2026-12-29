@@ -27,7 +27,7 @@ Apply the same [enlarged event calculation](../unionR0/README.md#proof) with the
 In each region let $V=1-H_7(b)$, $Y=1-H_7(b+1/7)$ and $W=1-H_{11}(c)$. Use the pure coefficient $((U-T)V+TY)W$ and the high coefficient
 
 $$
-\max\{0,(U-v)(V-v_7)-T(V-Y)\}
+\max\lbrace 0,(U-v)(V-v_7)-T(V-Y)\rbrace
 $$
 
 at joint rank zero of 5 and 7 before the factor at 11. These follow from the [signed bound for short parts](../six/events.md#high-and-pure-bounds). Keep the separate factors for positive rank of either prime and apply [compression through binary depth four](../octQ0/README.md#tests-at-depth-four). No mixed intersection credit or overlap correction is used.

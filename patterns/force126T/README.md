@@ -36,7 +36,7 @@ Use binary eighths $q$, ternary ninths $j$ and large regions $z=0,1$. Normalize 
 
 These count 10 and 250, 30 and 150, 100, 40, 60 and 270 at 5, then 28 and 42 at 7 and 22, 66 and possibly 88 at 11. Use [the same grouped calculation](../sameSmall/README.md#comparison) with $g=1+z$ targets on one digit. In region 1 use grouped mixed prices when $2v_7\le1$ and ordinary prices otherwise. Retain the ternary rank averages in region 0. Maximize the combined price of each label at a single projected address.
 
-When $s=h$ take [the overlap correction](../more198Z/README.md#the-overlap-correction) with $d=48+40[s=p]$ from 150, 250 and possibly 100. The five singleton rows there are 10, 30, 40, 60 and 270. No rows are removed, so the correction is $dA+\min\{(200-d)A,dB\}$ in that notation. It already includes the excess over one. When $s\ne h$ we have $1000a\le888$ and take no correction. No further credit is used.
+When $s=h$ take [the overlap correction](../more198Z/README.md#the-overlap-correction) with $d=48+40[s=p]$ from 150, 250 and possibly 100. The five singleton rows there are 10, 30, 40, 60 and 270. No rows are removed, so the correction is $dA+\min\lbrace (200-d)A,dB\rbrace$ in that notation. It already includes the excess over one. When $s\ne h$ we have $1000a\le888$ and take no correction. No further credit is used.
 
 The positive margins contradict the nonpositive bound required of a cover. Deleting a redundant 126 would leave the frame, word and geometry unchanged, so 126 has a private point. Agreement modulo 7 with 42 would put the entire class inside 42, as claimed.
 
