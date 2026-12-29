@@ -1563,3 +1563,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Más exclusiones de esta hipótesis.** [En 00, 01 y 551O](patterns/groupPriv/README.md), agrupando las dos condiciones coincidentes en 5, se necesitan puntos privados de 70 en ambas progresiones. Se añaden 262 asignaciones nominales a las 658 anteriores. En total son 920 de 2.048 asignaciones, repartidas en 12 de las 35 geometrías. Es una cuenta de casos con la propiedad demostrada, no de coberturas excluidas. La hipótesis de un único lado sigue abierta en 23 geometrías. La revisión de ambas pruebas y las auditorías de sus soportes y precios no dejaron objeciones.
 
 **Límite observado.** En `331O` quedan márgenes negativos con los pesos exploratorios en `101` y `X`. Los valores aproximados no deciden la factibilidad de esos casos. El siguiente paso es comparar las dos posiciones de 210 con ambos privados de 70 presentes.
+
+## 29 de diciembre de 2026 · La paridad de 150 y la posición de 126 en 555T
+
+**Resultado condicional.** En las 35 geometrías de la familia [150 es impar y tiene un punto privado](patterns/odd150all/README.md). El precio de 210 conserva las dos posibilidades impares. Se verificaron 280 comparaciones, con 14.880 pruebas por modo. De los pesos se transfirieron 54 y se buscaron 226 nuevos. En `331O-001` se repitieron los dos mínimos, 71.944.760 y 71.944.762 unidades de $10^{-15}$. La auditoría y revisión comprobaron también la elección de las posiciones.
+
+**En 555T.** Si 150 y 210 están junto a 42, [126 también debe estar allí y tener un privado](patterns/bothR1/README.md). Se usan las dos condiciones separadas de 70 y 210 sin imponer coincidencia módulo 5. Las ocho comparaciones dan márgenes positivos en 481 pruebas por modo. Si, en cambio, 150 y 210 están junto a 30 y 126 junto a 42, [70 y 210 tienen el mismo residuo módulo 5](patterns/unionR0/README.md) y residuos distintos módulo 7. Son otras ocho comparaciones con 904 pruebas, conservando el precio de 70 en los dos lados. Las dos ramas fueron revisadas por separado.
+
+**Siguiente paso.** Demostrar que cuando 210 está junto a 30, las posiciones requeridas de 150 y 126 son necesarias, y extender la coincidencia módulo 5 a las demás geometrías.
