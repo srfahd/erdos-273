@@ -271,7 +271,28 @@ elif args.word == "0100000":
     jobs.append(("frontier0000", "signed", "compare", "--fast"))
     jobs.append(("frontier0000", "confirm", "confirm", "2 --fast"))
     jobs.append(("meet750", "audit", "audit", None))
-    final = "frontier0000"
+    jobs.append(("frontier0000", "audit", "audit", None))
+    for stage in ("digit0000", "join0000", "overlap0000"):
+        jobs.extend([
+            (stage, "replay", "check", "2 --fast"),
+            (stage, "confirm", "confirm", "1 --fast"),
+            (stage, "audit", "audit", None),
+        ])
+    jobs.append(("overlap0000", "quarter", "quarter", None))
+    for stage in ("chain270Z", "lifts396Z", "both28Z", "merge112Z"):
+        jobs.extend([
+            (stage, "replay", "check", "1 --fast"),
+            (stage, "confirm", "check", "1 --signed"),
+            (stage, "audit", "audit", None),
+        ])
+    for prefix in ("000", "010", "10"):
+        jobs.extend([
+            ("more198Z", "replay" + prefix, "check", "2 --fast " + prefix),
+            ("more198Z", "confirm" + prefix, "check", "2 --signed " + prefix),
+        ])
+    for script in ("inventory", "widths", "retained_audit"):
+        jobs.append(("more198Z", script, script, None))
+    final = "more198Z"
 recent = [
     ("tail355", "audit", "audit", None),
     ("tail355", "replay", "replay", "--fast --paired"),

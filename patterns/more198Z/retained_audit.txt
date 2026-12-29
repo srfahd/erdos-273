@@ -1,0 +1,3 @@
+first digits 93750
+strips 90
+PASS
