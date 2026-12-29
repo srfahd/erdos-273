@@ -1,0 +1,6 @@
+420 in even half: E. Odd half: O, split over 198 into N and Y.
+records [('D', 601), ('H', 437), ('eq', 407), ('p', 635)]
+union tests 83 cells 2214 occupied ranks 10071
+fast odd split minimum (5496873517, 'Y')
+signed odd split minimum (5496873518, 'Y')
+PASS

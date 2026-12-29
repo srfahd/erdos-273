@@ -6,7 +6,7 @@
 
 Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-theorem), word `0101100` and [geometry `555T`](../loss0100/README.md#geometry). Write $R_0,R_1$ for the original progressions modulo 6 containing the classes at 30 and 42. Let $G$ denote the [common digit of 70 and 210 modulo 5](../unionR1L/README.md). **If 420 lies in $R_0$, it must have digit $G$ modulo 5 and differ from 70 modulo 7.** If it agrees with 28 modulo 4, it must differ from 28 modulo 7 as well.
 
-Suppose 420 lies in $R_0$ with a different digit at 5. Use [the odd residue at 250](../finishA555T/README.md) and [the location of 126 in $R_1$](../need126L/README.md). This gives case F of [the comparison at 100](../caseB555T/README.md) with relative orientation `111`. There is no assumption on whether 100 uses $G$.
+Suppose 420 lies in $R_0$ with a different digit at 5. Use [the odd residue at 250](../finishA555T/README.md) and [the location of 126 with 42](../need126L/README.md). This gives case F of [the comparison at 100](../caseB555T/README.md) with relative orientation `111`. There is no assumption on whether 100 uses $G$.
 
 ## Half containing 420
 
