@@ -62,9 +62,18 @@ def physical_grids(branch, z, level, arm):
                 for q in qs:
                     a, b, c = lengths(z, q % 4, y, 1, 1, 1, 1, X)
                     b += Q(q == 0, 7)
+                    if z == 1 and q == getattr(branch, "q336", None):
+                        b += Q(1, 7)
                     if z == branch.region and q % 2 == branch.half and y % 3 == T:
                         a += Q(1, 5)
-                    row.append((a, b, c, 2 - z + (q % 4 == 1)))
+                    blocked = 2 - z + (q % 4 == 1)
+                    if getattr(branch, "fractional", False):
+                        # Count forbidden children modulo 25 outside G.
+                        children = 5 * blocked + (q % 2) + (z == 0)
+                        if z == 0 and q % 2 == 0 and y % 3 == T:
+                            children = 15
+                        blocked = Q(children, 5)
+                    row.append((a, b, c, blocked))
                 grid.append(tuple(row))
             grids.add(tuple(sorted(grid)))
     return grids

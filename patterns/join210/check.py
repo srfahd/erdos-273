@@ -182,6 +182,16 @@ def weights(
             assert keep70 and omit40 is None and shorten is None
             outside = 2 + z - (q % 4 == s) - (z == h == q % 2 == 0)
             bonus = max(0, A - 1000 * max(1, outside)) * (B - G)
+        if physical is not None and getattr(physical, "fractional", False):
+            assert key == "1111" and align112 and boost
+            assert (physical.region, physical.half, physical.third) == (0, 0, 0)
+            # Width off G in units of gamma_5 / 5000.
+            width = 2000 + z * 1000 - 1000 * (q % 4 == 1) - 200 * (q % 2)
+            if z == 0:
+                width -= 200
+                if y % 3 == 0 and q % 2 == 0:
+                    width = 1000
+            bonus = max(0, A - max(1000, width)) * (B - G)
         return A, B, C, bonus
 
     ans, fees = Counter(), Counter()
