@@ -1,0 +1,6 @@
+first failure [('396-0', 24), ('396-1', 48), ('88-0', 48), ('88-1', 96), ('remaining', 72)]
+records [('D', 579), ('H', 449), ('eq', 406), ('p', 482)]
+cells 4374 union tests 24
+fast minimum (590315008, '88-0')
+signed minimum (590315012, '88-0')
+PASS
