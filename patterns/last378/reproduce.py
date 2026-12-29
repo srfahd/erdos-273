@@ -366,6 +366,7 @@ recent = [
     ("next180Y", "audit", "audit", None),
     ("next180Y", "transfer", "transfer", None),
     ("next180Y", "physical", "physical", None),
+    ("severalY", "replay", "verify", "--fast --paired"),
     ("rest333Y", "replay", "verify", "--fast --paired"),
     ("last333Y", "replay", "verify", "--fast --paired"),
     ("row330Y", "replay", "verify", "--fast --paired"),
