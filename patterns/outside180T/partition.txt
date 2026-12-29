@@ -1,0 +1,12 @@
+001 GFY1 2000
+001 GT 2000
+001 T0 96000
+011 basic T1 95360
+011 basic Y1Y0 640
+011 basic remaining 4000
+011 refined GTY1Y1Y0 640
+011 refined T1GFY1 16000
+011 refined T1GY 16000
+011 refined T1Y0Y1 63360
+011 refined remaining 4000
+PASS
