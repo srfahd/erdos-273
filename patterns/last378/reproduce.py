@@ -364,6 +364,7 @@ recent = [
     ("parityY", "replay", "verify", "--fast --paired"),
     ("next180Y", "replay", "verify", "--fast --paired"),
     ("next180Y", "audit", "audit", None),
+    ("next180Y", "transfer", "transfer", None),
     ("next180Y", "physical", "physical", None),
     ("even180Y", "replay", "verify", "--fast --paired"),
     ("even180Y", "audit", "audit", None),
