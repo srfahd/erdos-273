@@ -8,7 +8,7 @@ Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-t
 
 ## Proof
 
-Write $R_0,R_1$ for the original progressions modulo 6 containing the classes at 30 and 42, respectively. [70 has private points in both](../trace70allL/README.md) and [210 has a private point in $R_1$](../finish210L/README.md). Their residues differ modulo 70 by containment, and both differ from 10 modulo 5. Suppose the digits of 70 and 210 at 5 are distinct.
+Write $R_0,R_1$ for the original progressions modulo 6 containing the classes at 30 and 42, respectively. [70 has private points in both](../trace70allL/README.md) and [210 has a private point](../finish210L/README.md) in $R_1$. Their residues differ modulo 70 by containment, and both differ from 10 modulo 5. Suppose the digits of 70 and 210 at 5 are distinct.
 
 Apply the [argument for `555T`](../unionR1L/README.md#locations) afresh in each geometry. The word, [parity of 100](../odd100L/README.md) and [location of 150](../loc150allL/README.md) give exactly the same required projections in the [transformed regions](../routes389/README.md#proof). Charge 10, 22, 28, 40, 70, 88 and 100 on both large regions, 30 and 150 in region 0, and 42, 60, 66 and 210 in region 1.
 

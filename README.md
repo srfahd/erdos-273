@@ -6,11 +6,15 @@
 
 ## Latest results
 
-### Exclusion of 555T for 0101100
+### Common residue modulo 5 in all 35 geometries of 0101100
 
-**[No covering in this family can combine the word `0101100` with geometry `555T`](patterns/finish555T/README.md)** under [the frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). In this word 60 lies in the progression of 42 modulo 6. The exclusion leaves 34 other geometries to address in that word. The case `555T` of `0100100` remains open.
+Under [the frame for the twelve pairs](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), **the residues of 70 and 210 must agree modulo 5 and differ modulo 7** in the word `0101100`. In this word 60 lies in the progression of 42 modulo 6. The proof uses [228 comparisons with both large regions full](patterns/unionPortfolio/README.md) and [192 comparisons after row deletions](patterns/unionLossR1/README.md). Together they account for all 2,048 nominal choices of the six geometry labels. The other word, `0100100`, remains open.
 
-The proof fixes the common residue of 70, 210 and 420 modulo 5, then uses all five residues to restrict 330. The [last six comparisons with 420 in the progression of 42](patterns/finishNG/README.md) and [last seven with 420 in the progression of 30](patterns/finish555T/README.md#verification) rule out every possible digit of 330.
+### Geometries excluded in 0101100
+
+The exclusions of [555T](patterns/finish555T/README.md) and [555D](patterns/finish555D/README.md) leave 33 geometries to address in this word. For `555D` the common digit lets us count 70 and 210 together. [Locating 270](patterns/common555D/README.md) leaves just two branches, both excluded by [distinguishing the eighth of 112 and the quarter of 88](patterns/finish555D/README.md).
+
+For `555T` the proof fixes the common residue of 70, 210 and 420 modulo 5, then uses all five residues to restrict 330. The [last six comparisons with 420 in the progression of 42](patterns/finishNG/README.md) and [last seven with 420 in the progression of 30](patterns/finish555T/README.md#verification) rule out every possible digit of 330.
 
 ### Two words remain for the twelve pairs represented by (10,6)
 
@@ -25,7 +29,7 @@ Throughout the twelve pairs, **100 has odd residue and a private point**, by [ex
 | Word | Additional information |
 |---|---|
 | `0100100` | If 70 has [no private point in the progression of 30](patterns/near0100/README.md), [150 lies with 30](patterns/traceOneFull/README.md) and [126](patterns/trace126/README.md) and 210 lie with 42. The private points of 100 then meet [at least three residues modulo 2100](patterns/lifts100/README.md). |
-| `0101100` | [70 has private points in both progressions](patterns/trace70allL/README.md). [210 lies with 42](patterns/finish210L/README.md). [The private points of 30](patterns/finish210L/exchange.md) occupy both odd residues modulo 4 and at least two residues modulo 7. [150 lies with 30 and has a private point](patterns/loc150allL/README.md). If 28 or 60 covers one binary half of 210 then [420 lies with 42 and has a private point](patterns/finish210L/README.md#consequences-for-multiples-of-210). |
+| `0101100` | [70 has private points in both progressions](patterns/trace70allL/README.md). [210 lies with 42](patterns/finish210L/README.md). [70 and 210 agree modulo 5 and differ modulo 7](patterns/unionLossR1/README.md). [The private points of 30](patterns/finish210L/exchange.md) occupy both odd residues modulo 4 and at least two residues modulo 7. [150 lies with 30 and has a private point](patterns/loc150allL/README.md). If 28 or 60 covers one binary half of 210 then [420 lies with 42 and has a private point](patterns/finish210L/README.md#consequences-for-multiples-of-210). |
 
 ### Why 210 must follow 42 in the second word
 
