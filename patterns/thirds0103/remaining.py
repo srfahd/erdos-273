@@ -192,7 +192,48 @@ def restrictions():
         lines(audit + ".txt")
     final = {"333T-1010Y", "555T-1010Y"}
     assert both | five | final == {g + "-1010Y" for g in active}
-    return hits, qty, pairs, (a40, a60, a70, a420, common, last, both, five, final)
+    # For 270 in region 1 the three other addresses of 198 are excluded.
+    for k, eligible in (
+        ("1011", active),
+        ("1111", {g for g in active if g.endswith("T") or g == "330"}),
+    ):
+        assert hits[k] == 4
+        for part in ("small", "zero"):
+            rows = lines(f"{part}{k}/replay.txt")
+            assert {
+                (
+                    r.split()[0].removesuffix("T")
+                    if r.startswith("330T ")
+                    else r.split()[0]
+                )
+                for r in rows[:-3]
+            } == eligible
+            assert len(rows[:-3]) == len(eligible) and int(rows[-2].split()[-1]) > 0
+    data = lines("one1011/replay.txt")
+    assert data[-3].split()[:2] == ["cells", "28"] and int(data[-2].split()[-1]) > 0
+    seven = {
+        ("330" if row.startswith("330T") else row.split("-")[0]) + "-1011"
+        for row in data[:-3]
+    }
+    for g in ("333T", "555T"):
+        data = lines(f"third1011/{g}/replay.txt")
+        assert (
+            data[-3].split()[2:4] == ["comparisons", "26"]
+            and int(data[-2].split()[-1]) > 0
+        )
+    data = lines("finish1011/replay.txt")
+    assert (
+        data[-3].split()[2:4] == ["comparisons", "8"] and int(data[-2].split()[-1]) > 0
+    )
+    lines("finish1011/audit.txt")
+    closing = {"333T-1011", "555T-1011"}
+    assert len(seven) == 7 and seven | closing == {g + "-1011" for g in active}
+    return (
+        hits,
+        qty,
+        pairs,
+        (a40, a60, a70, a420, common, last, both, five, final, seven, closing),
+    )
 
 
 def run():
@@ -212,6 +253,8 @@ def run():
             "1010Y",
             "1010Y-T",
             "1010Y-last",
+            "1011-seven",
+            "1011-last",
         ),
         steps,
     ):
@@ -220,8 +263,31 @@ def run():
         for t in extra:
             mass[t] = 0
         print(reason, len(step), "additional", len(extra), removed, *extra)
+    for k in ("1111",):
+        alive = [t for t, w in mass.items() if w and t.endswith("-" + k)]
+        assert len(alive) == 7 and all(mass[t] == 4 for t in alive)
+        for t in alive:
+            mass[t] = 1
+        print("198 in region 1", k, len(alive), "removed", 3 * len(alive))
+    for name, count in (
+        ("odd1111T/replay", 46),
+        ("even1111T/replay", 46),
+        ("even1111T/extra", 40),
+    ):
+        data = lines(name + ".txt")
+        assert f"comparisons {count} " in data[-3] and int(data[-2].split()[-1]) > 0
+    lines("even1111T/audit.txt")
+    assert int(lines("loc1111/replay.txt")[-2].split()[-1]) > 0
+    for g in ("330", "331T", "335T", "551T", "553T"):
+        assert mass[g + "-1111"] == 1
+        mass[g + "-1111"] = 0
+    print("1111 after locating 198 removed", 5)
+    assert {t for t, w in mass.items() if w and t.endswith("-1111")} == {
+        "333T-1111",
+        "555T-1111",
+    }
     assert all(not qty[g] for g in ("11", "1S", "35X", "53X"))
-    assert all(not w for tag, w in mass.items() if tag.endswith("-1010Y"))
+    assert all(not w for tag, w in mass.items() if tag.endswith(("-1010Y", "-1011")))
     print("surviving labels", sum(v > 0 for v in mass.values()))
     print("remaining normalized assignments", sum(mass.values()))
     print("with eight placements of 420", 8 * sum(mass.values()))
