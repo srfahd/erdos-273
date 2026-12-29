@@ -1651,3 +1651,13 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Consecuencias.** En [la cuadrícula módulo 25 y 7](patterns/liftR1/README.md), si 150 coincide con 60 módulo 5, `101` exige testigos en los cuartos 1 y 3. En el primero 100 y 150 tienen que usar levantamientos distintos módulo 25. En `111` con la misma igualdad se necesitan los cuartos 0 y 2. Al quitar [la columna de 126](patterns/column126/README.md) se obtiene otra fibra con privados simultáneos de 42 y 126. Los intercambios con 378 y 630 fortalecen la conclusión según sus posiciones. No se presupone que los distintos testigos coincidan.
 
 **Pendiente.** Al acortar solo 150 a una mitad las búsquedas iniciales no dieron contradicción. Acortar 150 y 210 simultáneamente y comprobar si alguno de los dos necesita al menos tres cuartos.
+
+## 30 de diciembre de 2026 · Dígitos distintos de 70 y 210 en 101 y 111
+
+**Hipótesis.** En `555T` con 150 junto a 30 y 210 junto a 42, se suponen distintos los residuos de 70 y 210 módulo 5. Las conclusiones siguientes se limitan a `101` y `111`.
+
+**Prueba.** La unión de las dos filas a las que se aplica una condición módulo 7 se conserva al dividir en novenos según 270. Se obtiene que [250 es impar](patterns/union250/README.md), que [270, 280 y 420 son impares](patterns/unionOdd/README.md) y que [198 está junto a 42](patterns/union198/README.md). Cada clase tiene un privado. Los tres pasos usan respectivamente 10, 10 y 8 comparaciones, con mínimos rápidos de 185415341, 428181728 y 786990613 en la escala de $10^{15}$. La revisión independiente reprodujo las dos aritméticas y las auditorías.
+
+**Intersecciones.** Si 280 y 210 coinciden módulo 70, 280 necesita un privado en la progresión de 30. Sus [testigos simultáneos](patterns/cellsOdd/README.md) excluyen el cuarto de 40 en `111`. Si lo ocupan en `101`, los dígitos de 10, 30, 40, 70 y 210 han de ser todos distintos módulo 5. También se restringe la coincidencia entre 280 y 420.
+
+**Pendiente.** Con 198 en la progresión forzada, conservar la posición de 330 y las de 378 y 396. En la otra rama, probar qué queda de las restricciones de paridad cuando los dos dígitos coinciden.

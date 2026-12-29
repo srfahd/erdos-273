@@ -1,0 +1,5 @@
+coincident traces 280
+101 distinct rows by quarter 30 30 30 150
+111 distinct rows by quarter 150 0 150 30
+distinct-row capacities 98277
+PASS
