@@ -59,14 +59,14 @@ assert 378 in unrestricted and set(labels) <= set(core.retained(grid))
 
 
 @cache
-def new_widths(level, arm, caps):
+def new_widths(level, arm, caps, octant=None):
     # The third of 126 is 0 mod 3. Use all nine ninths for 378.
     high, pure = Counter(), Counter()
     qs = [q for q in range(8) if q % (2 ** (level - 1)) == arm]
 
     def cell(q, y, t):
         a, b, c = lengths(1, q % 4, y, 1, 0, 1, 0, 0)
-        b += Q((q == 0) + (y == t), 7)
+        b += Q((q == 0) + (y == t) + (q == octant), 7)
         excluded = 1 + (q % 4 == 1) + Q(q % 4 == 3, 5)
         return entry((a, b, c), caps, 1, excluded)
 
