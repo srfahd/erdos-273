@@ -1,0 +1,5 @@
+orientations and omissions 64 normalized 16 cells 39168
+records [('D', 75), ('H', 224), ('eq', 36), ('p', 114)]
+fast 912 379212894245
+signed 912 379212894246
+PASS

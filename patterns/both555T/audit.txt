@@ -1,0 +1,4 @@
+checks [('D', 1007), ('H', 639), ('active omissions', 96), ('cells', 12204), ('eq', 602), ('omissions', 150), ('p', 756)]
+fast (1112618691, '28-0')
+signed (1112618692, '28-0')
+PASS

@@ -4,7 +4,7 @@
 
 ## Conditional theorem
 
-Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-theorem), word `0101100` and [geometry `555T`](../loss0100/README.md#geometry). Write $R_0,R_1$ for the progressions of 30 and 42 modulo 6 respectively. **Both 70 and 210 have private points in both odd residues modulo 4 within $R_1$.** In particular their [common digit $G$ at 5](../unionR1L/README.md) differs from that of 60. Each differs from both 28 and 42 modulo 7. The class at 420 must occur and have a private point.
+Assume [the frame, twelve pairs and estimates](../trim88/README.md#conditional-theorem), word `0101100` and [geometry `555T`](../loss0100/README.md#geometry). Write $R_0,R_1$ for the progressions of 30 and 42 modulo 6 respectively. **Both 70 and 210 have private points in both odd residues modulo 4 within $R_1$.** In particular their [common digit at 5](../unionR1L/README.md), denoted by $G$, differs from that of 60. Each differs from both 28 and 42 modulo 7. The class at 420 must occur and have a private point.
 
 ## Proof
 
