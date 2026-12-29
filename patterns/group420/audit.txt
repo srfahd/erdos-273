@@ -1,0 +1,5 @@
+records [('D', 152), ('H', 114), ('eq', 98), ('group_0', 85), ('group_2', 17), ('group_3', 4), ('p', 106)]
+physical 1728 triple prices 2068
+fast 120362960147
+signed 120362960147
+PASS

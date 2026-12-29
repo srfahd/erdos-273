@@ -1,0 +1,5 @@
+records [('D', 840), ('H', 732), ('eq', 604), ('p', 820)]
+projections 188832 cells 14112
+fast minimum 2096773134
+signed minimum 2096773135
+PASS

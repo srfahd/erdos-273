@@ -1,0 +1,2 @@
+case tests double triple margin
+10 106 17 4 120362960147
