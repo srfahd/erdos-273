@@ -1,4 +1,4 @@
-"""Rational comparisons for 0100000 omitting 88 in one region."""
+"""Rational comparisons for 0100000 with optional regional deletion of 88."""
 
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -37,7 +37,7 @@ from joint0003.confirm import (
 def check(
     cut, D, cert, B, prices, label, omit=0, extra=None, name=None, order_cost=request
 ):
-    assert omit in (0, 1)
+    assert omit in (0, 1) or (omit is None and label == "F")
     tag = label[0]
     required, units = Q(0), 0
     F, R, X = Counter(), Counter(), Counter()
@@ -77,8 +77,8 @@ def check(
         return max(C[m, 0] + C[m, 1], C[m, 3] + C[m, 5])
 
     shared = {m: (0, 1) for m in (10, 22, 28, 40, 70, 100)}
-    # The omitted region is already covered by other labels.
-    shared[88] = (1 - omit,)
+    # Omit 88 only where the other classes already cover every point.
+    shared[88] = (0, 1) if omit is None else (1 - omit,)
     direct = {30: (0,), 42: (1,), 60: (0,), 66: (0,)}
     if tag != "J":
         # For the omission in region 1, use odd150Z as well.
@@ -103,7 +103,7 @@ def check(
             shared[256] = (0, 1)
 
     if extra is not None:
-        assert label == "F0" and omit == 1
+        assert (label, omit) in (("F0", 1), ("F", None))
         for m, dest in extra.items():
             assert m not in direct and m not in shared and dest
             if m % 3 == 0:

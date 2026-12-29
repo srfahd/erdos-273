@@ -1,0 +1,7 @@
+full assignments 2097152 remaining 32768
+multiplicities (0, 32768) (1, 655360) (2, 1015808) (3, 393216)
+tuples by test (126, 49152) (210, 24576) (270, 16384) (330, 16384)
+files ('126', 87) ('210', 37) ('270', 39) ('330', 55)
+files checks tests H minimum1 minimum2
+218 1837 12898 22433 2164015618 2164015621
+PASS

@@ -75,3 +75,25 @@ In particular, if 352 is absent or has an even residue, $P_{88}$ meets at least 
 Suppose $k$ distinct admissible moduli $m_1,\ldots,m_k$ are absent and their insertion preserves the word and frame. Set $L=\operatorname{lcm}(264,m_1,\ldots,m_k)$. In **each** of $R_0,R_1$ the private points of 88 occupy at least $k+1$ residues modulo $L$. Otherwise assign a different missing modulus to each of at most $k$ occupied residues in that progression, covering the whole residue by projection. Inserting these classes removes every private point of 88 in the progression, contrary to [the theorem](../meet750/README.md).
 
 For instance, absence of 198 requires at least two residues modulo 792 in each progression. Simultaneous absence of 352 and 616 requires at least three modulo 7392 in each. The two progressions are distinct modulo 6, so these lower bounds add across them.
+
+## The digits at 7
+
+In `0100000`, use the [locations of 126 and 210](../placeFZ/README.md). Both lie in $R_1$ and each has a private point. The class at 70 occurs and is odd, since absence or even parity would allow sixth digit 3, excluded by [the six-word list](../force66/audit.txt). The class at 42 also has [a private point](../routes389/README.md). Since 42 divides both 126 and 210, neither can meet 42. The class at 210 is likewise disjoint from 70, since 70 divides 210.
+
+**The class at 70 has a private point in $R_1$.** Otherwise put 70 on the projection of the old 210 modulo 70, and put 210 on the intersection of the old 70 with $R_0$. This is one class modulo 210 by odd parity, $\gcd(6,70)=2$ and $\operatorname{lcm}(6,70)=210$. The new 70 covers the old 210. In $R_1$ all points of the old 70 are covered by unchanged classes by disjointness and the assumption on its private points. The new 210 covers the old 70 in $R_0$, and 6 covers the third odd progression. This preserves the word and puts 210 in $R_0$, a contradiction.
+
+Thus **42 differs modulo 7 from each of 70, 126 and 210**. In fact within $R_1$ a digit modulo 7 specifies a single class modulo 42. Agreement with 42 would preclude the private point just proved for 70 or the one already known for 126 or 210.
+
+### Individual tests
+
+Let $m$ be 126 or 210 and $n$ the other. **If $m$ agrees modulo 7 with 70 or with $n$, then $P_{42}$ meets at least two residues modulo $m$.**
+
+Suppose instead that $P_{42}$ lies in one residue modulo $m$. Put $m$ on this residue and 42 on the projection of the old $m$ modulo 42. The new 42 covers the old $m$. By disjointness the nonprivate points of the old 42 are covered by unchanged classes. Its private points are covered by the new $m$. The new 42 still lies in $R_1$, so the word and the location hypotheses are preserved. In the first case the new 42 covers the whole trace of 70 in $R_1$. In the second it contains all of $n$. Either conclusion contradicts a required private point in the new cover.
+
+### A simultaneous test
+
+Suppose 70, 126 and 210 all agree modulo 7. Mark each point $a_{42}+42t$ of $P_{42}$ in a three by five array with row $t\bmod 3$ and column $t\bmod 5$. A class modulo 126 compatible with $a_{42}$ modulo 42 selects a row and a compatible class modulo 210 selects a column. Every row and column can be selected.
+
+**No one row and one column together cover all the marks.** Otherwise put 126 on that row and 210 on that column. Put 42 on the common projection of the old 126 and 210 modulo 42. It covers both old classes. The old 42 was disjoint from both, so its nonprivate points remain covered by unchanged classes. Its private points are covered by the chosen row and column. The word is unchanged and 70 would have no private point in $R_1$, again a contradiction.
+
+Consequently $P_{42}$ meets **at least three residues modulo 630**, since the cells correspond to $t\bmod 15$. With at most two occupied cells, a row through one and a column through the other suffice. With exactly three, any shared row or column would cover two cells and a line in the other direction could cover the third. Thus exactly three occupied cells require three different rows and three different columns. In particular at least four cells are occupied if only two rows or only two columns occur.
