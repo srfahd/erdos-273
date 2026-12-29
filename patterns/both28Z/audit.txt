@@ -1,0 +1,3 @@
+including both parities 11896 applications 11896 left 2974
+files tests minima 142 4904 251494195 251494197
+PASS
