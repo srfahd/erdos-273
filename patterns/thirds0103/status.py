@@ -84,6 +84,7 @@ stages = (
     "all396",
     "all336",
     "lifts330",
+    "one1011",
     "small1011",
     "zero1011",
     "small1111",
