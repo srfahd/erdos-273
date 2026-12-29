@@ -29,6 +29,17 @@ Assume `0101100` and suppose 210 lies with 30. The argument works in all 35 geom
 2. [420 is odd](patterns/odd420L/README.md). The [locations of 198, 330 and 396](patterns/three11L/README.md) and [of 270, 462 and 378](patterns/chain462L/README.md) leave two progressions for 270. All other labels in those two lists follow 42.
 3. The [intersection term for 7 and 11](patterns/pair555T/product.md) keeps part of the saving before compressing rows. The [ninth of 378](patterns/ninth555T/README.md), [seven other orientations](patterns/end270L/README.md) and [joint ninths of 270 and 378](patterns/last270/README.md) exclude `555T`. The [extension to 34 geometries](patterns/other210L/README.md) and [seven joint comparisons](patterns/other270/README.md) leave four cases. The [last four comparisons and index audit](patterns/finish210L/README.md) give the contradiction. The audit covers all 560 triples of geometry, binary orientation and region of 270.
 
+### Necessary conditions in 555T
+
+For `0101100` in [this geometry](patterns/loss0100/README.md#geometry), all under the same hypotheses as above, the following conclusions hold together.
+
+* The [digits of 70 and 210](patterns/unionR1L/README.md) agree modulo 5 and differ modulo 7. Call their common digit $G$. Both have [private points in both halves of the progression of 42](patterns/twins555T/README.md). Only [orientation 111](patterns/side555T/README.md) remains. The residues at 40, 60 and 100 agree modulo 4 and differ from 28.
+* Each of [40](patterns/both40/README.md), [28 and 100](patterns/both555T/README.md) has a private point in each progression. If 100 does not use $G$ modulo 5, then 30 and 60 agree modulo 5.
+* [126 lies with 42](patterns/need126L/README.md) and [250 has odd residue](patterns/finishA555T/README.md). Both have private points. The proof uses the [two possible digits at 100](patterns/caseB555T/README.md) and [a reduction on exact rank one](patterns/stripG/README.md). The extra placements deduced in the absence of an odd 250 apply only inside that contradiction.
+* [420 has odd residue](patterns/odd420T/README.md). It uses $G$ [when it lies with 30](patterns/join420R0/README.md) and [when it lies with 42 on the half of 60](patterns/join420R1/README.md). A different digit therefore requires agreement with 42 modulo 6 and with 28 modulo 4. [Four further comparisons](patterns/limits420/README.md) failed to exclude this possibility. The case where 420 uses $G$ remains open too.
+
+For `0100100` the [two-digit comparison](patterns/frontier70L/README.md#conditional-result-with-distinct-digits) and its [extension to free ternary positions](patterns/align70L/README.md) give the agreement of 70 and 210 modulo 5 only under the additional placements specified there.
+
 ### What changed in 555T
 
 The [earlier partial realizations](patterns/lift555T/README.md) have private points at 557 moduli each. They do not cover the integers. Keeping the [27 wide rows](patterns/wide555T/README.md) excludes their original high tables. [Thinning 150 or 100](patterns/clip555T/README.md) excludes the given realizations even with variable high tables. Under the placements specified in those comparisons, the [private quarter of 100](patterns/pair555T/README.md) and [joint deletion at 150 and 270](patterns/double555T/README.md) hold without fixing 112.
