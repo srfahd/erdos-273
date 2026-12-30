@@ -1,0 +1,5 @@
+admissible 17 ordered trace comparisons 29988
+absence profiles 2160 passing the capacity test 901
+absent (0, 0, 3, 3, 4, 1) jobs (7, 10, 9) minimum private (6, 3, 4) sum 26
+absent (0, 1, 2, 3, 4, 1) jobs (9, 8, 10) minimum private (4, 5, 3) sum 22
+PASS

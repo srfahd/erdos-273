@@ -1,0 +1,7 @@
+moduli 15 types [5, 7, 7, 7, 25, 35, 35, 35, 35, 175, 175, 175, 175, 175, 175]
+P excluded by 420, 280, 180 6 3 0 remaining 1
+Q excluded by 420, 280, 180 8 6 3 remaining 3
+verified covers 432 [('180', 24), ('280', 216), ('420', 112), ('pair', 48), ('withdraw', 32)]
+old 420 22 14 10 8 4 single assignments 4
+old 420 20 13 9 7 5 single assignments 5
+PASS
