@@ -1,0 +1,8 @@
+residues 440608 physical 213 rank 518
+70 depths [((), 118), ((1,), 1182), ((3,), 18)]
+averages 3 exact 1548 rounded up by one 3
+distinct grouped 90 split prices 46530 direct depths [2, 3, 4]
+cases 14 tests 1318 grouped 262
+fast minimum 3569972043 012-3-6089336
+signed minimum 3569972043 012-3-6089336
+PASS

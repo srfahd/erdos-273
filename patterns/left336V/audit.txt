@@ -1,0 +1,8 @@
+residues 881216 physical 224 rank 916
+70 depths [((), 198), ((1,), 2266), ((3,), 46)]
+averages 18 exact 9288 rounded up by one 18
+distinct grouped 138 split prices 71346 direct depths [2, 3, 4]
+cases 28 tests 2510 grouped 480
+fast minimum 1582944035 013-3-F-336
+signed minimum 1582944036 013-3-F-336
+PASS
