@@ -1,0 +1,8 @@
+placements [('3NB', 540), ('3NC', 1080)]
+projections 62944 physical cells with multiplicity 7128
+clipped tests 20
+records [('D', 424), ('H', 238), ('eq', 210), ('p', 334)]
+support [((0, 6), 20), ((0, 11), 44), ((1, 0), 14), ((1, 1), 34), ((1, 6), 58)]
+fast (1738608788, '3NB')
+signed (1738608790, '3NB')
+PASS
