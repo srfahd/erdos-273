@@ -10,12 +10,12 @@
 
 Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T` and orientation `111`. Suppose 150 lies in the progression of 30 modulo 6 and 210 in the progression of 42.
 
-**[70 and 210 agree modulo 5 and differ modulo 7](patterns/common111V/README.md). Their [common digit is that of 60 or 100](patterns/leftCommon40V/README.md).** The proof first excludes distinct digits by tracking the eighth of 240. If the common digit is that of 40, it then forces 270 into the progression of 30 and excludes each of its possible digits there.
+**[70 and 210 must both agree with 60 modulo 5](patterns/markLeftFV/README.md).** They differ modulo 7. The class at 70 also differs from 28 modulo 7. Both [280](patterns/small280V/README.md) and [420](patterns/even420V/README.md) occur with odd residues and have private points.
 
-* Removing [thirty specified divisors of 25200](patterns/leftCommon40V/free.md) exposes at least **77** residues modulo 25200, or **79** for the digit of 100. The argument reassigns as many as nineteen moduli while preserving the ten basic classes.
-* For the digit of 100, [270 has a private point in one of the two progressions](patterns/exteriorFV/README.md). In the progression of 42 [its digit differs from that of 100](patterns/ninthFV/README.md). If 270 uses the same digit as 100, [88 avoids the quarter of 40](patterns/left250FV/README.md).
+* [The agreement argument](patterns/common111V/README.md) and [the exclusion of the digit of 40](patterns/leftCommon40V/README.md) leave only the digits of 60 and 100. Removing [thirty specified divisors of 25200](patterns/leftCommon40V/free.md) exposes at least **77** residues modulo 25200.
+* Assuming the digit of 100, [270 has a private point in one of the two progressions](patterns/exteriorFV/README.md). The [comparison for the progression of 42](patterns/markRightFV/README.md) uses 77 simultaneous placement restrictions. In the progression of 30 the [location of 240](patterns/digitLeftFV/README.md) and [the final fourteen comparisons](patterns/markLeftFV/README.md#the-intersection-of-240-and-270) exclude all remaining placements.
 
-The [102 comparisons](patterns/common111V/extended.txt) use 14,276 regional tests including multiplicity. See [the extended replay](patterns/common111V/README.md#following-the-common-digit) and [the consequences for 42, 210 and 420](patterns/common111V/exchange.md). Both digits remain open. Separate trials for [60](patterns/pilot60V/README.md) and [100](patterns/pilotLeftFV/README.md) record the current limitations.
+The [combined replay](patterns/markLeftFV/README.md#combined-replay) lists [255 comparisons and 39,524 regional tests](patterns/markLeftFV/check.txt) including multiplicity. The case of agreement with 60 remains open. The placement restrictions obtained by assuming agreement with 100 apply only in that argument.
 
 ### How many of the small moduli are needed?
 

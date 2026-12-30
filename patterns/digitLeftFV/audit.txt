@@ -1,0 +1,8 @@
+placements [('0O', 3), ('2D', 2), ('2F', 2), ('3O', 6), ('4D', 1), ('4F', 1)]
+clipped [(112, 28)]
+projections 188832 physical cells with multiplicity 19332
+records [('D', 1186), ('H', 710), ('eq', 620), ('p', 1140)]
+support [((0, 6), 94), ((0, 11), 104), ((1, 0), 86), ((1, 1), 81), ((1, 6), 93)]
+fast (3382446786, '0O')
+signed (3382446787, '0O')
+PASS
