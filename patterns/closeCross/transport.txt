@@ -1,0 +1,6 @@
+placements 5184 representatives 98
+preimages 18 representatives 2
+preimages 36 representatives 2
+preimages 54 representatives 94
+physical comparisons 1492992
+PASS
