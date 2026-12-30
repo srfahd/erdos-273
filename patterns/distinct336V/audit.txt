@@ -1,0 +1,10 @@
+remaining [('013', 2, 0, 0, 'C', 0), ('013', 2, 0, 0, 'D', 0), ('013', 2, 0, 2, 'C', 0), ('013', 2, 0, 2, 'D', 0), ('013', 2, 6, 0, 'C', 0), ('013', 2, 6, 0, 'D', 0), ('013', 2, 6, 2, 'C', 0), ('013', 2, 6, 2, 'D', 0)]
+residues 346192 physical 199 rank 382
+physical positions 77616
+70 depths [((), 122), ((1,), 1189)]
+averages 0 exact 0 rounded up by one 0
+distinct grouped 111 split prices 57387 direct depths [2, 3, 4]
+cases 11 tests 1311 grouped 309
+fast minimum 111067000 013-3-2E00961
+signed minimum 111067000 013-3-2E00961
+PASS

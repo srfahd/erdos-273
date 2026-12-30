@@ -1,0 +1,23 @@
+assignments 5040
+quarter 0 grid 70 counts (1, 2, 0, 2) tests 105 minimum 2
+private pairs [(10, 25), (28, 20), (42, 5), (70, 5), (210, 5)]
+quarter 1 grid 92 counts (2, 1, 1, 2) tests 1750 minimum 2
+private pairs [(10, 30), (40, 30), (42, 5), (70, 5), (100, 6), (210, 5)]
+quarter 2 grid 75 counts (1, 2, 0, 3) tests 105 minimum 3
+private pairs [(10, 25), (28, 20), (42, 5), (70, 5), (210, 5), (280, 5)]
+quarter 3 grid 56 counts (1, 1, 1, 2) tests 875 minimum 2
+private pairs [(10, 30), (42, 4), (70, 5), (100, 6), (210, 5)]
+fixed private 10 165
+fixed private 22 219
+fixed private 28 177
+fixed private 40 771
+fixed private 70 2817
+fixed private 88 759
+fixed private 100 1179
+fixed private 112 5181
+fixed private 250 7899
+fixed private 280 13101
+fixed private 672 10197
+fixed private 1008 2937
+fixed private 2016 2673
+PASS
