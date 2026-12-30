@@ -289,7 +289,7 @@ def parts(z, a):
     return range(2 ** (a - 1)) if z < 2 else (1, 3)
 
 
-def check(code, cut, at330, cert, B, jobs):
+def check(code, cut, at330, cert, B, jobs, *, report=None):
     X, D = Counter(), Counter()
     slopes = {}
 
@@ -420,6 +420,8 @@ def check(code, cut, at330, cert, B, jobs):
         demand += Q(9 - code[5], 9) * (d * c1 + min((200 - d) * c1, d * c3))
     gap = demand - high - max_tail - cost
     margin = gap * 10**15 // weight
+    if report is not None:
+        report(all_prices, weight, gap)
     return tests, margin
 
 

@@ -6,6 +6,12 @@
 
 ## Latest results
 
+### One inequality for eight placements in the two remaining proper sets
+
+Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), consider `0100100`, `555T`, orientation `111`, 150 with 30 and 210 with 42 modulo 6. Suppose the first witness set misses a quarter. **[At least five of eight placement conditions hold](patterns/batch111/README.md#conditional-theorem).** If 270 is missing or outside both progressions, or 280 is missing or even, at least six hold and 378 has a private point with 42. A single bound on the failure weights excludes 217 of the 256 subsets. The 39 others are undecided by this bound.
+
+The [batch calculation](patterns/batch111/computing.md) uses exact integer bitsets with optional Metal and CUDA implementations. The [nine pair exclusions](patterns/batch111/README.md#nine-exclusions) also have a direct arithmetic verification independent of the screening code. [Four lists of certificates for twelve earlier positions](patterns/transfer/README.md) illustrate reuse across different physical profiles.
+
 ### Exclusion of 111-023-0123 and a mandatory witness in the quarter of 40
 
 Assume [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Work in word `0100100`, geometry `555T`, orientation `111`, with 150 in the progression of 30 and 210 in the progression of 42 modulo 6. **[The sets of witnessing quarters cannot be `023` and `0123` respectively](patterns/locate270T/README.md#conditional-theorem).** The proof treats both possible regions of 270. The [new replay](patterns/locate270T/README.md#reproduction) covers 449 comparisons in 22 tables.
