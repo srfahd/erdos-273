@@ -1,0 +1,5 @@
+region and lift reduction [((0, 5), 116), ((0, 6), 170), ((0, 10), 94), ((0, 11), 170), ((1, 0), 158), ((1, 1), 206), ((1, 5), 180), ((1, 6), 300)]
+distinct requests 468
+tests 1394 prices 720698
+rounded excess [(0, 711414), (1, 9284)]
+PASS
