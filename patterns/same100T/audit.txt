@@ -1,0 +1,5 @@
+residues 31472 physical 66 rank 34
+cases 1 tests 95 grouped 19
+fast minimum (6363545207, '1')
+signed minimum (6363545207, '1')
+PASS

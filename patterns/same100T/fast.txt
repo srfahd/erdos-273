@@ -1,0 +1,2 @@
+case tests grouped base credit margin
+1 95 19 -44988216575 51351761782 6363545207
