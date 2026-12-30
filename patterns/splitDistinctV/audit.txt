@@ -1,0 +1,12 @@
+placements 42768 cases [('BH', 10368), ('BS', 1296), ('BX', 2592), ('CH', 20736), ('CS', 2592), ('CX', 5184)]
+BH 101 186104173162
+CH 101 186104173162
+BX 97 0
+CX 97 0
+BS 151 0
+CS 151 0
+projections 188832 physical cells with multiplicity 16092
+records [('D', 1106), ('H', 728), ('eq', 612), ('p', 698)]
+fast (1319846397, 'BS')
+signed (1319846401, 'BS')
+PASS
