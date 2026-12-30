@@ -1,0 +1,6 @@
+placements 1944
+residues 440608 physical 412 rank 474
+cases 14 tests 1492 grouped 307
+fast minimum (100545547, '001C')
+signed minimum (100545548, '001C')
+PASS
