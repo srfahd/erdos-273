@@ -83,3 +83,11 @@ python3 -B audit.py | diff -u audit.txt -
 In the contradiction argument with six classes present, [covering traces of 210](proof.md) determines the two possible inventories up to one choice among three labels. It forces $B$ to be full and $a_{70}\equiv a_{210}\equiv a_{60}\pmod5$. [The two-column argument](all156.md) gives all 156 possible private residues for 150 and another 84 for 100 in $R_0$. The sharpened lower bounds for the private residues of the six labels are 45 in $P$ and 40 in $Q$.
 
 With [distinct digits of 70 and 210](distinct.md), at least eight of the seventeen classes must occur. Equality forces all four quarters in $B$ and at least twelve private residues **each** for 70 and 210 in $R_1$. [A calculation on six columns](density.md) then gives at least 114 private residues for 100 and 150 together. See also the [joint exposure bound](../private32V/exchange.md) with the number of absences counted across these same seventeen labels.
+
+## Earlier search over inventories
+
+The [strip search](seven.py) takes the absent labels passing the preliminary capacity bound, with 180 present. For each inventory it tries to cover a trace modulo 420 or 840 by placing those labels. On the trace $x+dj$ each option for $m$ fixes $j$ modulo $m/\gcd(m,d)$. The script checks every successful assignment by the original congruences. The [counts](seven.txt) are keyed by capacity and the two successes, in that order. Of 692 candidates with seven present, 606 passed the test for covering a trace modulo 420. The 86 without such a construction illustrate the limit of this method. The [comparison by charges](../nineV/README.md) excludes all 692 independently.
+
+~~~sh
+python3 -B seven.py | diff -u seven.txt -
+~~~
