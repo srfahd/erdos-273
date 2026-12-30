@@ -1,0 +1,22 @@
+placements 36864 [('BD', 3072), ('BFi0', 48), ('BFi2', 96), ('BFi4', 48), ('BFo', 1344), ('BLi', 384), ('BLo', 2688), ('BR', 4608), ('CD', 6144), ('CFi0', 96), ('CFi2', 192), ('CFi4', 96), ('CFo', 2688), ('CLi', 768), ('CLo', 5376), ('CR', 9216)]
+BD 104 omissions 13
+CD 104 omissions 13
+BR 183 omissions 23
+CR 183 omissions 23
+BLi 164 omissions 17
+CLi 164 omissions 17
+BLo 87 omissions 16
+CLo 87 omissions 16
+BFi0 126 omissions 17
+CFi0 126 omissions 17
+BFi2 145 omissions 16
+CFi2 145 omissions 16
+BFi4 145 omissions 16
+CFi4 145 omissions 16
+BFo 96 omissions 17
+CFo 96 omissions 17
+projections 503552 physical cells with multiplicity 34092
+records [('D', 3086), ('H', 1802), ('eq', 1618), ('p', 2100)]
+fast (1510423881, 'BR')
+signed (1510423885, 'BR')
+PASS
