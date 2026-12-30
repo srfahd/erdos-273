@@ -1,0 +1,8 @@
+residues 881216 physical 232 rank 1088
+70 depths [((), 210), ((1,), 2368), ((3,), 28)]
+averages 0 exact 0 rounded up by one 0
+distinct grouped 202 split prices 104434 direct depths [2, 3, 4]
+cases 28 tests 2606 grouped 816
+fast minimum 548674192 012-3-F-112
+signed minimum 548674192 012-3-F-112
+PASS

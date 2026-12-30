@@ -106,9 +106,9 @@ def install():
     core.request=request
 
 
-def run(tag,cert,bounds):
+def run(tag,cert,bounds,permit=allowed):
     code=code_for(tag)
-    core.allowed=lambda m,r,x,u,c:allowed(tag,m,r,x,u,c)
+    core.allowed=lambda m,r,x,u,c:permit(tag,m,r,x,u,c)
     keys=[(k,v) for k,v in cert if k[0]=="p"]
     req=[request(k,code,cut) for k,v in keys]
     jobs={r:price(r) for r in set(req)}

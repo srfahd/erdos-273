@@ -39,7 +39,7 @@ def options(s):
     def key(y,h,v):
         parts=(0,y%3,h,v%3)
         return tuple(parts.index(i) for i in parts),y==v
-    thirds=range(3) if s[-1]=="1" else (9,)
+    thirds=range(3) if s[3]=="1" else (9,)
     reps=tuple(check.choices(s))
     assert all(0<=y<2 and h in thirds and 0<=v<9 for y,h,v in reps)
     assert {key(*t) for t in product(range(9),thirds,range(9))}=={key(*t) for t in reps}
@@ -118,13 +118,13 @@ def profile(z,caps,a,b,c,n):
         assert computed==(losses[0],high,pure,0)
 
 
-def run():
+def run(check=check,coverage=coverage,project=project,weights=None):
     assert sys.argv[3:]==["--signed"]
     coverage()
     check.core.tables(Path(sys.argv[1]))
     check.install()
     view=type("Profile",(),dict(code_for=check.code_for,cell=check.cell,b=check.prev.b))
-    weights=check.base.certificates(check.here,check.tags)
+    if weights is None:weights=check.base.certificates(check.here,check.tags)
     residues=0
     totals,averages,splits,samples={},set(),set(),{}
     frequency=Counter()
