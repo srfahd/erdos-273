@@ -16,6 +16,8 @@ Now suppose 150 lies in $R_0$ and 210 lies in $R_1$. A quarter is one of the fou
 
 The new proof eliminates all 32 ordered pairs of three-quarter witness sets across the two orientations. It uses [the location of 420](patterns/thirds420/README.md) to force [opposite halves for 420 and 88](patterns/other420/README.md). In the remaining branch the [ordinary comparisons](patterns/odd88R0/README.md) and [the common digit of 70 and 210](patterns/together/README.md) give incompatible requirements on whether 126 and 198 occupy the same third of the progression of 42. The [case check](patterns/oneFull/cases.txt) covers 22 tables and 676 comparisons, including the earlier six-quarter bound. All these statements are conditional on the frame and estimates above.
 
+[Adding absent classes](patterns/sixReserves/README.md) gives further restrictions. If the two witness counts sum to six, then 280, 420, 600 and at least two of 240, 400 and 1200 must occur. The [new diagnostic for two and four quarters](patterns/fourTwo/README.md) records sixteen unsuccessful comparisons for these remaining sizes.
+
 | Hypothesis in this placement of 150 and 210 | Consequence |
 |---|---|
 | Any orientation | [At least two of 250, 280 and 420 are odd](patterns/twoOdd/README.md). |

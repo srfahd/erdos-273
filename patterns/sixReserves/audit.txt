@@ -1,0 +1,4 @@
+available moduli 22
+quarter placements 1160
+admitted inventories by sizes 56
+PASS
