@@ -1,0 +1,8 @@
+ninths [0, 1, 1, 0, 1, 1, 0, 1, 1]
+projections 377664 physical cells with multiplicity 31896
+clips [(88, 50)]
+records [('D', 2146), ('H', 1268), ('eq', 1238), ('p', 1422)]
+support [((0, ()), 168), ((0, (1,)), 218), ((1, (1,)), 446)]
+fast (2003252462, '3XLB1H')
+signed (2003252462, '3XLB1H')
+PASS
