@@ -1,0 +1,6 @@
+available at 126 18 other labels 19
+R0 60 quotas 5 17 5 13 additional cell 8 20 8 16
+R0 F quotas 7 16 7 12 additional cell 10 20 10 16
+base -881351462776 savings 297316712783 361147928179 233094545018 lower floor 10207723204
+placement 555T 111 tests 102 direct floor 10207723206
+PASS
