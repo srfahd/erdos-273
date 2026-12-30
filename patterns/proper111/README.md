@@ -54,9 +54,11 @@ For each fixed list in each domain, maximize each of the fourteen gains separate
 
 For [one finer configuration](../closePilotV/README.md) with 270 in the progression of 30, the locations of 352 and 400 give an exclusion in 25 comparisons. Its hypotheses specify only part of a single tuple, so this does not remove a whole tuple from the count. The proof of the placements above does not depend on these 25 comparisons.
 
+A [further comparison at 180](../half180V/README.md) shows that 180 occurs and, in region 0, agrees with 28 modulo 4. The table above groups the two halves of 180 together and its exterior group includes actual exterior placements. The upper bound therefore stays the same. [Three numerical tests](../frontierV/README.md) record an unresolved example with 270 in the progression of 42.
+
 ## Reproduction
 
-The [summary](check.txt) separates the 189 direct comparisons for the pair restrictions from 533 further comparisons. It counts 18,310 and 46,819 regional tests respectively, with repetitions when using one list against several restrictions. No GPU or optimizer is required. The source tables and individual audit instructions are linked above. The replay covers the new tables in this section. The hypotheses and earlier results have their own verifiers.
+The [summary](check.txt) separates the 189 direct comparisons for the pair restrictions from 556 further comparisons. It counts 18,310 and 49,268 regional tests respectively, with repetitions when using one list against several restrictions. No GPU or optimizer is required. The source tables and individual audit instructions are linked above. The replay covers the new tables in this section. The hypotheses and earlier results have their own verifiers.
 
 Follow [the input and build instructions](../oneFull/README.md#running-the-22-tables-together) with assertions enabled in this directory.
 
@@ -66,4 +68,4 @@ python3 -B replay.py | diff -u check.txt -
 python3 -B replay.py --parallel 4 --full "$NOTE25" "$UPDATE"
 ~~~
 
-The first two commands use only local data. The last recomputes both arithmetic modes and the audits and checks the transcripts byte for byte. It should end with `PASS 67 transcripts`.
+The first two commands use only local data. The last recomputes both arithmetic modes and the audits and checks the transcripts byte for byte. It should end with `PASS 70 transcripts`.

@@ -31,6 +31,7 @@ groups={
     "alignRightV":14,
     "triple420V":20,
     "closePilotV":25,
+    "half180V":23,
 }
 
 
