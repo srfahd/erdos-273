@@ -12,6 +12,8 @@ Assume [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) an
 
 Without fixing the witness sets, **[there must be a first witness in the quarter of 40](patterns/locate270T/quarter.md)**. The classes at 100 and 150 agree modulo 5 and differ modulo 25. On a single fibre, private points of 10, 30, 40, 60, 100 and 150 represent at least fourteen different pairs of residues modulo 25 and 7. The class at 600 has a private point. Removing the classes at 240, 400, 600 and 1200 exposes [between four and ten residues modulo 1200](patterns/locate270T/quarter.md#a-test-for-reassignment-modulo-1200).
 
+The [local grid examples](patterns/local111/README.md) realize all fourteen pairs of witness sets allowed by the size bounds and this compulsory quarter, including both reassignment inequalities. They leave the contributions of the other moduli unspecified.
+
 ### Intermediate result on 180 when 270 lies with 42
 
 Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), consider word `0100100`, geometry `555T`, orientation `111`, 150 with 30 and 210 with 42 modulo 6, and witness sets `023` and `0123`. **If 270 lies with 42 modulo 6, then 270 agrees with 30 modulo 5 and 180 agrees with 30 modulo 6 and with 28 modulo 4.** This fixes the residue of 180 modulo 12. The two digits of 180 and 150 modulo 5 are those of 40 and 100 in some order.

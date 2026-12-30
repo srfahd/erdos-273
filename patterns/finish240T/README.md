@@ -24,9 +24,9 @@ Normalize 180 to third zero of region 0. Put 240 on eighth 3 there, exchanging t
 
 In region 1 put [126 and 378](../union126T/README.md) in third zero. Let $h$ be the half of 396 and $d$ the [common third of 198 and 396](../union198T/README.md). If this third is nonzero, interchange the two other thirds to make $d=1$. At 396 prescribe transformed address $2h$ modulo 4 in region 1.
 
-Write $r$ for the quarter of 88. Interchanging quarters 0 and 2 gives $r=0,1,3$. Prescribe transformed residue $2r$ modulo 8 at 88. If $r=0$, prescribe only [the half $H_0$ of 280](../half280T/README.md), writing $s=9$ and using no physical mark for 280. If $r=1,3$, we can still exchange quarters 0 and 2. Thus put 280 on quarter $s=0$, prescribing transformed residue zero modulo 8.
+Write $r$ for the quarter of 88. Interchanging quarters 0 and 2 gives $r=0,1,3$. Prescribe transformed residue $2r$ modulo 8 at 88. If $r=0$, prescribe only [the half of 28 at 280](../half280T/README.md), writing $s=9$ and using no physical mark for 280. If $r=1,3$, we can still exchange quarters 0 and 2. Thus put 280 on quarter $s=0$, prescribing transformed residue zero modulo 8.
 
-The first four digits of each tag are $hdrs$. Prescribe only [the half $H_0$ of 112](../right112T/README.md) and region 1 at 336 unless the tag starts with `1130`. In this last case [336 also lies on $H_0$](../half336T/README.md). Append the eighths $u,v$ of 112 and 336, respectively. By exchanging children within the even quarters, take
+The first four digits of each tag are $hdrs$. Prescribe only [the half of 28 at 112](../right112T/README.md) and region 1 at 336 unless the tag starts with `1130`. In this last case [336 also lies on the half of 28](../half336T/README.md). Append the eighths $u,v$ of 112 and 336, respectively. By exchanging children within the even quarters, take
 
 ```math
 u\in\{0,2\},\qquad v\in\{0,2,u+4\}.
