@@ -12,7 +12,7 @@ This does not require the witness to be in the quarter of 40. Two different lift
 
 ## Proof
 
-The [first exclusion](../close02/README.md) handles `101`. For `111`, if $A$ avoids the half of 100, again the [six-quarter bound](../sixQuarters/README.md) gives $A=\{0,2\}$ and $B=\{0,1,2,3\}$. This orientation puts 60 on the half of 100.
+The [first exclusion](../close02/README.md) handles `101`. For `111`, if $A$ avoids the half of 100, again the [six-quarter bound](../sixQuarters/README.md) gives $A=\lbrace 0,2\rbrace$ and $B=\lbrace 0,1,2,3\rbrace$. This orientation puts 60 on the half of 100.
 
 Use [the placement of 126](../force126T/README.md) and [the agreement at 5](../allLeft/README.md) of 70 and 210. For this orientation [five parities and the two half restrictions](../mirror02/README.md), [the placement of 462 and 600](../mirror88/README.md), [six more placements](../place111/README.md) and [270 in region 0](../first270/README.md) give the same list of restrictions as for the first exclusion. In particular put 280 in quarter 0, keep 600 free on both large regions and use all three region and half pairs for 420 with all four quarters of 88.
 

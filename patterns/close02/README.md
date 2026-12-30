@@ -10,7 +10,7 @@ Assume [the frame and placements of the full-set theorem](../oneFull/README.md#c
 
 ## Proof
 
-Write $H_0$ for quarters 0 and 2, the half of 28, and $H_1$ for quarters 1 and 3, the half of 100. If $A$ avoids $H_1$, the [six-quarter bound](../sixQuarters/README.md) gives $A=\{0,2\}$ and $B=\{0,1,2,3\}$. We exclude this pair of sets.
+Write $H_0$ for quarters 0 and 2, the half of 28, and $H_1$ for quarters 1 and 3, the half of 100. If $A$ avoids $H_1$, the [six-quarter bound](../sixQuarters/README.md) gives $A=\lbrace 0,2\rbrace$ and $B=\lbrace 0,1,2,3\rbrace$. We exclude this pair of sets.
 
 1. Use [the placement of 126](../force126T/README.md), [the common digit of 70 and 210](../allLeft/README.md), [six parities](../anchor02/README.md), [the placement of 600](../even600/README.md), [six further placements](../place02/README.md) and [the location of 270](../left270/README.md). In particular 250 is odd, 270 is in $R_0$, and 126, 198, 330, 378 and 396 are in $R_1$.
 2. By [the two half restrictions](../halves02/README.md), 280 lies in $H_0$. Simultaneously interchanging quarters 0 and 2 preserves the witness sets, the quarter of 40 and all compulsory halves. Put 280 in quarter 0. For 420 the possible pairs $(v,h)$ of region and half are $(0,0),(1,0),(1,1)$. Test each pair with each quarter $r=0,1,2,3$ of 88. No further interchange of 0 and 2 is needed. Leave 600 free to choose either region and any quarter. Its contribution is bounded by the maximum over its allowed projected addresses for the weighted sum of tests.

@@ -4,7 +4,7 @@
 
 ## Conditional theorem
 
-Assume [the frame and placements of the full-set theorem](../oneFull/README.md#conditional-theorem) with word `0100100`, geometry `555T`, orientation `101`, 150 in $R_0$ and 210 in $R_1$. Let the two sets of [witnessing quarters](../liftR1/README.md#two-tests-on-the-same-grid) be $A=\{0,2\}$ and $B=\{0,1,2,3\}$. In this orientation 28 and 60 meet the same half of the odd integers. The class at 40 meets quarter 1 and 100 meets quarters 1 and 3.
+Assume [the frame and placements of the full-set theorem](../oneFull/README.md#conditional-theorem) with word `0100100`, geometry `555T`, orientation `101`, 150 in $R_0$ and 210 in $R_1$. Let the two sets of [witnessing quarters](../liftR1/README.md#two-tests-on-the-same-grid) be $A=\lbrace 0,2\rbrace$ and $B=\lbrace 0,1,2,3\rbrace$. In this orientation 28 and 60 meet the same half of the odd integers. The class at 40 meets quarter 1 and 100 meets quarters 1 and 3.
 
 **The six classes at 112, 240, 280, 336, 420 and 462 occur and are odd.** Among these, the four classes with modulus divisible by 3 lie in $R_0$ or $R_1$.
 

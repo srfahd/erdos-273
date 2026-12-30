@@ -1,0 +1,8 @@
+residues 440608 physical 127 rank 579
+averages 43 exact 22217 rounded up by one 14
+distinct grouped 252 split prices 130284 direct depths [2, 3, 4]
+positive 6 tests 633 grouped 232
+negative 8 tests 1259 grouped 422
+fast minimum positive (1239465059, '111-even420q0')
+signed minimum positive (1239465059, '111-even420q0')
+PASS

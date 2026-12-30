@@ -1,0 +1,14 @@
+model orientation region 126 minimum_N_by_quarter thresholds witnesses trials
+initial 101 R0 off 6 1 6 7 2 2 2 2 023 640
+initial 101 R1 off 2 2 2 2 2 2 2 2 0123 2835
+initial 101 R1 on 2 2 2 2 2 2 2 2 0123 8225
+initial 111 R0 off 6 1 6 7 2 2 2 2 023 515
+initial 111 R1 off 2 2 2 2 2 2 2 2 0123 2835
+initial 111 R1 on 2 2 2 2 2 2 2 2 0123 8225
+extra 101 R0 off 6 1 6 7 2 2 3 2 023 2320
+extra 101 R1 off 2 3 3 3 2 3 3 3 0123 2835
+extra 101 R1 on 2 3 3 3 2 3 3 3 0123 8225
+extra 111 R0 off 6 1 6 7 2 2 3 2 023 2195
+extra 111 R1 off 2 3 3 3 2 3 3 3 0123 2835
+extra 111 R1 on 2 3 3 3 2 3 3 3 0123 8225
+PASS

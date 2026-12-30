@@ -4,7 +4,7 @@
 
 ## Conditional theorem
 
-Assume [the frame and placements of the full-set theorem](../oneFull/README.md#conditional-theorem) with word `0100100`, geometry `555T`, orientation `111`, 150 in the progression $R_0$ of 30 and 210 in the progression $R_1$ of 42. Assume the sets of [witnessing quarters](../liftR1/README.md#two-tests-on-the-same-grid) are $A=\{0,2\}$ and $B=\{0,1,2,3\}$. In this orientation 40 meets quarter 1 and both 60 and 100 use the half opposite to that of 28.
+Assume [the frame and placements of the full-set theorem](../oneFull/README.md#conditional-theorem) with word `0100100`, geometry `555T`, orientation `111`, 150 in the progression $R_0$ of 30 and 210 in the progression $R_1$ of 42. Assume the sets of [witnessing quarters](../liftR1/README.md#two-tests-on-the-same-grid) are $A=\lbrace 0,2\rbrace$ and $B=\lbrace 0,1,2,3\rbrace$. In this orientation 40 meets quarter 1 and both 60 and 100 use the half opposite to that of 28.
 
 **The classes at 112, 240, 280, 336 and 420 occur and are odd. The class at 280 lies in the half of 28. If 420 lies in $R_0$ it also lies in this half.** Each of 240, 336 and 420 lies in $R_0$ or $R_1$.
 

@@ -4,7 +4,7 @@
 
 ## Conditional theorem
 
-Assume [the hypotheses of the parity tests](../parity13/README.md#conditional-theorem) with $A=\{1,3\}$ and $B=\{0,1,2,3\}$.
+Assume [the hypotheses of the parity tests](../parity13/README.md#conditional-theorem) with $A=\lbrace 1,3\rbrace$ and $B=\lbrace 0,1,2,3\rbrace$.
 
 **In both orientations 280 lies in the half of 28. If 420 lies in $R_0$ it also lies in this half. The class at 600 occurs and lies in $R_0$ or $R_1$.**
 

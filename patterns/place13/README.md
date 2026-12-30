@@ -4,7 +4,7 @@
 
 ## Conditional theorem
 
-Assume [the frame and placements of the full-set theorem](../oneFull/README.md#conditional-theorem) with word `0100100`, geometry `555T`, orientation `101` or `111`, 150 in the progression $R_0$ of 30 and 210 in the progression $R_1$ of 42. Suppose the sets of witnessing quarters are $A=\{1,3\}$ and $B=\{0,1,2,3\}$.
+Assume [the frame and placements of the full-set theorem](../oneFull/README.md#conditional-theorem) with word `0100100`, geometry `555T`, orientation `101` or `111`, 150 in the progression $R_0$ of 30 and 210 in the progression $R_1$ of 42. Suppose the sets of witnessing quarters are $A=\lbrace 1,3\rbrace$ and $B=\lbrace 0,1,2,3\rbrace$.
 
 **The class at 250 occurs and is odd. The class at 270 occurs in $R_0$. The classes at 198, 330, 378 and 396 occur in $R_1$.**
 

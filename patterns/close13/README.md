@@ -10,7 +10,7 @@ Assume [the frame and placements of the full-set theorem](../oneFull/README.md#c
 
 ## Proof
 
-The [exclusion of the pair 02 and 0123](../close111/README.md) already gives a witness in the half of 100. If $A$ missed the other half, the [six-quarter bound](../sixQuarters/README.md) would give $A=\{1,3\}$ and $B=\{0,1,2,3\}$. In this case 70 and 210 [agree modulo 5](../allLeft/README.md) and can again be grouped throughout region 1 when the cap permits.
+The [exclusion of the pair 02 and 0123](../close111/README.md) already gives a witness in the half of 100. If $A$ missed the other half, the [six-quarter bound](../sixQuarters/README.md) would give $A=\lbrace 1,3\rbrace$ and $B=\lbrace 0,1,2,3\rbrace$. In this case 70 and 210 [agree modulo 5](../allLeft/README.md) and can again be grouped throughout region 1 when the cap permits.
 
 Use [the placement of 126](../force126T/README.md), [the placements of 250, 270, 198, 330, 378 and 396](../place13/README.md), [the parity tests](../parity13/README.md) and [the location of 280, 420 and 600](../halves13/README.md). These give the same restrictions on the other classes as in the [first exclusion](../close02/README.md#proof). Again put 280 in quarter 0, keep 600 free on both large regions and test the three remaining region and half pairs for 420 with all four quarters $r$ of 88. This gives twelve comparisons in each orientation.
 

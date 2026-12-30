@@ -4,7 +4,7 @@
 
 ## Conditional theorem
 
-Assume [the hypotheses for orientation 111 with two and four witnessing quarters](../mirror02/README.md#conditional-theorem), in particular $A=\{0,2\}$ and $B=\{0,1,2,3\}$.
+Assume [the hypotheses for orientation 111 with two and four witnessing quarters](../mirror02/README.md#conditional-theorem), in particular $A=\lbrace 0,2\rbrace$ and $B=\lbrace 0,1,2,3\rbrace$.
 
 **The classes at 462 and 600 occur and lie in $R_0$ or $R_1$.**
 
