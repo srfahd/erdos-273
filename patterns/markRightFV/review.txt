@@ -1,0 +1,6 @@
+clipped prices 28952 [(0, 20494), (1, 8458)]
+region and lift reduction [((0, 6), 152), ((0, 11), 120), ((1, 0), 74), ((1, 1), 146), ((1, 6), 176)]
+distinct requests 145
+tests 668 prices 345356
+rounded excess [(0, 341744), (1, 3612)]
+PASS

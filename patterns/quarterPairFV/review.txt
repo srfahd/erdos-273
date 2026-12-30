@@ -1,0 +1,4 @@
+affected tests [(2, 118), (3, 131)]
+distinct requests 137
+price excess [(0, 70371), (1, 458)]
+PASS

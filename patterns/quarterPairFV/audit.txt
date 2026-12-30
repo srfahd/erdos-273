@@ -1,0 +1,3 @@
+physical cells with multiplicity [('3N0', 13104), ('3NB', 8784), ('3NC', 8784)]
+total 30672
+PASS
