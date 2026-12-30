@@ -1,0 +1,8 @@
+addresses 975632
+cases 31
+cells 176436
+clipped 121
+positive mixed profiles 47
+swapped thirds 153
+tests 3778
+PASS
