@@ -1,0 +1,10 @@
+remaining groups [('012', 3, '00', 'C'), ('012', 3, '00', 'D'), ('013', 3, '00', 'C'), ('013', 3, '00', 'D')]
+residues 1070048 physical 785 rank 1185
+physical positions 367776
+70 depths [((), 291), ((1,), 3098), ((3,), 8)]
+averages 0 exact 0 rounded up by one 0
+distinct grouped 172 split prices 88924 direct depths [2, 3, 4]
+cases 34 tests 3397 grouped 766
+fast minimum 361241556 013-3-2B000
+signed minimum 361241556 013-3-2B000
+PASS

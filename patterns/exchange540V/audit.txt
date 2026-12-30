@@ -1,0 +1,4 @@
+region 0 moves 2700 slot allocations 168660 overlapping pairs 180 empty allocations 2700
+region 1 moves 5400 slot allocations 199800 overlapping pairs 0 empty allocations 5400
+transfers 97200
+PASS

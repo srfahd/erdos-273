@@ -1,0 +1,2 @@
+original addresses 5184 tags 112 physical cells 80640
+raw checks 60 PASS
