@@ -1,0 +1,10 @@
+configurations 4032
+residues 1290352 physical 322 rank 1300
+averages 10 exact 5161 rounded up by one 9
+distinct grouped 263 split prices 135971 direct depths [2, 3, 4]
+positive 41 tests 4296 grouped 1023
+fast minimum positive (62754940, '0-00-378-1-h1')
+fast minimum reduced (-24982574183, '3-11-240-0-a')
+signed minimum positive (62754940, '0-00-378-1-h1')
+signed minimum reduced (-24982574183, '3-11-240-0-a')
+PASS

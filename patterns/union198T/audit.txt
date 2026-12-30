@@ -1,0 +1,6 @@
+pairs 81 residues 188832 physical 184 rank 175
+merged 27 exact 13467 rounded up by one 492
+cases 6 tests 519 grouped 80
+fast minimum (5978079019, '31')
+signed minimum (5978079019, '31')
+PASS
