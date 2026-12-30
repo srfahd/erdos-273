@@ -1,0 +1,7 @@
+triples 81 residues 314720 physical 192 rank 312
+averages 6 exact 3099 rounded up by one 3
+distinct grouped 94 split prices 48598 direct depths [2, 3, 4]
+tests 1034 grouped 198
+fast minimum (12055689270, 'T3D')
+signed minimum (12055689271, 'T3D')
+PASS

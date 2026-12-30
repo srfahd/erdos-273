@@ -1874,3 +1874,7 @@ Conservamos las hipótesis del [resumen de la rama](patterns/joint023/README.md)
 **270 en la región de 30.** [378 y 396 deben estar en la región de 42, y 240 ha de ser impar](patterns/moreLeftT/README.md). Todos ellos tienen punto privado. Se verificaron 41 comparaciones y la cobertura de 4032 configuraciones del argumento. El crédito reducido por sí solo no basta para todas ellas. La revisión incluyó la precedencia entre los subcasos dependientes. Ahora las tres restricciones valen en las dos regiones de 270.
 
 **Siguiente paso.** Aplicar la nueva restricción de tercios a las asignaciones restantes de 270 y comprobar si la misma fusión funciona en la región complementaria.
+
+**Si 180 y 270 están junto a 42, [los dos usan el dígito de 30 módulo 5 y necesariamente ocupan tercios distintos](patterns/digit180T/README.md).** El punto privado de 180 impide el dígito de 10. En la mitad de 60 se han separado el levantamiento de 100 contenido en la fila de 180, la fila de 40 repetida y la pareja de 70 y 210 contenida en 180. La misma estimación del levantamiento funciona en el noveno de 270 cuando 180 está en esta región. Las diez comparaciones pasaron la revisión de la prueba, la reproducción numérica exacta y la auditoría. La coincidencia de tercios impediría el punto privado de 270 en esta mitad.
+
+**Siguiente paso.** Con los dos tercios distintos, conservar a la vez el de 126 y los octavos de 112 y 240. Quedan posibles 180 par, 180 junto a 30 en la mitad de 28 y 180 junto a 42 en la mitad de 60.
