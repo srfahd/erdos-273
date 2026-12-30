@@ -6,6 +6,14 @@
 
 ## Latest results
 
+### Five distinct digits in orientation 111
+
+Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take the remaining word `0100100`, [geometry `555T`](patterns/loss0100/README.md#geometry), 150 with 30 and 210 with 42 modulo 6. **In orientation `111`, [the classes at 10, 30, 40, 60 and 100 use all five different residues modulo 5](patterns/other100T/README.md).** This holds without prescribing the witness sets or the location of 270.
+
+For the narrower configuration `111-023-0123`, [270 has a private point on the half of 28](patterns/private270T/README.md). This forces both 180 and 540 to occur. In either region of 270, the classes at 250 and 280 are odd and those at 198 and 330 have private points in the progression of 42. The [two-region proof and table of digits](patterns/joint023/README.md) give the additional restrictions in each region.
+
+Both regions remain open. The [replay driver](patterns/joint023/README.md#reproduction) separates 246 positive comparisons from [five inconclusive ones](patterns/joint023/README.md#unresolved-cases). The counts concern this series of proofs. The project still has 175 unresolved targets from [Pérez's 176-target list](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt).
+
 ### Three quarters for 150 and a necessary class at 240 in 555T
 
 Assume [the frame for the twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). In the remaining word `0100100` write $R_0,R_1$ for the progressions of 30 and 42 modulo 6 respectively. **In [geometry `555T`](patterns/loss0100/README.md#geometry), [126 must lie with 42](patterns/force126T/README.md) and must differ from it modulo 7.** This holds in every orientation, independently of 150 and 210.
