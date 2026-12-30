@@ -10,7 +10,7 @@ Assume [the three-quarter hypotheses](../all378/README.md#conditional-theorem). 
 
 ## Addresses and witnesses
 
-Apply [the placements of 250, 270, 280 and 420](../allPair/README.md), [those of 198, 330 and 396](../allThree/README.md), [the four further odd classes](../allOdd/README.md) and [the location of 270](../thirds270/README.md). Use also [378](../all378/README.md) and [126](../force126T/README.md) in $R_1$. Both [336 and 462 are in $R_1$](../allMore/README.md). In transformed coordinates use the following projected restrictions, in addition to the basic word, geometry and orientation.
+Apply [the placements of 250, 270, 280 and 420](../allPair/README.md), [those of 198, 330 and 396](../allThree/README.md), [the four further odd classes](../allOdd/README.md) and [the location of 270](../thirds270/README.md). Use also [378](../all378/README.md) and [126](../force126T/README.md) in $R_1$. Both [336 and 462 lie with 42](../allMore/README.md). In transformed coordinates use the following projected restrictions, in addition to the basic word, geometry and orientation.
 
 | Labels | Restriction |
 |---|---|

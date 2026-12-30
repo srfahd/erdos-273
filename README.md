@@ -6,13 +6,15 @@
 
 ## Latest results
 
-### Six quarters in orientations 101 and 111 of 555T
+### A full set of quarters in orientations 101 and 111 of 555T
 
 Assume [the frame for the twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). In the remaining word `0100100` write $R_0,R_1$ for the progressions of 30 and 42 modulo 6 respectively. **In [geometry `555T`](patterns/loss0100/README.md#geometry), [126 must lie with 42](patterns/force126T/README.md) and must differ from it modulo 7.** This holds in every orientation, independently of 150 and 210.
 
 Now suppose 150 lies in $R_0$ and 210 lies in $R_1$. A quarter is one of the four odd residues modulo 8. Count separately for 150 and 210 the quarters containing a private point, an integer covered by that class alone. In all eight orientations [150 needs at least two quarters](patterns/quarters150/README.md), [210 needs at least two and the counts sum to at least five](patterns/fiveQuarters/README.md).
 
-**In `101` and `111` [the counts sum to at least six](patterns/sixQuarters/README.md)**, so at least two quarters have private points of both classes in their respective progressions. The proof gives the same bounds for the stronger [simultaneous tests modulo 25 and 7](patterns/liftR1/README.md#two-tests-on-the-same-grid).
+**In `101` and `111`, [at least one of the classes at 150 and 210 has private points in every odd residue modulo 8](patterns/oneFull/README.md).** The same class works for all four quarters. In fact one of the two [grid tests modulo 25 and 7](patterns/liftR1/README.md#two-tests-on-the-same-grid) admits witnesses in all four quarters. The other test needs at least two by [the six-quarter bound](patterns/sixQuarters/README.md).
+
+The new proof eliminates all 32 ordered pairs of three-quarter witness sets across the two orientations. It uses [the location of 420](patterns/thirds420/README.md) to force [opposite halves for 420 and 88](patterns/other420/README.md). In the remaining branch the [ordinary comparisons](patterns/odd88R0/README.md) and [the common digit of 70 and 210](patterns/together/README.md) give incompatible requirements on whether 126 and 198 occupy the same third of the progression of 42. The [case check](patterns/oneFull/cases.txt) covers 22 tables and 676 comparisons, including the earlier six-quarter bound. All these statements are conditional on the frame and estimates above.
 
 | Hypothesis in this placement of 150 and 210 | Consequence |
 |---|---|
@@ -20,9 +22,9 @@ Now suppose 150 lies in $R_0$ and 210 lies in $R_1$. A quarter is one of the fou
 | `101` or `111`, with 100 and 150 equal modulo 25 | [210 has witnesses in every quarter](patterns/sixDigits/README.md). Every odd 280 has a private point in the progression of 42. Every 420 there has private points in both of its quarters. |
 | `101` or `111`, with 70 and 210 different modulo 5 | [250](patterns/union250/README.md), [270, 280 and 420](patterns/unionOdd/README.md) are odd. [198](patterns/union198/README.md) and [330, 378 and 396](patterns/unionThree/README.md) lie with 42. |
 
-The [index](patterns/sixQuarters/index.txt) checks 266 positive comparisons using 28,374 regional tests per arithmetic mode across fifteen tables. These prove separate implications. Both orientations remain open. The [three quarters on each side](patterns/trySix/README.md) and [selected positions of 240](patterns/unionPilot/README.md) illustrate limitations of the saved weights.
+The earlier [index](patterns/sixQuarters/index.txt) checks 266 positive comparisons using 28,374 regional tests per arithmetic mode across fifteen tables. These prove separate implications. Both orientations remain open. The [older diagnostic for three quarters on each side](patterns/trySix/README.md) records an unsuccessful choice of weights for a case [now excluded](patterns/right420/README.md).
 
-Run `python3 -B patterns/sixQuarters/index.py --audits` from the repository root to cross-check the tables and repeat the local audits. The individual proof directories give the replay commands for the weighted inequalities.
+Run `python3 -B patterns/oneFull/cases.py` from the repository root to check the latest partition and both sets of transcripts. Use `python3 -B patterns/sixQuarters/index.py --audits` for the earlier tables. The individual proof directories give the replay commands for the weighted inequalities.
 
 
 ### Only one word remains in the twelve-pair family
