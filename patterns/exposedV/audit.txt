@@ -1,0 +1,6 @@
+period 166320 joint 42 and 66 projections 154
+digit assignments 7920
+size 8 opposite halves 1 same third 0
+size 9 opposite halves 7 same third 1
+size 10 opposite halves 28 same third 8
+PASS
