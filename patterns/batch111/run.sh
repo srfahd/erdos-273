@@ -29,4 +29,4 @@ esac
 if [ "$backend" != cpu ]; then "$tmp/test"; fi
 "${PYTHON:-python3}" -B screen.py "$@" > "$tmp/results"
 cat "$tmp/results"
-diff -u check.txt "$tmp/results"
+diff -u "${EP273_EXPECTED:-check.txt}" "$tmp/results"

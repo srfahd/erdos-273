@@ -1,0 +1,10 @@
+directory comparisons tests
+all180V 280 15117
+absent180V 8 680
+third180V 14 1539
+both180V 14 1302
+bothDigitsV 91 8693
+fifth180V 25 2056
+closeBothV 17 1747
+cross180V 28 2708
+total 477 33842
