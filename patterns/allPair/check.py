@@ -1,0 +1,66 @@
+"""Odd classes forced by the quarter support of 150 and 210."""
+from pathlib import Path
+import gzip
+import json
+import sys
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parent))
+from sixQuarters import check as prev
+
+core,b,cut=prev.core,prev.b,prev.cut
+labels=(250,270,280,420)
+from thirds33.check import cases
+tags=tuple(f"{bits}-{x}-{y}-{m}" for bits in ("101","111") for x,y in cases()
+           if x!="012" or y!="012" for m in labels)
+
+
+def code_for(tag):
+    name,m=tag.rsplit("-",1)
+    code=prev.code_for(name)
+    return code[:-2]+(int(m),)+code[-2:]
+
+
+def allowed(m,r,code,u,c):
+    if m==126:return r%6==4
+    if m==code[-3]:return r%2==1
+    return prev.allowed(m,r,code[:-3]+code[-2:],u,c)
+
+
+def position(z,t,j,k,params):
+    L,h,c=prev.position(z,t,j,k,params[:3]+params[-2:])
+    return L,h+(z==1 and j%3==0),c
+
+
+def install():
+    prev.install()
+    b.positions=position
+    core.allowed=allowed
+
+
+def test(tag,bounds,cert):
+    code=code_for(tag)
+    keys=[(k,v) for k,v in cert if k[0]=="p"]
+    req=[prev.request(k,code,cut) for k,v in keys]
+    jobs={k:prev.price(k) for k in set(req)}
+    count,val=core.check(code,cut,None,cert,bounds,jobs)
+    assert all(not b.envelope(z,l,u,(d,e,f),code)[3]
+               for (_,z,l,u,d,e,f,order),v in keys)
+    prev.price.cache_clear()
+    return tag,count,sum(len(depths)==2 for _,depths,_ in req),val
+
+
+if __name__=="__main__":
+    assert sys.argv[3:] in (["--fast"],["--signed"])
+    note,update=map(Path,sys.argv[1:3])
+    core.tables(note)
+    install()
+    bounds=core.revised(note,update)
+    assert {p.stem for p in here.glob("*.gz")}==set(tags)
+    print("case tests averages margin")
+    for tag in tags:
+        row=test(tag,bounds,json.load(gzip.open(here/(tag+".gz"))))
+        print(*row,flush=True)
+        assert row[-1]>0

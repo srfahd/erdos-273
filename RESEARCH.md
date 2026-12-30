@@ -1738,3 +1738,11 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 * [Nueve comparaciones](patterns/right420/README.md) excluyen 420 en la otra mitad. La relajación inicial para `101` con 88 en el cuarto 3 daba un diagnóstico de aproximadamente −0,00576. Al distinguir el tercio de 198 respecto al de 126 hay que admitir **tres** posiciones relativas para el noveno de 378, pues hay dos tercios posibles fuera del de 126. Con ellos la prueba entera verifica las dos ramas.
 
 **Revisión y alcance.** Se reprodujeron los dos modos enteros, se cotejaron los soportes y los perfiles físicos y dos agentes revisaron el argumento de las marcas incluso cuando los dígitos coinciden. El caso excluido es un representante de diez por orientación entre las parejas de ternas. No se ha eliminado la geometría ni la fila (10,6). El paso siguiente es extender primero las paridades y las localizaciones a las otras nueve parejas antes de dividir sus mitades de 420.
+
+### Posiciones comunes a todos los pares de ternas
+
+**Extensión.** Para los otros nueve representantes por orientación se reproducen cinco pasos de la reducción. En [72 comparaciones](patterns/allPair/README.md) se fuerzan 250, 270, 280 y 420 impares. En [54 comparaciones](patterns/allThree/README.md) se fuerzan 198 y 330 junto a 42, y usando ambos, 396 en esa misma progresión. Otras [72 comparaciones](patterns/allOdd/README.md) fuerzan también 112, 240, 336 y 462 impares. En el caso ya excluido `012/012` se disponía de las implicaciones por separado.
+
+**Los novenos de 270 y 378.** Para [excluir 270 en la región de 42](patterns/thirds270/README.md) se probaron sus dos posiciones relativas al tercio de 126 y para cada una se incluyó el noveno de 378 en la misma fibra. Los 36 márgenes base ya son positivos. Se evaluaron por separado las nueve posiciones de 378 para verificar la reducción a cinco. No fue necesario fijar la posición de 396 para esta prueba. A continuación otras [36 comparaciones](patterns/allMore/README.md) fuerzan 336 y 462 en la región de 42. Los cinco paquetes superaron los dos recálculos y la revisión adversarial.
+
+**Siguiente paso.** Descomponer las restantes ubicaciones de 420 en las dos regiones, empezando por `013/013` con 88 en el cuarto 3. Conservar también el cuarto de 280 en las ramas donde no baste el nuevo conjunto de restricciones.

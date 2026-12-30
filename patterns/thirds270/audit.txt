@@ -1,0 +1,8 @@
+geometries 35 placements 2048 orientations 8
+relative positions 60
+fees 864 residues 1132992 profiles 1358
+comparisons 36 records [('D', 6362), ('H', 3629), ('eq', 3742), ('p', 3673)]
+averages 27
+fast minimum 144878322 111-013-013-1
+signed minimum 144878323 111-013-013-1
+PASS
