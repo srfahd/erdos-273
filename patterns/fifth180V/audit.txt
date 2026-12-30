@@ -1,0 +1,9 @@
+residues 786800 physical 285 rank 823
+physical positions 46368
+70 depths [((), 240), ((1,), 1782), ((3,), 34)]
+averages 3 exact 1548 rounded up by one 3
+distinct grouped 308 split prices 159236 direct depths [2, 3, 4]
+cases 25 tests 2056 grouped 613
+fast minimum 427843383 012-3-F8
+signed minimum 427843383 012-3-F8
+PASS
