@@ -6,6 +6,12 @@
 
 ## Latest results
 
+### Agreement of 70 and 210 in `555T`, orientation `111`
+
+Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T` and orientation `111`. Suppose 150 lies in the progression of 30 modulo 6 and 210 in the progression of 42.
+
+**[70 and 210 agree modulo 5 and differ modulo 7](patterns/common111V/README.md).** Assuming distinct digits forces 270 into the progression of 30 with the digit of 40. Tracking the eighth of 240 then excludes both possible regions for that class. The [71 comparisons](patterns/common111V/check.txt) use 9895 regional tests. See [the replay](patterns/common111V/README.md#reproduction) and [the consequences for 42, 210 and 420](patterns/common111V/exchange.md). The common-digit case remains open.
+
 ### How many of the small moduli are needed?
 
 In [the twelve-pair family](patterns/finish1100/README.md#conditional-theorem) with [Pérez's external estimates](patterns/high389/README.md), **[at least 126 of 506 mixed moduli occur](patterns/massV/README.md)**. Among seventeen specified divisors of 25200 in that list, **at least nine occur**. Both bounds hold across all 35 geometries and eight orientations. These restrictions leave the family open.
@@ -25,9 +31,9 @@ Assume [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) an
 * [A single inequality](patterns/nineV/README.md) already forces nine of the seventeen in this orientation. The [earlier strip arguments](patterns/reserve150V/README.md) describe cases that this inequality rules out.
 * The [batch commands for CPU, Metal and CUDA](patterns/fullA111V/README.md#batch-check) check all 41,570,496 joint choices in the branch with 270 alongside 30. Evaluating the assignment took 0.080 s on Metal and 0.302 s on CPU bitsets on an M2 Max. These times exclude weight search and exact verification. CUDA device execution remains untested.
 
-### Distinct digits of 70 and 210
+### Earlier restrictions for distinct digits of 70 and 210
 
-Under the same frame and region assumptions, now allowing orientations `101` and `111`, suppose 70 and 210 differ modulo 5. [112 and 336 agree with 28 modulo 4, 336 and 462 lie with 42 modulo 6, and 240 is odd](patterns/batchDistinctV/README.md). In `111`, [88 differs from 40 modulo 8](patterns/quarterDistinctV/README.md) and must occupy quarter 3 if 270 lies with 42.
+Under the same frame and region assumptions, now allowing orientations `101` and `111`, suppose 70 and 210 differ modulo 5. [112 and 336 agree with 28 modulo 4, 336 and 462 lie with 42 modulo 6, and 240 is odd](patterns/batchDistinctV/README.md). In `111` these are intermediate steps of the [contradiction for distinct digits](patterns/common111V/README.md). The argument for `101` gives the stated restrictions without that contradiction.
 
 ### Earlier projection for a proper first witness set
 
