@@ -1,0 +1,6 @@
+residues 125888 physical 98 rank 151
+averages 25 exact 12914 rounded up by one 11
+tests 588 without 100 in large regions 136
+fast minimum (41455576925, '111')
+signed minimum (41455576926, '111')
+PASS
