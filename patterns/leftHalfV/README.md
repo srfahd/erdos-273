@@ -6,7 +6,7 @@
 
 Assume [the frame, estimates and placements of the digit comparison](../finish100V/README.md#conditional-theorem). Thus the geometry is `555T` with orientation `111`, 150 in the progression $R_0$ of 30 and 210 in the progression $R_1$ of 42. The first witness set $A$ is proper. Suppose 270 lies in $R_0$.
 
-**Both 112 and 280 occur, and both agree with 28 modulo 4.** In particular their quarters lie in $\{0,2\}$.
+**Both 112 and 280 occur, and both agree with 28 modulo 4.** In particular their quarters lie in $\lbrace0,2\rbrace$.
 
 ## Proof
 

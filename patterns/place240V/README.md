@@ -25,7 +25,7 @@ The [first witness in quarter 1](../locate270T/quarter.md) gives four distinct r
 
 ### Comparison on the physical fibres
 
-Use [the retained support of 150 on $A$](../sixQuarters/README.md#three-quarters-in-a-mixed-test) and leave 210 unchanged. In a region $z$ with binary eighth $t$ and ternary ninth $j$, let $q=t\bmod 4$. Write $k$ for the ninth of 378 in region 1 and $Y$ for $z=p$, $j=y$. The nominal compulsory lengths at 5, 7 and 11 before marking are
+Use [the retained support of 150](../sixQuarters/README.md#three-quarters-in-a-mixed-test) on $A$ and leave 210 unchanged. In a region $z$ with binary eighth $t$ and ternary ninth $j$, let $q=t\bmod 4$. Write $k$ for the ninth of 378 in region 1 and $Y$ for $z=p$, $j=y$. The nominal compulsory lengths at 5, 7 and 11 before marking are
 ```math
 \begin{aligned}
 1000a &=208+200[z=0]+40[t\text{ odd}]+200[q=1]\\[1pt]

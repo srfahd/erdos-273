@@ -19,7 +19,7 @@ For each of the [seven choices](../batch111/README.md#seven-domains) of $A$ and 
 
 ### Physical terms
 
-Use [the retained support of 150 on $A$](../sixQuarters/README.md#three-quarters-in-a-mixed-test) and leave 210 unchanged. Put [126](../force126T/README.md) on third zero of region 1. In region $z$ with binary eighth $t$ and ternary ninth $j$, let $q=t\bmod4$. Write $Y$ for the event $z=0,j=0$ in D or F, and $z=1,j=k$ in R. The nominal individual lengths before marking are
+Use [the retained support of 150](../sixQuarters/README.md#three-quarters-in-a-mixed-test) on $A$ and leave 210 unchanged. Put [126](../force126T/README.md) on third zero of region 1. In region $z$ with binary eighth $t$ and ternary ninth $j$, let $q=t\bmod4$. Write $Y$ for the event $z=0,j=0$ in D or F, and $z=1,j=k$ in R. The nominal individual lengths before marking are
 ```math
 \begin{aligned}
 1000a &=208+200[z=0]+40[t\text{ odd}]+200[q=1]\\[1pt]

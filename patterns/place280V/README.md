@@ -14,7 +14,7 @@ By the [three-quarter theorem](../closeCross/README.md) and [the witness on the 
 
 Suppose 280 is even or absent, giving an absent class a nominal even address. The [pair exclusions](../batch111/README.md) then give 250 odd, both 240 and 270 in the union of the two regions, and 378 in $R_1$. Also [420 lies in that union](../full420/README.md). In transformed coordinates use odd parity for 280, even parity for 250, residue $2r$ modulo 8 for 88, residues in $\lbrace0,4\rbrace$ modulo 6 for 240, 270 and 420 and residue 4 modulo 6 for 378. These are simultaneous restrictions on mixed prices. No region is chosen for 270 or 420.
 
-Use the [retained support of 150 on $A$](../sixQuarters/README.md#three-quarters-in-a-mixed-test) and leave 210 unchanged. Put [126](../force126T/README.md) on third zero of region 1. Count 250 everywhere on the large parity and 378 on ninth $k$ of region 1. For a binary eighth $t$, ternary ninth $j$ and region $z$ the lengths before marking are
+Use the [retained support of 150](../sixQuarters/README.md#three-quarters-in-a-mixed-test) on $A$ and leave 210 unchanged. Put [126](../force126T/README.md) on third zero of region 1. Count 250 everywhere on the large parity and 378 on ninth $k$ of region 1. For a binary eighth $t$, ternary ninth $j$ and region $z$ the lengths before marking are
 ```math
 \begin{aligned}
 1000a &=208+200[z=0]+40[t\text{ odd}]+200[t\bmod4=1]\\[1pt]
