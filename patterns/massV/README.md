@@ -98,7 +98,7 @@ python3 -Bu reviewFinish.py "$NOTE25" "$UPDATE" --signed | diff -u reviewFinish.
 
 ## Batch check
 
-Each of the seventeen moduli can be marked present or absent. The [exporter](export.py) creates one such binary grid for each of the 280 original comparisons, with no external input or solver. These are formal choices before any extra pruning. Among $280\cdot2^{17}=36\,700\,160$ assignments the original inequalities give 36,133,522 contradictions and leave 566,638 unclassified, [with no loss to the narrower representation](screen.txt). These counts precede the refinement of the six rows. They do not measure progress toward the full problem.
+Each of the seventeen moduli can be marked present or absent. The [exporter](export.py) creates one such binary grid for each of the 280 original comparisons, with no external input or solver. These are formal choices before any extra pruning. Among $280\cdot2^{17}=36700160$ assignments the original inequalities give 36,133,522 contradictions and leave 566,638 unclassified, [with no loss to the narrower representation](screen.txt). These counts precede the refinement of the six rows. They do not measure progress toward the full problem.
 
 Use [the CPU and device requirements](../batch111/computing.md#quick-start) and any one of the following commands. All three of the CPU, Metal and CUDA host tests agree on the classifications. On an M2 Max the sums of per-grid median times over three repeats were 0.075 s with CPU bitsets and 0.095 s with Metal. The CPU is preferable here. These times cover only the evaluation of the supplied charges. The [larger placement calculation](../fullA111V/README.md#batch-check) benefits from Metal. CUDA targets the RTX 4090 by default and has not been tested on a device.
 

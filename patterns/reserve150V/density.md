@@ -26,7 +26,7 @@ To compute $d$, list each of the $2^{uv}$ subsets and its possible costs to cove
 
 * In a quarter of $H$, omit the column of 28. The other six always have a private point of 150 by [the four-quarter theorem](../fullA111V/README.md).
 * In a quarter of $K$ with $G=60$, omit **any** one column. The [two-column argument](all156.md#two-private-columns) applies to both 100 and 150 after every addition, using only the agreement at 5 between 70 and 60 and the four-quarter theorem. Thus for each label all seven choices give at least $h$ private residues in the remaining six columns. Each private residue occurs in six counts. Put $k=\lceil7h/6\rceil$, a lower bound per label on this quarter.
-* In a quarter of $K$ with $G=F$, omit the column of 70. This cell covers that column on both traces. Each of the two active lifts must have a private point on a [first witness](../liftR1/README.md#private-columns-in-the-progression-of-30) even after additions, giving at least $h$ residues per label. In this case [150 has 60 private residues on $H$](distinct.md).
+* In a quarter of $K$ with $G=F$, omit the column of 70. This cell covers that column on both traces. Each of the two active lifts must have a private point on a [first witness](../liftR1/README.md#private-columns-in-the-progression-of-30) even after additions, giving at least $h$ residues per label. In this case [150 has 60 private residues](distinct.md) on $H$.
 
 For $G=60$ we obtain $2h+2k$ for 150 and $2k$ for 100. For $G=F$ the corresponding numbers are $60+2h$ and $2h$. The private sets are disjoint since both moduli divide 25200. The [eight profiles](distinct.txt) give the following bounds in order. A dash indicates [an excluded digit assignment](distinct.md).
 
