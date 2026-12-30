@@ -12,7 +12,7 @@ Assume [the frame for the twelve pairs represented by (10,6)](../trim88/README.m
 
 A first witness is a fibre, obtained by fixing the binary and ternary coordinates, on which the active low labels of types 5, 7, 25 and 35 cannot cover the remaining grid with one fewer lift modulo 25. Thus 150 has a private point on such a fibre. If it did not, the actual positions of the other labels would suffice.
 
-Suppose $A$ misses a quarter. By the [three-quarter theorem](../closeCross/README.md) it misses exactly one, and by the [full-set alternative](../oneFull/README.md) the second witness set $B$ contains all four. Quarter 1 of 40 is [already known to belong to $A$](../locate270T/README.md). Exchanging the two quarters of the half of 28 simultaneously on all labels gives the two remaining representatives `012` and `013`.
+Suppose $A$ misses a quarter. By the [three-quarter theorem](../closeCross/README.md) it misses exactly one, and by the [full-set alternative](../oneFull/README.md) the second witness set $B$ contains all four. Quarter 1 of 40 is [already known](../locate270T/README.md) to belong to $A$. Exchanging the two quarters of the half of 28 simultaneously on all labels gives the two remaining representatives `012` and `013`.
 
 Apply [the simultaneous placement theorem](../proper111/README.md). In particular 270 is present in $R_0$ or $R_1$. The [position of 180](../position180V/README.md), the [quarter of 88](../quarter88V/README.md) and the [positions of 240 and 336](../frontier64V/README.md) leave a projection with 48 representatives. The split below treats entire families including their unspecified finer positions.
 

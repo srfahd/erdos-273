@@ -22,7 +22,7 @@ This counts the two columns with multiplicity even on a common eighth. The cap o
 
 ### Exhaustion
 
-The two children of any quarter may be exchanged together with all their descendants. Use this to put $e$ in $\{0,2\}$. If 336 is in the same quarter, $i$ is $e$ or $e+4$. Otherwise take $i=2-e$. These permutations preserve all other prescribed addresses.
+The two children of any quarter may be exchanged together with all their descendants. Use this to put $e$ in $\lbrace 0,2\rbrace$. If 336 is in the same quarter, $i$ is $e$ or $e+4$. Otherwise take $i=2-e$. These permutations preserve all other prescribed addresses.
 
 1. For `012-3`, [exchange quarters 0 and 2 simultaneously](../frontier64V/README.md#counting-and-symmetry) if necessary to put $e=0$. All three values $i=0,2,4$ are excluded, with $p=9$.
 2. For `013-3`, exclude $i=e$ with $p=9$. For $e=0$, exclude $i=2,4$ with $p=0,2$ separately. This forces $e=2$, the missing quarter, and $i=0,6$.
