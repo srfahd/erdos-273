@@ -1,0 +1,13 @@
+placements 128 [('0', 16), ('1', 32), ('2', 32), ('3', 16), ('4', 16), ('7', 16)]
+0 143 region 1 22
+1 176 region 1 21
+2 142 region 1 21
+3 127 region 1 23
+4 143 region 1 22
+7 129 region 1 23
+projections 188832 physical cells with multiplicity 16434
+records [('D', 1074), ('H', 689), ('eq', 608), ('p', 860)]
+profiles 46 endpoints 516
+fast (49723008358, '1')
+signed (49723008363, '1')
+PASS
