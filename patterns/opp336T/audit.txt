@@ -1,0 +1,11 @@
+placements 128
+residues 503552 physical 165 rank 502
+absent 41 halved 61
+averages 0 exact 0 rounded up by one 0
+distinct grouped 111 split prices 57387 direct depths [2, 3, 4]
+positive 16 tests 1714 grouped 310
+fast minimum positive (8464231391, '3F1')
+fast minimum reduced (-24986487564, '3F1')
+signed minimum positive (8464231391, '3F1')
+signed minimum reduced (-24986487564, '3F1')
+PASS

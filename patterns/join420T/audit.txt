@@ -1,0 +1,10 @@
+residues 62944 physical 55 rank 67
+averages 0 exact 0 rounded up by one 0
+distinct grouped 28 split prices 14476 direct depths [2, 3, 4]
+union increments 14993 identical 11107 rounded up by one 3040 by two 846
+positive 2 tests 239 grouped 36 unions 29
+fast minimum positive (6107131063, '11')
+fast minimum reduced (6107131063, '11')
+signed minimum positive (6107131064, '11')
+signed minimum reduced (6107131064, '11')
+PASS
