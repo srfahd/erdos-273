@@ -1,0 +1,5 @@
+directory comparisons tests
+close270V 6 645
+leftJointV 168 21305
+total 174 21950
+MATCH fullA111V/product.txt
