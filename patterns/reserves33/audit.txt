@@ -1,0 +1,7 @@
+available labels 22 address checks 40768
+ternary masks 49152 surviving 14026
+binary inventories 24
+column assignments 30625 admitted 1620
+third projection checks 5040
+covered traces 2520
+PASS
