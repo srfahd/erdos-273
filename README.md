@@ -6,11 +6,36 @@
 
 ## Latest results
 
-### Two domains and 48 representatives for a proper first witness set
+### How many of the small moduli are needed?
+
+In [the twelve-pair family](patterns/finish1100/README.md#conditional-theorem) with [Pérez's external estimates](patterns/high389/README.md), **[at least 126 of 506 mixed moduli occur](patterns/massV/README.md)**. Among seventeen specified divisors of 25200 in that list, **at least nine occur**. Both bounds hold across all 35 geometries and eight orientations. These restrictions leave the family open.
+
+[The 506 prefix bounds](patterns/massV/limits.txt) follow from 280 inequalities. For the seventeen divisors, [six additional inequalities](patterns/massV/README.md#closing-the-six-rows) close the thirteen exceptions. A second proof separates the two regions of 150. The [reproduction instructions](patterns/massV/README.md#reproduction) include both proofs and checks of the integer charges.
+
+For the [36,700,160 assignments of the seventeen divisors](patterns/massV/README.md#batch-check) the CPU bitset check was faster on the test Mac. For the [41,570,496 joint placements below](patterns/fullA111V/README.md#batch-check) Metal was faster. Both commands also support CUDA. No NVIDIA device was used.
+
+### Four witnesses for 150 and a bound on exposed residues
+
+Assume [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Work in `0100100`, geometry `555T`, orientation `111`, with 150 in the progression of 30 and 210 in the progression of 42 modulo 6.
+
+**[150 has a first witness in each of the four odd quarters](patterns/fullA111V/README.md).** In particular it has a private point in each odd residue modulo 8. This excludes every proper first witness set. The case where the first witness set is full remains open.
+
+* [The two branches for 270](patterns/fullA111V/README.md#proof) exclude all 48 representatives in the last projection. Together they use 174 comparisons and 21,950 regional tests. See [the replay](patterns/fullA111V/README.md#reproduction).
+* On the four fibres [seven classes have at least 32 private residues modulo 4200](patterns/private32V/README.md). An isolated grid example attains 32. [Removing thirty divisors of 25200](patterns/private32V/exchange.md) exposes at least 70 residues modulo 25200.
+* [A single inequality](patterns/nineV/README.md) already forces nine of the seventeen in this orientation. The [earlier strip arguments](patterns/reserve150V/README.md) describe cases that this inequality rules out.
+* The [batch commands for CPU, Metal and CUDA](patterns/fullA111V/README.md#batch-check) check all 41,570,496 joint choices in the branch with 270 alongside 30. Evaluating the assignment took 0.080 s on Metal and 0.302 s on CPU bitsets on an M2 Max. These times exclude weight search and exact verification. CUDA device execution remains untested.
+
+### Distinct digits of 70 and 210
+
+Under the same frame and region assumptions, now allowing orientations `101` and `111`, suppose 70 and 210 differ modulo 5. [112 and 336 agree with 28 modulo 4, 336 and 462 lie with 42 modulo 6, and 240 is odd](patterns/batchDistinctV/README.md). In `111`, [88 differs from 40 modulo 8](patterns/quarterDistinctV/README.md) and must occupy quarter 3 if 270 lies with 42.
+
+### Earlier projection for a proper first witness set
+
+The steps below study the hypothesis that the first set misses a quarter. They form part of the proof by contradiction above. Restrictions obtained with this extra hypothesis cannot be carried over to the full first witness set.
 
 Assume [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Work in `0100100`, `555T`, orientation `111`, with 150 in the progression of 30 and 210 in the progression of 42 modulo 6. Suppose the first [witness set](patterns/liftR1/README.md#two-tests-on-the-same-grid) misses a quarter.
 
-**[The quarter of 88](patterns/quarter88V/README.md) is opposite that of 40 on the same half. [Both 180 and 240 lie with 30, and 336 lies with 42](patterns/frontier64V/README.md#conditional-theorem).** The only remaining normalized domains are `012-3` and `013-3`. Among 82,668,600 groups in the fourteen-label projection there are at most [64 groups](patterns/frontier64V/residual.txt), or [48 representatives after exchanging two quarters](patterns/frontier64V/README.md#counting-and-symmetry). These groups still contain many finer choices. The full first witness set and the other geometries are outside this calculation.
+**[The quarter of 88](patterns/quarter88V/README.md) is opposite that of 40 on the same half. [Both 180 and 240 lie with 30, and 336 lies with 42](patterns/frontier64V/README.md#conditional-theorem).** The two normalized domains at this stage were `012-3` and `013-3`. Among 82,668,600 groups in the fourteen-label projection there are at most [64 groups](patterns/frontier64V/residual.txt), or [48 representatives after exchanging two quarters](patterns/frontier64V/README.md#counting-and-symmetry). These groups still contain many finer choices. The full first witness set and the other geometries are outside this calculation.
 
 [Both 112 and 336 have a private point in the progression of 42](patterns/lifts336V/README.md). The [joint exchange](patterns/lifts336V/joint.md) applies to several classes at once. [Removing ten specified classes](patterns/exposedV/README.md#conditional-theorem) exposes at least 17 residues modulo 166320, or at least 19 if 270 lies with 42.
 
@@ -27,7 +52,7 @@ In the [seven domains of a proper first witness set](patterns/proper111/README.m
 
 Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T`, orientation `111`, 150 with 30 and 210 with 42 modulo 6. If the first witness set misses a quarter, **[all eight placement conditions hold simultaneously](patterns/proper111/README.md#conditional-theorem)**. In particular 70 and 210 agree with 60 modulo 5, and 112, 280 and 336 agree with 28 modulo 4.
 
-This leaves [at most 4,032 groups of addresses](patterns/proper111/README.md#counting-the-remaining-address-groups) in a projection that started with 82,668,600. Every one of these groups survives the 63 earlier lists. [One finer configuration](patterns/closePilotV/README.md#conditional-theorem) is excluded by separating 352 and 400. Neither proper witness set is excluded as a whole. The [replay instructions](patterns/proper111/README.md#reproduction) cover 70 transcripts. A [separate bound using the rectangle of 462](patterns/charge462V/README.md) also certifies seven of the same positions with their original weights.
+This leaves [at most 4,032 groups of addresses](patterns/proper111/README.md#counting-the-remaining-address-groups) in a projection that started with 82,668,600. Every one of these groups survives the 63 earlier lists. [One finer configuration](patterns/closePilotV/README.md#conditional-theorem) is excluded by separating 352 and 400. Both proper sets have since been [excluded](patterns/fullA111V/README.md). The [replay instructions](patterns/proper111/README.md#reproduction) cover 70 transcripts. A [separate bound using the rectangle of 462](patterns/charge462V/README.md) also certifies seven of the same positions with their original weights.
 
 [The class at 180 must also occur](patterns/half180V/README.md#conditional-theorem) and must agree with 28 modulo 4 if it lies with 30 modulo 6. The earlier hypothetical case of absence is excluded by [the general omission proof](patterns/all180V/README.md). The [three earlier numerical comparisons](patterns/frontierV/README.md) concern a configuration with 270 and 420 both with 42, since [excluded by the joint placements](patterns/meet180V/README.md).
 
