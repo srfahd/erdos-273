@@ -1,0 +1,11 @@
+placements 8064
+residues 1510656 physical 337 rank 1609
+absent 250 halved 11
+averages 0 exact 0 rounded up by one 0
+distinct grouped 438 split prices 226446 direct depths [2, 3, 4]
+positive 48 tests 4414 grouped 819
+fast minimum positive (311622704, '3C0189')
+fast minimum reduced (-154403831621, '0C0089')
+signed minimum positive (311622704, '3C0189')
+signed minimum reduced (-154403831620, '0C0089')
+PASS
