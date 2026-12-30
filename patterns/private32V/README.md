@@ -51,4 +51,4 @@ The actual labels cover these sets. Counting pairs private to 10, 30, 40, 60, 10
 
 ## Further consequence
 
-[Removing thirty divisors of 25200](exposed.md) exposes at least 68 residues. Accounting for the joint coverage on the grid is essential for the improvement over the private counts.
+[Removing thirty divisors of 25200](exposed.md) and [reassigning twenty of them](exchange.md) give at least 70 exposed residues. Accounting for the joint coverage on the grid is essential for the improvement over the private counts.

@@ -1,0 +1,8 @@
+capacity at 126 18
+Z 21 fixed 1 choices 20 saving 4 repair 3
+Z 22 fixed 1 choices 20 saving 4 repair 2
+Z 22 fixed 2 choices 190 saving 3 repair 2
+B 0 2 private with 40 13
+B 0 3 private with 40 12
+B 2 3 private with 40 12
+PASS
