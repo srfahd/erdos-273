@@ -48,3 +48,7 @@ Use the same digits on every grid where the corresponding label is active. The r
 * On each even quarter take $\lbrace 0,1,4\rbrace\times\lbrace 1,2\rbrace$ together with $(2,0)$. Any two rows miss at least two occupied rows. If these include row 2 then the other row has two columns disjoint from its column. Otherwise two rows each have two columns. In either case deleting one column leaves at least two cells.
 
 The actual labels cover these sets. Counting pairs private to 10, 30, 40, 60, 100, 150 or 70 gives $15+9+4+4=32$ on the four grids, counted with their quarters. The [finite check](sharp32.py) verifies coverage, all 1,738 first-test choices and the counts in [the transcript](sharp32.txt). This establishes sharpness for these tests alone and makes no claim that the four sets can come from an integer cover.
+
+## Further consequence
+
+[Removing thirty divisors of 25200](exposed.md) exposes at least 68 residues. Accounting for the joint coverage on the grid is essential for the improvement over the private counts.

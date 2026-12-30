@@ -1,0 +1,7 @@
+frozen 52360 595
+absent 0 before exchange 67 68 70 71 68 69
+absent 1 before exchange 95 91 92 94 92 94
+absent 2 before exchange 127 118 118 120 118 120
+absent 11 before exchange 415 361 361 363 361 363
+loads up to permutation 282 smallest maximum 4
+PASS
