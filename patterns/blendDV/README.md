@@ -43,6 +43,8 @@ For each tag the [fixed vector replay](../batch420DV/replayVectors.txt) gives th
 
 The [independent audit](audit.py) rebuilds the mixed and pure price vectors using the binary and ternary congruences at one such assignment per tag. It checks [1,028,736 mixed entries, 104,256 pure entries and 7,448 weighted minima](audit.txt) with multiplicity. For the minima it explicitly allows absence. The signs use exact arithmetic.
 
+A [second check](compareMasks.py) recomputes 505 mixed price vectors by congruence at the permitted physical choice `26/10/4`. It evaluates the three original rows by direct sums on the full product, applies all 52 weight triples to the remaining tuples, and compares [every first-match mask](compareMasks.txt) with the bitset implementation. This optional check uses NumPy.
+
 ## Reproduction
 
 Use [the external inputs and evaluators](../grouped40V/README.md#verification) and first reproduce [the preceding table](../batch420DV/README.md#reproduction). In this directory, with assertions enabled, run
@@ -51,6 +53,7 @@ Use [the external inputs and evaluators](../grouped40V/README.md#verification) a
 python3 -Bu export.py "$NOTE25" "$UPDATE" --fast 6 | diff -u cuts.json -
 python3 -Bu quick.py "$NOTE25" "$UPDATE" --fast 6 | diff -u cuts.json -
 python3 -Bu audit.py "$NOTE25" "$UPDATE" --fast cuts.json ../batch420DV/vectors.json | diff -u audit.txt -
+python3 -Bu compareMasks.py "$NOTE25" "$UPDATE" --fast | diff -u compareMasks.txt -
 ~~~
 
 The [shorter calculation](quick.py) drops all extra pure gains and evaluates mixed prices on one physical choice per tag. The new physical marks at 7 and 11 leave the individual length at 5 and its compressed bands unchanged. The mixed requests depend on those bands, the price order, the geometry and the clipping rule, all fixed for a given test. The choice `04/0/0` is permitted in all tags. The two exports give byte-identical integer rows for this data. Equality after flooring does not imply equality of the unrounded price maxima. Compare both exports again when changing the lists. On an M2 Max the full and shorter calculations starting from the preceding table took 76.39 and 5.71 seconds respectively with six processes.
