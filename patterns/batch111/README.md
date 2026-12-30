@@ -59,7 +59,7 @@ Thus both column conditions cannot hold together. Either one rules out each of t
 
 ## Integer cuts
 
-Here is the calculation used to find the nine restrictions and to screen larger products. The theorem above can also be checked solely with the direct verifier.
+Here is the calculation used to find the nine restrictions and to screen larger products. The direct verifier checks the nine pair exclusions without the batch calculation. The eight-label bounds use the additional integer calculations below.
 
 Fix one domain and one list of multipliers. Keep the physical comparison unchanged. In [the exact verifier](../more198Z/check.py), $P_m(r)$ is the sum of all weighted charges at label $m$ and residue $r$ modulo $\gcd(m,144)$. Each address is common to all the tests in a list. With $D_m$ the allowed addresses, write $M_m=\max_{r\in D_m}P_m(r)$. The cost for these terms is $\sum_m M_m/S$ for the price scale $S$. No other term in this fixed comparison depends on narrowing the sets $D_m$. Let $W$ be the sum of regional test weights and $b$ the original margin rounded down in units of $10^{-15}$.
 
@@ -125,6 +125,8 @@ The [exporter](export.py) takes one list from the [parent table](../full420/weig
 
 The [CPU and GPU implementations](computing.md) test $5^2\cdot 2\cdot 4\cdot 3^{10}=11{,}809{,}800$ tuples per domain. The [reference count](check.txt) gives 69,502,043 positive tuples and 13,166,557 undecided tuples among 82,668,600. These are tuples in a chosen product of abstract address groups. Some may already be impossible. Neither the number nor the fraction measures progress on the full problem. An undecided tuple gives no construction of an integer cover.
 
+The [residual table](frontier.txt) breaks the undecided tuples down by the exact subset of failed conditions and the seven domains. The [calculation](frontier.py) intersects the undecided bitsets with the failure patterns on the first seven axes and combines these counts with the failures on the other seven. The smallest group has failures precisely at 240, 378 and 600. Its 288 tuples all occur with `013` and 88 in quarter 3. These are grouped address choices, and surviving the test only means the supplied lists have not excluded them.
+
 ## Reproduction
 
 Follow [the input and build instructions](../oneFull/README.md#running-the-22-tables-together) with assertions enabled. Run in this directory.
@@ -133,6 +135,7 @@ Follow [the input and build instructions](../oneFull/README.md#running-the-22-ta
 python3 -B export.py "$NOTE25" "$UPDATE" --signed | diff -u cuts.json -
 python3 -B rules.py | diff -u rules.txt -
 python3 -B eight.py | diff -u eight.txt -
+python3 -B frontier.py | diff -u frontier.txt -
 for mode in fast signed
 do
     python3 -B audit.py "$NOTE25" "$UPDATE" "--$mode" | diff -u "audit-$mode.txt" -
