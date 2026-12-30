@@ -80,4 +80,4 @@ python3 -B audit.py | diff -u audit.txt -
 
 With exactly six classes present, [covering traces of 210](proof.md) determines the two possible inventories up to one choice among three labels. It forces $B$ to be full and $a_{70}\equiv a_{210}\equiv a_{60}\pmod5$. The sharpened lower bounds for the private residues of the six labels are 45 in $P$ and 40 in $Q$.
 
-With [distinct digits of 70 and 210](distinct.md), at least eight of the seventeen classes must occur. Equality forces all four quarters in $B$ and at least twelve private residues of 210. See also the [joint exposure bound](../private32V/exchange.md) with the number of absences counted across these same seventeen labels.
+With [distinct digits of 70 and 210](distinct.md), at least eight of the seventeen classes must occur. Equality forces all four quarters in $B$ and at least twelve private residues **each** for 70 and 210 in $R_1$. See also the [joint exposure bound](../private32V/exchange.md) with the number of absences counted across these same seventeen labels.

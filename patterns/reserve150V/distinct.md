@@ -6,7 +6,7 @@
 
 Assume [the hypotheses on the seventeen moduli](README.md#conditional-theorem). In particular the orientation is `111`. Suppose also that the residues of 70 and 210 differ modulo 5.
 
-**At least eight of the seventeen moduli occur.** If exactly eight occur, 1008 is absent, the second witness set $B$ contains all four quarters and 210 has at least **twelve private residues modulo 25200**. The same statements hold in every subcover obtained by deleting members of $S$.
+**At least eight of the seventeen moduli occur.** If exactly eight occur, 1008 is absent, the second witness set $B$ contains all four quarters and 70 and 210 each have at least **twelve private residues modulo 25200** in $R_1$. The same statements hold in every subcover obtained by deleting members of $S$.
 
 ## Proof
 
@@ -42,4 +42,18 @@ The program checks each comparison also by covering the five ordinary digits and
 
 ~~~sh
 python3 -B distinct.py | diff -u distinct.txt -
+~~~
+
+## Further consequences for eight present labels
+
+The private-residue argument applies equally to **70 within $R_1$**. Its trace there is a single class modulo $\operatorname{lcm}(70,6)=210$. Target that class instead of 210 in the construction. All the counts on the trace are unchanged. Removing all private points of 70 in $Q$ prevents a second witness there, since this test allows saving any one cell. The same distinct-digit alternative therefore forces witnesses in the other three quarters, each with a private point of 70. This gives another twelve private residues. Since both moduli divide 25200, **the two classes together give at least 24 distinct private residues in $R_1$**.
+
+Let $Q_*$ be the quarter of 112 and consider the class of 150 restricted to $Q_*$, one trace modulo 600. **Neither 180 nor 1800 can meet that trace.** If one does it covers a whole third of it, since $m/\gcd(m,600)=3$ in both cases. The capacity test reaches six for every equality profile when both $a$ and $t$ are increased by one. The prescribed binary strip of 112 is placed as above and the prescribed third can independently be matched by permuting the thirds. All other strips are available using absent labels. This would suppress all private points on the trace.
+
+Finally suppose 70 shares the digit of 150 modulo 5. The full set $B$ gives a private point of 70 in each quarter of $R_1$, so its digit at 7 differs from that of 28. In either quarter of $H$ it therefore covers an entire additional column of the trace of 150. Only five columns are left. In two profiles, $(0,1,3,0,4,1)$ and $(0,1,3,1,3,1)$, the absent labels can cover all five, so these profiles are impossible under this digit assumption. In each remaining profile the same cover search as in [the main proof](README.md#six-present-classes) covers the complement of any one position on these five columns. Thus **150 has all 60 remaining private residues on $H$**. In particular 112 must have the digit of 70 modulo 7, since otherwise it meets one of these residues.
+
+The [check](strips.py) uses the [eight equality profiles](distinct.txt) and tests the residual rectangles. See [the results](strips.txt).
+
+~~~sh
+python3 -B strips.py | diff -u strips.txt -
 ~~~
