@@ -1,0 +1,6 @@
+[('0XL099', 160), ('0XL209', 80), ('0XL220', 4), ('0XL224', 4), ('0XL226', 4), ('0XL292', 8), ('0XL298', 128), ('1XL099', 160), ('3XL099', 160)]
+choices 640
+coefficients 18162
+tests 1012
+truncated physical cells 6
+PASS
