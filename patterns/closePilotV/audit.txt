@@ -1,0 +1,9 @@
+placements 64800
+residues 786800 physical 278 rank 556
+70 depths [((), 295), ((1,), 2582)]
+averages 0 exact 0 rounded up by one 0
+distinct grouped 82 split prices 42394 direct depths [2, 3]
+cases 25 tests 2877 grouped 447
+fast minimum 5037534235 013-3-6034
+signed minimum 5037534235 013-3-6034
+PASS
