@@ -16,7 +16,7 @@ if not __debug__:
 
 
 @cache
-def physical(tag,z,t,j,k,*,middle):
+def physical(tag,z,t,j,k,*,middle,retained):
     points={10:(0,0),22:(0,0),28:(0,0),30:(0,0),40:(2,0),42:(0,1),
             60:(2*middle,0),66:(0,1),70:(0,0),100:(2,0),126:(0,1),
             210:(0,1)}
@@ -28,9 +28,9 @@ def physical(tag,z,t,j,k,*,middle):
         v,h,q=map(int,(tag[1],tag[2],tag[4]))
         points.update({88:(2*q,0),250:(0,0),270:(0,0),280:(0,0),
                        330:(0,1),378:(0,1+3*k),420:(2*h,v)})
-    if tag.startswith("z") and int(tag[-1])<3:
-        points[198]=(0,1+3*int(tag[-1]))
-    if t%2==0:points[150]=(0,0)
+    if tag.startswith("z") and int(tag.split("-")[3])<3:
+        points[198]=(0,1+3*int(tag.split("-")[3]))
+    if t%4 in retained:points[150]=(0,0)
     live=[gcd(m,385**3) for m,(x,y) in points.items()
           if (2*t-x)%gcd(m,32)==0 and (z+3*j-y)%gcd(m,27)==0]
     assert live.count(55)==z*tag.startswith('z')
@@ -128,8 +128,8 @@ def supports(c,tag,code,middle):
 
 
 
-def run(c,tags,final=False,h=0):
-    point=partial(physical,middle=h)
+def run(c,tags,final=False,h=0,retained=(0,2)):
+    points={i:partial(physical,middle=i,retained=retained) for i in (0,1)}
     ks=tuple(range(9)) if final else (9,)
     view=type("Profile",(),dict(code_for=c.code_for,cell=c.cell,b=c.prev.b))
     partition()
@@ -140,8 +140,10 @@ def run(c,tags,final=False,h=0):
     total=0
     for tag in c.tags:
         code=c.code_for(tag)
-        assert code[7:10]==(1,h,1) and code[-2:]==((0,2),(0,1,2,3))
-        total+=supports(c,tag,code,h)
+        bit=h if h is not None else int(tag[-2])
+        point=points[bit]
+        assert code[7:10]==(1,bit,1) and code[-2:]==(retained,(0,1,2,3))
+        total+=supports(c,tag,code,bit)
         grouped=n=weight=0
         credit=Q()
         for key,w in cert[tag]:
@@ -150,7 +152,7 @@ def run(c,tags,final=False,h=0):
             n+=1
             absent,depths,job=c.prev.request(key,code,c.cut)
             active={150,210}-set(absent)
-            hits=[z==1 or (z==0 and t%2==0) for t in range(u,16,2**(l-1))]
+            hits=[z==1 or (z==0 and t%4 in retained) for t in range(u,16,2**(l-1))]
             assert active==({(150,210)[z]} if any(hits) else set())
             assert job[2]==tuple(m for m in order if m not in absent)+absent
             if any(hits):

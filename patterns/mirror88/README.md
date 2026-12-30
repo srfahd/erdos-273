@@ -12,7 +12,7 @@ Assume [the hypotheses for orientation 111 with two and four witnessing quarters
 
 Retain [the five parities and the two half restrictions](../mirror02/README.md). Suppose one of 462 or 600 is absent or even. Give a missing class a nominal even address. A class contained in the progression of 6 can first be deleted without affecting either witness set. In transformed coordinates the tested label has odd parity.
 
-Split by the quarter $r$ of 88. Interchanging quarters 0 and 2 simultaneously in all finer addresses preserves the witness sets, the half of 28, the quarter of 40 and both prescribed halves of 60 and 100. Hence $r=0,1,3$ suffice. When testing 600 with $r=3$ also put 280 in quarter 0, using the same interchange if necessary since this leaves quarter 3 fixed. In every other case relax the quarter restriction of 280 entirely, retaining only its parity. No physical mark from 280 or 420 is used here.
+Split by the quarter $r$ of 88. Interchanging quarters 0 and 2 simultaneously in all finer addresses preserves the witness sets, the half of 28, the quarter of 40 and both prescribed halves of 60 and 100. Hence $r=0,1,3$ suffice. When testing 600 with $r=3$ also put 280 in quarter 0, using the same interchange if necessary since this leaves quarter 3 fixed. In every other case relax the quarter restriction of 280 entirely, retaining only its parity. The mixed projection for 420 uses only its two possible regions. No physical mark from 280 or 420 is used here.
 
 Apply the [first five comparisons' construction](../mirror02/README.md#proof) with the one change to compulsory lengths
 
