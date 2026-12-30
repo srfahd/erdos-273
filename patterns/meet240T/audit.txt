@@ -1,0 +1,11 @@
+placements 6912
+residues 944160 physical 228 rank 891
+absent 177 halved 7
+averages 0 exact 0 rounded up by one 0
+distinct grouped 146 split prices 75482 direct depths [2, 3, 4]
+positive 30 tests 2812 grouped 584
+fast minimum positive (981795160, '3D112')
+fast minimum reduced (-77676374533, '2D008')
+signed minimum positive (981795161, '3D112')
+signed minimum reduced (-77676374532, '2D008')
+PASS
