@@ -1,0 +1,2 @@
+case tests base credit margin
+F 173 -122755495012 124659563884 1904068872

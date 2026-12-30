@@ -1,0 +1,5 @@
+projected residues 31472
+physical cells with multiplicity 2916
+shortened [((3, 1), 3), ((4, 1), 7), ((4, 3), 2), ((4, 5), 4)]
+high coefficients with multiplicity 304
+PASS
