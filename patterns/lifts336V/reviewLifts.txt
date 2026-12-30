@@ -1,0 +1,11 @@
+admissible type 7 112 336 672 1008 2016
+absent () survivors by size [(1, 6), (2, 15), (3, 20), (4, 15), (5, 6), (6, 1)]
+absent (2016,) survivors by size [(2, 15), (3, 20), (4, 15), (5, 6), (6, 1)]
+absent (1008,) survivors by size [(2, 12), (3, 20), (4, 15), (5, 6), (6, 1)]
+absent (1008, 2016) survivors by size [(3, 8), (4, 15), (5, 6), (6, 1)]
+absent (672,) survivors by size [(2, 9), (3, 18), (4, 15), (5, 6), (6, 1)]
+absent (672, 2016) survivors by size [(4, 9), (5, 6), (6, 1)]
+absent (672, 1008) survivors by size [(4, 9), (5, 6), (6, 1)]
+absent (672, 1008, 2016) survivors by size [(6, 1)]
+initial exchanges 3024 matching transfers 3696 collisions 1232
+PASS

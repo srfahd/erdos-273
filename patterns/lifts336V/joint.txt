@@ -1,0 +1,4 @@
+arbitrary traces 6272 joint period 166320
+period 4032 cells 12 omissions 1344
+period 8064 cells 24 omissions 2688
+PASS
