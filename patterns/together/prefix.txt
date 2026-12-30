@@ -1,0 +1,5 @@
+full 305 mixed 164 distinct 130
+split exact 67210 rounded up by one 0
+prefix samples by depth and retained eighths [(2, 2), (2, 4), (3, 2), (4, 1)]
+prefix exact 2068 rounded up by one 0
+PASS

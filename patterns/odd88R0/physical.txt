@@ -1,0 +1,4 @@
+region and marks [((0, 1), 24444), ((0, 2), 29268), ((1, 1), 98496), ((1, 2), 310878)]
+positions 60480 with multiplicity 463086
+physical profiles 366
+PASS
