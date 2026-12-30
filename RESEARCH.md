@@ -1717,3 +1717,9 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Otras posiciones.** En esta misma rama [198, 330 y 396 están con 42](patterns/powerThree/README.md), [112, 240, 336 y 462 son impares](patterns/powerOdd/README.md) y [270 está con 30](patterns/power270/README.md). Para descartar 270 junto a 42 hay que separar su noveno según caiga o no en el tercio de 126. Los cinco paquetes se comprobaron con las dos aritméticas y pasaron la revisión adversarial.
 
 **Siguiente paso.** Combinar en una misma comparación la posición ya fijada de 270, las dos posibilidades relativas de 378 respecto de 126 y los cuatro objetivos de 70, 210, 280 y 420 cuando coincidan en una fibra.
+
+### Los dos conjuntos de tres cuartos · 30 de diciembre de 2026
+
+**Resultados para las dos orientaciones.** Hay 16 pares ordenados de ternas por orientación y diez representantes por la simetría simultánea de 0 y 2. En todos, [378 se encuentra en la progresión de 42](patterns/all378/README.md). Sumando la prueba anterior para `012` en ambos lados se obtienen veinte comparaciones. Además [cada tercio de cada progresión debe contener un testigo de su criterio](patterns/thirds33/README.md). En particular en una misma fibra del tercio de 126 hay privados simultáneos de 42, 70, 126 y 210. Esto no obliga al testigo a caer en el noveno de 378.
+
+**Comprobaciones.** Para el segundo resultado las 40 comparaciones cubren ambos lados y usan 6401 pruebas regionales. Se reprodujeron ambos modos enteros, se verificaron los cortes combinados y se revisó el argumento de recolocación. En la rama de dos ternas `012` se fuerzan además [336 y 462 en la región de 42](patterns/powerMore/README.md). Las pruebas siguen siendo condicionales a las estimaciones y al marco indicados arriba.

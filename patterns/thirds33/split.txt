@@ -1,0 +1,3 @@
+files 40 averages 854 813 joint 138 distinct 470
+exact 242872 rounded up by one 118
+PASS
