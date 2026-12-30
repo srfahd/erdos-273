@@ -1,0 +1,11 @@
+placements 512 [('3003', 16), ('3023', 32), ('3043', 16), ('309X', 448)]
+3003 164 omissions 20
+3023 174 omissions 23
+3043 165 omissions 25
+309X 100 omissions 25
+projections 125888 physical cells with multiplicity 13086
+records [('D', 634), ('H', 433), ('eq', 405), ('p', 603)]
+profiles 30 endpoints 396
+fast (1565737395, '3043')
+signed (1565737398, '3043')
+PASS
