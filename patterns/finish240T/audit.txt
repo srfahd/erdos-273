@@ -1,0 +1,8 @@
+placements 13824
+residues 535024 physical 438 rank 504
+absent 109 halved 32
+distinct grouped 117 split prices 60489 direct depths [2, 3, 4]
+tests 2055 grouped 401
+fast minimum (3249708295, '0109')
+signed minimum (3249708295, '0109')
+PASS
