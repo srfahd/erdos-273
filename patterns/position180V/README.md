@@ -7,7 +7,7 @@
 Assume [the frame for the twelve pairs represented by (10,6)](../finish1100/README.md#conditional-theorem) and [the external estimates of Sergio Pérez](../high389/README.md). Two restrictions hold across **all** the [35 geometries](../loss0100/README.md#geometry).
 
 * [180 occurs and has a private point](../all180V/README.md#conditional-theorem), an integer that no other class covers. The proof covers all eight orientations and does not prescribe either witness set.
-* [If $k$ of 108, 270 and 540 are absent](../all180V/README.md#three-lifts), the private points of 180 occupy at least $k+1$ lifts modulo 540. At least one of the three moduli must occur.
+* If $k$ of 108, 270 and 540 are absent, [the private points](../all180V/README.md#three-lifts) of 180 occupy at least $k+1$ lifts modulo 540. At least one of the three moduli must occur.
 
 For the next result impose [the additional hypotheses of the seven domains](../proper111/README.md#conditional-theorem). We are in geometry `555T`, orientation `111`, with 150 in the progression of 30 and 210 in the progression of 42 modulo 6, and the first set of witnessing quarters is proper. Write $a_m$ for the original residue at modulus $m$. Then
 

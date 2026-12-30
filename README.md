@@ -6,13 +6,20 @@
 
 ## Latest results
 
+### A necessary modulus across the twelve pairs and its location in seven domains
+
+Under [the twelve-pair frame](patterns/finish1100/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), **[180 occurs and has a private point](patterns/all180V/README.md#conditional-theorem)**. The 280 comparisons cover all 35 geometries and eight orientations. If $k$ of 108, 270 and 540 are absent, [the private points of 180](patterns/all180V/README.md#three-lifts) occupy at least $k+1$ lifts modulo 540.
+
+In the [seven domains of a proper first witness set](patterns/proper111/README.md#conditional-theorem), **[180 agrees with 30 modulo 6 and with 28 modulo 4](patterns/position180V/README.md#proof-of-the-location)**. The proof uses a [weighted test in the smaller region](patterns/fifth180V/weighted3.md) and [the joint loss at 462](patterns/charge462V/README.md). The [batch calculation](patterns/position180V/README.md#batch-calculation) gives an upper bound of **1,344** groups of addresses, down from 4,032. The [replay](patterns/position180V/README.md#reproduction) covers 35 transcripts in addition to earlier dependencies.
+
+
 ### All eight placements for both remaining proper sets
 
 Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T`, orientation `111`, 150 with 30 and 210 with 42 modulo 6. If the first witness set misses a quarter, **[all eight placement conditions hold simultaneously](patterns/proper111/README.md#conditional-theorem)**. In particular 70 and 210 agree with 60 modulo 5, and 112, 280 and 336 agree with 28 modulo 4.
 
 This leaves [at most 4,032 groups of addresses](patterns/proper111/README.md#counting-the-remaining-address-groups) in a projection that started with 82,668,600. Every one of these groups survives the 63 earlier lists. [One finer configuration](patterns/closePilotV/README.md#conditional-theorem) is excluded by separating 352 and 400. Neither proper witness set is excluded as a whole. The [replay instructions](patterns/proper111/README.md#reproduction) cover 70 transcripts. A [separate bound using the rectangle of 462](patterns/charge462V/README.md) also certifies seven of the same positions with their original weights.
 
-[The class at 180 must also occur](patterns/half180V/README.md#conditional-theorem) and must agree with 28 modulo 4 if it lies with 30 modulo 6. Without assuming a proper first set, absence of 180 forces first witnesses in all four quarters and in at least two ternary thirds in each odd-numbered quarter. [Three numerical comparisons](patterns/frontierV/README.md) illustrate a remaining obstruction when 270 and 420 lie with 42.
+[The class at 180 must also occur](patterns/half180V/README.md#conditional-theorem) and must agree with 28 modulo 4 if it lies with 30 modulo 6. The earlier hypothetical case of absence is excluded by [the general omission proof](patterns/all180V/README.md). [Three numerical comparisons](patterns/frontierV/README.md) illustrate a remaining obstruction when 270 and 420 lie with 42.
 
 ### Earlier inequality for eight placements in the two remaining proper sets
 
