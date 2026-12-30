@@ -51,4 +51,5 @@ do
     python3 -Bu check.py "$NOTE25" "$UPDATE" "--$mode" | diff -u "$mode.txt" -
 done
 python3 -B audit.py | diff -u audit.txt -
+python3 -B review.py "$NOTE25" "$UPDATE" --signed | diff -u review.txt -
 ~~~
