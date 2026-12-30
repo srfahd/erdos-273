@@ -1,0 +1,7 @@
+triples 81 residues 62944 physical 79 rank 76
+averages 3 exact 1549 rounded up by one 2
+distinct grouped 23 split prices 11891 direct depths [2, 3, 4]
+tests 200 grouped 40
+fast minimum (74339006550, 'D')
+signed minimum (74339006550, 'D')
+PASS
