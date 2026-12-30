@@ -28,6 +28,7 @@ def counts():
         if d==126:continue
         omit=min(mandatory-{126,d})
         assert len(set(D)-{126,d,omit})==17
+    assert 2*4+2*3+2<19 and 240 in D
     print("available at 126",len(options),"other labels",len(D)-1)
     # Transformed x=2t. Quarter t mod 4, eighth t mod 8.
     for digit_F in (False,True):

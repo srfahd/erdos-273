@@ -2,7 +2,7 @@
 
 Use [the hypotheses and notation of the exposure bound](exposed.md). In particular $G$ is the common digit modulo 5 of 70 and 210, and differs from that of 40. Keep the ten classes in $T$ fixed. Let $L$ be their union modulo $M=25200$, $Z=E\setminus L$ and $D=P\cup S$.
 
-**If $|Z|=21$ then $|E\cap L|\ge 56+2[G=F]$, so that $|E|\ge77+2[G=F]$ in this case.** We also obtain a bound for one quarter which does not require $|Z|=21$.
+**If $|Z|=21$ then $|E\cap L|\ge 59+2[G=F]$, so that $|E|\ge80+2[G=F]$ in this case.** We also obtain a bound for one quarter which does not require $|Z|=21$.
 
 ## A placement constraint
 
@@ -42,7 +42,7 @@ Now suppose $|Z|=21$. No two members of $Z$ agree modulo any $d\in D\setminus\lb
 
 The original twenty labels cover twenty-one residues, so 126 covers a pair. Keep it on that pair and write $I$ for the nineteen other residues. For every bijection from $D\setminus\lbrace126\rbrace$ onto $I$, assign each class its indicated residue by reduction. Each assigned class then meets $Z$ in exactly that one residue. If three members of $I$ were originally even, assigning them to 280, 420 and 630 would contradict the placement constraint. All originally odd members lie in $R_0$ or $R_1$ since 6 covers the third odd progression.
 
-Take any originally odd $i\in I$. If $i\in R_0$, assign 420 to $i$. It is active in the other quarter of the same half modulo 4 in $R_0$. If $i\in R_1$, assign 280 to $i$. It is active in the same quarter modulo 8 in $R_0$, since 3 does not divide 280. In either case all residues of $Z$ in the indicated quarter of $R_0$ are covered by the other labels of $D$. The preceding increase of at least three therefore applies in that quarter. Summing with the unchanged lower bounds in the other three quarters and in $R_1$ proves the assertion.
+Take any originally odd $i\in I$. If $i\in R_0$, assign 420 to $i$. It is active in the other quarter of the same half modulo 4 in $R_0$. If $i\in R_1$, assign 280 to $i$. It is active in the same quarter modulo 8 in $R_0$, since 3 does not divide 280. In either case all residues of $Z$ in the indicated quarter of $R_0$ are covered by the other labels of $D$. The preceding increase of at least three therefore applies in that quarter. At least two different quarters must receive this increase. Otherwise there is a single such quarter $Q$. Every member of $I$ in $R_1$ must then lie in $Q$ and every member in $R_0$ in the other quarter of its half. The members of $I$ have distinct residues modulo 240. Within a fixed region and quarter these residues are specified by one of two eighths and one digit modulo 5. Avoiding 10 in $R_1$ leaves at most eight choices. Avoiding 10 and 30 in $R_0$ leaves at most six. With the two possible even members this gives at most sixteen, fewer than nineteen. Summing the two increases in the fixed set $E\cap L$ proves the assertion.
 
 ## Verification
 

@@ -66,4 +66,4 @@ python3 -B review.py "$NOTE25" "$UPDATE" --signed | diff -u review.txt -
 
 ## Consequence for exposures
 
-[Removing thirty specified divisors of 25200](exposed.md) now exposes at least 74 residues modulo 25200. This increases to at least 76 if $G=F$.
+[Removing thirty specified divisors of 25200](free.md) exposes at least 77 residues modulo 25200. This increases to at least 79 if $G=F$. The proof starts with [the first count](exposed.md) and uses [free assignments of nineteen moduli](permutation.md) to rule out equality there.
