@@ -32,7 +32,7 @@ The [earlier alternatives](../joint023/README.md) already give existence of 180 
 2. With 270 in $R_1$, the [half restriction on 112](../right112T/README.md) uses no position of 180. The [local substitution on a third](../high180T/README.md) excludes $R_0$ on $H_1$ for 180. The [opposite comparison](../low180T/README.md) excludes $R_1$ on $H_0$ and proves privacy. If both 180 and 270 were in $R_1$, [the two overlap tests and the empty event](../digit180T/README.md) would force both to use the digit of 30 on distinct thirds.
 3. [Combining disjoint supports at 11](../union198T/README.md) and [at 7](../union126T/README.md) gives the two pairs of congruences independently of the digits in the preceding step. The proof splits the discount at 5 on the outer ternary strip before averaging mixed prices. These congruences and step 2 give [the digit of 270](../again100T/README.md). In particular the two earlier inconclusive comparisons for the digit of 100 have been superseded.
 4. Still with 270 in $R_1$, [transporting the thirds of 126, 198 and 396](../right180T/README.md) rules out 180 in $R_1$. Independently of the digit found in step 3, [the joint tests using the eighth of 336](../even180T/README.md) exclude an even 180. Thus 180 lies in $R_0$ on $H_0$. The congruences modulo 6 and 4 determine its residue modulo 12 because the two residues have the same parity. The [two-thirds price at 70](../third70T/README.md) and the [covered lift of 150](../match180T/README.md) give the two remaining digits of 180 and 150.
-5. For 270 in $R_1$ the [quarter test at 240](../high240T/README.md) shows that in $R_0$ on $H_1$ it would need quarter 3, the digit of 40 and the digit of 100 at 150. In $R_0$ on $H_0$ the [two overlap tests](../low240T/README.md) force the digit of 60.
+5. For 270 in $R_1$ the [quarter test at 240](../high240T/README.md) shows that in $R_0$ on $H_1$ it would need quarter 3, the digit of 40 and the digit of 100 at 150. In $R_0$ on $H_0$ the [two overlap tests](../low240T/README.md) force the digit of 60. This allows [two disjoint omissions at 70](../omit240T/README.md), excluding that half. Thus in $R_0$ only quarter 3 is left for 240, with 180 and 240 both using the digit of 40. A position in $R_1$ is also open.
 
 ## Reproduction
 
@@ -44,6 +44,10 @@ python3 -B replay.py --parallel 4 --full "$NOTE25" "$UPDATE"
 ~~~
 
 The two numerical modes use integer or rational arithmetic and share parts of the implementation. The counts include repeated tests. They describe the checks on this series of deductions. The earlier series has a [separate replay](../joint023/README.md#reproduction).
+
+### Why the last ternary split matters
+
+The [diagnostic](diagnostic.py) takes the weights used in A and B in cases `312` and `314` of [the even 180 test](../even180T/README.md). Taking extrema over all ternary positions at once gives two negative margins in both [fast](fast.txt) and [signed](signed.txt) arithmetic. These show only that the indicated weights fall short. The final proof separates A, B and C, retaining the weights for A and B and using different weights for C. The driver reports these two diagnostic computations separately from the positive comparisons.
 
 ## Scope of the remaining work
 
