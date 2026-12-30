@@ -1,0 +1,13 @@
+placements 82944
+residues 3115728 physical 530 rank 3284
+absent 779 shortened 342
+averages 2 exact 1032 rounded up by one 2
+depths 2 and 3 41 exact 21088 rounded up by one 109
+groups [((70, 210), 1908), ((70, 210, 280), 206), ((70, 210, 420), 36), ((70, 280), 226), ((70, 420, 280), 9)]
+distinct grouped 265 split prices 137005 direct depths [2, 3, 4]
+positive 99 tests 10175 grouped 2385
+fast minimum positive (85599424, '2F110092')
+fast minimum reduced (-133638374763, '2F008992')
+signed minimum positive (85599425, '2F110092')
+signed minimum reduced (-133638374763, '2F008992')
+PASS
