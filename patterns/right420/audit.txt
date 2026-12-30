@@ -1,0 +1,7 @@
+geometries 35 placements 2048 orientations 8
+fees 864 residues 283248 profiles 301
+comparisons 9 records [('D', 1590), ('H', 843), ('eq', 932), ('p', 907)]
+averages 15
+fast minimum 367082792 111-3-3
+signed minimum 367082793 111-3-3
+PASS

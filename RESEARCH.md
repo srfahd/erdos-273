@@ -1727,3 +1727,14 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Dígitos y reservas.** Si 70 y 210 difieren módulo 5, los precios de su [unión en los cuartos conservados](patterns/unionMasks/README.md) exigen un conjunto completo. Se puede [forzar que sea el primero](patterns/allLeft/README.md), sin hipótesis sobre el tamaño del segundo, y [restringir el segundo](patterns/allRight/README.md). En particular, en todas las ternas de ambos lados, 70 y 210 coinciden módulo 5 y difieren módulo 7.
 
 **El obstáculo de los privados.** [Intercambiar 378 con 756](patterns/columns378/README.md) permite forzar privados de columnas en el noveno de 378 si 756 no está con 42. Se ha comprobado que 756 no estaba restringido en las comparaciones de 378. También hay [restricciones sobre las fibras que pueden cubrir las reservas](patterns/reserves33/README.md). En esta última prueba solo se reutilizan etiquetas ausentes. Tratar toda etiqueta redundante como ausente podría invalidar la recolocación en los cuartos sin testigo. Los cinco argumentos pasaron revisión adversarial y los controles indicados en cada nota.
+
+### Se excluye 012/012 en las dos orientaciones
+
+**Conclusión condicional.** En esta colocación de 150 y 210, [el cuarto 3 pertenece a A o a B](patterns/right420/README.md). De lo contrario el límite de seis cuartos daría exactamente `012` en ambos. Las 41 comparaciones finales se reparten del siguiente modo.
+
+* Las [20 de la región de 30](patterns/power420/README.md) sitúan 420 en la región de 42.
+* [Cuatro comparaciones de 280](patterns/side280/README.md) lo fuerzan a la mitad de 28. Por simetría se puede tomar el cuarto 0 si se intercambian simultáneamente los cuartos 0 y 2.
+* [Ocho comparaciones](patterns/joint378/README.md) excluyen 420 en esa misma mitad. Consideramos en una sola fibra las columnas de 126 y 378 y hasta cuatro marcas de 70, 210, 280 y 420, junto con 330. El margen básico de `101-3` es negativo. El crédito de intersección permite obtener un margen positivo incluso después del redondeo.
+* [Nueve comparaciones](patterns/right420/README.md) excluyen 420 en la otra mitad. La relajación inicial para `101` con 88 en el cuarto 3 daba un diagnóstico de aproximadamente −0,00576. Al distinguir el tercio de 198 respecto al de 126 hay que admitir **tres** posiciones relativas para el noveno de 378, pues hay dos tercios posibles fuera del de 126. Con ellos la prueba entera verifica las dos ramas.
+
+**Revisión y alcance.** Se reprodujeron los dos modos enteros, se cotejaron los soportes y los perfiles físicos y dos agentes revisaron el argumento de las marcas incluso cuando los dígitos coinciden. El caso excluido es un representante de diez por orientación entre las parejas de ternas. No se ha eliminado la geometría ni la fila (10,6). El paso siguiente es extender primero las paridades y las localizaciones a las otras nueve parejas antes de dividir sus mitades de 420.

@@ -1,0 +1,8 @@
+geometries 35 placements 2048 orientations 8
+placements 6144 representatives 20
+fees 864 residues 629440 profiles 668
+comparisons 20 records [('D', 3344), ('H', 1850), ('eq', 2029), ('p', 1945)]
+averages 5
+fast minimum 383196359 111-012-012-030999
+signed minimum 383196360 111-012-012-030999
+PASS

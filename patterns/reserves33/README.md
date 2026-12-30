@@ -44,14 +44,16 @@ In particular $L\le8$. If $L\ge6$ then **every quarter in $B$ has witnesses in e
 
 ## Joint column restrictions
 
-In the [placement with 280 in quarter 0 and 420 in $R_1$ on half 0](../trySix/README.md#scope) take $A=B$ equal to quarters 0, 1 and 2. On quarter 0, only count a ninth as possible if the following conditions hold.
+Take any pair of three-element sets $A,B$ with $0\in B$. Suppose 280 lies in quarter 0 and 420 in $R_1$ on the half containing quarters 0 and 2. On quarter 0, only count a ninth as possible if the following conditions hold.
 
 * Among 28, 42, 126 and 378, consider only those active on the whole ninth within this quarter. Their digits at 7 are distinct.
 * These digits avoid all the digits at 7 of 70, 210, 280 and 420. The four latter labels occupy distinct cells and avoid the row of 10.
 
-Every witness meets these conditions by simultaneous privacy. The same test applies on quarter 2 with 280 omitted. One may substitute the counts of possible ninths in the ternary inequality above, because the number of ninths left after the best $t$ whole thirds are removed is nondecreasing under inclusion.
+Every witness meets these conditions by simultaneous privacy. If $2\in B$, the same test applies on quarter 2 with 280 omitted. One may substitute the counts of possible ninths in the ternary inequality above, because the number of ninths left after the best $t$ whole thirds are removed is nondecreasing under inclusion.
 
-For example, if 126 shares a digit at 7 with one of the four cells in quarter 0, the whole third of 126 is excluded there and $L\le5$. If a 378 in $R_1$ shares a digit with one of the cells in a different third, then **$L\le4$**. In fact the remaining counts are at most $3,2,0$. If instead 378 is in the third of 126 and the four cells have four different digits at 7, their common ninth with 126 cannot have a witness, since eight distinct digits would be needed. It follows that $L\le7$.
+For example, if 126 shares a digit at 7 with one of the four cells in quarter 0, the whole third of 126 is excluded there and $L\le5$. If in addition 378 lies in a different third of $R_1$ from 126 and shares a digit at 7 with one of the cells, then **$L\le4$**. In fact the remaining counts are at most $3,2,0$.
+
+Independently of these coincidences, if 378 is in the third of 126 and the four cells have four different digits at 7, the ninth of 378 cannot have a witness in quarter 0, since eight distinct digits would be needed. It follows that $L\le7$.
 
 ## Binary capacity
 
