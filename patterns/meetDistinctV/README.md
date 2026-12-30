@@ -44,8 +44,8 @@ Write $r=\gamma_5/5$, $v=\gamma_7/7$, $w=\gamma_{11}/11$ and set
 
 ```math
 \begin{aligned}
- U&=1-H_5(a), & T&=\min(U,2r),\\
- V&=H_7(b/7), & D&=H_7((b+1)/7)-V,\\
+ U&=1-H_5(a), & T&=\min(U,2r),\\[2pt]
+ V&=H_7(b/7), & D&=H_7((b+1)/7)-V,\\[2pt]
  W&=H_{11}(c/11), & F&=H_{11}((c+1)/11)-W .
 \end{aligned}
 ```
