@@ -10,7 +10,7 @@ Assume [the frame, estimates and hypotheses used to locate 198 and 462](../bothD
 
 ## The alternatives
 
-Use the [39 restrictions](../markSmall60V/support.txt), the [distinct eighths of 336 and 112](../same112DV/README.md) and [198 and 462 in $R_1$](../bothDV/README.md). Exclude [`3FS0`](../end3FS0/README.md). For each of the eleven remaining tags for 88, 270 and 112, suppose the assertion fails. The starting table leaves addresses 4, 5, 10 and 11 modulo 12 at 180.
+Use the [39 restrictions](../markSmall60V/support.txt), the [distinct eighths of 336 and 112](../same112DV/README.md) and [198 and 462 in the progression of 42](../bothDV/README.md). Exclude [`3FS0`](../end3FS0/README.md). For each of the eleven remaining tags for 88, 270 and 112, suppose the assertion fails. The starting table leaves addresses 4, 5, 10 and 11 modulo 12 at 180.
 
 * In S take 5 and 11 together in all eleven tags.
 * In R take 4 and 10 together for the eight tags of types B, C and F.

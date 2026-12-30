@@ -52,7 +52,7 @@ In a physical cell set
 ```math
 \begin{aligned}
 B_j&=\frac{((b+j)/7-\delta_7)_+}{1-\delta_7},
-& C_j&=\frac{((c+j)/11-\delta_{11})_+}{1-\delta_{11}},\\
+& C_j&=\frac{((c+j)/11-\delta_{11})_+}{1-\delta_{11}},\\[2pt]
 U&=1-\frac{(a-d)_+}{1000-d},
 & W_1&=\frac{200-\min(160,(d-a)_+)}{1000-d}.
 \end{aligned}
