@@ -10,7 +10,7 @@
 
 Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T`, orientation `111`, 150 with 30 and 210 with 42 modulo 6. If the first witness set misses a quarter, **[all eight placement conditions hold simultaneously](patterns/proper111/README.md#conditional-theorem)**. In particular 70 and 210 agree with 60 modulo 5, and 112, 280 and 336 agree with 28 modulo 4.
 
-This leaves [at most 4,032 groups of addresses](patterns/proper111/README.md#counting-the-remaining-address-groups) in a projection that started with 82,668,600. Every one of these groups survives the 63 earlier lists. [One finer configuration](patterns/closePilotV/README.md#conditional-theorem) is excluded by separating 352 and 400. Neither proper witness set is excluded as a whole. The [replay instructions](patterns/proper111/README.md#reproduction) cover 67 transcripts.
+This leaves [at most 4,032 groups of addresses](patterns/proper111/README.md#counting-the-remaining-address-groups) in a projection that started with 82,668,600. Every one of these groups survives the 63 earlier lists. [One finer configuration](patterns/closePilotV/README.md#conditional-theorem) is excluded by separating 352 and 400. Neither proper witness set is excluded as a whole. The [replay instructions](patterns/proper111/README.md#reproduction) cover 67 transcripts. A [separate bound using the rectangle of 462](patterns/charge462V/README.md) also certifies seven of the same positions with their original weights.
 
 ### Earlier inequality for eight placements in the two remaining proper sets
 

@@ -1,0 +1,2 @@
+event first patterns 300000 eta below one 2809 reduced kE 0
+cross first patterns 110400 eta below one 991 reduced kE 177

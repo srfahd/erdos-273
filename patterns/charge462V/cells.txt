@@ -1,0 +1,3 @@
+cells 36540 distinct 141
+[('full', 109), ('unchanged', 32)]
+[('full', 10695), ('reduced eta', 673), ('reduced kE', 152), ('unchanged', 2880)]
