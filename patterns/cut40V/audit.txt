@@ -1,0 +1,16 @@
+placements 4608 [('B30', 384), ('C30', 768), ('L00', 1152), ('L02', 1152), ('L30i', 144), ('L30o', 1008)]
+B30 95 region 1 16
+C30 95 region 1 16
+111L overlap floor 86508071726
+L00 119 region 1 24
+111L overlap floor 85383484440
+L02 115 region 1 16
+111L overlap floor 106182948247
+L30i 168 region 1 20
+111L overlap floor 103892706684
+L30o 111 region 1 17
+projections 188832 physical cells with multiplicity 10962
+records [('D', 1053), ('H', 660), ('eq', 612), ('p', 703)]
+fast (2466257524, 'L30i')
+signed (2466257527, 'L30i')
+PASS

@@ -1,0 +1,7 @@
+B30 Counter({'prices': 1034, 'rows': 450, 'bands': 164, 'tests': 16})
+C30 Counter({'prices': 2068, 'rows': 900, 'bands': 328, 'tests': 32})
+L00 Counter({'prices': 3619, 'rows': 1305, 'bands': 496, 'tests': 56})
+L02 Counter({'prices': 5170, 'rows': 1638, 'bands': 624, 'tests': 72})
+L30i Counter({'prices': 6204, 'rows': 2214, 'bands': 832, 'tests': 92})
+L30o Counter({'prices': 7238, 'rows': 2754, 'bands': 1020, 'tests': 109})
+PASS
