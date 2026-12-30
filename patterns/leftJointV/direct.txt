@@ -1,0 +1,2 @@
+distinct weighted tests 96 prices 49440
+PASS

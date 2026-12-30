@@ -1,0 +1,6 @@
+binary placements 1584 joint representatives 18
+joint placements 41570496 cases 168 case and orbit pairs 816
+physical profiles 61 positions 24192 117504
+positions with six 7-columns 48 six 11-columns 180
+cell evaluations 497
+PASS
