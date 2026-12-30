@@ -2,6 +2,8 @@
 
 **Fahd AfwAllah** · 31 December 2026 · [Attribution and review status](../../README.md#attribution-and-review-status)
 
+**Later result.** The [parity theorem for 250](../endD/README.md) excludes this entire branch. The table here records what the earlier inequalities and the free-grid restriction achieve by themselves.
+
 ## Conditional theorem
 
 Assume [the frame and estimates in the comparison at twelve moduli](../batchSmallDV/README.md#conditional-theorem). Thus the word is `0100100`, geometry `555T`, orientation `111`, 150 is in the progression of 30, 210 is in that of 42 and 250 has even residue or is absent. Use the transformed coordinates below. For every label $m$ in the [39 placements](../markSmall60V/README.md#conditional-theorem), its residue modulo $g_m=\gcd(144,m)$ must belong to the [projected table](addresses.txt).
@@ -74,3 +76,15 @@ do
     python3 -Bu replay.py "$NOTE25" "$UPDATE" "--$mode" | diff -u ../batch420DV/replayVectors.txt -
 done
 ~~~
+
+### Checking the same table on a GPU
+
+The [screening backends](../batch111/computing.md) accept this table without modifying the mathematical inputs. Run in this directory.
+
+~~~sh
+sh run.sh metal --repeat 7
+sh run.sh host --repeat 3
+sh run.sh cuda --repeat 7
+~~~
+
+In one run on the M2 Max during parallel certificate verification, Metal and the exact CPU bitsets agreed on all 20,321,280 first-match decisions, including the 673,180 residuals. The sums of per-domain medians were 0.0241 s and 0.0398 s respectively. These numbers exclude compilation, table construction and independent validation. The separate host build of the CUDA arithmetic also matched. It does not test NVIDIA device compilation or execution. The later proof of the parity theorem uses the exact regional verifiers independently of this timing experiment.

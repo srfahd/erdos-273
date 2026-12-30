@@ -17,15 +17,18 @@ Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and
 
 The [combined replay](patterns/markLeftFV/README.md#combined-replay) lists [255 comparisons and 39,524 regional tests](patterns/markLeftFV/check.txt) including multiplicity. The case of agreement with 60 remains open. The placement restrictions obtained by assuming agreement with 100 apply only in that argument.
 
-### Consequences for 270, 112 and 336
+### An odd class at 250 is necessary
 
-Under the same assumptions, **[270 is indispensable](patterns/supportX60V/README.md)**. If its residue is even, 250 has odd residue and [fourteen restrictions](patterns/supportX60V/signed.txt) apply. Independently, [112 has a private point](patterns/half112DV/README.md) and its residue is even or it occupies the half of 28. If 112 has even residue, [eight further placements](patterns/even112DV/README.md) follow.
+Under the same assumptions, **[250 occurs with odd residue and has a private point](patterns/endD/README.md)**. The [exchange with 750](patterns/endD/exchange.md) distinguishes whether the part of 250 exposed on removing both classes meets one or both progressions.
 
-If 250 is absent or has even residue, [39 simultaneous restrictions](patterns/markSmall60V/README.md) apply. In this case **[112 and 336 differ modulo 16](patterns/same112DV/README.md)**. Each has [a private point in the progression of 42](patterns/same112DV/exchange.md). The last comparison uses [198, 280 and 462 together](patterns/closeSameDV/README.md).
+* Assuming 250 is even or absent gives [39 simultaneous restrictions](patterns/markSmall60V/README.md) and [distinct eighths of 112 and 336](patterns/same112DV/README.md). In this argument [198 and 462 lie with 42](patterns/bothDV/README.md) and [180 lies with 30 on the half of 28](patterns/leftDV/README.md). These are intermediate results under the excluded assumption.
+* The twelve normalized cases are exhausted in groups of [one](patterns/end3FS0/README.md), [six](patterns/end0BF/README.md), [two](patterns/end3BC/README.md) and [three](patterns/endD/README.md#the-108-final-comparisons). The [replay](patterns/endD/README.md#verification) adds [294 comparisons and 36,304 regional tests](patterns/endD/check.txt) per arithmetic mode after the single-digit theorem.
 
-In this last case [198 avoids transformed address 3 modulo 6](patterns/batchSmallDV/README.md). If 420 lies with 42 on the half of 28, [462 lies in one of the two large progressions](patterns/batch420DV/README.md). The [joint screen](patterns/blendDV/README.md) leaves 1,408,846 of 71,124,480 projected tuples undecided. **[Twelve explicit vectors](patterns/batch420DV/vectors.md) show that the three fixed comparisons cannot close any of the twelve tags by further subdivision of their price addresses alone.** These vectors give no proof of coverage.
+The earlier [three-list screen](patterns/blendDV/README.md) left 1,408,846 of 71,124,480 projected tuples undecided. The new inequalities exclude the entire branch, including [all twelve price vectors and their replacements](patterns/bothDV/vectors.txt). The [free-grid screen](patterns/gridDV/README.md#reproduction) remains available for testing the [CPU, Metal and CUDA implementations](patterns/batch111/computing.md). The optional CUDA path for the RTX 4090 still requires a device test.
 
-[Run the latest table on CPU, Metal or CUDA](patterns/blendDV/README.md#reproduction). The M2 Max reproduced every CPU decision on Metal. The optional CUDA path for the RTX 4090 has passed its host arithmetic check and still requires a device test.
+### Remaining possibilities for 270 and 112
+
+In this same subfamily [270 is indispensable](patterns/supportX60V/README.md). If its residue is even, [fourteen restrictions](patterns/supportX60V/signed.txt) apply. Independently, [112 has a private point](patterns/half112DV/README.md) and its residue is even or it occupies the half of 28. If 112 has even residue, [eight further placements](patterns/even112DV/README.md) follow.
 
 ### How many of the small moduli are needed?
 

@@ -8,6 +8,8 @@ Consider a finite covering of the integers by single residue classes $a_m\bmod m
 
 **The class at 250 occurs with odd residue and has a private point.** A private point belongs only to its own class in the full covering. No assumption on the placement of 112 or 270 is required.
 
+The [exchange with 750](exchange.md) gives a further restriction when the uncovered part of 250 after removing both labels is confined to one progression.
+
 ## Exhaustion of the alternatives
 
 Suppose 250 has even residue or is absent. Use the [single-digit theorem](../markLeftFV/README.md#conditional-theorem). Both 70 and 210 use the digit of 60 modulo 5 and differ modulo 7. Both 280 and 420 have odd residues. Use the [transformed coordinates](../routes389/README.md#proof) in which original odd residues have even addresses, and write $H$ for the half of 28.
