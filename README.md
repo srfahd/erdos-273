@@ -6,13 +6,19 @@
 
 ## Latest results
 
+### The residue of 180 when 270 lies with 42
+
+Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), consider word `0100100`, geometry `555T`, orientation `111`, 150 with 30 and 210 with 42 modulo 6, and witness sets `023` and `0123`. **If 270 lies with 42 modulo 6, then 270 agrees with 30 modulo 5 and 180 agrees with 30 modulo 6 and with 28 modulo 4.** This fixes the residue of 180 modulo 12. The two digits of 180 and 150 modulo 5 are those of 40 and 100 in some order.
+
+The [proof and dependency list](patterns/thirds023/README.md) include two common thirds in the progression of 42 and the restrictions valid for either region of 270. The [replay](patterns/thirds023/README.md#reproduction) separates these verifications from the earlier ones. Neither region has been excluded. The project still has 175 unresolved targets from [Pérez's 176-target list](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt).
+
 ### Five distinct digits in orientation 111
 
 Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take the remaining word `0100100`, [geometry `555T`](patterns/loss0100/README.md#geometry), 150 with 30 and 210 with 42 modulo 6. **In orientation `111`, [the classes at 10, 30, 40, 60 and 100 use all five different residues modulo 5](patterns/other100T/README.md).** This holds without prescribing the witness sets or the location of 270.
 
 For the narrower configuration `111-023-0123`, [270 has a private point on the half of 28](patterns/private270T/README.md). This forces both 180 and 540 to occur. In either region of 270, the classes at 250 and 280 are odd and those at 198 and 330 have private points in the progression of 42. The [two-region proof and table of digits](patterns/joint023/README.md) give the additional restrictions in each region.
 
-Both regions remain open. The [replay driver](patterns/joint023/README.md#reproduction) separates 246 positive comparisons from [five inconclusive ones](patterns/joint023/README.md#unresolved-cases). The counts concern this series of proofs. The project still has 175 unresolved targets from [Pérez's 176-target list](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt).
+The [earlier replay driver](patterns/joint023/README.md#reproduction) separates 246 positive comparisons from [five inconclusive ones](patterns/joint023/README.md#unresolved-cases). The two inconclusive cases for agreement of 270 with 100 in the progression of 42 have since been [excluded](patterns/again100T/README.md).
 
 ### Three quarters for 150 and a necessary class at 240 in 555T
 

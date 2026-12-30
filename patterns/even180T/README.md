@@ -45,7 +45,7 @@ B&=[q\text{ even}]+[q=0]+z(1+[3\mid j]),\\[1pt]
 11c&=1+z+[q\bmod4=r].
 \end{aligned}
 ```
-If $h$ is prescribed, add $z[j\equiv d\pmod3]\,(1+[q\bmod2=h])$ to $11c$ for 198 and 396. If $v$ is prescribed, add $z([j=p]+[q=v])$ to $B$ for 378 and 336.
+If $h$ is prescribed, add $z[j\equiv d\pmod3]\cdot(1+[q\bmod2=h])$ to $11c$ for 198 and 396. If $v$ is prescribed, add $z([j=p]+[q=v])$ to $B$ for 378 and 336.
 
 Take $7b=\min(4,B)$. Whenever the count exceeds four, use just four of the individual columns as compulsory inputs to the physical bound. Keep all labels in the mixed prices. This leaves room for both marks of 70 and 210 at 7 in region 1. Keep the mark of 330 at 11 there and the mark of 70 at 7 in region 0. Use the [joint comparison](../halves02/README.md#one-pair-and-additional-marks), grouping 70 and 210 whenever allowed. Within each case all representatives give the same bands at 5. Take maxima of the high and pure bounds and a minimum of the mixed credit separately in every test. All fifteen margins are positive, excluding an even 180.
 

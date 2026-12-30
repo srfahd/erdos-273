@@ -21,7 +21,7 @@ The first three digits of each tag are $r,h,[d\ne0]$. Write $i,p$ for the ninths
 | Letter | Position | Representatives $(i,p,d)$ |
 |---|---|---|
 | A | $3\mid i$ | $(0,0,[d\ne0])$ and $(0,3,[d\ne0])$ |
-| B | $3\nmid i$ and $d\in\{0,i\bmod 3\}$ | $(1,0,[d\ne0])$ |
+| B | $3\nmid i$ and $d\in\lbrace 0,i\bmod 3\rbrace$ | $(1,0,[d\ne0])$ |
 | C | $3\nmid i$ and $d$ is neither 0 nor $i\bmod 3$ | $(1,0,2)$ |
 
 Indeed we can permute the nonzero thirds and the three ninths within each third. These operations transport all positions together. For a tag without a letter take $(i,p)=(0,0),(0,3),(1,0)$ and every $d$ with the specified indicator. This also covers all possibilities.
