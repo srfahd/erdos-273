@@ -1,0 +1,7 @@
+placements [('0B', 18), ('0C', 36), ('1B', 9), ('1C', 18), ('3B', 9), ('3C', 18)]
+projections 188832 physical cells with multiplicity 17856
+records [('D', 1216), ('H', 712), ('eq', 616), ('p', 860)]
+support [((0, 1), 54), ((0, 2), 82), ((1, 0), 122), ((1, 1), 92)]
+fast (9528176121, '3B')
+signed (9528176122, '3B')
+PASS
