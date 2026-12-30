@@ -1,0 +1,10 @@
+raw cases 5184
+residues 535024 physical 43 rank 534
+union 10 exact 5126 rounded up by one 44
+short profiles 277
+averages 1 exact 516 rounded up by one 1
+distinct grouped 140 split prices 72380 direct depths [2, 3, 4]
+positive 17 tests 1757 grouped 361
+fast minimum positive (312704479, 'D3')
+signed minimum positive (312704480, 'D3')
+PASS
