@@ -1,0 +1,8 @@
+placements before choosing the ninth 288 [('0D', 16), ('0F', 16), ('0S', 16), ('1F', 32), ('2D', 32), ('2F', 32), ('2S', 32), ('3D', 16), ('3F', 16), ('4D', 16), ('4F', 16), ('4S', 16), ('7D', 16), ('7F', 16)]
+projections 440608 physical cells with multiplicity 45486
+records [('D', 2489), ('H', 1621), ('eq', 1425), ('p', 2315)]
+region 0 support [((), 284), ((1,), 216), ((2, 3), 25), ((4,), 10)]
+profiles 28 endpoints 360
+fast (5938209607, '4S')
+signed (5938209609, '4S')
+PASS
