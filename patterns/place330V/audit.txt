@@ -1,0 +1,7 @@
+residues 881216 physical 300 rank 977
+averages 59 exact 30478 rounded up by one 25
+distinct grouped 264 split prices 136488 direct depths [2, 3, 4]
+tests 2166 grouped 584
+fast minimum positive (836176847, '013-0-B')
+signed minimum positive (836176847, '013-0-B')
+PASS
