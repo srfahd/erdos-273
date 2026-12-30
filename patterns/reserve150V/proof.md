@@ -46,3 +46,9 @@ The [finite check](trace210.py) verifies the trace placements on all 120 positio
 ~~~sh
 python3 -B trace210.py | diff -u trace210.txt -
 ~~~
+
+## Excluding six present labels
+
+The two-quarter construction works on **any** trace $x+210j$, since every incidence depends only on the differences of $j$. Consider the intersection of 70 with $R_0$. This is a class modulo 210 because $\gcd(70,6)=2$ and both conditions require odd parity. Use the absent labels to cover its two quarters in the half $H$ of 28. The [witness and digit argument](#witnesses-and-digits) has already forced the digit of 70 to be that of 60. Thus on the opposite half the class of 60 covers the entire trace of 70 in $R_0$.
+
+The enlarged system is a cover with the same frame and geometry. Yet 70 has no private point in $R_0$, contradicting [the two-region theorem for 70](../both70/README.md). Consequently **at least seven of the seventeen moduli occur**. This applies also after any preliminary deletions from $S$ that preserve coverage. The separate private counts for the six-present case are unnecessary for this contradiction.

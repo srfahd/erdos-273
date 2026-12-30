@@ -17,7 +17,7 @@ Let $S$ consist of these seventeen moduli. The second column counts **absent** m
 | 630, 2520, 6300, 12600 | $c$ | Ternary and 7 |
 | 1008 | $n$ | Binary, ternary and 7 |
 
-**At least six of the seventeen moduli occur.** If exactly six occur, 150 has all **72 possible private residues in $H$**. Also 420 occurs. The six present classes together have at least **22 private residues**, with the precise bounds given below.
+**[At least seven of the seventeen moduli occur](proof.md#excluding-six-present-labels).** We first derive a preliminary bound of six by considering 150, then exclude equality by covering the two quarters where 70 still needs a private point. The extra private counts under the excluded hypothesis are intermediate results.
 
 These conclusions apply after deleting classes from $S$ as long as all integers remain covered. In particular take any subcover minimal with respect to these deletions, keeping everything outside $S$ fixed. Each remaining member of $S$ then has a private point. The private residues of these members in the subcover are exposed in the original system upon removing all of $S$. To expose those of 150 too, remove $S$ and 150 together. We do not infer that a private point after the preliminary deletions was private before them.
 
@@ -78,6 +78,6 @@ python3 -B audit.py | diff -u audit.txt -
 
 ## Further restrictions
 
-With exactly six classes present, [covering traces of 210](proof.md) determines the two possible inventories up to one choice among three labels. It forces $B$ to be full and $a_{70}\equiv a_{210}\equiv a_{60}\pmod5$. [The two-column argument](all156.md) gives all 156 possible private residues for 150 and another 84 for 100 in $R_0$. The sharpened lower bounds for the private residues of the six labels are 45 in $P$ and 40 in $Q$.
+In the contradiction argument with six classes present, [covering traces of 210](proof.md) determines the two possible inventories up to one choice among three labels. It forces $B$ to be full and $a_{70}\equiv a_{210}\equiv a_{60}\pmod5$. [The two-column argument](all156.md) gives all 156 possible private residues for 150 and another 84 for 100 in $R_0$. The sharpened lower bounds for the private residues of the six labels are 45 in $P$ and 40 in $Q$.
 
-With [distinct digits of 70 and 210](distinct.md), at least eight of the seventeen classes must occur. Equality forces all four quarters in $B$ and at least twelve private residues **each** for 70 and 210 in $R_1$. See also the [joint exposure bound](../private32V/exchange.md) with the number of absences counted across these same seventeen labels.
+With [distinct digits of 70 and 210](distinct.md), at least eight of the seventeen classes must occur. Equality forces all four quarters in $B$ and at least twelve private residues **each** for 70 and 210 in $R_1$. [A calculation on six columns](density.md) then gives at least 114 private residues for 100 and 150 together. See also the [joint exposure bound](../private32V/exchange.md) with the number of absences counted across these same seventeen labels.
