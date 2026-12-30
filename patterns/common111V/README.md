@@ -52,3 +52,7 @@ python3 -B replay.py --full "$NOTE25" "$UPDATE" --parallel 4
 ~~~
 
 The stored integer weights suffice for verification. The exploratory linear programs suggested the weights. Their floating point margins are not used in the proof.
+
+## Counting private residues
+
+The common digit also gives [a bound in the progression of 42](columns.md). The seven indicated classes there have at least $13+6a$ private residues modulo 25200, where $a$ counts absences among the seventeen labels in $S$. The proof uses the freedom to insert absent classes one at a time and the survival of at least two witnessing quarters.
