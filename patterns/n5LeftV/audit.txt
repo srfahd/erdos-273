@@ -1,0 +1,13 @@
+placements before choosing the ninth 1152 [('D00', 256), ('D02', 256), ('D30i', 32), ('D30o', 224), ('F00', 128), ('F02', 128), ('F30', 128)]
+D00 124 shortened 27
+D02 148 shortened 31
+D30i 184 shortened 40
+D30o 125 shortened 32
+F00 116 shortened 27
+F02 109 shortened 28
+F30 174 shortened 44
+projections 220304 physical cells with multiplicity 15246
+records [('D', 1378), ('H', 772), ('eq', 734), ('p', 980)]
+fast (2460363970, 'D30i')
+signed (2460363973, 'D30i')
+PASS
