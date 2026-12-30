@@ -1,0 +1,7 @@
+placements [('3OB', 36), ('3OC', 72)]
+projections 62944 physical cells with multiplicity 6480
+records [('D', 440), ('H', 230), ('eq', 212), ('p', 308)]
+support [((0, 5), 32), ((0, 10), 34), ((1, 0), 28), ((1, 5), 50)]
+fast (18313618647, '3OB')
+signed (18313618648, '3OB')
+PASS

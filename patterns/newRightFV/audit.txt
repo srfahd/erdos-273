@@ -1,0 +1,8 @@
+placements [('3SB', 3060), ('3SC', 6120), ('3WB', 900), ('3WC', 1800)]
+projections 125888 physical cells with multiplicity 16992
+clipped tests 36
+records [('D', 838), ('H', 522), ('eq', 418), ('p', 838)]
+support [((0, 5), 122), ((0, 10), 100), ((1, 0), 98), ((1, 5), 114)]
+fast (742593831, '3WB')
+signed (742593832, '3WB')
+PASS

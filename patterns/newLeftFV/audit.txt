@@ -1,0 +1,8 @@
+placements [('3S0', 9180), ('3W0', 2700)]
+clipped [(120, 11)]
+projections 62944 physical cells with multiplicity 7740
+records [('D', 419), ('H', 222), ('eq', 205), ('p', 372)]
+support [((0, 5), 43), ((0, 10), 40), ((1, 0), 51), ((1, 5), 46)]
+fast (2896005158, '3W0')
+signed (2896005159, '3W0')
+PASS
