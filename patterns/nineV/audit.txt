@@ -1,0 +1,5 @@
+directions 31472 pure fees 864
+tests 102 direct price comparisons 2068
+fast 24310 subsets 91978499548
+signed 24310 subsets 91978499549
+PASS

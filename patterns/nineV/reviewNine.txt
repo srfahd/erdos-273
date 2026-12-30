@@ -1,0 +1,5 @@
+tests 102 distinct requests 102 labels 17
+nine-absence sets 24310 minimum 91978499555
+surviving increments 51816 strict decreases 236
+unaltered 91978499555 recomputed 105296083560
+PASS

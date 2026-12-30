@@ -2,6 +2,8 @@
 
 **Fahd AfwAllah** · 30 December 2026 · [Attribution and review status](../../README.md#attribution-and-review-status)
 
+The [single comparison using missing charges](../nineV/README.md) now forces **at least nine** under the same hypotheses. The direct arguments here for six, seven and eight are earlier steps. In particular the equality cases at six and eight cannot occur.
+
 ## Conditional theorem
 
 Assume [the frame and estimates for the twelve pairs](../trim88/README.md#conditional-theorem). Work in word `0100100`, geometry `555T` and orientation `111`, with 150 in the progression $R_0$ of 30 and 210 in the progression $R_1$ of 42 modulo 6. Write $H$ for the half of 28, the two odd residues modulo 8 agreeing with 28 modulo 4. A private point belongs to just one class of the cover. Count private residues modulo $L=25200$ by taking the images of such points.
