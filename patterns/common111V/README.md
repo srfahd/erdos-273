@@ -61,7 +61,9 @@ The common digit also gives [a bound in the progression of 42](columns.md). The 
 
 The [next fifteen comparisons](../leftCommon40V/README.md) exclude the digit of 40. They leave the digit of 60 and the digit $F$ of 100 and 150. The [exposure argument](../leftCommon40V/free.md) applies to both. For $G=F$, [eight comparisons place 270 in a large region](../exteriorFV/README.md) and [six exclude its agreement with 100 in region 1](../ninthFV/README.md). These last fourteen comparisons use the same common-digit hypothesis and do not require each other's conclusion.
 
-The [extended table](extended.txt) counts these 100 comparisons and their 13,961 regional tests with multiplicity. It excludes the separate checks of the exposure bound that reuse the same 102 tests from `massV`. The extended replay checks those too, for 58 transcripts in total. The [inconclusive search at 60](../pilot60V/README.md) is separate.
+When 270 also has digit $F$, [two further comparisons](../left250FV/README.md) exclude quarter 1 of 88 by separating the positions of 250.
+
+The [extended table](extended.txt) counts these 102 comparisons and their 14,276 regional tests with multiplicity. It excludes the separate checks of the exposure bound that reuse the same 102 tests from `massV`. The extended replay checks those too, for 62 transcripts in total. The [inconclusive search at 60](../pilot60V/README.md) is separate.
 
 ~~~sh
 python3 -B replay.py --extended | diff -u extended.txt -

@@ -1,0 +1,7 @@
+placements [('109', 27), ('139', 54)]
+projections 62944 physical cells with multiplicity 6948
+records [('D', 307), ('H', 212), ('eq', 201), ('p', 315)]
+support [((0, 1), 33), ((0, 2), 29), ((1, 0), 35), ((1, 1), 35)]
+fast (30601045822, '109')
+signed (30601045823, '109')
+PASS

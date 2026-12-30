@@ -17,7 +17,7 @@ blocks={
 }
 extension={
     "grouped40V":(9,1247), "leftCommon40V":(6,867),
-    "ninthFV":(6,860), "exteriorFV":(8,1092),
+    "ninthFV":(6,860), "exteriorFV":(8,1092), "left250FV":(2,315),
 }
 modes=("fast","signed")
 
@@ -46,7 +46,7 @@ def check_records(extended=False):
         floors.append(bounds)
         n+=count
         tests+=size
-    assert (n,tests)==((100,13961) if extended else (71,9895))
+    assert (n,tests)==((102,14276) if extended else (71,9895))
     print("total",n,tests,*map(min,zip(*floors)))
 
 
@@ -93,7 +93,7 @@ if __name__=="__main__":
     if args.full:
         paths=tuple(x.resolve(strict=True) for x in args.full)
         tasks=list(jobs(paths,args.extended))
-        assert len(tasks)==(58 if args.extended else 33)
+        assert len(tasks)==(62 if args.extended else 33)
         # Start the literal integrations early. Each comparison has a fresh interpreter.
         tasks.sort(key=lambda t:(t[1]!="review",t[0]!="exteriorFV"))
         with ThreadPoolExecutor(max_workers=args.parallel) as pool:
