@@ -1,0 +1,15 @@
+placements 144 cases [('B00', 12), ('B02', 12), ('B10', 12), ('C00', 24), ('C02', 24), ('C10', 24), ('L10', 36)]
+region 3 masks and rank pairs 72369 150
+111L overlap floor 117133405338
+L10 91 16
+B10 111 26
+C10 111 26
+B00 105 17
+B02 106 17
+C00 105 17
+C02 106 17
+projections 220304 physical cells with multiplicity 16344
+records [('D', 1446), ('H', 753), ('eq', 727), ('p', 735)]
+fast (2091721983, 'B00')
+signed (2091721986, 'B00')
+PASS
