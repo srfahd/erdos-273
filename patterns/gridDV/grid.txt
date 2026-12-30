@@ -1,0 +1,18 @@
+region 3 39 75 111 123
+region 5 23 59 71 95 107 143
+pair 10 6 maps 12 original region 5 residue 4
+pair 10 22 maps 12 original region 5 residue 0
+pair 10 30 maps 12 original region 5 residue 4
+pair 10 70 maps 12 original region 5 residue 0
+pair 22 6 maps 12 original region 5 residue 4
+pair 22 30 maps 12 original region 5 residue 4
+pair 22 46 maps 12 original region 5 residue 0
+pair 22 70 maps 12 original region 5 residue 0
+pair 34 6 maps 12 original region 5 residue 4
+pair 34 22 maps 12 original region 5 residue 0
+pair 34 30 maps 12 original region 5 residue 4
+pair 34 46 maps 12 original region 5 residue 0
+compatible small-side maps 144
+normalized quarters and eighths [((0, 0), 16), ((0, 2), 16), ((3, 0), 16)]
+normalized ternary placements [((0, 0), 54), ((1, 0), 18), ((1, 1), 36)]
+PASS
