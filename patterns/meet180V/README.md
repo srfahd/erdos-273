@@ -66,9 +66,12 @@ Suppose all private points of 198 lie on the half of 28. Put 198 over the old 39
 
 The [verifier](check.py) reads [integer weights](weights.gz) for 34 comparisons, comprising 3,397 tests including 766 grouped tests. The smallest lower bound in units of $10^{-15}$ is 361,241,556 in `013-3-2B000` in [fast](fast.txt) and [signed](signed.txt) arithmetic. The [audit](audit.py) checks transport, coverage, physical counts, ranks and mixed prefixes. Its remaining letters `C` and `D` subdivide $r\ne s$ according as neither or one is zero. See [the audit transcript](audit.txt).
 
+An [independent check](events.py) tests the coverage and physical counts on [2,520 representatives and 181,440 cells](events.txt), including the correction at 462.
+
 Follow [the input and build instructions](../oneFull/README.md#running-the-22-tables-together) with assertions enabled in this directory.
 
 ~~~sh
+python3 -B events.py | diff -u events.txt -
 for mode in fast signed
 do
     python3 -Bu check.py "$NOTE25" "$UPDATE" "--$mode" | diff -u "$mode.txt" -

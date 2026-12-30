@@ -1,0 +1,2 @@
+distinct weighted tests 20 prices 10300
+PASS

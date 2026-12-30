@@ -1,0 +1,9 @@
+residues 1888320 physical 385 rank 2240
+physical positions 53568
+70 depths [((), 484), ((1,), 6512), ((3,), 52)]
+averages 12 exact 6192 rounded up by one 12
+distinct grouped 181 split prices 93577 direct depths [2, 3]
+cases 60 tests 7048 grouped 1360
+fast minimum 163634186 013-0-D021C
+signed minimum 163634187 013-0-D021C
+PASS

@@ -1,0 +1,4 @@
+remaining [((0, 3, '00', 'C'), 48), ((0, 3, '00', 'D'), 96), ((2, 3, '00', 'C'), 48), ((2, 3, '00', 'D'), 96), ((3, 3, '00', 'C'), 48), ((3, 3, '00', 'D'), 96)]
+representatives 2520 region 1 cells 181440
+profiles 641 actual mark patterns 3628
+PASS
