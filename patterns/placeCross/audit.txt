@@ -1,0 +1,9 @@
+positions of 270 9 representatives 2
+geometries 35 placements 2048 orientations 8
+fees 864 residues 1007104 rank profiles 1292
+physical profiles 267
+comparisons 32 tests 4447 grouped 1343
+prefix sample depths [2, 3, 4] prices 1551
+fast minimum 2771071685 111-01-ninth-0
+signed minimum 2771071685 111-01-ninth-0
+PASS

@@ -1,0 +1,7 @@
+geometries 35 placements 2048 orientations 8
+fees 864 residues 377664
+physical profiles 170 rank profiles 491
+tests 1665 grouped 514
+fast minimum 2189378599
+signed minimum 2189378600
+PASS
