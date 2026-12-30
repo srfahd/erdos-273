@@ -1,4 +1,4 @@
-"""Check the distinct-digit chain for 111, optionally replaying all new weights."""
+"""Check the 111 comparisons, optionally including the common-digit results."""
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -15,14 +15,18 @@ blocks={
     "even88V":(10,1289), "even88V/three":(1,101),
     "distinct240V":(6,860), "cut240V":(14,2315),
 }
+extension={
+    "grouped40V":(9,1247), "leftCommon40V":(6,867),
+    "ninthFV":(6,860), "exteriorFV":(8,1092),
+}
 modes=("fast","signed")
 
 
-def check_records():
+def check_records(extended=False):
     n=tests=0
     floors=[]
     print("block comparisons tests minimum-fast minimum-signed")
-    for block,(count,size) in blocks.items():
+    for block,(count,size) in (blocks|extension if extended else blocks).items():
         name,_,script=block.partition("/")
         rows=[]
         for mode in modes:
@@ -42,12 +46,12 @@ def check_records():
         floors.append(bounds)
         n+=count
         tests+=size
-    assert (n,tests)==(71,9895)
+    assert (n,tests)==((100,13961) if extended else (71,9895))
     print("total",n,tests,*map(min,zip(*floors)))
 
 
-def jobs(paths):
-    for block in blocks:
+def jobs(paths,extended=False):
+    for block in (blocks|extension if extended else blocks):
         name,_,script=block.partition("/")
         for mode in modes:
             yield name,script or "check",(script+"-" if script else "")+mode,(*paths,"--"+mode)
@@ -57,6 +61,17 @@ def jobs(paths):
     for mode in modes:
         yield "distinct240V","review","review-"+mode,(*paths,"--"+mode)
     yield "cut240V","split","split",(*paths,"--signed")
+    if extended:
+        for name in extension:
+            yield name,"review","review",(*paths,"--signed")
+        for name in ("grouped40V","leftCommon40V"):
+            yield name,"split","split",(*paths,"--signed")
+        yield "grouped40V","directions","directions",()
+        yield "common111V","columns","columns",()
+        yield "leftCommon40V","exposed","exposed",()
+        for sub in ("permutation","free"):
+            for mode in modes:
+                yield "leftCommon40V",sub,sub+"-"+mode,(*paths,"--"+mode)
 
 
 def verify(job):
@@ -72,12 +87,15 @@ if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     p.add_argument("--full",nargs=2,metavar=("NOTE25","UPDATE"),type=Path)
     p.add_argument("--parallel",type=int,default=2)
+    p.add_argument("--extended",action="store_true")
     args=p.parse_args()
-    check_records()
+    check_records(args.extended)
     if args.full:
         paths=tuple(x.resolve(strict=True) for x in args.full)
-        tasks=list(jobs(paths))
-        assert len(tasks)==33
+        tasks=list(jobs(paths,args.extended))
+        assert len(tasks)==(58 if args.extended else 33)
+        # Start the literal integrations early. Each comparison has a fresh interpreter.
+        tasks.sort(key=lambda t:(t[1]!="review",t[0]!="exteriorFV"))
         with ThreadPoolExecutor(max_workers=args.parallel) as pool:
             pending=[pool.submit(verify,t) for t in tasks]
             for f in as_completed(pending):print("MATCH",f.result(),flush=True)

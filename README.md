@@ -10,7 +10,12 @@
 
 Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T` and orientation `111`. Suppose 150 lies in the progression of 30 modulo 6 and 210 in the progression of 42.
 
-**[70 and 210 agree modulo 5 and differ modulo 7](patterns/common111V/README.md).** Assuming distinct digits forces 270 into the progression of 30 with the digit of 40. Tracking the eighth of 240 then excludes both possible regions for that class. The [71 comparisons](patterns/common111V/check.txt) use 9895 regional tests. See [the replay](patterns/common111V/README.md#reproduction) and [the consequences for 42, 210 and 420](patterns/common111V/exchange.md). The common-digit case remains open.
+**[70 and 210 agree modulo 5 and differ modulo 7](patterns/common111V/README.md). Their [common digit is that of 60 or 100](patterns/leftCommon40V/README.md).** The proof first excludes distinct digits by tracking the eighth of 240. If the common digit is that of 40, it then forces 270 into the progression of 30 and excludes each of its possible digits there.
+
+* Removing [thirty specified divisors of 25200](patterns/leftCommon40V/free.md) exposes at least **77** residues modulo 25200, or **79** for the digit of 100. The argument reassigns as many as nineteen moduli while preserving the ten basic classes.
+* For the digit of 100, [270 has a private point in one of the two progressions](patterns/exteriorFV/README.md). In the progression of 42 [its digit differs from that of 100](patterns/ninthFV/README.md).
+
+The [100 comparisons](patterns/common111V/extended.txt) use 13,961 regional tests including multiplicity. See [the extended replay](patterns/common111V/README.md#following-the-common-digit) and [the consequences for 42, 210 and 420](patterns/common111V/exchange.md). Both digits remain open. Separate trials for [60](patterns/pilot60V/README.md) and [100](patterns/pilotLeftFV/README.md) record the current limitations.
 
 ### How many of the small moduli are needed?
 
