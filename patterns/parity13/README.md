@@ -6,7 +6,7 @@
 
 Assume [the frame and placements of the full-set theorem](../oneFull/README.md#conditional-theorem) with word `0100100`, geometry `555T` and orientation `101` or `111`. Suppose 150 is in the progression $R_0$ of 30 and 210 in the progression $R_1$ of 42. Let the sets of [witnessing quarters](../liftR1/README.md#two-tests-on-the-same-grid) be $A=\{1,3\}$ and $B=\{0,1,2,3\}$.
 
-**The classes at 112, 240, 280, 336, 420 and 462 occur and are odd. In `101` this holds also for 600.** Each listed class divisible in modulus by 3 belongs to one of $R_0,R_1$.
+**The classes at 112, 240, 280, 336, 420 and 462 occur and are odd. In `101` this holds also for 600.** In the corresponding orientation, each of these odd classes with modulus divisible by 3 belongs to one of $R_0,R_1$.
 
 ## Proof
 

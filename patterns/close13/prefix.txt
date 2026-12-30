@@ -1,0 +1,8 @@
+table cases depth1 depth2 depth3 depth4 distinct split_prices direct1 direct direct_prices
+place13 16 0 447 171 65 277 143209 0 3 1551
+parity13 19 0 431 180 169 263 135971 0 3 1551
+halves13 9 0 184 95 124 211 109087 0 3 1551
+close13 24 0 329 218 40 126 65142 0 3 1551
+total 68 0 1391 664 398 877 453409 0 12 6204
+grouped 2453
+PASS

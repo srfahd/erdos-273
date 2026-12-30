@@ -84,7 +84,7 @@ def audit(name):
             sum(level == 1 for level, req in sample), len(sample), direct_prices]
 
 
-def main():
+def main(tables=tables, script=__file__):
     if len(sys.argv) > 1:
         assert len(sys.argv) == 2 and sys.argv[1] in tables
         print(*audit(sys.argv[1]))
@@ -92,7 +92,7 @@ def main():
     print("table cases depth1 depth2 depth3 depth4 distinct split_prices direct1 direct direct_prices")
     sums = [0] * 10
     for name in tables:
-        output = subprocess.check_output([sys.executable, "-B", __file__, name], text=True)
+        output = subprocess.check_output([sys.executable, "-B", script, name], text=True)
         values = list(map(int, output.split()))
         sums = [x + y for x, y in zip(sums, values, strict=True)]
         print(name, *values, flush=True)
