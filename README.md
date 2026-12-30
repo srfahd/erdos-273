@@ -6,11 +6,17 @@
 
 ## Latest results
 
-### The residue of 180 when 270 lies with 42
+### Exclusion of 111-023-0123 and a mandatory witness in the quarter of 40
+
+Assume [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Work in word `0100100`, geometry `555T`, orientation `111`, with 150 in the progression of 30 and 210 in the progression of 42 modulo 6. **[The sets of witnessing quarters cannot be `023` and `0123` respectively](patterns/locate270T/README.md#conditional-theorem).** The proof treats both possible regions of 270. The [new replay](patterns/locate270T/README.md#reproduction) covers 449 comparisons in 22 tables.
+
+Without fixing the witness sets, **[there must be a first witness in the quarter of 40](patterns/locate270T/quarter.md)**. The classes at 100 and 150 agree modulo 5 and differ modulo 25. On a single fibre, private points of 10, 30, 40, 60, 100 and 150 represent at least fourteen different pairs of residues modulo 25 and 7. The class at 600 has a private point. Removing the classes at 240, 400, 600 and 1200 exposes [between four and ten residues modulo 1200](patterns/locate270T/quarter.md#a-test-for-reassignment-modulo-1200).
+
+### Intermediate result on 180 when 270 lies with 42
 
 Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), consider word `0100100`, geometry `555T`, orientation `111`, 150 with 30 and 210 with 42 modulo 6, and witness sets `023` and `0123`. **If 270 lies with 42 modulo 6, then 270 agrees with 30 modulo 5 and 180 agrees with 30 modulo 6 and with 28 modulo 4.** This fixes the residue of 180 modulo 12. The two digits of 180 and 150 modulo 5 are those of 40 and 100 in some order.
 
-The [proof and dependency list](patterns/thirds023/README.md) include two common thirds in the progression of 42 and the restrictions valid for either region of 270. The [replay](patterns/thirds023/README.md#reproduction) separates these verifications from the earlier ones. Neither region has been excluded. The project still has 175 unresolved targets from [Pérez's 176-target list](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt).
+The [proof and dependency list](patterns/thirds023/README.md) include two common thirds in the progression of 42 and the restrictions valid for either region of 270. The [replay](patterns/thirds023/README.md#reproduction) separates these verifications from the earlier ones. Both alternatives have since been [excluded for these two witness sets](patterns/locate270T/README.md). The project still has 175 unresolved targets from [Pérez's 176-target list](https://github.com/sergiopereez/erdos-273/blob/ed6ea538330d6f13715472b260fc74db45e1bc7d/updates/2026-12-27/profiles/targets176.txt).
 
 ### Five distinct digits in orientation 111
 

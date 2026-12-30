@@ -1,0 +1,7 @@
+degree checks 12863
+row allocations 1844 least bound 14
+first test 806 minimum cells 2
+private counts {10: 3, 30: 3, 40: 3, 60: 3, 100: 1, 150: 1, 70: 1}
+capacity after 4 6 12 [5, 2, 2, 1]
+exposed 4 minima [2, 2] private {240: 1, 400: 1, 600: 1, 1200: 1}
+exposed 5 minima [2, 2] private {240: 2, 600: 2, 400: 1}
