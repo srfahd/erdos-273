@@ -7,10 +7,11 @@
 Consider a finite covering of the integers by single residue classes $a_m\bmod m$ with distinct moduli $m=p-1$, where $p\ge5$ is prime. Assume the [twelve-pair frame in case 389](../trim88/README.md#conditional-theorem) and [the external numerical and high-stage estimates of Sergio Pérez](../high389/README.md). Work in word `0100100`, [geometry `555T`](../loss0100/README.md#geometry) and [orientation `111`](../halve70/README.md#eight-comparisons-per-geometry), so 40, 60 and 100 use the half opposite to 28. Let $R_0$ and $R_1$ be the progressions modulo 6 containing the classes at 30 and 42 respectively. Suppose 150 lies in $R_0$ and 210 in $R_1$.
 
 Then
-$$
+
+```math
 a_{70}\equiv a_{210}\pmod5,\qquad
 a_{70}\not\equiv a_{210}\pmod7.
-$$
+```
 
 There is no assumption on the sizes of either witness set or on the locations of 88, 112, 240, 270, 336, 352 or 420. The theorem leaves the common-digit case open. It is a conditional reduction for a subfamily of Erdős problem 273.
 

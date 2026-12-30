@@ -21,9 +21,11 @@ Suppose 180 is in $R_0$ on the half of 60. Its [presence and privacy](../all180V
 Indeed in that quarter, through one whole ternary third, we have 10, 30, 40, 60 and 180 contributing $1/5$ each, 100 and 150 contributing $1/25$ each and 250 contributing $1/125$. Thus the total length at 5 is at least $1+88/1000$. At cap $d/1000\le4/5$ the singleton loss bound alone exceeds 1 by at least $88/(1000-d)$. On this part we can take zero remaining mass, so the high and pure bounds and discounts calculated without counting 180 in the compulsory lengths still apply. The other contributions to the mixed bound are nonnegative. Subtract the excess on the full physical list before compression and use the original ordinary increments. No additional overlap credit is needed.
 
 An eighth in that third has absolute measure $1/(6\cdot8\cdot3)=1/144$. For each test in region 0 with multiplier $v$, add to demand
-$$
+
+```math
  \frac{88v}{144(1000-d)}
-$$
+```
+
 for each included eighth of quarter 1. This expression does not depend on which third is used. Both comparisons are positive, proving the half restriction.
 
 ### X and S. A common eighth

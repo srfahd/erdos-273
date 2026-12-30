@@ -5,9 +5,11 @@ Assume [the common-digit theorem and its hypotheses](README.md#conditional-theor
 ## An obstruction on the old column of 42
 
 Let $A$ be any finite set of admissible moduli $m>42$ with $42\mid m$ and $m\ne210$, each absent or having its entire class in column $y$ of $R_1$. Put
-$$
+
+```math
 M=\operatorname{lcm}\bigl(\lbrace210\rbrace\cup A\bigr).
-$$
+```
+
 For each row $d\ne G$, the private points of 42 outside row $d$ **cannot be covered by one class per modulus in $A$**. In particular they occupy at least $|A|+1$ residues modulo $M$.
 
 Indeed move 42 to column $y$ in $R_1$. It covers the old 210 and all the old classes from $A$. Move 210 to row $d$ of column $z$ in $R_1$, possible since $210=6\cdot5\cdot7$. The old classes removed besides 42 were disjoint from column $z$. Thus it suffices to restore the private points of 42 outside row $d$. If the freed moduli could do so, the result would be a cover with distinct digits of 70 and 210 at 5. All these moves preserve the frame, word, geometry, orientation, position of 150 and membership of 42 and 210 in $R_1$. None of the auxiliary moduli is a defining modulus of these data. Hence the common-digit theorem applies again, a contradiction. If at most $|A|$ residues modulo $M$ required restoration, assigning each to a different $m\in A$ by reduction modulo $m$ would suffice.
