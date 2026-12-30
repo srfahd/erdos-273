@@ -7,9 +7,11 @@ Use [the hypotheses and notation of the exposure bound](exposed.md). In particul
 ## A placement constraint
 
 **At least one of 280, 420 and 630 occurs with an odd residue.** Use the comparison for `555T` and orientation `111` in the simultaneous bounds on missing moduli. None of these three labels enters a compulsory physical count or correction. If all three are absent or even, allow them only odd *transformed* addresses, including nominal ones if absent. This simply restricts three maxima after summing prices at each address. Their respective reductions, rounded down separately in normalized units of $10^{-15}$, are
+
 ```math
 297316712783,\qquad361147928179,\qquad233094545018.
 ```
+
 The unrestricted floor is at least $-881351462776$. Adding the three reductions gives a positive floor of at least $10207723204$, impossible for a cover. This argument uses no private point or witness hypothesis.
 
 ## The fixed projection
@@ -17,13 +19,15 @@ The unrestricted floor is at least $-881351462776$. Adding the three reductions 
 The sets $E,L,Z$ are fixed when the labels in $D$ are reassigned. We may place the twenty labels in $D$ in **any** way covering $Z$, including omitting unused labels. Indeed $T$ covers $L$, and all integers projecting outside $E$ are covered by the fixed background outside the thirty labels. The frame, word, six small placements, orientation, 150, 210 and the common digit are unchanged.
 
 The projection $E_T$ obtained by removing only $T$ can change. In every resulting cover $E_T\subseteq E\cap L$ because all moduli in $T$ divide $M$. By [the exposure proof](exposed.md), in the quarters $0,1,2,3$ of $R_0$ it contributes at least the following numbers, and in $R_1$ at least thirteen.
+
 ```math
 \begin{array}{c|rrrr|r}
 G&0&1&2&3&\text{sum}\\\hline
-60&5&17&5&13&40\\
+60&5&17&5&13&40\\[2pt]
 F&7&16&7&12&42
 \end{array}
 ```
+
 Indeed the counts at zero absences use witnesses in the resulting cover and do not require preliminary deletions. Thus $|E\cap L|\ge53+2[G=F]$.
 
 ## An additional cell in a quarter
@@ -38,7 +42,7 @@ In an even quarter let $U_x$ count the remaining pairs on row $x$ outside the co
 
 ## Why nineteen labels can be permuted
 
-Now suppose $|Z|=21$. No two members of $Z$ agree modulo any $d\in D\setminus\lbrace126\rbrace$. Otherwise put $d$ on such a pair and allocate the nineteen remaining moduli to the other nineteen residues in any order. By the [necessity of 126 in $R_1$](../force126T/README.md), all nineteen must lie there. They avoid the column of 42 at 7. Hence only $3\cdot6=18$ residues modulo 126 are available. Place 126 on a repeated residue and use seventeen more moduli individually, omitting a member of $\lbrace180,240,600\rbrace$ different from $d$. This contradicts [necessity of these three moduli](../private32V/exposed.md#private-residues-and-available-labels).
+Now suppose $|Z|=21$. No two members of $Z$ agree modulo any $d\in D\setminus\lbrace126\rbrace$. Otherwise put $d$ on such a pair and allocate the nineteen remaining moduli to the other nineteen residues in any order. By the [necessity of 126 in region 1](../force126T/README.md), all nineteen must lie there. They avoid the column of 42 at 7. Hence only $3\cdot6=18$ residues modulo 126 are available. Place 126 on a repeated residue and use seventeen more moduli individually, omitting a member of $\lbrace180,240,600\rbrace$ different from $d$. This contradicts [necessity of these three moduli](../private32V/exposed.md#private-residues-and-available-labels).
 
 The original twenty labels cover twenty-one residues, so 126 covers a pair. Keep it on that pair and write $I$ for the nineteen other residues. For every bijection from $D\setminus\lbrace126\rbrace$ onto $I$, assign each class its indicated residue by reduction. Each assigned class then meets $Z$ in exactly that one residue. If three members of $I$ were originally even, assigning them to 280, 420 and 630 would contradict the placement constraint. All originally odd members lie in $R_0$ or $R_1$ since 6 covers the third odd progression.
 

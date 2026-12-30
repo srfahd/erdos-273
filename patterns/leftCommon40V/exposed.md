@@ -2,7 +2,7 @@
 
 Use [the common-digit hypotheses](../common111V/README.md#conditional-theorem). Suppose the common digit $G$ of 70 and 210 modulo 5 differs from the digit of 40. By [the first witness in quarter 1](../locate270T/quarter.md) and [privacy of 70](../both70/README.md), $G$ is either the digit of 60 or the digit $F$ shared by 100 and 150. We name the other four digits by their row labels 10, 30, 40 and 60.
 
-Take $M=25200$ and [the same disjoint sets $T,P,S$](../private32V/exposed.md#conditional-theorem). Let $E$ be the set of residues modulo $M$ attained by integers left uncovered after removing all thirty labels in $T\cup P\cup S$. Write $a$ for the number of absent labels in $S$. Then
+Take $M=25200$ and [the same disjoint sets T, P and S](../private32V/exposed.md#conditional-theorem). Let $E$ be the set of residues modulo $M$ attained by integers left uncovered after removing all thirty labels in $T\cup P\cup S$. Write $a$ for the number of absent labels in $S$. Then
 
 ```math
 |E|\ \ge\ \max\lbrace74,73+27a\rbrace + 2[G=F].
@@ -45,7 +45,7 @@ If $G=F$ and $|W|\ge1$, or $G=60$ and $|W|\ge2$, summation gives the desired bou
 
 In $R_1$ the [private residues of seven labels](../common111V/columns.md) contribute at least $13+6a$ to $E_T$. Let $Z$ consist of the residues of $E$ outside the classes of $T$. It is disjoint from $E_T$ because all moduli in $T$ divide $M$. By [the count for the twenty remaining labels](../private32V/exposed.md#private-residues-and-available-labels) their private residues give $|Z|\ge20+3a$.
 
-As in [the permutation argument](../private32V/exchange.md#using-the-freedom-to-permute-labels), $|Z|=20$ is impossible. Assign the twenty moduli of $P\cup S$ bijectively to those residues in any order. This suffices since $T$ still covers $E\setminus Z$ and the remaining classes cover every integer projecting outside $E$. Since [126 must lie in $R_1$](../force126T/README.md), every member of $Z$ lies there. Outside the column of 42 this gives at most $3\cdot6=18$ residues modulo 126. Use 126 on a repeated residue and at most eighteen other labels for the remaining points, omitting [the necessary 180](../all180V/README.md). This contradiction gives $|Z|\ge\max\lbrace21,20+3a\rbrace$.
+As in [the permutation argument](../private32V/exchange.md#using-the-freedom-to-permute-labels), $|Z|=20$ is impossible. Assign the twenty moduli of $P\cup S$ bijectively to those residues in any order. This suffices since $T$ still covers $E\setminus Z$ and the remaining classes cover every integer projecting outside $E$. Since [126 must lie in region 1](../force126T/README.md), every member of $Z$ lies there. Outside the column of 42 this gives at most $3\cdot6=18$ residues modulo 126. Use 126 on a repeated residue and at most eighteen other labels for the remaining points, omitting [the necessary 180](../all180V/README.md). This contradiction gives $|Z|\ge\max\lbrace21,20+3a\rbrace$.
 
 Adding the three disjoint contributions gives the result. The bound also holds with the original absence count by monotonicity.
 

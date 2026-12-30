@@ -19,9 +19,9 @@ Start with [the same compulsory lengths](../grouped40V/README.md#physical-compar
 * Remove 70 and 210 there. The class of 270 covers their entire trace on $Y$. Both remain active throughout the other eight ninths of region 1, and 70 remains active throughout region 0.
 * On the half of 100 delete its lift where 270 covers it. Let $s=40$ there in thousandths and $s=0$ elsewhere. Write $a$ for the remaining length at 5 in thousandths. At cap $d/1000$ take [the duplicate credit](../place240V/README.md#overlaps-on-the-ninth-of-270)
 
-$$
+```math
 \frac{(a+s-d)_+-(a-d)_+}{1000-d}
-$$
+```
 
 per cell of measure $1/864$. Retain the nominal position and length of 100 on mixed prefixes. No further credit is used.
 
@@ -54,7 +54,7 @@ With the block absent, the rank-one integral divided by its width is $f(C-t)$. W
 
 ```math
 \begin{cases}
- f(C+1-t)-f(C-t), & t\ge 1,\\
+ f(C+1-t)-f(C-t), & t\ge 1,\\[2pt]
  (1-t)\,[f(C+2)-f(C)]+t\,[f(C)-f(C-1)],&0\le t\le1 .
 \end{cases}
 ```

@@ -25,21 +25,23 @@ The odd progression already covered by 6 may be discarded, so an inactive class 
 ## Physical comparison
 
 On binary eighth $t$ in region $z$ and ninth $j$, let $Y$ indicate the prescribed position. This means $Y=[z=1][j=0]$ in B, $Y=[z=1][j=1]$ in C and $Y=0$ in X. The individual lengths are
+
 ```math
 \begin{aligned}
-1000a &= 200+240[z=0]+40[t\text{ odd}]+200[t\bmod4=1]\\
-&\qquad+200[z=0][t\text{ odd}]+200Y,\\
+1000a &= 200+240[z=0]+40[t\text{ odd}]+200[t\bmod4=1]\\[2pt]
+&\qquad+200[z=0][t\text{ odd}]+200Y,\\[2pt]
 7b &=[t\text{ even}]+z(1+[3\mid j]),\qquad
 11c=1+z+[t\bmod4=r].
 \end{aligned}
 ```
+
 Here 150 contributes 40 thousandths in region 0. No individual contribution is counted for 250. At 7 count 28, 42 and 126 where present, and at 11 count 22, 66 and 88.
 
 Outside quarter 1 apply the [physical bound with one group](../halves02/README.md#one-pair-and-additional-marks), consisting of 70 in region 0 and the pair 70 and 210 in region 1. There are no additional marks at 7 or 11, and $7b+1+z\le5$. With caps $\delta_p$ and $\gamma_p=1/(1-\delta_p)$ the event width is
 
-$$
+```math
 w=\gamma_5\left(\frac15-\min\left(\frac4{25},(\delta_5-a)_+\right)\right).
-$$
+```
 
 Thus the joint subtraction in the pure coefficient and at joint rank zero of 5 and 7 before the factor at 11 is $w[H_7(b+(1+z)/7)-H_7(b)]$, with the high coefficient normalized by its rank widths as in the physical bound. Use no mixed intersection credit.
 

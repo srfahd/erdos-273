@@ -2,7 +2,7 @@
 
 Assume [the common-digit theorem and its hypotheses](README.md#conditional-theorem). Write $G$ for the common digit modulo 5 of 70 and 210. They have different digits modulo 7. Let $M=25200$. A private residue of a class means a residue modulo $M$ containing at least one integer covered by that class alone. All counts below take place in the progression $R_1$ of 42 modulo 6.
 
-**The seven classes at 10, 28, 40, 42, 70, 100 and 210 together have at least 13 different private residues in $R_1$.** If $a$ of the seventeen moduli in [the set $S$](../private32V/exposed.md#conditional-theorem) are absent, this lower bound increases to **$13+6a$**. We use $a$ for absences in the cover in which private points are counted.
+**The seven classes at 10, 28, 40, 42, 70, 100 and 210 together have at least 13 different private residues in $R_1$.** If $a$ of the seventeen moduli in [the set S](../private32V/exposed.md#conditional-theorem) are absent, this lower bound increases to **$13+6a$**. We use $a$ for absences in the cover in which private points are counted.
 
 ## Counting thirteen
 
@@ -16,7 +16,7 @@ On one witness in each quarter of $B$, count the following pairs.
 * On an even quarter add one pair for 28. In quarter 1 add two for 40, by the same rule.
 * In quarter 3 there must be a sixth pair among the seven labels. Suppose only the five pairs above occur. If 100 is on a different row from $G$, its lift has no private pair and is disjoint from the cell of 210. Put this lift on the unique private pair of 210 and omit that cell. If 100 is on row $G$, move the row of 10 to $G$. This covers the old lift of 100 and both cells of 70 and 210. The old row of 10 is disjoint from all three. Its only two private pairs can be covered by the released lift and one released cell. In both cases the remaining labels keep their positions and we have saved a cell, contrary to the test.
 
-This gives at least $6k+1$ private residues. Indeed quarter 1 supplies the extra unit if present in $B$. Otherwise add [a private point of 40 in $R_1$](../spot40/README.md#conditional-theorem) from quarter 1. Since $k\ge2$ the first assertion follows.
+This gives at least $6k+1$ private residues. Indeed quarter 1 supplies the extra unit if present in $B$. Otherwise add [a private point of 40 in region 1](../spot40/README.md#conditional-theorem) from quarter 1. Since $k\ge2$ the first assertion follows.
 
 ## Allowing absent labels
 
@@ -42,7 +42,7 @@ For $a\le k-2$ the first term suffices. Otherwise $c\ge2$ and $a\le c(k-1)-1$. T
 
 ## Exposure after deleting thirty classes
 
-Use the [same sets of moduli $T,P,S$ and the same projection $E$](../private32V/exposed.md#conditional-theorem). Remove the classes at these thirty divisors of $M$ and count the different residues modulo $M$ attained by integers left uncovered. Then
+Use the [same sets of moduli and the same projection](../private32V/exposed.md#conditional-theorem). Remove the classes at these thirty divisors of $M$ and count the different residues modulo $M$ attained by integers left uncovered. Then
 
 ```math
 |E|\ge\max\lbrace70,65+27a\rbrace.
