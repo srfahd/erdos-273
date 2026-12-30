@@ -1,0 +1,17 @@
+preliminary pair
+projections 31472 physical cells with multiplicity 1764
+clips [(80, 2)]
+records [('D', 176), ('H', 116), ('eq', 103), ('p', 96)]
+support [((0, ()), 5), ((0, (1,)), 11), ((1, (1,)), 32)]
+paired cells by compulsory count and extra [((1, 0), 372), ((2, 0), 534), ((3, 0), 174), ((4, 0), 72), ((5, 0), 36)]
+fast (18281377666, '0DS2')
+signed (18281377666, '0DS2')
+placements [('00', 27), ('02', 27), ('10', 54), ('12', 54)]
+projections 125888 physical cells with multiplicity 8118
+clips [(80, 14)]
+records [('D', 678), ('H', 438), ('eq', 411), ('p', 513)]
+support [((0, ()), 28), ((0, (1,)), 73), ((1, (1,)), 135)]
+paired cells by compulsory count and extra [((1, 0), 1428), ((2, 0), 1302), ((2, 1), 576), ((3, 0), 294), ((3, 1), 288), ((4, 0), 252), ((4, 1), 144), ((5, 0), 126), ((5, 1), 72)]
+fast (437056896, '10')
+signed (437056897, '10')
+PASS

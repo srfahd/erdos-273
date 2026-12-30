@@ -1,6 +1,6 @@
 # Large prime factors in shifted-prime covering systems
 
-**Erdős #273 · Partial results · Fahd AfwAllah · Updated 30 December 2026**
+**Erdős #273 · Partial results · Fahd AfwAllah · Updated 31 December 2026**
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
@@ -16,6 +16,12 @@ Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and
 * Assuming the digit of 100, [270 has a private point in one of the two progressions](patterns/exteriorFV/README.md). The [comparison for the progression of 42](patterns/markRightFV/README.md) uses 77 simultaneous placement restrictions. In the progression of 30 the [location of 240](patterns/digitLeftFV/README.md) and [the final fourteen comparisons](patterns/markLeftFV/README.md#the-intersection-of-240-and-270) exclude all remaining placements.
 
 The [combined replay](patterns/markLeftFV/README.md#combined-replay) lists [255 comparisons and 39,524 regional tests](patterns/markLeftFV/check.txt) including multiplicity. The case of agreement with 60 remains open. The placement restrictions obtained by assuming agreement with 100 apply only in that argument.
+
+### Consequences for 270, 112 and 336
+
+Under the same assumptions, **[270 is indispensable](patterns/supportX60V/README.md)**. If its residue is even, 250 has odd residue and [fourteen restrictions](patterns/supportX60V/signed.txt) apply. Independently, [112 has a private point](patterns/half112DV/README.md) and its residue is even or it occupies the half of 28. If 112 has even residue, [eight further placements](patterns/even112DV/README.md) follow.
+
+If 250 is absent or has even residue, [39 simultaneous restrictions](patterns/markSmall60V/README.md) apply. In this case **[112 and 336 differ modulo 16](patterns/same112DV/README.md)**. Each has [a private point in the progression of 42](patterns/same112DV/exchange.md). The last comparison uses [198, 280 and 462 together](patterns/closeSameDV/README.md).
 
 ### How many of the small moduli are needed?
 

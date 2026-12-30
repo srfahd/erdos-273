@@ -56,7 +56,7 @@ def position(z,t,j,k,params):
 
 
 @cache
-def cell(z,caps,a,b,c,s,omit,odd,params):
+def cell(z,caps,a,b,c,s,omit,odd,params,shorten=True):
     extra,case=params
     if not z and not extra:return prev.cell(z,caps,a,b,c,0,False,odd,case)
     d,e,f=caps
@@ -74,7 +74,7 @@ def cell(z,caps,a,b,c,s,omit,odd,params):
         return Q(200-min(160,max(0,d-a-160*(i-1))),1000-d)
     r=1+5*(1-z+odd)
     limit=208+240*(1-z)+odd*(40+200*(1-z))
-    T=v*(25-r)/25 if d<=limit else W(1)
+    T=v*(25-r)/25 if shorten and d<=limit else W(1)
     g=min(1+z,6-b)
     n=min(extra,6-b-g)
     V,L=B(0),C(0)

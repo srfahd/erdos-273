@@ -1,0 +1,4 @@
+case tests projections cells active180 clips
+0BS2 156 31472 2880 324 10
+0CS2 156 31472 2880 324 10
+PASS
