@@ -1,0 +1,7 @@
+residues 31472 physical 77 rank 39
+averages 0 exact 0 rounded up by one 0
+distinct grouped 29 split prices 14993 direct depths [2, 3, 4]
+tests 100 grouped 29
+fast minimum (52371102044, '112')
+signed minimum (52371102044, '112')
+PASS
