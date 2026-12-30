@@ -1,0 +1,8 @@
+geometries 35 placements 2048 orientations 8
+fees 864 residues 188832 rank profiles 244
+physical profiles 129
+comparisons 6 tests 797 grouped 242
+prefix sample depths [2, 3, 4] prices 1551
+fast minimum 3760594789 omit-330
+signed minimum 3760594790 omit-330
+PASS
