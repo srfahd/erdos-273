@@ -10,7 +10,7 @@ Form the set of [517 mixed moduli](../rederive339/README.md) at most one million
 ```math
 10,22,28,30,40,42,60,66,70,88,100.
 ```
-Call the remaining set $U$. It has 506 elements. Let $S$ consist of these seventeen members of $U$ dividing 25200.
+Call the remaining set $U$. It has 506 elements. Let $S$ be the following choice of seventeen members of $U$, each dividing 25200.
 ```math
 112,180,280,336,400,420,630,700,1008,1050,1200,1800,2520,2800,4200,6300,12600.
 ```
