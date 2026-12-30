@@ -1,0 +1,7 @@
+geometries 35 placements 2048 orientations 8
+fees 32864 residues 8834112 profiles 391
+comparisons 280 local 21 inherited 259
+records [('D', 51451), ('H', 29110), ('eq', 28423), ('p', 15117)]
+fast minimum 1066025933 35X 010
+signed minimum 1066025934 35X 010
+PASS
