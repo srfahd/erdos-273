@@ -49,10 +49,10 @@ def compare(name,mode,inputs):
     if mode in ("fast","signed"):
         script="check"
         flags=[*inputs,"--"+mode]
-    elif mode=="audit" and name not in ("all180V","absent180V"):
+    elif mode=="audit" and name not in ("all180V","absent180V","exchange540V"):
         flags=[*inputs,"--signed"]
     elif mode=="direct":
-        flags=[inputs[0],"--signed"] if name in ("fifth180V","cross180V") else ["--signed","2"]
+        flags=[inputs[0],"--signed"] if name not in ("all180V","absent180V") else ["--signed","2"]
     cmd=[sys.executable,"-B",script+".py",*flags]
     actual=subprocess.check_output(cmd,cwd=root/name)
     path=root/name/(mode+".txt")

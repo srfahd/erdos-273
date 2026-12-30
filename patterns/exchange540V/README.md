@@ -6,7 +6,7 @@
 
 Assume [the frame and estimates for the twelve pairs](../finish1100/README.md#conditional-theorem), the word `0100100`, geometry `555T` and orientation `111`. Write $R_0,R_1$ for the progressions modulo 6 of 30 and 42 respectively. Assume 150 lies in $R_0$, 210 lies in $R_1$ and the [first witness set](../liftR1/README.md#two-tests-on-the-same-grid) $A$ is proper.
 
-Within $R_0$ let $H$ denote the half of 28 and $K$ the half of 60, distinguished modulo 4. We know [180 lies in $H$](../cross180V/README.md#conditional-theorem) and [270 lies in $R_0$ or $R_1$](../proper270T/README.md#conditional-theorem). A lift means one residue modulo 540. The class of 180 has three lifts, that of 270 has two.
+Within $R_0$ let $H$ denote the half of 28 and $K$ the half of 60, distinguished modulo 4. We know [the placement of 180](../cross180V/README.md#conditional-theorem) forces it into $H$, and [the placement of 270](../proper270T/README.md#conditional-theorem) puts it in $R_0$ or $R_1$. A lift means one residue modulo 540. The class of 180 has three lifts, that of 270 has two.
 
 **Suppose 270 is in $R_0$.** Let $D$ consist of the lifts in $H$ containing at least one integer uncovered on deleting **both** 180 and 270. Put $s=1$ if 540 is absent, $s=0$ otherwise. We have
 ```math

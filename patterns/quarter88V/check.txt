@@ -1,0 +1,6 @@
+directory comparisons tests
+right240V 112 12120
+meet180V 34 3397
+low88V 60 7048
+quarter2V 28 3336
+total 234 25901
