@@ -1,0 +1,9 @@
+cases 36 tests 5148
+addresses 1132992
+cells 220968
+clipped 288
+positive intersection profiles 20
+saturated profiles 42
+fast 591717502
+signed 591717502
+PASS
