@@ -1,0 +1,11 @@
+group tables comparisons tests
+close111 11 67 8325
+close13 4 68 8508
+closeCross 5 170 20686
+try023 1 6 633
+diagnostic only 8 1259
+full420 1 14 1605
+spot40 1 16 1304
+spot240 1 11 1246
+positive 24 352 42307
+PASS

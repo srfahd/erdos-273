@@ -6,27 +6,34 @@
 
 ## Latest results
 
-### A full set of quarters in orientations 101 and 111 of 555T
+### Three quarters for 150 and a necessary class at 240 in 555T
 
 Assume [the frame for the twelve pairs represented by (10,6)](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). In the remaining word `0100100` write $R_0,R_1$ for the progressions of 30 and 42 modulo 6 respectively. **In [geometry `555T`](patterns/loss0100/README.md#geometry), [126 must lie with 42](patterns/force126T/README.md) and must differ from it modulo 7.** This holds in every orientation, independently of 150 and 210.
 
 Now suppose 150 lies in $R_0$ and 210 lies in $R_1$. A quarter is one of the four odd residues modulo 8. Count separately for 150 and 210 the quarters containing a private point, an integer covered by that class alone. In all eight orientations [150 needs at least two quarters](patterns/quarters150/README.md), [210 needs at least two and the counts sum to at least five](patterns/fiveQuarters/README.md).
 
-**In `101` and `111`, [at least one of the classes at 150 and 210 has private points in every odd residue modulo 8](patterns/oneFull/README.md).** The same class works for all four quarters. In fact one of the two [grid tests modulo 25 and 7](patterns/liftR1/README.md#two-tests-on-the-same-grid) admits witnesses in all four quarters. The other test needs at least two by [the six-quarter bound](patterns/sixQuarters/README.md).
+**In orientations `101` and `111`, [150 has private points in at least three odd residues modulo 8](patterns/closeCross/README.md).** In particular 100 and 150 differ modulo 25. Write $A,B$ for the sets of quarters admitting [grid witnesses](patterns/liftR1/README.md#two-tests-on-the-same-grid) for 150 and 210. The [earlier full-set theorem](patterns/oneFull/README.md) shows that at least one set is full. The new bound leaves the size pairs $(3,4),(4,2),(4,3),(4,4)$.
 
-The new proof eliminates all 32 ordered pairs of three-quarter witness sets across the two orientations. It uses [the location of 420](patterns/thirds420/README.md) to force [opposite halves for 420 and 88](patterns/other420/README.md). In the remaining branch the [ordinary comparisons](patterns/odd88R0/README.md) and [the common digit of 70 and 210](patterns/together/README.md) give incompatible requirements on whether 126 and 198 occupy the same third of the progression of 42. The [case check](patterns/oneFull/cases.txt) covers 22 tables and 676 comparisons, including the earlier six-quarter bound. All these statements are conditional on the frame and estimates above.
+* If the first set consists of two quarters, the second is full. The [first exclusion](patterns/close02/README.md) rules out `101-02-0123` by grouping 70 and 210 while keeping 280 and 420 on the same physical fibres. It suffices to locate 600 in the two large regions, leaving its quarter free. The [second orientation](patterns/close111/README.md) requires a split on the third of 198 in one comparison.
+* The [opposite half](patterns/close13/README.md) and [one quarter on each side](patterns/closeCross/README.md#proof) complete the twelve choices across both orientations. If $A$ misses one quarter, [420 must be odd](patterns/full420/README.md) and [280 has a private point](patterns/closeCross/README.md#consequences).
+* In **all eight orientations** with the same placement of 150 and 210, [40 has private points in both regions](patterns/spot40/README.md). In the progression of 30 they occupy [both lifts modulo 16](patterns/spot240/README.md), forcing 240 to occur with a private point.
 
-[Adding absent classes](patterns/sixReserves/README.md) gives further restrictions. If the two witness counts sum to six, then 280, 420, 600 and at least two of 240, 400 and 1200 must occur. The [new diagnostic for two and four quarters](patterns/fourTwo/README.md) records sixteen unsuccessful comparisons for these remaining sizes.
+The [consequences for other moduli](patterns/afterThree/README.md) use additions and deletions preserving the frame. The [aggregate check](patterns/afterThree/check.txt) separates 352 positive comparisons with 42,307 regional tests per arithmetic mode from eight unsuccessful diagnostics. See [replay instructions](patterns/afterThree/README.md#verification-and-limits) to verify the inequalities. [Two local examples](patterns/local023/README.md) explain why the grid tests alone still allow `023/0123`. Both orientations and the full problem remain open.
+
+### Earlier reductions for this placement
+
+The [full-set proof](patterns/oneFull/README.md) eliminated all 32 ordered pairs of three-quarter witness sets across the two orientations. It uses [the location of 420](patterns/thirds420/README.md) to force [opposite halves for 420 and 88](patterns/other420/README.md). In the remaining branch the [ordinary comparisons](patterns/odd88R0/README.md) and [the common digit of 70 and 210](patterns/together/README.md) give incompatible requirements on whether 126 and 198 occupy the same third of the progression of 42. The [case check](patterns/oneFull/cases.txt) covers 22 tables and 676 comparisons, including the earlier six-quarter bound.
+
+[Adding absent classes](patterns/sixReserves/README.md) gives further restrictions. If the two witness counts sum to six, then 280, 420, 600 and at least two of 240, 400 and 1200 must occur. The [earlier diagnostic for two and four quarters](patterns/fourTwo/README.md) records sixteen unsuccessful comparisons before retaining the extra placements.
 
 | Hypothesis in this placement of 150 and 210 | Consequence |
 |---|---|
 | Any orientation | [At least two of 250, 280 and 420 are odd](patterns/twoOdd/README.md). |
-| `101` or `111`, with 100 and 150 equal modulo 25 | [210 has witnesses in every quarter](patterns/sixDigits/README.md). Every odd 280 has a private point in the progression of 42. Every 420 there has private points in both of its quarters. |
 | `101` or `111`, with 70 and 210 different modulo 5 | [250](patterns/union250/README.md), [270, 280 and 420](patterns/unionOdd/README.md) are odd. [198](patterns/union198/README.md) and [330, 378 and 396](patterns/unionThree/README.md) lie with 42. |
 
 The earlier [index](patterns/sixQuarters/index.txt) checks 266 positive comparisons using 28,374 regional tests per arithmetic mode across fifteen tables. These prove separate implications. Both orientations remain open. The [older diagnostic for three quarters on each side](patterns/trySix/README.md) records an unsuccessful choice of weights for a case [now excluded](patterns/right420/README.md).
 
-Run `python3 -B patterns/oneFull/cases.py` from the repository root to check the latest partition and both sets of transcripts. Use `python3 -B patterns/sixQuarters/index.py --audits` for the earlier tables. The individual proof directories give the replay commands for the weighted inequalities.
+Run `python3 -B patterns/oneFull/cases.py` from the repository root to check the earlier partition and both sets of transcripts. Use `python3 -B patterns/sixQuarters/index.py --audits` for the earlier tables. The individual proof directories give the replay commands for the weighted inequalities.
 
 
 ### Only one word remains in the twelve-pair family
