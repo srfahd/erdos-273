@@ -1,0 +1,6 @@
+directory comparisons tests
+late240V 8 746
+force336V 8 988
+high336V 2 197
+half240V 68 9276
+total 86 11207
