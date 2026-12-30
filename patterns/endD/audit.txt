@@ -1,0 +1,8 @@
+cases 108 tests 13900
+addresses 3398976
+cells 562104
+clipped 258
+saturated profiles 49
+fast 232951779
+signed 232951780
+PASS
