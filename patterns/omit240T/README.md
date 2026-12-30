@@ -33,7 +33,7 @@ For the first line use [the three-quarter argument](../sixQuarters/README.md#thr
 
 Use [the nominal singleton lengths](../low240T/README.md#two-overlaps) with both 180 and 240 counted and without either overlap reduction. Include 88 on quarter $r$. Mark 70 where retained, then 210 in region 1 and then 280 on quarter $s$. Stop at $6-7b$ marks, always retaining the pair in region 1. Mark 330 at 11 in region 1. Use [the joint comparison](../halves02/README.md#one-pair-and-additional-marks). Keep all four binary discount bands.
 
-The only compulsory length $a$ at 5 greater than $4/5$ is $848/1000$. This occurs on quarter 1 of region 0 and on the intersection of 180 and 240 there. On these fibres there are $7b=0$ or 1 compulsory columns at 7, $n=0$ or 1 marks at 7 and no mark at 11. For cap $\delta_5=d/1000$, the [selected mass bound](../left112T/README.md#a-smaller-pure-coefficient-and-a-zero-measure) gives $M=152/(1000-d)$. With one mark its enlarged width is $w_1=v_5=200/(1000-d)$ and hence covers the whole selected mass. Thus in either case the pure bound is
+The only compulsory length $a$ at 5 greater than $4/5$ is $848/1000$. This occurs on quarter 1 of region 0 and on the intersection of 180 and 240 in eighth zero of the same region. On these fibres there are $7b=0$ or 1 compulsory columns at 7, $n=0$ or 1 marks at 7 and no mark at 11. For cap $\delta_5=d/1000$, the [selected mass bound](../left112T/README.md#a-smaller-pure-coefficient-and-a-zero-measure) gives $M=152/(1000-d)$. With one mark its enlarged width is $w_1=v_5=200/(1000-d)$ and hence covers the whole selected mass. Thus in either case the pure bound is
 
 $$
 M(1-B_n)(1-C_0)

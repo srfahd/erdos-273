@@ -62,11 +62,15 @@ def summary():
         header,*rows=(root/"thirds023"/(mode+".txt")).read_text().splitlines()
         assert header=="case tests grouped base credit margin"
         assert [x.split()[0] for x in rows]==["312","314"]
+        counts=[]
         for line in rows:
             tag,n,g,b,c,m=line.split()
             assert int(b)+int(c)==int(m)<0
             assert (int(n),int(g))==table("even180T",mode)[tag+"A"]
-    print("diagnostic",2,198,59)
+            counts.append((int(n),int(g)))
+        if mode=="fast":saved=counts
+        assert counts==saved
+    print("diagnostic",len(counts),*map(sum,zip(*counts)))
 
 
 def compare(name,mode,inputs):
