@@ -1,0 +1,7 @@
+binary 32 ternary 162 residues 157360 physical 179 rank 174
+averages 5 exact 2582 rounded up by one 3
+distinct grouped 61 split prices 31537 direct depths [2, 3, 4]
+tests 512 grouped 94
+fast minimum (3686209316, '10')
+signed minimum (3686209316, '10')
+PASS
