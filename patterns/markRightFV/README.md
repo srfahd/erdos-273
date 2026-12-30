@@ -30,7 +30,7 @@ Set $v_s=\gamma_s/s$ and $\alpha_s=1-v_s$ for $s=5,7,11$. Let $d=1000\delta_5$ a
 
 ```math
 \begin{aligned}
-U&=1-H_5(a/1000), & B_j&=H_7((b+j)/7),& C_j&=H_{11}((c+j)/11),\\
+U&=1-H_5(a/1000), & B_j&=H_7((b+j)/7),& C_j&=H_{11}((c+j)/11),\\[2pt]
 W_j&=\frac{200-\min(160,(d-a-160(j-1))_+)}{1000-d}.&&&&
 \end{aligned}
 ```
@@ -47,8 +47,8 @@ for the first event and the number of additional events, respectively. If $b=5$,
 
 ```math
 \begin{aligned}
-D&=B_g-B_0+n(B_1-B_0),\\
-J&=T(B_g-B_0)+(B_1-B_0)\sum_{j=2}^{n+1} W_j,\\
+D&=B_g-B_0+n(B_1-B_0),\\[2pt]
+J&=T(B_g-B_0)+(B_1-B_0)\sum_{j=2}^{n+1} W_j,\\[2pt]
 F'&=C_z-C_0 .
 \end{aligned}
 ```
@@ -61,8 +61,8 @@ The class at 462 is compulsory throughout region 1. Apply [the pair bound](../ch
 
 ```math
 \begin{aligned}
-k_0&=k(0,0),&k_L&=k(0,1)-k_0,\\
-S&=(1-B_0-D)(1-C_0-F')-k_0-k_L,\\
+k_0&=k(0,0),&k_L&=k(0,1)-k_0,\\[2pt]
+S&=(1-B_0-D)(1-C_0-F')-k_0-k_L,\\[2pt]
 M&=\min(DF',S),&k_E&=\min(k(g,0)-k_0,S-M).
 \end{aligned}
 ```
@@ -75,7 +75,7 @@ The [joint zero ranks](../charge462V/README.md#the-joint-zero-ranks) use the pos
 (YZ-k_0)X-\big(Z-F'+M/D\big)J-k_ET-(YF'+k_L)v_5
 ```
 
-with $M/D=0$ when $D=0$. For pure terms put $(X,Y,Z)=(U,1-B_0,1-C_0)$. For the high terms at three zero ranks subtract $(v_5,v_7,v_{11})$ and divide the positive part by $\alpha_5\alpha_7\alpha_{11}$. At a positive rank of 5 alone use $((\alpha_7-B_0)(\alpha_{11}-C_0)-k_0)_+/(\alpha_7\alpha_{11})$.
+with $M/D=0$ when $D=0$. For pure terms put $(X,Y,Z)=(U,1-B_0,1-C_0)$. For the high terms at three zero ranks subtract $(v_5,v_7,v_{11})$ and divide the positive part by $\alpha_5\alpha_7\alpha_{11}$. At a positive rank of 5 alone use $`((\alpha_7-B_0)(\alpha_{11}-C_0)-k_0)_+/(\alpha_7\alpha_{11})`$.
 
 At a positive rank of 7 or 11 use the [ordinary event bounds](../six/events.md#high-and-pure-bounds). Here the rectangle terms vanish. At rank zero of 5 subtract $J$ if only 11 is positive or $v_5F'$ if only 7 is positive from the product of the two unnormalized zero-rank widths. Take the positive part and normalize by the product of the corresponding $\alpha_s$. For all remaining ranks use the separate factors. If a reference rank-zero width vanishes, use just the separate high factors throughout.
 

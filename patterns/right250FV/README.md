@@ -34,7 +34,7 @@ b&=[t\text{ even}]+z(1+[3\mid j]),\qquad c=1+z+[t\bmod4=q].
 \end{aligned}
 ```
 
-The singleton saving per sixteenth in a ninth, of measure $1/864$, is $((a+s-d)_+-(a-d)_+)/(1000-d)$ at cap $d/1000$. This saves only the duplicate contribution of 250 just described. All singletons retain their nominal positions in mixed prices.
+The singleton saving per sixteenth in a ninth, of measure $1/864$, is $`((a+s-d)_+-(a-d)_+)/(1000-d)`$ at cap $d/1000$. This saves only the duplicate contribution of 250 just described. All singletons retain their nominal positions in mixed prices.
 
 Keep the mark of 70 throughout region 0 and the pair 70 and 210 throughout region 1, including $Y$. Apply [the residue count modulo 125](../even250FV/README.md#counting-residues-modulo-125) with $N=1$ only for prefix `1N`. Here $L=P$ except for prefix `1C` on $K$ in $R_0$, where $L=0$. The stated threshold is a lower bound for $a$ throughout the test. The additional length on $Y$ can only increase this lower bound. Keep the high and pure factors of that calculation, including the selected mass bound at 880 and 888.
 
