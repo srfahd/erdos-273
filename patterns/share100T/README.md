@@ -20,14 +20,14 @@ Let $d$ be 1 in region 0 except in quarter 3 where it is 2. In region 1 let $d$ 
 
 Use notation from [the event comparison](../six/events.md) and [the extension to several marks](../halves02/README.md#one-pair-and-additional-marks). For a test in region 1 without grouped prices leave all formulas unchanged. Otherwise the first event is the single label 70 in region 0 or the group 70 and 210 in region 1. Put $g=1+z$, and write $A$ for the actual singleton length including optional labels. Its new capacity is
 ```math
-w_1^*(A)=w_1(A)-r(A),\qquad
+w_1^\ast(A)=w_1(A)-r(A),\qquad
 r(A)=\min\{d\gamma_5/25,\ w_1(A)-\gamma_5/25\}.
 ```
 Indeed, the forbidden lifts already bound the digit mass by $(5-d)\gamma_5/25$. Spend up to the usual first suppression on this reduced mass bound, stopping at $\gamma_5/25$. This is feasible because the extra reduction from the forbidden lifts costs none of the spare capacity of the remaining 5-space. If $A<\delta_5$ the available mass before suppressions is at least $1+\gamma_5(\delta_5-A)$, and after the free reduction the sum of all suppressions is at most $\gamma_5(\delta_5-A)$. For $A\ge\delta_5$ no paid suppression is needed. The bound also holds in the special quarter above since there $A>\delta_5$.
 
-Use the same enlarged events as before, now with the first event of mass $\min(m,w_1^*(A))$ where $m$ is the selected singleton mass. Both $w_1^*(A)$ and $r(A)$ are nondecreasing in $A$. Thus the first complement has mass at most $U-w_1^*(a)$. For the high and pure bounds reduce $J$ by $r(a)(B_g-B_0)$ and form the cross term with this new $J$.
+Use the same enlarged events as before, now with the first event of mass $\min(m,w_1^\ast(A))$ where $m$ is the selected singleton mass. Both $w_1^\ast(A)$ and $r(A)$ are nondecreasing in $A$. Thus the first complement has mass at most $U-w_1^\ast(a)$. For the high and pure bounds reduce $J$ by $r(a)(B_g-B_0)$ and form the cross term with this new $J$.
 
-The original mixed prices on prefixes are unchanged. To bound the complete physical list, first use the shorter first interval in the comparison by increasing differences for $P^*$. Restore the removed width $r(A)$ on the comparison intervals. The number $n$ counts all marks at 7. Throughout that strip all the other marked targets at 7 are present since their assigned widths are at least $w_1(A)$. At these lower inputs the pair function $P$ with no mixed terms between 7 and 11 equals the sum of the two individual losses. Hence by increasing differences restoring the group increases $P^*$ by at least $(1-C)(B_n-B_{n-g})$ there. This uses the untruncated losses in the mixed comparison. We may therefore add
+The original mixed prices on prefixes are unchanged. To bound the complete physical list, first use the shorter first interval in the comparison by increasing differences for $P^\ast$. Restore the removed width $r(A)$ on the comparison intervals. The number $n$ counts all marks at 7. Throughout that strip all the other marked targets at 7 are present since their assigned widths are at least $w_1(A)$. At these lower inputs the pair function $P$ with no mixed terms between 7 and 11 equals the sum of the two individual losses. Hence by increasing differences restoring the group increases $P^\ast$ by at least $(1-C)(B_n-B_{n-g})$ there. This uses the untruncated losses in the mixed comparison. We may therefore add
 ```math
 (1-C)r(a)(B_n-B_{n-g})
 ```
