@@ -1,0 +1,8 @@
+residues 660912 physical 324 rank 656
+70 depths [((), 137), ((1,), 1633), ((3,), 27)]
+averages 11 exact 5676 rounded up by one 11
+distinct grouped 162 split prices 83754 direct depths [2, 3, 4]
+cases 21 tests 1797 grouped 465
+fast minimum 996987367 013-3-6021
+signed minimum 996987367 013-3-6021
+PASS
