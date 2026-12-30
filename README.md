@@ -6,6 +6,16 @@
 
 ## Latest results
 
+### Two domains and 48 representatives for a proper first witness set
+
+Assume [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Work in `0100100`, `555T`, orientation `111`, with 150 in the progression of 30 and 210 in the progression of 42 modulo 6. Suppose the first [witness set](patterns/liftR1/README.md#two-tests-on-the-same-grid) misses a quarter.
+
+**[The quarter of 88](patterns/quarter88V/README.md) is opposite that of 40 on the same half. [Both 180 and 240 lie with 30, and 336 lies with 42](patterns/frontier64V/README.md#conditional-theorem).** The only remaining normalized domains are `012-3` and `013-3`. Among 82,668,600 groups in the fourteen-label projection there are at most [64 groups](patterns/frontier64V/residual.txt), or [48 representatives after exchanging two quarters](patterns/frontier64V/README.md#counting-and-symmetry). These groups still contain many finer choices. The full first witness set and the other geometries are outside this calculation.
+
+[Both 112 and 336 have a private point in the progression of 42](patterns/lifts336V/README.md). The [joint exchange](patterns/lifts336V/joint.md) applies to several classes at once. [Removing ten specified classes](patterns/exposedV/README.md#conditional-theorem) exposes at least 17 residues modulo 166320, or at least 19 if 270 lies with 42.
+
+The [batch commands for CPU, Metal and CUDA](patterns/frontier64V/README.md#batch-calculation) check the screening result against exact integer arithmetic. The GPU timings cover the evaluation of supplied inequalities. The CUDA device path has yet to be tested on NVIDIA hardware. The separate replays for [180](patterns/position180V/README.md#reproduction), [88](patterns/quarter88V/README.md#reproduction) and [240 and 336](patterns/frontier64V/README.md#reproduction) cover 797 positive comparisons with 70,950 regional tests counting multiplicity. Earlier dependencies are listed separately.
+
 ### A necessary modulus across the twelve pairs and its location in seven domains
 
 Under [the twelve-pair frame](patterns/finish1100/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), **[180 occurs and has a private point](patterns/all180V/README.md#conditional-theorem)**. The 280 comparisons cover all 35 geometries and eight orientations. If $k$ of 108, 270 and 540 are absent, [the private points of 180](patterns/all180V/README.md#three-lifts) occupy at least $k+1$ lifts modulo 540.
@@ -19,7 +29,7 @@ Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and
 
 This leaves [at most 4,032 groups of addresses](patterns/proper111/README.md#counting-the-remaining-address-groups) in a projection that started with 82,668,600. Every one of these groups survives the 63 earlier lists. [One finer configuration](patterns/closePilotV/README.md#conditional-theorem) is excluded by separating 352 and 400. Neither proper witness set is excluded as a whole. The [replay instructions](patterns/proper111/README.md#reproduction) cover 70 transcripts. A [separate bound using the rectangle of 462](patterns/charge462V/README.md) also certifies seven of the same positions with their original weights.
 
-[The class at 180 must also occur](patterns/half180V/README.md#conditional-theorem) and must agree with 28 modulo 4 if it lies with 30 modulo 6. The earlier hypothetical case of absence is excluded by [the general omission proof](patterns/all180V/README.md). [Three numerical comparisons](patterns/frontierV/README.md) illustrate a remaining obstruction when 270 and 420 lie with 42.
+[The class at 180 must also occur](patterns/half180V/README.md#conditional-theorem) and must agree with 28 modulo 4 if it lies with 30 modulo 6. The earlier hypothetical case of absence is excluded by [the general omission proof](patterns/all180V/README.md). The [three earlier numerical comparisons](patterns/frontierV/README.md) concern a configuration with 270 and 420 both with 42, since [excluded by the joint placements](patterns/meet180V/README.md).
 
 ### Earlier inequality for eight placements in the two remaining proper sets
 
