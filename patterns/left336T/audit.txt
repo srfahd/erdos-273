@@ -1,0 +1,9 @@
+placements 576
+residues 566496 physical 266 rank 570
+averages 3 exact 1548 rounded up by one 3
+merged 31 exact 15808 rounded up by one 219
+distinct grouped 131 split prices 67727 direct depths [2, 3]
+positive 18 tests 1984 grouped 389
+fast minimum positive (2980568393, '1O')
+signed minimum positive (2980568394, '1O')
+PASS

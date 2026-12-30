@@ -1926,3 +1926,7 @@ Se reprodujeron los cinco archivos restantes de `omit240T` y de los diagnóstico
 **En la región de 30** se descarta [el dígito de 60 para 270](patterns/left60T/README.md). Tampoco pueden [150 y 270 compartir ambos el dígito de 40](patterns/left40T/README.md). Quedan tres pares de dígitos módulo 5, descritos por las etiquetas de sus filas, en el orden 150, 270. Son (40,100), (100,40) y (100,100). Estos resultados están revisados y siguen bajo las hipótesis de la familia y las cotas externas.
 
 **Siguiente paso.** Separar los dos dígitos comunes posibles de 70 y 210. Si coinciden con 100, se puede acortar su primera marca en la mitad de 100 y, en dos de los pares, también donde 150 o 270 cubren parte de su fila. Comprobar el alcance de esta mejora al fijar 88 y los tercios de 198 y 396.
+
+**Nuevas restricciones en la región restante.** Si 270 está con 30, [462](patterns/left462T/README.md) y [336](patterns/left336T/README.md) se sitúan con 42 y tienen puntos privados allí. El intento inicial para 336 no cerraba el cuarto 0 de 88 cuando 270 coincidía con 100 y ambos tercios de 198 y 396 coincidían fuera del de 126. Fijar el octavo de 112 resuelve ese caso. Para tercios disjuntos se puede comprimir su unión y conservar las posiciones físicas sobre cada fibra.
+
+Además [240 no puede estar con 30 en el cuarto 1](patterns/left240T/README.md). En el [cuarto 3 de esa misma región](patterns/leftDigit240T/README.md) debe compartir el dígito de 40 módulo 5. Estas cuatro tablas se han revisado por separado.
