@@ -1,0 +1,3 @@
+full residue values 9856
+violations 32
+PASS

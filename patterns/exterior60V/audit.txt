@@ -1,0 +1,7 @@
+projections 377664 physical cells with multiplicity 28224
+clips [(80, 28), (88, 28)]
+records [('D', 2142), ('H', 1320), ('eq', 1234), ('p', 1344)]
+support [((0, ()), 136), ((0, (1,)), 140), ((1, (1,)), 402)]
+fast (1768327871, '0XLB')
+signed (1768327871, '0XLB')
+PASS
