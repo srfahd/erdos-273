@@ -1,0 +1,5 @@
+digit quarter1 quarter3 each-even R0 min-E
+60 17 13 5 40 74
+F 16 12 7 42 76
+checked 36 combinations of digit and absence count
+PASS
