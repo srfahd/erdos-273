@@ -12,7 +12,7 @@ Assume [the three-quarter hypotheses](../allOdd/README.md#conditional-theorem). 
 
 When both sets are `012` the result is [already proved](../powerMore/README.md#conditional-theorem). For the remaining nine pairs up to the exchange of quarters 0 and 2, use [the four further odd classes](../allOdd/README.md#conditional-theorem) and [the location of 270](../thirds270/README.md#conditional-theorem). Each of 336 and 462 lies in one of $R_0,R_1$. Suppose one of these two classes, with modulus $m$, lies in $R_0$.
 
-Use [the same projected address restrictions](../allOdd/README.md#proof) with the following changes. Require residue 0 modulo 6 in transformed coordinates for both 270 and $m$. Put 112 on the large parity. Keep each of 240 and the other label in $\{336,462\}$ in either large region. The quarter of 280 and the half of 420 remain free. The first and second tests still retain 150 only on $A$ and 210 only on $B$.
+Use [the same projected address restrictions](../allOdd/README.md#proof) with the following changes. Require residue 0 modulo 6 in transformed coordinates for both 270 and $m$. Put 112 on the large parity. Keep each of 240 and the other label in $\lbrace 336,462\rbrace$ in either large region. The quarter of 280 and the half of 420 remain free. The first and second tests still retain 150 only on $A$ and 210 only on $B$.
 
 Normalize 270 to ninth zero of region 0, independently of the third of 126 in region 1. Use [the same physical lengths and ordinary prices](../allOdd/README.md#proof) adding $1/5$ to $a$ on ninth zero of region 0. Count the individual conditions with multiplicity as before. Mark 70, 210 where retained, and 330 in region 1. Apply the [one-ninth rule](../power270/README.md#proof) with the exceptional ninth in region 0.
 

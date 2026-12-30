@@ -1746,3 +1746,9 @@ El módulo 180 queda en la [mitad de 28 en la progresión de 30](patterns/G180Y/
 **Los novenos de 270 y 378.** Para [excluir 270 en la región de 42](patterns/thirds270/README.md) se probaron sus dos posiciones relativas al tercio de 126 y para cada una se incluyó el noveno de 378 en la misma fibra. Los 36 márgenes base ya son positivos. Se evaluaron por separado las nueve posiciones de 378 para verificar la reducción a cinco. No fue necesario fijar la posición de 396 para esta prueba. A continuación otras [36 comparaciones](patterns/allMore/README.md) fuerzan 336 y 462 en la región de 42. Los cinco paquetes superaron los dos recálculos y la revisión adversarial.
 
 **Siguiente paso.** Descomponer las restantes ubicaciones de 420 en las dos regiones, empezando por `013/013` con 88 en el cuarto 3. Conservar también el cuarto de 280 en las ramas donde no baste el nuevo conjunto de restricciones.
+
+### Descuentos por dirección de las clases adicionales
+
+**Un intento para evitar subdivisiones.** El [lema de incrementos](patterns/marginal/README.md) permite conservar un descuento al variar cada una de las direcciones de 88, 112, 198, 280, 336, 396 y 420. En la integral los intervalos de las marcas están anidados. Se congeló el incremento en el eje de 11 porque la convexidad de la función de pérdida no implica la convexidad de su primera diferencia. Se revisó la variante de reparto y se comprobó la identidad con generadores enteros, incluidos 1 098 900 controles de segundas diferencias. No se contabiliza dos veces una columna ya incorporada a las longitudes de partida.
+
+**Limitación.** En los pilotos `013/013` con 420 aún libre, la búsqueda seguía dando márgenes negativos. El lema no basta como prueba de exclusión. Las comparaciones ordinarias posteriores para 420 separan las posiciones de 88 y los tercios de 198 sin necesitar estos descuentos por dirección.

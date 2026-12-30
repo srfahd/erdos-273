@@ -30,7 +30,7 @@ All margins are positive, contradicting each proposed absence or displacement. T
 
 ## Verification
 
-The [verifier](check.py) reads [integer weights](weights.gz) in two parts. The first is a list of orders shared across comparisons. For a regional test in the second part the last entry of the test key is a zero-based index into that list. A tag `111-013-013-396` specifies orientation `111`, $A=B=\{0,1,3\}$ and $m=396$.
+The [verifier](check.py) reads [integer weights](weights.gz) in two parts. The first is a list of orders shared across comparisons. For a regional test in the second part the last entry of the test key is a zero-based index into that list. A tag `111-013-013-396` specifies orientation `111`, $A=B=\lbrace 0,1,3\rbrace$ and $m=396$.
 
 The [audit](audit.txt) covers 90 relative positions using 54 comparisons, 5,345 regional tests and 472 strip averages. It checks the dictionary of 620 orders, 1,699,488 projected residues and 2,088 physical profiles. The minimum normalized floor is 1845028616 in [fast](fast.txt) and [signed](signed.txt) arithmetic, in units of $10^{-15}$ at `111-013-023-396`. All recorded credit floors are zero.
 

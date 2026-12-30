@@ -1,0 +1,4 @@
+generator triples 660 points 254100
+second differences 1098900 optional shares 451440
+projected cell checks 7776
+PASS
