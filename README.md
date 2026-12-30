@@ -23,6 +23,10 @@ Under the same assumptions, **[270 is indispensable](patterns/supportX60V/README
 
 If 250 is absent or has even residue, [39 simultaneous restrictions](patterns/markSmall60V/README.md) apply. In this case **[112 and 336 differ modulo 16](patterns/same112DV/README.md)**. Each has [a private point in the progression of 42](patterns/same112DV/exchange.md). The last comparison uses [198, 280 and 462 together](patterns/closeSameDV/README.md).
 
+In this last case [198 avoids transformed address 3 modulo 6](patterns/batchSmallDV/README.md). If 420 lies with 42 on the half of 28, [462 lies in one of the two large progressions](patterns/batch420DV/README.md). The [joint screen](patterns/blendDV/README.md) leaves 1,408,846 of 71,124,480 projected tuples undecided. **[Twelve explicit vectors](patterns/batch420DV/vectors.md) show that the three fixed comparisons cannot close any of the twelve tags by further subdivision of their price addresses alone.** These vectors give no proof of coverage.
+
+[Run the latest table on CPU, Metal or CUDA](patterns/blendDV/README.md#reproduction). The M2 Max reproduced every CPU decision on Metal. The optional CUDA path for the RTX 4090 has passed its host arithmetic check and still requires a device test.
+
 ### How many of the small moduli are needed?
 
 In [the twelve-pair family](patterns/finish1100/README.md#conditional-theorem) with [Pérez's external estimates](patterns/high389/README.md), **[at least 126 of 506 mixed moduli occur](patterns/massV/README.md)**. Among seventeen specified divisors of 25200 in that list, **at least nine occur**. Both bounds hold across all 35 geometries and eight orientations. These restrictions leave the family open.

@@ -45,7 +45,7 @@ def cell(z,caps,a,b,c,s,omit,large,p):
     return (*ordinary(z,caps,a,b,c,p,z)[:3],credit)
 
 
-def row(code,source,cert,bounds,verify):
+def row(code,source,cert,bounds,verify,collect=None):
     tests=[(k,v) for k,v in cert if k[0]=="p"]
     jobs={r:m.price(r) for r in {m.request(k,code,m.cut) for k,v in tests}}
     credit=sum(v*m.t.envelope(z,l,u,(d,e,f),code)[3]
@@ -53,6 +53,7 @@ def row(code,source,cert,bounds,verify):
     data={"source":source}
     def report(prices,w,gap):
         assert w==sum(v for k,v in tests)
+        if collect is not None:collect(prices,w)
         data["base"]=int((gap+credit)*scale//w)
         gains=data["gain"]={}
         for n,d in axes.items():
