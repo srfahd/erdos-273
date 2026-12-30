@@ -1,0 +1,5 @@
+binary placements 3168 cases 6
+profiles 104 binary rows 20817
+rows with different charges on 3 and 11 3456
+deepest bounds verified 1872
+PASS
