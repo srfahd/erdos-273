@@ -1,0 +1,16 @@
+placements before choosing the ninth 3072 [('F00', 512), ('F02', 512), ('F30i0', 16), ('F30i2', 32), ('F30i4', 16), ('F30o', 448), ('S00', 512), ('S02', 512), ('S30', 512)]
+S00 108 omitted 20
+S02 90 omitted 12
+S30 132 omitted 10
+F00 143 omitted 18
+F02 164 omitted 20
+F30o 97 omitted 16
+F30i0 165 omitted 21
+F30i2 177 omitted 24
+F30i4 179 omitted 24
+projections 283248 physical cells with multiplicity 21942
+records [('D', 1592), ('H', 980), ('eq', 944), ('p', 1255)]
+profiles 42 endpoints 556
+fast (826043533, 'F00')
+signed (826043536, 'F00')
+PASS
