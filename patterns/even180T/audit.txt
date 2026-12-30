@@ -1,0 +1,7 @@
+placements 20736 residues 472080 physical 343 rank 478
+averages 1 exact 516 rounded up by one 1
+distinct grouped 104 split prices 53768 direct depths [2, 3, 4]
+tests 1280 grouped 350
+fast minimum (1034269538, '30')
+signed minimum (1034269539, '30')
+PASS
