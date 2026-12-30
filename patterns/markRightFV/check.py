@@ -56,7 +56,7 @@ def position(z,t,j,k,params):
 
 
 @cache
-def cell(z,caps,a,b,c,s,omit,odd,params,shorten=True):
+def cell(z,caps,a,b,c,s,omit,odd,params,shorten=True,rectangle=True):
     extra,case=params
     if not z and not extra:return prev.cell(z,caps,a,b,c,0,False,odd,case)
     d,e,f=caps
@@ -84,12 +84,12 @@ def cell(z,caps,a,b,c,s,omit,odd,params,shorten=True):
     F=C(z)-L
     assert 0<=J<=v*D and 0<=D<=beta-V and 0<=F<=eta-L
     def k(i,j):
-        if not z:return Q()
+        if not z or not rectangle:return Q()
         return x*y*max(Q(),1-max(Q(),Q(7*e,1000)-b-i)-max(Q(),Q(11*f,1000)-c-j))
     k0=k(0,0)
     kL=k(0,1)-k0
     slack=(1-V-D)*(1-L-F)-k0-kL
-    h=min(D*F,slack)
+    h=min(D*F,slack) if rectangle else Q()
     kE=min(k(g,0)-k0,slack-h)
     assert min(k0,kL,h,kE)>=0
     def joint(X,Y,Z):
