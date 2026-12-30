@@ -1940,3 +1940,11 @@ Además [240 no puede estar con 30 en el cuarto 1](patterns/left240T/README.md).
 **El octavo de 336 es par.** Se ha [excluido la mitad de 60 para 336](patterns/opp336T/README.md) fijando simultáneamente el octavo de 112 y los cuatro cuartos de 88. La omisión de 70 en el cuarto 3 de la región de 30 mejora los precios sin alterar el primer test del cuarto 1. Los dos resultados se han revisado por separado.
 
 **Siguiente paso.** Usar los octavos pares de 336 y el tercio de 180 para el caso de tercios distintos de 198 y 396. En los cálculos iniciales del cuarto 3 de 88 no bastaba con suponer una mitad fija para 396 y separar los tres pares de tercios.
+
+**Dos parejas de tercios forzadas.** [198 y 396](patterns/leftUnionT/README.md) coinciden módulo 9 y difieren módulo 11. Se distingue la posición de 180 y se conservan simultáneamente los octavos de 112 y 336 en la rama más ajustada. La revisión detectó un predicado heredado de la contradicción anterior que excluía 462 de la región de 42 en lugar de exigir su presencia allí. Se corrigió el verificador, se descartaron los primeros resultados y se repitieron los 43 casos con los mismos pesos. El menor margen entero es ahora 814 463 427 en unidades de $10^{-15}$. La auditoría independiente comprueba las direcciones de 462 y otras 516 etiquetas mixtas, los casos sin marca de 70 y la unión de tercios. El revisor comprobó de nuevo el cambio.
+
+La segunda [pareja 126 y 378](patterns/left126T/README.md) coincide módulo 9 y difiere módulo 7. Las 20 comparaciones usan la conclusión anterior sobre 198 y 396. En la región de 42 los novenos de 378 dentro de su tercio se pueden permutar mientras ninguna otra posición fijada distinga esos novenos.
+
+**El caso de 240 con 60.** Si 240 cae en el cuarto 3 de la región de 30, [150 debe coincidir con 100 módulo 5](patterns/match240T/README.md). Todavía quedan las opciones de 40 y 100 para 270 en esa rama.
+
+**Siguiente paso.** Aplicar ambas coincidencias al dividir los casos de 240 y 420 y retener su posición simultánea con 88. Los cálculos de agrupación de tres marcas para 420 en la mitad de 28 con 42 aún no bastan en la rama de 88 en el cuarto 3 y 270 con el dígito de 100.

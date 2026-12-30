@@ -1,0 +1,10 @@
+placements 7680
+70 absent, halved, full in refined tests 278 0 582
+residues 1353296 physical 248 rank 1309
+averages 3 exact 1548 rounded up by one 3
+merged 98 exact 50124 rounded up by one 542
+distinct grouped 97 split prices 50149 direct depths [2, 3, 4]
+positive 43 tests 4366 grouped 907
+fast minimum positive (814463427, '3F1124E')
+signed minimum positive (814463427, '3F1124E')
+PASS

@@ -1,0 +1,11 @@
+placements 13824
+residues 629440 physical 172 rank 593
+absent 103 halved 44
+averages 2 exact 1032 rounded up by one 2
+merged 180 exact 91884 rounded up by one 1176
+positive 20 tests 2552 grouped 458
+fast minimum positive (1009132626, '0F8019')
+fast minimum reduced (-81012738874, '3F0109')
+signed minimum positive (1009132626, '0F8019')
+signed minimum reduced (-81012738874, '3F0109')
+PASS
