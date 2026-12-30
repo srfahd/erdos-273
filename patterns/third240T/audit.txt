@@ -1,0 +1,11 @@
+placements 4608
+residues 755328 physical 283 rank 764
+absent 138 halved 16
+averages 2 exact 1032 rounded up by one 2
+distinct grouped 171 split prices 88407 direct depths [2, 3, 4]
+positive 24 tests 2736 grouped 579
+fast minimum positive (236542457, '0B018X')
+fast minimum reduced (-105035513405, '3C100X')
+signed minimum positive (236542458, '0B018X')
+signed minimum reduced (-105035513404, '3C100X')
+PASS

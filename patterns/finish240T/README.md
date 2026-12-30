@@ -27,9 +27,11 @@ In region 1 put [126 and 378](../union126T/README.md) in third zero. Let $h$ be 
 Write $r$ for the quarter of 88. Interchanging quarters 0 and 2 gives $r=0,1,3$. Prescribe transformed residue $2r$ modulo 8 at 88. If $r=0$, prescribe only [the half $H_0$ of 280](../half280T/README.md), writing $s=9$ and using no physical mark for 280. If $r=1,3$, we can still exchange quarters 0 and 2. Thus put 280 on quarter $s=0$, prescribing transformed residue zero modulo 8.
 
 The first four digits of each tag are $hdrs$. Prescribe only [the half $H_0$ of 112](../right112T/README.md) and region 1 at 336 unless the tag starts with `1130`. In this last case [336 also lies on $H_0$](../half336T/README.md). Append the eighths $u,v$ of 112 and 336, respectively. By exchanging children within the even quarters, take
-$$
+
+```math
 u\in\{0,2\},\qquad v\in\{0,2,u+4\}.
-$$
+```
+
 Indeed when 336 shares the quarter of 112 the two eighths can coincide or differ. Otherwise the children of the quarter of 336 may be exchanged independently. Prescribe transformed residues $2u$ and $2v$ modulo 16, retaining the region of 336.
 
 Keep [the other mixed placements](../low240T/README.md#proof). In particular prescribe only parity at 250 and 420 and region 1 at 126, 198, 270, 330, 378 and 462. The common thirds above are used for the physical bounds. No further restriction on the ternary addresses within region 1 is used for the mixed prices.

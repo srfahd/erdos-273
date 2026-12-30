@@ -1,0 +1,10 @@
+residues 818272 physical 230 rank 845
+averages 0 exact 0 rounded up by one 0
+distinct grouped 148 split prices 76516 direct depths [2, 3, 4]
+union increments 78584 identical 58375 rounded up by one 16957 by two 3252
+positive 26 tests 2643 grouped 572 unions 152
+fast minimum positive (1609059376, '0019F')
+fast minimum reduced (-93808939828, '2000F')
+signed minimum positive (1609059377, '0019F')
+signed minimum reduced (-93808939828, '2000F')
+PASS

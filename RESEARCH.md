@@ -1948,3 +1948,11 @@ La segunda [pareja 126 y 378](patterns/left126T/README.md) coincide módulo 9 y 
 **El caso de 240 con 60.** Si 240 cae en el cuarto 3 de la región de 30, [150 debe coincidir con 100 módulo 5](patterns/match240T/README.md). Todavía quedan las opciones de 40 y 100 para 270 en esa rama.
 
 **Siguiente paso.** Aplicar ambas coincidencias al dividir los casos de 240 y 420 y retener su posición simultánea con 88. Los cálculos de agrupación de tres marcas para 420 en la mitad de 28 con 42 aún no bastan en la rama de 88 en el cuarto 3 y 270 con el dígito de 100.
+
+**Se determina la región y mitad de 240.** Por [la exclusión del cuarto 3](patterns/third240T/README.md) no puede estar con 30 en la mitad de 60. Otras [35 comparaciones](patterns/region240T/README.md) excluyen toda la región de 42. En los casos más apretados de 88 en el cuarto 3 con 240 en el cuarto 1, fijar los octavos de 112 y 336 y separar 420 aún dejaba dos márgenes negativos. Al fijar en cambio el cuarto de 280 y marcarlo en las dos regiones se obtienen todos positivos sin fijar 420. El menor margen entero es 360 317 605 en la primera aritmética. Por tanto 240 está con 30 en la mitad de 28. Se ha comprobado la división en casos reproduciendo 12 288 asignaciones antes de normalizar.
+
+**Un cuarto módulo en la misma fila.** [280 también coincide con 60, 70 y 210 módulo 5](patterns/join280T/README.md). Por el segundo test su columna módulo 7 es distinta de las de 70 y 210. Esta conclusión no se utiliza para la localización de 240. Se han revisado las tres pruebas.
+
+**Control de reproducción.** Se regeneraron los 48 archivos de las primeras 16 tablas de la serie en una extracción de Git, con 187 comparaciones, 20 313 tests y 4067 agrupados por modo. Se corrigió el bloque de fórmula que GitHub no había reconocido en la prueba de exclusión de la segunda región de 270.
+
+**Siguiente paso.** Fijar 240 en el octavo cero de la región de 30. Volver a tomar los cuatro cuartos de 88, pues ya no es libre el intercambio de los cuartos pares. Separar los tres pares de dígitos de 150 y 270 y usar 280 en los precios agrupados en vez de contar solo su marca física.
