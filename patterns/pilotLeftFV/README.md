@@ -1,6 +1,6 @@
 # Trials with 270 on the row of 100 in the progression of 30
 
-Assume [the two-digit setting](../leftCommon40V/README.md#conditional-theorem). Take the digit of 100 and 150 for all three classes at 70, 210 and 270. Put 270 in the progression of 30. This is still possible after the [placement of 270](../exteriorFV/README.md). The following six searches gave **no exclusion**. These trials overlap and do not exhaust the placements. A [subsequent split on 250](../left250FV/README.md) excludes A using different weights. B through F remain inconclusive.
+Assume [the two-digit setting](../leftCommon40V/README.md#conditional-theorem). Take the digit of 100 and 150 for all three classes at 70, 210 and 270. Put 270 in the progression of 30. This is still possible after the [placement of 270](../exteriorFV/README.md). The following six searches gave **no exclusion**. These trials overlap and do not exhaust the placements. A [subsequent split on 250](../left250FV/README.md) excludes A using different weights. [Counting residues modulo 125](../even250FV/README.md) subsequently excludes B through F together, without specifying the locations of 112, 240, 336 or 352. The [clipping comparison](../roofFV/README.md) gives another proof for F using the original weights.
 
 ## Positions
 
