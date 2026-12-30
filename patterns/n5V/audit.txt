@@ -1,0 +1,9 @@
+placements 36 cases [('B', 12), ('C', 24)]
+region 3 masks and rank pairs 72369 150
+B 146 shortened 32
+C 146 shortened 32
+projections 62944 physical cells with multiplicity 5076
+records [('D', 402), ('H', 230), ('eq', 206), ('p', 292)]
+fast (2839261428, 'B')
+signed (2839261431, 'B')
+PASS
