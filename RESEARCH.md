@@ -1912,3 +1912,11 @@ Conservamos las hipótesis del [resumen de la rama](patterns/joint023/README.md)
 **Límite y siguiente paso.** No se ha cerrado ninguna de las dos regiones de 270 ni la configuración `111-023-0123`. En una próxima investigación conviene medir si la combinación de soportes disjuntos puede aplicarse a más geometrías. Una primera prueba concreta sería aislar, en los demás casos de `0100100`, en cuáles son obligatorias las dos parejas de columnas y cuántos novenos pueden modificar el descuento de rango cero. La identidad de la franja exterior de `union198T` solo se traslada directamente cuando su parte activa conserva el descuento mínimo. Hasta probarlo no hay una exclusión simultánea de filas.
 
 Se reprodujeron los cinco archivos restantes de `omit240T` y de los diagnósticos desde la extracción de Git. En total coincidieron los 59 archivos de esta serie en cuatro lotes. La revisión de la nota de 240 precisó que la intersección con 180 ocurre en el octavo cero.
+
+## 30 de diciembre de 2026 · La posición de 240 y las dos ramas de 270
+
+**Si 270 está con 42**, [240 debe estar con 30 en el cuarto 3](patterns/right240T/README.md). Al fijar su octavo y el tercio de 180, siete comparaciones descartan toda la región de 42 para 240. El primer intento sin fijar el cuarto de 88 no bastaba para el octavo 1. Se separó ese cuarto en tres representantes para ambos octavos impares. No hubo que suponer un dígito para 240 en la segunda región. El resultado previo en la primera obliga a 180, 240 y 40 a compartir dígito módulo 5 y a 150 y 100 a compartir otro. Las siete comparaciones se revisaron sin objeciones junto con la normalización de 32 posiciones binarias y 27 pares de novenos.
+
+**Si 270 está con 30**, [180 no puede estar con 42 en la mitad de 28](patterns/leftOpp180T/README.md). Dos pruebas distinguen si el tercio es el mismo que el de 126 y mantienen las posiciones de 378. También se revisaron los pesos y la nota de esta rama. Por tanto en los dos casos de 270, si 180 está con 42 tiene que ocupar la mitad de 60.
+
+**Siguiente paso.** Con 270 junto a 42, conservar el tercio de 180 y el octavo de 240 en la primera región al situar simultáneamente 112, 336, 396 y 88. En el cuarto 3 se puede omitir 70 porque la fila de 60 lo contiene. En el cuarto 1 se mantiene 70 porque la reasignación que permite retirar 150 puede mover su celda.
