@@ -1,0 +1,7 @@
+residues 157360 physical 180 rank 153
+averages 0 exact 0 rounded up by one 0
+distinct grouped 87 split prices 44979 direct depths [2, 3]
+tests 530 grouped 135
+fast minimum (36174148244, 'L3')
+signed minimum (36174148245, 'L3')
+PASS

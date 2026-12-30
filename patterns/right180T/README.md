@@ -21,7 +21,7 @@ Use [the comparison at 180](../low180T/README.md#proof) with the following chang
 &\quad+200[z=0][q\text{ odd}]+40[z=0][q\bmod4\ne1]\\[1pt]
 &\quad+200z[q\text{ odd}][3\mid j]+200z[j=1],\\[1pt]
 7b&=[q\text{ even}]+[q=v]+z(1+[j\equiv k\pmod3]),\\[1pt]
-11c&=1+z+[q\bmod4=r]+z[r=3][j\equiv d\pmod3](1+[q\bmod2=h]).
+11c&=1+z+[q\bmod4=r]+z[r=3][j\equiv d\pmod3]\,(1+[q\bmod2=h]).
 \end{aligned}
 ```
 The last term vanishes unless $r=3$. The contributions in it are 198 and, on half $h$, 396. Omit 378 in the physical counts. Since $7b\le4$ the two marks at 7 for 70 and 210 fit in region 1. Keep the mark of 330 at 11 in that region and the single mark of 70 at 7 in region 0.
