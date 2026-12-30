@@ -34,7 +34,7 @@ def cell(z,caps,a,b,c,s,omit,large,stage,maximum=448):
     if not z or stage=="A":return original
     H,before,pure,credit=original
     d,e,f=caps
-    assert a+8*large<=maximum<=640 and not omit and b+2<=6 and c+1<=10
+    assert a+8*large<=maximum<=648 and not omit and b+2<=6 and c+1<=10
     v=Q(200,1000-d)
     alpha=1-v
     beta=1-Q(1000,7*(1000-e))

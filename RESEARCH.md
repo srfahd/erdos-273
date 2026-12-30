@@ -2260,3 +2260,9 @@ La configuración imposible es parte de una de las 4032 tuplas, pues se precisan
 **112 es indispensable.** [Se excluye la mitad de 60](patterns/half112DV/README.md) sin suponer la paridad de 250 ni la posición de 270, 280 o 420. Las 60 comparaciones reutilizan ocho listas. Si faltase 112 se podría insertar en esa mitad y si fuera redundante trasladarlo allí. Por tanto 112 tiene un punto privado y solo puede ser par o estar en H.
 
 **La ausencia de 270 también restringe a 250.** Si 270 no aporta cobertura en las dos progresiones, el caso X con 250 par o ausente ya es imposible. Con 250 impar, [la novena parte de 378 y la marca de 330](patterns/parity60V/README.md) obligan a que 112 esté en H y a que 240 sea impar. Así, si 112 es par, 250 debe ser impar y 270 indispensable. El cálculo siguiente separa los octavos de 112 y 336 cuando 250 es par o falta.
+
+## 31 de diciembre de 2026
+
+**270 es indispensable en la subfamilia de orientación 111.** Seguimos bajo [el marco y las estimaciones del teorema del dígito único](patterns/markLeftFV/README.md#conditional-theorem), con `0100100`, `555T`, 150 en la progresión de 30 y 210 en la de 42. Si 270 no aporta en ellas, [280 debe ocupar H y 462 la progresión de 42](patterns/markX60V/README.md). Al [anular el precio de 270](patterns/supportX60V/README.md) las ocho comparaciones dan márgenes positivos. Por eliminación de clases redundantes, 270 tiene un punto privado. Si es par, 250 debe ser impar y se obtienen [catorce restricciones](patterns/supportX60V/signed.txt). Sigue pendiente descartar que sea par.
+
+**Ocho posiciones si 112 es par.** En ese caso 240 y 250 son impares, 270 está en una de las dos progresiones y 198, 330, 336, 378 y 462 están en la de 42, con 336 en H. Se han repetido por separado [los 168 descartes](patterns/even112DV/split.txt) de [la comparación conjunta](patterns/even112DV/README.md). Estas condiciones no se transfieren al caso de 250 par o ausente.

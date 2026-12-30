@@ -1,0 +1,9 @@
+ninths [0, 1, 1, 0, 1, 1, 0, 1, 1]
+binary placements [((0, 0), 4), ((0, 2), 4), ((1, 0), 4), ((3, 0), 4)]
+projections 503552 physical cells with multiplicity 41004
+clips [(88, 38)]
+records [('D', 3116), ('H', 1906), ('eq', 1668), ('p', 1848)]
+support [((0, ()), 132), ((0, (1,)), 258), ((1, (1,)), 548)]
+fast (9215956531, '0XLB02R')
+signed (9215956531, '0XLB02R')
+PASS
