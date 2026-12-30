@@ -1856,3 +1856,13 @@ Los revisores comprobaron los cálculos y la mezcla de los dos soportes ternario
 El [catálogo de Tao](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml) continúa indicando `open`. El [resumen de Pérez](https://github.com/sergiopereez/erdos-273) da 176 objetivos en diez casos de partida bajo estimaciones externas. En este proyecto solo se ha eliminado por completo el objetivo [(10,34)](patterns/quarter389/README.md) de esa lista bajo dichas hipótesis. No se ha eliminado la fila (10,6), la nueva rama ni la geometría. Siguen pendientes los demás objetivos y la justificación de las estimaciones externas necesarias para una prueba incondicional. No se hizo ningún envío para revisión externa.
 
 **Reproducción final.** El [control conjunto](patterns/joint023/replay.py) reprodujo los 59 archivos en una sola ejecución con siete procesos en paralelo, incluidos los dos resultados diagnósticos. Por separado se cotejaron los mismos 59 archivos desde extracciones de Git. Se revisó la presentación de las fórmulas en GitHub y se sacó de un enlace la fórmula del par excluido de región y mitad de 420.
+
+## 30 de diciembre de 2026 · Los tercios de 180 en 111-023-0123
+
+Conservamos las hipótesis del [resumen de la rama](patterns/joint023/README.md), incluidas las estimaciones externas. No se hace ningún envío de resultados parciales.
+
+**270 en la región de 30.** [112 tiene residuo impar](patterns/left112T/README.md). En el noveno de 270 y el cuarto 1, las cinco filas disponibles permiten usar la medida nula. En otras dos partes de la región, se puede usar la cota efectiva de la masa restante al estimar el coeficiente puro. Las nueve comparaciones siguen siendo positivas usando solo el exceso de 48 milésimas como crédito.
+
+**270 en la región de 42.** [180 no puede estar con 30 en la mitad de 60](patterns/high180T/README.md). El intento inicial con la medida nula aún daba un margen de búsqueda próximo a −0,00051 en el cuarto 3 de 88 y con 420 en la mitad de 28 junto a 30. La nueva prueba divide por el dígito de 180. En el cuarto 1 de su tercio se conserva el levantamiento de 150 aprovechando una posición que queda cubierta, la de 180 o la de 100. En el segundo caso también se recupera el coste de un levantamiento en el cuarto 3. Así bastan dos comparaciones sin fijar el cuarto de 88 ni el de 280 ni la mitad de 420. Las auditorías revisan las sustituciones y los precios, sin objeciones pendientes para estas dos notas.
+
+**Siguiente paso.** Con 270 en la segunda región, probar el caso de 180 allí, en la mitad de 28, distinguiendo si comparte tercio con 270.

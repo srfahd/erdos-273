@@ -1,0 +1,7 @@
+replacements 625 residues 62944 physical 129 rank 67
+averages 0 exact 0 rounded up by one 0
+distinct grouped 49 split prices 25333 direct depths [2, 3, 4]
+tests 220 grouped 53
+fast minimum (4329600962, 'F')
+signed minimum (4329600962, 'F')
+PASS
