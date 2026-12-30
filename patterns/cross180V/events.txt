@@ -1,0 +1,3 @@
+representatives 336 region 1 cells 24192
+profiles 228 actual mark patterns 912
+PASS
