@@ -1,0 +1,9 @@
+increments 34238
+cases 126 tests 17339
+addresses 3965472
+cells 212058
+charges 2160270
+placements 576
+fast (3747092494, '0DL212106')
+signed (3747092494, '0DL212106')
+PASS
