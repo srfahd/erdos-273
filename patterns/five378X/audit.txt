@@ -1,0 +1,4 @@
+cases 46 tests 5784 projections 1447712 cells 104292 coefficient checks 501
+fast (436272902, '0DL0A')
+signed (436272903, '0DL0A')
+PASS
