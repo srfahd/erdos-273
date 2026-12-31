@@ -1,0 +1,10 @@
+cases 157 tests 23521
+addresses 4941104
+binary 44352
+cells 311274
+fees 2691759
+rates 53694
+ternary 144
+fast (2073184151, '3DL01211909')
+signed (2073184151, '3DL01211909')
+PASS
