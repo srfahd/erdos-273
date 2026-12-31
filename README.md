@@ -26,14 +26,15 @@ Under the same assumptions, **[250 occurs with odd residue and has a private poi
 
 The earlier [three-list screen](patterns/blendDV/README.md) left 1,408,846 of 71,124,480 projected tuples undecided. The new inequalities exclude the entire branch, including [all twelve price vectors and their replacements](patterns/bothDV/vectors.txt). The [free-grid screen](patterns/gridDV/README.md#reproduction) remains available for testing the [CPU, Metal and CUDA implementations](patterns/batch111/computing.md). The optional CUDA path for the RTX 4090 still requires a device test.
 
-### Remaining possibilities for 270 and 112
+### Both 250 and 270 must have odd residues
 
-Both [270](patterns/supportX60V/README.md) and [112](patterns/half112DV/README.md) are necessary. Their residues cannot both be even. **If either is even, 198 lies in the progression of 42 with a private point, and 88 and 40 differ modulo 8.** The [lift argument](patterns/loc198X/lifts.md) gives private points of 198 in both halves whenever 396 is absent or outside this progression.
+Under the same assumptions, **[270 occurs with odd residue](patterns/extraDKX/README.md)**. By [necessity and privacy](patterns/supportX60V/README.md) it is in one of the progressions of 30 and 42 modulo 6. The proof below excludes an even residue at 270 without assuming the parity of 112 or fixing the sets of witnessing quarters.
+
+[112 also occurs with a private point](patterns/half112DV/README.md). If odd it lies on the half of 28. If even it forces [eight placements](patterns/even112DV/README.md), including 198 in the progression of 42, [different quarters of 88 and 40 and at least 1,470 private cells modulo 62208](patterns/restore112DV/README.md). The [lift argument](patterns/loc198X/lifts.md) gives private points of 198 in both halves whenever 396 is absent or outside this progression. Both parities of 112 remain open.
+
+#### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).
-* If 112 is even, [eight placements](patterns/even112DV/README.md) and [at least 1,470 private cells modulo 62208](patterns/restore112DV/README.md) are necessary. The latter argument also separates the quarters of 88 and 40.
-
-Thus if 88 and 40 agree modulo 8, both 112 and 270 have odd residues. The case where both are odd remains open.
 
 In particular, when 270 has even residue, [all four classes](patterns/ninthX/README.md) lie in the progression of 42.
 
@@ -51,7 +52,7 @@ For even 270, **[240 lies in the progression of 30](patterns/loc240X/README.md)*
 * [180 lies either in the progression of 30 on the half of 28 or in region 5](patterns/place180X/README.md). In region 5 it [agrees with 270 modulo 9 and differs modulo 5](patterns/meet5X/README.md). Then [486 lies outside the ninth of 270](patterns/row486X/README.md), and [576 lies in region 3](patterns/pureInterX/README.md).
 * The [next replay](patterns/loc240X/README.md#combined-replay) adds 341 comparisons and 48,468 regional tests per mode. A separate [exchange argument](patterns/quarter352X/exchange352.md) applies to thirteen multiples of 11.
 
-### Three classes on each of two digits modulo 5
+#### Three classes on each of two digits modulo 5
 
 Still assuming 270 has even residue, **[180 lies with 30 on the half of 28](patterns/other486X/README.md)**. The resulting placements are as follows.
 
@@ -64,7 +65,13 @@ Still assuming 270 has even residue, **[180 lies with 30 on the half of 28](patt
 * Assuming 180 is in region 5 first [locates the third of 486](patterns/third486X/README.md). Removing four columns of 576 then excludes [one profile using 1008](patterns/mark1008X/README.md) and [the other five profiles](patterns/other486X/README.md). These intermediate restrictions on 486 and 576 apply only under the excluded assumption.
 * The [two-digit argument](patterns/digitX/README.md) and the two reductions of the support of 70 by [an eighth](patterns/cut70X/README.md) and by [a third](patterns/third70X/README.md) force the first row. The [next replay](patterns/third70X/README.md#combined-replay) adds 266 comparisons and 35,489 regional tests per mode. It includes a [bound of 141 exposed residues](patterns/exposed352X/README.md) after removing thirteen multiples of 11.
 
-The even case for 270 remains open, as do the other possible parities of 270 and 112.
+#### Excluding the last six placements for even 270
+
+* The [46 initial restrictions](patterns/supportDKX/README.md), [placement of 810](patterns/outer810X/README.md), [distinct eighths of 112 and 336](patterns/meet336X/README.md) and [three possibilities for 540](patterns/half540X/README.md) allow a [joint test of 36 placements](patterns/batchDKX/README.md). It excludes 22 and gives 65 compulsory labels. [540 cannot be in the progression of 42](patterns/right540X/README.md).
+* [The eighth of 400](patterns/mark400DKX/README.md) leaves 48 of 112 choices. [Marking the sixteenth of 672](patterns/end0DKX/README.md) excludes the 24 with 88 in quarter zero. Of the other 24 only [six with 400 in the quarter of 40](patterns/quarter400X/README.md) survive. Separate deductions give [the digit of 810](patterns/single810X/README.md) and [2,277 private cells](patterns/jointDKX/README.md).
+* **[Five simultaneous intersection terms](patterns/extraDKX/README.md#additional-saving-before-compression) exclude all six.** The terms for 490, 630, 660, 1050 and 1470 depend on their addresses. Two lists suffice. The smallest verified sum of lower bounds in the two modes is 9,321,553 in units of $10^{-15}$. The [last replay](patterns/extraDKX/README.md#combined-replay) adds 388 comparisons and 56,310 regional tests per mode. The four replays after the fourteen-label theorem total 1,241 comparisons and 176,688 regional tests per mode, including auxiliary results.
+
+The [CPU and GPU screen](patterns/batchDKX/README.md#cpu-and-gpu) checks 89,579,520 projected tuples. CPU bitsets took 52 ms and Metal 72 ms on the M2 Max for the filtering step in this test. All decisions agreed, including in the host test of the CUDA arithmetic. The GPU screen is optional. Only the integer inequalities enter the proof.
 
 ### How many of the small moduli are needed?
 

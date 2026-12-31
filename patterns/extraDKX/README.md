@@ -17,7 +17,7 @@ Fix a physical binary and ternary cell in a test on $R_1$. Let the compulsory in
 ```math
 \begin{gathered}
 v=\gamma_5/5,\qquad
-W=\gamma_5\left(\frac15-\min\left(\frac4{25},(\delta_5-a)_+\right)\right),\\
+W=\gamma_5\left(\frac15-\min\left(\frac4{25},(\delta_5-a)_+\right)\right),\\[2pt]
 B_0=h_7(b/7),\qquad C_0=h_{11}(c/11).
 \end{gathered}
 ```
@@ -79,7 +79,7 @@ The [verifier](check.py) uses [two new lists](weights.gz). It generates six list
 
 The [audit](audit.py) checks [188,832 projected addresses, 16,308 physical cells and 1,152 interval calculations](audit.txt) over all subsets of the five labels at each distinct tuple of lengths and caps. The [price review](review.py) checks [9,306 prices in 18 distinct clipped tests](review.txt) by direct integration.
 
-A [separate verifier](direct.py) sums over transformed residues $x\equiv4\bmod6$ modulo 864 and uses the individual addresses for 630. It restricts the interval of 1050 to $[0,W/5]$, also a valid lower bound. On the [7,992 cells of $R_1$](direct.txt), with multiplicity, these choices give the same six signed rows including the five displayed floors in each.
+A [separate verifier](direct.py) sums over transformed residues $x\equiv4\bmod6$ modulo 864 and uses the individual addresses for 630. It restricts the interval of 1050 to $[0,W/5]$, also a valid lower bound. On the [7,992 cells](direct.txt) of $R_1$, with multiplicity, these choices give the same six signed rows including the five displayed floors in each.
 
 Reproduce the [location of 88](../end0DKX/README.md#verification) and the [quarter of 400](../quarter400X/README.md#verification) first. Use the [external inputs and evaluators](../grouped40V/README.md#verification) from this directory.
 
