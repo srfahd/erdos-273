@@ -1,0 +1,7 @@
+placements 256 [('i30', 4), ('i32', 8), ('i34', 4), ('i70', 4), ('i72', 8), ('i74', 4), ('o39', 224)]
+tests 1185 projections 220304 cells 20970
+event profiles 37 endpoints 486
+subset inequalities 3424 fees 756
+fast (1381363366, 'i74')
+signed (1381363368, 'i74')
+PASS
