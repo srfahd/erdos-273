@@ -1,0 +1,20 @@
+block comparisons tests
+supportDKX 7 1165
+private1008X 7 965
+outer810X 17 2625
+meet336X 14 1659
+half540X 45 6674
+half540X/lift 7 1165
+right540X 42 5142
+pair810X 13 1945
+batchDKX 62 9653
+mark400DKX 64 9296
+single810X/private 7 1165
+single810X 26 4031
+jointDKX 14 1998
+end0DKX 39 4968
+quarter400X 18 2817
+extraDKX 6 1042
+total 388 56310
+placements 36 14 112 48 24 6 0
+PASS

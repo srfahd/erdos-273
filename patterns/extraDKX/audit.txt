@@ -1,0 +1,9 @@
+cases 6 tests 1042 remaining 0
+addresses 188832
+cells 16308
+interval subsets 1152
+prefix 240 8
+prefix 40 34
+fast (9321553, '3XL01741')
+signed (9321554, '3XL01741')
+PASS
