@@ -1,0 +1,9 @@
+cases 6 tests 800
+addresses 188832
+cells 10782
+fees 102894
+overlaps 193
+rates 18354
+fast (12256998401, '3BL0101190')
+signed (12256998401, '3BL0101190')
+PASS
