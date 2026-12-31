@@ -1,0 +1,11 @@
+height 41 pure 27 fine 35 coarse 12
+height 15 pure 27 fine 28 coarse 12
+height 32 pure 27 fine 35 coarse 12
+cases 6 tests 760
+addresses 188832
+cells 15246
+clipped 26
+high terms 6192
+fast 2617019036
+signed 2617019037
+PASS
