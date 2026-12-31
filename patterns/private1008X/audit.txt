@@ -1,0 +1,7 @@
+cases 7 tests 965
+addresses 220304
+cells 18000
+transports 48
+fast minimum private 326
+signed minimum private 326
+PASS
