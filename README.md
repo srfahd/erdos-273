@@ -84,6 +84,24 @@ To locate 336, the [simultaneous intersection bound](patterns/all296DV/README.md
 
 **[400 has odd residue and a private point](patterns/parity400Q/README.md)** by a separate check of all 688 positions using the location of 280. This does not require the location of 336 or the exclusion of quarter 1 at 88.
 
+### Coincidences modulo 18
+
+In the same family, **the residues of 198 and 396 agree modulo 18 and differ modulo 11**. This follows by the three placements of 88 and 112 below. When 88 is on the half of 28, the residues of 126 and 378 also agree modulo 18 and differ modulo 7.
+
+| Quarter of 88, eighth of 112 | 198 and 396 | 126 and 378 | Positions left out of 172 |
+|---|---|---|---:|
+| `00` | [108 comparisons](patterns/meet198DV/README.md) | [42 comparisons](patterns/meet378DV/README.md) | 22 |
+| `02` | [108 comparisons](patterns/meet02DV/README.md) | [126 comparisons](patterns/meet378twoDV/README.md) | 22 |
+| `30` | [175 comparisons](patterns/meet30DV/README.md) | Open in this step | 64 |
+
+In `30` the 175 comparisons account for 108 original positions, with [one split at 352](patterns/meet30DV/README.md#the-175-comparisons). The [first six blocks](patterns/active180Q/README.md#combined-replay) cover the restrictions at 88, 400 and 180 and the first three of the five completed entries in the table.
+
+### Positions of 180
+
+**If 180 lies in the progression of 30, it lies on the half of 28**, as shown separately for [quarter 3](patterns/opposite180Q/README.md) and [quarter 0](patterns/opposite0180Q/README.md) of 88. In quarter 3, [180 must lie in one of the progressions of 30 and 42](patterns/active180Q/README.md).
+
+When both pairs agree modulo 18, [180 cannot lie in the progression of 42 on the half of 28](patterns/half180Q/README.md). In quarter 3, [the location of 352](patterns/outer180Q/README.md) and [the increase to 688 thousandths](patterns/inner180Q/README.md) also exclude the other half of that progression. Thus, for the 22 positions with both coincidences in `30`, **180 lies with 30 on the half of 28**.
+
 ### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).

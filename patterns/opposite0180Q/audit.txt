@@ -1,0 +1,8 @@
+cases 44 tests 5892
+addresses 1384768
+cells 69534
+fees 754556
+rates 39330
+fast (18350898925, '0DL01011')
+signed (18350898925, '0DL01011')
+PASS
