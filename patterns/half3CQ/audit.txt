@@ -1,0 +1,9 @@
+cases 12 tests 1824
+addresses 377664
+cells 21924
+fees 205584
+placements 192
+rates 17708
+fast (9738835125, '3CL0202013')
+signed (9738835125, '3CL0202013')
+PASS

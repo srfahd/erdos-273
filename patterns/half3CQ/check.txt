@@ -1,0 +1,7 @@
+block comparisons tests
+even396Q 8 1428
+half3DFQ 6 1080
+half3CQ 12 1824
+total 26 4332
+remaining 4 3CL01011 3CL02021 3DL01011 3FL01011
+PASS
