@@ -1,0 +1,9 @@
+cases 688 tests 68043
+addresses 21652736
+cells 1359234
+fees 39904
+placements 2592
+subsets 38752
+fast (34359184, '1BL02011')
+signed (34359184, '1BL02011')
+PASS

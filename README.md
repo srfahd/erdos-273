@@ -67,6 +67,23 @@ In this same family **[198](patterns/place198DV/README.md), [378](patterns/tail3
 
 The [38 exposed rows](patterns/height55DV/README.md) and [restriction on 240](patterns/avoid40Q/README.md) were derived under the excluded assumption on 198. The shorter proof of its placement bypasses both.
 
+### Positions of 280, 336 and 88
+
+**[280 lies on the half of 28](patterns/half280Q/README.md) and [336 lies there in the progression of 42](patterns/three336Q/README.md#combined-replay).** The first [replay after 378](patterns/half280Q/README.md#combined-replay) verifies the locations of 396, 462 and 280 together. It covers [1,508 comparisons and 149,557 regional tests per mode](patterns/half280Q/check.txt).
+
+To locate 336, the [simultaneous intersection bound](patterns/all296DV/README.md#the-constant-part-of-an-intersection) treats 193 multiples of 5 and 103 further labels prime to 5. For each label, it uses the [same physical address across the tests](patterns/all296DV/README.md#summing-at-a-consistent-address).
+
+| Quarter of 88 | Eighth of 112 | Original positions | Comparisons |
+|---|---|---:|---:|
+| 0 | 2 | 172 | [172](patterns/all296DV/README.md) |
+| 0 or 1 | 0 | 344 | [344](patterns/even336DV/README.md) |
+| 3 | 0 | 172 | [202](patterns/three336Q/README.md) |
+| Total | | 688 | [718](patterns/three336Q/check.txt) |
+
+**[88 and 40 differ modulo 8](patterns/freeQ1DV/README.md)** even without using the location of 336. This excludes quarter 1 of 88 and leaves at most 516 normalized positions for the same family. These counts describe the placement tests in this subcase. They do not measure progress across all the profiles in the original problem.
+
+**[400 has odd residue and a private point](patterns/parity400Q/README.md)** by a separate check of all 688 positions using the location of 280. This does not require the location of 336 or the exclusion of quarter 1 at 88.
+
 ### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).
