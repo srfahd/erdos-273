@@ -1,0 +1,9 @@
+cases 242 tests 37010
+addresses 7616224
+cells 597600
+fees 15004
+placements 41472
+subsets 15936
+fast (2905384081, '0DL21011R')
+signed (2905384082, '0DL21011R')
+PASS
