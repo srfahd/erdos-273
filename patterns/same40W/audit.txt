@@ -1,0 +1,7 @@
+case checks 77976 tags 18
+projections 566496 physical cells with multiplicity 58248
+records [('D', 2872), ('H', 1861), ('eq', 1799), ('p', 2602)]
+support [((0, ()), 103), ((0, (1,)), 249), ((0, (3,)), 115), ((1, ()), 150), ((1, (1,)), 607)]
+fast (7886677430, '1L')
+signed (7886677431, '1L')
+PASS
