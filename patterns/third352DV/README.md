@@ -12,7 +12,7 @@ Assume [the frame, estimates and hypotheses used to locate 240 in quarter 3](../
 
 By [the separation of the two pairs in the progression of 42](../common0Q/README.md), take the normalized tags `3dL0yueh` of [the triple comparison](../tripleDV/README.md#the-688-positions) with $y=e\ne0$ and $3\mid u$. The assumption on 270 leaves C, D and F. Thus $u=0$ throughout. In C take $y=1,2$ and in D and F take $y=1$. Both halves $h$ at 396 are allowed.
 
-In transformed coordinates write $x=2t$ on the large parity and $x\equiv z+3j\bmod27$ in $R_z$. The class at 240 is in $R_0$ by [the exclusion of the other progression](../right3240Q/README.md). Use [the same domains and physical marks for 180 and 336](../common0Q/README.md#physical-counts-and-prices) and [the parity of 400](../parity400Q/README.md). Thus 180 lies in $R_0$ on $H$, 336 lies in $R_1$ on $H$, and 400 is on the large parity.
+In transformed coordinates write $x=2t$ on the large parity and $x\equiv z+3j\bmod27$ in $R_z$. The class at 240 is in $R_0$ by [the exclusion of the other progression](../right3240Q/README.md) and [the parity and privacy of 240](../right240X/README.md), since 6 covers the remaining odd progression. Use [the same domains and physical marks for 180 and 336](../common0Q/README.md#physical-counts-and-prices) and [the parity of 400](../parity400Q/README.md). Thus 180 lies in $R_0$ on $H$, 336 lies in $R_1$ on $H$, and 400 is on the large parity.
 
 Suppose 352 is absent or outside the quarter of 88. Append `rfvs` to the tag.
 

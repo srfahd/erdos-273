@@ -1,0 +1,10 @@
+cases 110 tests 14636
+addresses 3461920
+binary 2048
+cells 147348
+fees 1883898
+placements 330
+rates 38076
+fast (120033899, '0DL210112601')
+signed (120033901, '0DL210112601')
+PASS
