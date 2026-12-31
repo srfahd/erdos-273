@@ -30,10 +30,19 @@ The earlier [three-list screen](patterns/blendDV/README.md) left 1,408,846 of 71
 
 Both [270](patterns/supportX60V/README.md) and [112](patterns/half112DV/README.md) are necessary. Their residues cannot both be even. **If either is even, 198 lies in the progression of 42 with a private point, and 88 and 40 differ modulo 8.** The [lift argument](patterns/loc198X/lifts.md) gives private points of 198 in both halves whenever 396 is absent or outside this progression.
 
-* If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. In the small regions, [270 and 540 cannot both be in region 3](patterns/pair3X/README.md) and [180 in region 5 forces a private point of 108](patterns/smallX/row396.md).
+* If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md). In the small regions, [270 and 540 cannot both be in region 3](patterns/pair3X/README.md) and [180 in region 5 forces a private point of 108](patterns/smallX/row396.md).
 * If 112 is even, [eight placements](patterns/even112DV/README.md) and [at least 1,470 private cells modulo 62208](patterns/restore112DV/README.md) are necessary. The latter argument also separates the quarters of 88 and 40.
 
 Thus if 88 and 40 agree modulo 8, both 112 and 270 have odd residues. The case where both are odd remains open.
+
+In particular, when 270 has even residue, [all four classes](patterns/ninthX/README.md) lie in the progression of 42.
+
+| Pair | Equal modulo | Different modulo |
+|---|---:|---:|
+| 126 and 378 | 9 | 7 |
+| 198 and 396 | 9 | 11 |
+
+These statements permit the two pairs to occupy different thirds of that progression.
 
 ### How many of the small moduli are needed?
 
