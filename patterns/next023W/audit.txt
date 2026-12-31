@@ -1,0 +1,7 @@
+residues 188832 physical 95 rank 190
+averages 0 exact 0 rounded up by one 0
+distinct grouped 124 split prices 64108 direct depths [2, 3]
+positive 6 tests 699 grouped 193
+fast minimum positive (71644403709, 'E2800')
+signed minimum positive (71644403710, 'E2800')
+PASS
