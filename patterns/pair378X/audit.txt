@@ -1,0 +1,9 @@
+cases 194 tests 23488
+addresses 6105568
+cells 390888
+fees 12028
+placements 288
+subsets 21760
+fast (1546337212, '0CL2220A')
+signed (1546337212, '0CL2220A')
+PASS
