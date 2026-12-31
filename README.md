@@ -46,6 +46,11 @@ In particular, when 270 has even residue, [all four classes](patterns/ninthX/REA
 
 **If 270 is even, [270 lies in transformed region 5 and 540 lies outside region 3](patterns/outsideX/README.md).** On removing 108, 162, 486 and 270, [a single column contains at least twenty exposed rows](patterns/outsideX/columns.md). In particular 108, 162 and 270 have pairwise distinct residues modulo 27. The [combined replay](patterns/outsideX/README.md#combined-replay) covers 246 comparisons and 36,421 regional tests per mode after the fourteen-label theorem.
 
+For even 270, **[240 lies in the progression of 30](patterns/loc240X/README.md)**. [352 agrees with 88 modulo 8 and differs modulo 11](patterns/quarter352X/README.md). [At least 1,621 private cells modulo 62208](patterns/restoreX/README.md) are necessary among fourteen specified classes on the small parity.
+
+* [180 lies either in the progression of 30 on the half of 28 or in region 5](patterns/place180X/README.md). In region 5 it [agrees with 270 modulo 9 and differs modulo 5](patterns/meet5X/README.md). Then [486 lies outside the ninth of 270](patterns/row486X/README.md), and [576 lies in region 3](patterns/pureInterX/README.md).
+* The [next replay](patterns/loc240X/README.md#combined-replay) adds 341 comparisons and 48,468 regional tests per mode. A separate [exchange argument](patterns/quarter352X/exchange352.md) applies to thirteen multiples of 11.
+
 ### How many of the small moduli are needed?
 
 In [the twelve-pair family](patterns/finish1100/README.md#conditional-theorem) with [Pérez's external estimates](patterns/high389/README.md), **[at least 126 of 506 mixed moduli occur](patterns/massV/README.md)**. Among seventeen specified divisors of 25200 in that list, **at least nine occur**. Both bounds hold across all 35 geometries and eight orientations. These restrictions leave the family open.

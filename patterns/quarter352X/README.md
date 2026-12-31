@@ -8,6 +8,8 @@ Assume [the twelve-pair frame](../trim88/README.md#conditional-theorem) and [Pé
 
 **The class at 352 occurs, agrees with 88 modulo 8, differs from 88 modulo 11 and has a private point.**
 
+An [exchange argument](exchange352.md) using the common quarter gives a lower bound of 17 on the number of exposed residues modulo 15840 after removing thirteen multiples of 11.
+
 ## Proof
 
 Write $H$ and $K$ for the halves of 28 and 60 respectively. The case where 396 lies on $K$ was [proved separately](../inside352X/README.md). Suppose 396 is on $H$. Thus it has transformed residue 4 modulo 12. By [the location of 180](../place180X/README.md), either 180 is in transformed region 5 (A) or it is in the progression of 30 on $H$ (D).
