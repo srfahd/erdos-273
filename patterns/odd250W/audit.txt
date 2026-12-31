@@ -1,0 +1,8 @@
+placements 5184 tags 30
+projections 944160 physical cells with multiplicity 75960
+rates 5320 direction increments 515040
+records [('D', 4464), ('H', 3321), ('eq', 3029), ('p', 3806)]
+support [(0, 1242), (1, 1066)]
+fast (436056845, '300111')
+signed (436056845, '300111')
+PASS
