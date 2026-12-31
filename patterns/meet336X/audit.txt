@@ -1,0 +1,9 @@
+cases 14 tests 1659
+addresses 440608
+cells 19134
+prefix 240 5
+prefix 40 43
+transports 384
+fast 1971708546
+signed 1971708546
+PASS
