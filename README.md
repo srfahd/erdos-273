@@ -6,6 +6,13 @@
 
 ## Batched CPU and GPU checks
 
+The [two new experiments on orientation `101`](patterns/rank100W/README.md) screen eight coordinates jointly for one of 35 relative placements. Removing individually rejected choices and grouping equal gains reduces 150,994,944 nominal tuples to 445,392 representatives. The 92,300 undecided representatives expand to the same 2,388,992 undecided tuples as the original tables. **These are experimental filters.** The driver checks every result against integer CPU arithmetic. Use Python 3.10 or later with NumPy and select the command for your device.
+
+~~~sh
+sh patterns/rank100W/run.sh metal
+sh patterns/rank100W/run.sh cuda
+~~~
+
 The [rank comparison](patterns/rankScreen/README.md) runs seven tables with a single build. It compares all 427,299,384 first-match decisions against exact integer bitsets. Two M2 Max runs gave 4.1 to 4.4 times the screening throughput of the CPU reference, including preparation of the ranks. The CUDA source targets the RTX 4090 and awaits device testing. These timings exclude the construction of the inequalities.
 
 ~~~sh
@@ -21,7 +28,7 @@ With [the twelve-pair frame of case 389](patterns/trim88/README.md#conditional-t
 
 **[70 and 210 agree modulo 5 and differ modulo 7](patterns/agree101W/README.md).** The common digit at 5 [differs from those of 10, 30, 40 and 60](patterns/left60W/README.md). The argument allows both sets of witnessing quarters to vary. The two remaining possibilities are the digit of 150 and the unique digit outside those of 10, 30, 60 and 150. In addition, [40 and 100 differ modulo 5](patterns/cross40W/README.md), even if the quarter of 40 is missing from the first witness set.
 
-The [seven candidate triples modulo 5](patterns/choices101W/README.md) classify the common digit and the digits of 40 and 100. If the first witness set misses the quarter of 40, [100 cannot share the common digit](patterns/end100W/README.md) and four triples remain. If 40 and 150 agree, a single triple remains. In that case [270 shares the digit of 70 and 210](patterns/left150W/README.md), and [240 lies with 30](patterns/zone240W/README.md) modulo 6.
+From the [seven intermediate triples](patterns/choices101W/README.md), the [distinction between 40 and 150 modulo 5](patterns/end240W/README.md) leaves [six candidates](patterns/choices101W/README.md#six-surviving-triples). In the order of the common digit and the digits of 40 and 100 they are FUF, FUW, FWF, FWU, UWF and UWU. If the first witness set misses the quarter of 40, [100 cannot share the common digit](patterns/end100W/README.md) and just FUW, FWU and UWF remain. If the first witness set is proper and 100 shares the common digit, [only FWF and UWU remain](patterns/spare100W/README.md).
 
 The [24 comparison blocks](patterns/agree101W/README.md#verification) use [318 comparisons and 48,452 regional tests per arithmetic mode](patterns/agree101W/check.txt) plus a support calculation. A separate [orbit check](patterns/agree101W/README.md#joint-enumeration) accounts for 26,542,080 nominal placements in the last six blocks.
 

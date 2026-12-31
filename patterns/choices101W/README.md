@@ -36,3 +36,13 @@ The [elementary check](check.py) enumerates the five digits in all 120 orders an
 ~~~sh
 python3 -B check.py | diff -u check.txt -
 ~~~
+
+## Six surviving triples
+
+The seven-row table above is an intermediate step used in the proof of [the distinction between 40 and 150](../end240W/README.md). Applying that result afterwards removes UFW. Thus **FUF, FUW, FWF, FWU, UWF and UWU** remain under the same hypotheses. The following refinements use additional comparisons.
+
+* If $1\notin A$, only FUW, FWU and UWF remain. If 270 lies in region 0 then [its digit is F or U](../omit60W/README.md).
+* If $G=F$, [250 and 270 have odd residues and private points](../odd250W/README.md). When also $d_{100}=F$ and 270 is in region 1, [88 avoids the quarter of 40 and six further placements hold](../pair150W/README.md).
+* If $A$ is proper and $d_{100}=G$, [270 lies in region 0](../proper100W/README.md). Apply the [six placements](../more100W/README.md), the [placement of 198](../place100W/README.md) and [the fifth digit theorem](../spare100W/README.md). Then $d_{40}=W$, $d_{270}=U$ and only FWF and UWU remain. The seven quarter pairs and five pairs for 378 and 198 give [35 relative placements](../place100W/README.md#representatives) for each row.
+
+[The experimental screen](../rank100W/README.md) starts from this last implication. No result of that screen is used to prove the digit restrictions.

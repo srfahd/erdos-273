@@ -1,0 +1,10 @@
+synthetic 135347 PASS
+table domains decisions residual cpu-ms rank-ms
+cuts.json 2 150994944 2388992 82.535 25.7
+sum 150994944 2388992 82.535 25.7
+PASS
+synthetic 135347 PASS
+table domains decisions residual cpu-ms rank-ms
+cuts.json 2 150994944 2388992 82.942 26.388
+sum 150994944 2388992 82.942 26.388
+PASS

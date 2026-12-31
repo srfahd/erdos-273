@@ -1,0 +1,5 @@
+UWU full 75497472 compact 3024 live compact 2104
+first matches 74996352 3712 270080 0 0 0 live full 227328
+FWF full 75497472 compact 442368 live compact 90196
+first matches 71895392 147072 1291296 0 0 2048 live full 2161664
+PASS 150994944 445392
