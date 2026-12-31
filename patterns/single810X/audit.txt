@@ -1,0 +1,6 @@
+cases 26 tests 4031
+addresses 818272
+cells 72576
+fast minimum (914494606, '3XL01748')
+signed minimum (914494606, '3XL01748')
+PASS
