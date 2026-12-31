@@ -1,0 +1,5 @@
+tests 324 projections 62944 cells 6516
+event profiles 38 endpoints 484
+fast (1399448474, 'M30i9')
+signed (1399448478, 'M30i9')
+PASS
