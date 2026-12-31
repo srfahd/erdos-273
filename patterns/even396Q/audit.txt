@@ -1,0 +1,9 @@
+cases 8 tests 1428
+addresses 251776
+cells 16920
+fees 137048
+placements 96
+rates 16872
+fast (820976095, '3DL010100')
+signed (820976096, '3DL010100')
+PASS

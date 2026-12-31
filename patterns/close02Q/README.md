@@ -12,7 +12,7 @@ Assume [the frame, estimates and hypotheses used to locate 420](../other420Q/REA
 
 By [the separation of the two pairs in the progression of 42](../common0Q/README.md), take the normalized tags `0dLiyueh` of [the triple comparison](../tripleDV/README.md#the-688-positions) with $y=e\ne0$ and $3\mid u$. Suppose 270 lies in $R_0$. This gives the eight tags `0dLi101h` with $d$ equal to D or F, $i=0,2$ and $h=0,1$. In transformed coordinates use $x=2t$ on the large parity.
 
-Use [the placement of 420](../other420Q/README.md) in $R_0$ on $H$, so $x\equiv0\bmod12$. At 240 require only [membership in $R_0$](../half420Q/README.md#proof). Append four digits $p,k,r,f$ to each tag. A 9 leaves that position unspecified subject to its known domain.
+Use [the placement of 420](../other420Q/README.md) in $R_0$ on $H$, so $x\equiv0\bmod12$. At 240 require only [membership in the progression of 30](../half420Q/README.md#proof). Append four digits $p,k,r,f$ to each tag. A 9 leaves that position unspecified subject to its known domain.
 
 * $p$ specifies the quarter $t\bmod4$ of [280](../half280Q/README.md) on $H$.
 * $k$ specifies the eighth $t\bmod8$ of [336](../other420Q/README.md) on $H$ in $R_1$.
