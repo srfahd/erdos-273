@@ -1,0 +1,4 @@
+tests 3870
+combined 210 distinct 35 prices 18095 rounded excess [(0, 17893), (1, 202)]
+clipped 216 distinct 30 prices 15510 rounded excess [(0, 11587), (1, 3923)]
+PASS

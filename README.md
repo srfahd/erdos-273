@@ -28,12 +28,12 @@ The earlier [three-list screen](patterns/blendDV/README.md) left 1,408,846 of 71
 
 ### Remaining possibilities for 270 and 112
 
-Both [270](patterns/supportX60V/README.md) and [112](patterns/half112DV/README.md) are necessary. Their residues cannot both be even. **If either is even, 198 lies in the progression of 42 and has a private point there.** The [lift argument](patterns/loc198X/lifts.md) gives private points of 198 in both halves whenever 396 is absent or outside this progression.
+Both [270](patterns/supportX60V/README.md) and [112](patterns/half112DV/README.md) are necessary. Their residues cannot both be even. **If either is even, 198 lies in the progression of 42 with a private point, and 88 and 40 differ modulo 8.** The [lift argument](patterns/loc198X/lifts.md) gives private points of 198 in both halves whenever 396 is absent or outside this progression.
 
-* If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). The [small-region comparison](patterns/smallX/README.md) also bounds the number of private cells of 180, 270, 396 and 540.
-* If 112 is even, [eight placements](patterns/even112DV/README.md) and [at least 1,470 private cells modulo 62208](patterns/restore112DV/README.md) are necessary. In this case 88 and 40 occupy different quarters.
+* If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. In the small regions, [270 and 540 cannot both be in region 3](patterns/pair3X/README.md) and [180 in region 5 forces a private point of 108](patterns/smallX/row396.md).
+* If 112 is even, [eight placements](patterns/even112DV/README.md) and [at least 1,470 private cells modulo 62208](patterns/restore112DV/README.md) are necessary. The latter argument also separates the quarters of 88 and 40.
 
-These two implications leave the possibility that both 112 and 270 have odd residues.
+Thus if 88 and 40 agree modulo 8, both 112 and 270 have odd residues. The case where both are odd remains open.
 
 ### How many of the small moduli are needed?
 
