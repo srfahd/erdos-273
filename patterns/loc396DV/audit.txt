@@ -1,0 +1,4 @@
+changed domain checks 251776
+S area 1026 pure fees 27 fine blocks 31 capped blocks 12
+cases 8 tests 500 projections 251776 cells 15264 distinct coefficients 100
+PASS
