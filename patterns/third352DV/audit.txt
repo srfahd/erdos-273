@@ -1,0 +1,10 @@
+increments 40166
+cases 68 tests 9924
+addresses 2140096
+cells 157032
+charges 1165640
+overlaps 3110
+placements 6144
+fast (60060528, '3CL020212109')
+signed (60060528, '3CL020212109')
+PASS

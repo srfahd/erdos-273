@@ -116,6 +116,8 @@ If 88 lies in quarter 0 then **352 lies in the same quarter as 88 and differs fr
 
 **[270 differs from 126 modulo 18](patterns/double126Q/README.md)**. For 270 in the progression of 42 on the third of 126, retaining the overlap in the [rank-zero discount](patterns/discount126Q/README.md#an-increment-before-sorting) forces 378 and 270 to agree modulo 54 for [quarter 0](patterns/discount126Q/README.md) and [quarter 3](patterns/discount3126Q/README.md) of 88. Keeping two nested indicators excludes this last possibility. If 270 is with 30 it already differs from 126 modulo 6.
 
+**[352 lies in the same quarter as 88](patterns/third352DV/README.md)** for quarter 3 as well. In this calculation the overlap deduction uses 198 when 270 lies on its third. Thus throughout the family the residues of 352 and 88 agree modulo 8 and differ modulo 11.
+
 **When 88 lies on the half of 28, [420 lies with 30 on that same half](patterns/other420Q/README.md)**. This follows by [the first half](patterns/half420Q/README.md) and [the opposite half](patterns/other420Q/README.md#the-42-comparisons) of the progression of 42. The [five blocks](patterns/other420Q/README.md#combined-replay) give 91 comparisons and 13,945 tests per mode. The [remaining 24 positions](patterns/other420Q/check.txt) consist of eight each for `00`, `02` and `30`.
 
 ### Consequences used only in the contradiction for even 270
