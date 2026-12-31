@@ -1,0 +1,9 @@
+increments 44118
+cases 172 tests 30341
+addresses 5413184
+cells 369018
+charges 2956508
+placements 648
+fast (1627008277, '0CL22021')
+signed (1627008278, '0CL22021')
+PASS
