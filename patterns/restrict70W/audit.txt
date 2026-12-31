@@ -1,0 +1,6 @@
+uses 2160 cases [('L009', 432), ('L029', 432), ('L109', 432), ('L300', 108), ('L302', 216), ('L304', 108), ('L309', 432)]
+tests 885 projections 188832 cells 17190
+event profiles 61 endpoints 774
+fast (2175988759, 'F02')
+signed (2175988762, 'F02')
+PASS
