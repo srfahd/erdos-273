@@ -1,0 +1,7 @@
+cases 688 tests 64806
+addresses 21652736
+cells 1218816
+placements 2592
+fast (3280228510, '3CL01011')
+signed (3280228510, '3CL01011')
+PASS

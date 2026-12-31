@@ -53,6 +53,19 @@ Assuming 240 is even or absent gives [four placements](patterns/small240X/README
 
 Including the placements, the [combined replay](patterns/right240X/README.md#combined-replay) adds [751 comparisons and 98,440 regional tests per mode](patterns/right240X/check.txt).
 
+### Three further classes in the progression of 42
+
+In this same family **[198](patterns/place198DV/README.md), [378](patterns/tail378X/README.md) and [462](patterns/tripleDV/README.md) coincide with 42 modulo 6 and have private points**. The following comparisons use the odd residues of 112, 240, 250 and 270 and the placement of 330.
+
+| Hypothesis excluded | Main steps | Comparisons | Regional tests per mode |
+|---|---|---:|---:|
+| 198 absent or elsewhere | [Four placements](patterns/fourOddDV/README.md), [198 and 396 in region 5](patterns/zone198DV/README.md), [combined replay](patterns/place198DV/README.md#combined-replay) | 120 | 8,447 |
+| 378 absent or elsewhere | [Five placements](patterns/five378X/README.md), [thirty survivors](patterns/pair378X/README.md#surviving-positions), [combined replay](patterns/tail378X/README.md#combined-replay) | 362 | 43,912 |
+| 462 absent or elsewhere, 396 absent or elsewhere | [Without the rectangle](patterns/need462DV/README.md) | 16 | 1,082 |
+| 462 absent or elsewhere, 396 with 42 | [Two unions without the rectangle](patterns/tripleDV/README.md#the-688-positions) | 688 | 64,806 |
+
+The [38 exposed rows](patterns/height55DV/README.md) and [restriction on 240](patterns/avoid40Q/README.md) were derived under the excluded assumption on 198. The shorter proof of its placement bypasses both.
+
 ### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).
