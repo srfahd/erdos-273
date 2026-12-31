@@ -1,0 +1,9 @@
+increments 22344
+cases 108 tests 14058
+addresses 3398976
+cells 168480
+charges 1852092
+placements 432
+fast (32699308197, '0DL01020')
+signed (32699308197, '0DL01020')
+PASS
