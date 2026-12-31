@@ -1,0 +1,6 @@
+block comparisons tests
+all296DV 172 30341
+even336DV 344 39032
+three336Q 202 25850
+total 718 95223
+PASS

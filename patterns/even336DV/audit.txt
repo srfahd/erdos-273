@@ -1,0 +1,9 @@
+increments 39786
+cases 344 tests 39032
+addresses 10826368
+cells 506484
+charges 5913016
+placements 1296
+fast (3828164787, '0BL02011')
+signed (3828164787, '0BL02011')
+PASS

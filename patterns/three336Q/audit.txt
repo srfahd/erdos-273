@@ -1,0 +1,9 @@
+cases 202 tests 25850
+addresses 6357344
+cells 381636
+fees 3472178
+placements 2752
+rates 58444
+fast (1509904191, '3BL010111')
+signed (1509904191, '3BL010111')
+PASS
