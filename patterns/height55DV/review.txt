@@ -1,0 +1,3 @@
+shortened [('extra_units', 129), ('orders', 21), ('prices', 10857)]
+other prices [('clipped', 17578), ('unions', 82720)]
+PASS

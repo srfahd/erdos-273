@@ -1,0 +1,6 @@
+raw ninths 36 representatives 11
+transports of 352 32
+cases 44 tests 3476 projections 1384768 cells 78948 coefficient checks 366
+fast (991569315, '3DL00')
+signed (991569315, '3DL00')
+PASS
