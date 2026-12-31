@@ -1,0 +1,19 @@
+placements 1296 cases [('L00B', 108), ('L00N', 108), ('L00W', 108), ('L02B', 108), ('L02N', 108), ('L02W', 108), ('L10B', 108), ('L10N', 108), ('L10W', 108), ('L30B', 108), ('L30N', 108), ('L30W', 108)]
+region 3 masks and rank pairs 72369 150
+L00B 138 29
+L00N 138 29
+L00W 138 29
+L02B 138 26
+L02N 138 26
+L02W 138 26
+L10B 136 29
+L10N 136 29
+L10W 136 29
+L30B 132 29
+L30N 132 29
+L30W 132 29
+projections 377664 physical cells with multiplicity 29592
+records [('D', 1797), ('H', 1188), ('eq', 1194), ('p', 1632)]
+fast (1314525202, 'L02W')
+signed (1314525204, 'L02W')
+PASS

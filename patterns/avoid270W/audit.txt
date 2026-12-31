@@ -1,0 +1,6 @@
+placements for A and D 4096 [('A00', 512), ('A02', 512), ('A10', 512), ('A30i0', 16), ('A30i2', 32), ('A30i4', 16), ('A30o', 448), ('D00', 512), ('D02', 512), ('D10', 512), ('D30o', 448), ('F30', 64)]
+tests 1636 projections 377664 cells 33084
+event profiles 51 endpoints 666
+fast (3650545874, 'A30i2')
+signed (3650545878, 'A30i2')
+PASS
