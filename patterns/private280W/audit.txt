@@ -1,0 +1,6 @@
+placements 16
+tests 95 projections 31472 cells 2232
+event profiles 20 endpoints 256
+fast (40227213063, '039x9')
+signed (40227213067, '039x9')
+PASS

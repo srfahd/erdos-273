@@ -1,0 +1,3 @@
+tests 15 distinct 15
+prices 7755 one unit upward 118
+PASS
