@@ -10,7 +10,7 @@ Assume [the frame, estimates and hypotheses used to locate the third of 378](../
 
 ## Proof
 
-Use [the placement of 280](../half280Q/README.md), [the placement of 336](../all296DV/README.md) and [the parity of 400](../parity400Q/README.md). In the normalized positions `0dL2yueh` of [the triple comparison](../tripleDV/README.md#the-688-positions) we have [equality of the thirds of 198 and 396](../meet02DV/README.md), and [equality of the thirds of 126 and 378](../meet378twoDV/README.md). Thus $y=e$ and $3\mid u$. Take the [same eleven choices of group and pair $(y,u)$](../match352DV/README.md#proof) for each half $h$ of 396.
+Use [the placement of 280](../half280Q/README.md), [the placement of 336](../all296DV/README.md) and [the parity of 400](../parity400Q/README.md). In the normalized positions `0dL2yueh` of [the triple comparison](../tripleDV/README.md#the-688-positions) we have [equality of the thirds of 198 and 396](../meet02DV/README.md), and [equality of the thirds of 126 and 378](../meet378twoDV/README.md). Thus $y=e$ and $3\mid u$. Take the [same eleven choices of group and pair](../match352DV/README.md#proof) for each half $h$ of 396.
 
 Write $R_1$ for the progression of 42 modulo 6 and $x=2t$ on the large parity in transformed coordinates. Suppose 352 is absent or outside the quarter of 88. Use [the same price domains and physical counts](../match352DV/README.md#proof) with the actual eighth 2 of 112. In particular allow $x\not\equiv0\bmod8$ at 352, which also accommodates absence by the zero option. Keep $x\equiv4\bmod12$ at 336 and $x\equiv0\bmod2$ at 400.
 

@@ -10,7 +10,7 @@ Assume [the frame, estimates and hypotheses used to locate the third of 378](../
 
 ## Proof
 
-Use [the 22 positions with 112 on eighth 2](../opposite0180Q/README.md#proof). The tags `0dL2yueh` of [the triple comparison](../tripleDV/README.md#the-688-positions) satisfy [the equality $y=e$](../meet02DV/README.md) and [the divisibility $3\mid u$](../meet378twoDV/README.md). Neither ternary union applies.
+Use [the 22 positions with 112 on eighth 2](../opposite0180Q/README.md#proof). The tags `0dL2yueh` of [the triple comparison](../tripleDV/README.md#the-688-positions) satisfy $y=e$ by [the first coincidence](../meet02DV/README.md) and $3\mid u$ by [the second coincidence](../meet378twoDV/README.md). Neither ternary union applies.
 
 Suppose 180 lies in $R_1$ on the half opposite to $H$. Use the price domains and physical counts of [the calculation in the progression of 30](../opposite0180Q/README.md#proof) with the following changes. Write $x=2t$ on the large parity and $x\equiv1+3j\bmod27$ in $R_1$ in transformed coordinates.
 
