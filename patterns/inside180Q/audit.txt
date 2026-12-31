@@ -1,0 +1,9 @@
+cases 66 tests 9458
+addresses 2077152
+cells 118512
+fees 1131834
+placements 66
+rates 39064
+fast (1149619019, '0BL010112')
+signed (1149619019, '0BL010112')
+PASS

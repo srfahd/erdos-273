@@ -1,0 +1,17 @@
+block comparisons tests
+meet30DV 175 26501
+meet378twoDV 126 17339
+meet378threeDV 157 23521
+active0180Q 44 4965
+opposite180Q 64 8948
+opposite0180Q 44 5892
+half180Q 66 9009
+outer180Q 102 12407
+inner180Q 120 16636
+second180Q 66 9296
+inside180Q 66 9458
+total 1030 143972
+remaining 00 22
+remaining 02 22
+remaining 30 22
+PASS
