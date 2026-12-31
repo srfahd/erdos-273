@@ -1,0 +1,7 @@
+placements [('30', 8), ('32', 8)]
+column substitution checks 205800
+tests 295 projections 62944 cells 5022
+event profiles 26 endpoints 332
+fast (25255910549, '30')
+signed (25255910553, '30')
+PASS
