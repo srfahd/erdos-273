@@ -26,7 +26,13 @@ b &=[t\text{ even}]+z(1+[3\mid j]),\qquad c=1+z+[t\bmod4=q].
 
 The number of marks at 7 is $1+z-Y$. In region 1 group 70 and 210 and mark 330 at 11. Use [the joint calculation](../halves02/README.md#one-pair-and-additional-marks), including the mixed credit. All caps satisfy $2\gamma_7/7\le1$ there.
 
-In region 0 apply the [singleton reduction](../right150W/README.md#coefficients-and-credits) for 150 covered by 40. With $s=40[t\bmod4=1]$ use $a'=a-s$ for the physical bounds. Keep all nominal singleton inputs for the mixed calculation and use only the credit $((a-d)_+-(a'-d)_+)/(1000-d)$ at cap $d/1000$. If $a'>800$, then $a'=848$ and $Y=1$. No mark remains on that fibre. Use the high coefficients at 800, an upper bound by monotonicity, and multiply the pure coefficient there by $152/200$. Indeed the [selected mass](../left112T/README.md#a-smaller-pure-coefficient-and-a-zero-measure) at 5 is bounded by $152/(1000-d)$ in place of $200/(1000-d)$, with the other factors unchanged.
+In region 0 apply the [singleton reduction](../right150W/README.md#coefficients-and-credits) for 150 covered by 40. With $s=40[t\bmod4=1]$ use $a'=a-s$ for the physical bounds. Keep all nominal singleton inputs for the mixed calculation and use only the following credit at cap $d/1000$.
+
+```math
+\frac{(a-d)_+-(a'-d)_+}{1000-d}.
+```
+
+If $a'>800$, then $a'=848$ and $Y=1$. No mark remains on that fibre. Use the high coefficients at 800, an upper bound by monotonicity, and multiply the pure coefficient there by $152/200$. Indeed the [selected mass](../left112T/README.md#a-smaller-pure-coefficient-and-a-zero-measure) at 5 is bounded by $152/(1000-d)$ in place of $200/(1000-d)$, with the other factors unchanged.
 
 ## Mixed prices in region 0
 

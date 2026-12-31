@@ -21,6 +21,8 @@ With [the twelve-pair frame of case 389](patterns/trim88/README.md#conditional-t
 
 **[70 and 210 agree modulo 5 and differ modulo 7](patterns/agree101W/README.md).** The common digit at 5 [differs from those of 10, 30, 40 and 60](patterns/left60W/README.md). The argument allows both sets of witnessing quarters to vary. The two remaining possibilities are the digit of 150 and the unique digit outside those of 10, 30, 60 and 150. In addition, [40 and 100 differ modulo 5](patterns/cross40W/README.md), even if the quarter of 40 is missing from the first witness set.
 
+The [seven candidate triples modulo 5](patterns/choices101W/README.md) classify the common digit and the digits of 40 and 100. If the first witness set misses the quarter of 40, [100 cannot share the common digit](patterns/end100W/README.md) and four triples remain. If 40 and 150 agree, a single triple remains. In that case [270 shares the digit of 70 and 210](patterns/left150W/README.md), and [240 lies with 30](patterns/zone240W/README.md) modulo 6.
+
 The [24 comparison blocks](patterns/agree101W/README.md#verification) use [318 comparisons and 48,452 regional tests per arithmetic mode](patterns/agree101W/check.txt) plus a support calculation. A separate [orbit check](patterns/agree101W/README.md#joint-enumeration) accounts for 26,542,080 nominal placements in the last six blocks.
 
 ### Intermediate digit table under the excluded assumption

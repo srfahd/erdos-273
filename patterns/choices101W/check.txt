@@ -1,0 +1,9 @@
+G 40 100 | quarter 1 present | quarter 1 absent
+F U F | 480 | 0
+F U W | 480 | 120
+F W F | 480 | 0
+F W U | 480 | 120
+U F W | 0 | 120
+U W F | 480 | 120
+U W U | 480 | 0
+PASS
