@@ -1,0 +1,7 @@
+placements 108
+cases 9 tests 1179
+addresses 283248 cells 30456 unique 84
+interval subsets 2304
+fast (57569503, '3DL912')
+signed (57569504, '3DL912')
+PASS
