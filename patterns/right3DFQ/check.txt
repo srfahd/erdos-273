@@ -1,0 +1,8 @@
+block comparisons tests
+right3420C 26 4420
+join3CQ 10 1573
+cross3Q 68 10287
+right3DFQ 93 14076
+total 197 30356
+remaining 1 3CL02021
+PASS

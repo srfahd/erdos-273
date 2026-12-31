@@ -124,6 +124,20 @@ If 88 lies in quarter 0 then **352 lies in the same quarter as 88 and differs fr
 
 **[88 and 352 lie in quarter 3](patterns/end0CQ/README.md#quarter-0-is-impossible)**. In quarter 0 the [110 comparisons for D and F](patterns/close02Q/README.md) exclude 270 in the progression of 30. The [32 comparisons for C](patterns/end0CQ/README.md) exclude the remaining possibility in the progression of 42 after B. The [combined replay](patterns/end0CQ/README.md#combined-replay) includes the position of 352 and lists [the eight remaining tuples](patterns/end0CQ/check.txt), four in C and two in each of D and F.
 
+### Three distinct thirds of the progression of 42
+
+**[396 and 60 agree modulo 4](patterns/half3CQ/README.md#half-of-396)**. Otherwise [420 lies with 30](patterns/even396Q/README.md), while 270 can lie with [neither 30](patterns/half3DFQ/README.md) nor [42](patterns/half3CQ/README.md). These blocks reduce the eight positions to [four](patterns/half3CQ/check.txt).
+
+**[270 must lie with 42](patterns/right3DFQ/README.md)**. Placing it with 30 excludes 420 in [the progression of 30](patterns/cross3Q/README.md) and in [both halves of the progression of 42](patterns/right3DFQ/README.md#the-93-comparisons). Hence [420 agrees with 28 modulo 4](patterns/right3420C/README.md) and [270 differs from 198 modulo 9](patterns/join3CQ/README.md). Together with the preceding exclusions, the [combined replay](patterns/right3DFQ/README.md#combined-replay) leaves the single normalized tuple [`3CL02021`](patterns/right3DFQ/check.txt) among the original 688. Its three thirds are as follows.
+
+| Third in the progression of 42 | Classes |
+|---|---|
+| 0 | 126 and 378 |
+| 1 | 270 |
+| 2 | 198 and 396 |
+
+This is a necessary condition in the stated subfamily. Other normalized families and other profiles of the original covering problem remain.
+
 ### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).
