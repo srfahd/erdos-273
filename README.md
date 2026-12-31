@@ -30,7 +30,15 @@ The earlier [three-list screen](patterns/blendDV/README.md) left 1,408,846 of 71
 
 Under the same assumptions, **[270 occurs with odd residue](patterns/extraDKX/README.md)**. By [necessity and privacy](patterns/supportX60V/README.md) it is in one of the progressions of 30 and 42 modulo 6. The proof below excludes an even residue at 270 without assuming the parity of 112 or fixing the sets of witnessing quarters.
 
-[112 also occurs with a private point](patterns/half112DV/README.md). If odd it lies on the half of 28. If even it forces [eight placements](patterns/even112DV/README.md), including 198 in the progression of 42, [different quarters of 88 and 40 and at least 1,470 private cells modulo 62208](patterns/restore112DV/README.md). The [lift argument](patterns/loc198X/lifts.md) gives private points of 198 in both halves whenever 396 is absent or outside this progression. Both parities of 112 remain open.
+### 112 lies on the half of 28 and 330 in the progression of 42
+
+With the same hypotheses, **[112 has odd residue and agrees with 28 modulo 4](patterns/end0DDV/README.md)**. Also **[330 lies with 42 modulo 6](patterns/odd330X/README.md)**. Both classes have private points. The placement of 330 was checked for both possible parities of 112.
+
+* The [initial comparison for 112](patterns/half112DV/README.md) leaves its even residue case to exclude. In that case [eight placements](patterns/even112DV/README.md), [1,470 private cells on the small parity and the exclusion of quarter 1 at 88](patterns/restore112DV/README.md) and [the location of 396](patterns/loc396DV/README.md) are necessary.
+* Of the eight normalized cases, four in quarter 3 of 88 fall to [the eighth of 336](patterns/slot336DV/README.md), [an intersection bound for arbitrary powers](patterns/gain112DV/README.md) and [a joint comparison of 198, 336 and 396](patterns/end3BCDV/README.md).
+* In quarter 0, combine 126 with 378 and 198 with 396 on disjoint supports. If 270 is with 42, [a variable discount on one ninth](patterns/end0BCDV/README.md#where-the-excess-discount-goes) allows both unions at once. If 270 is with 30, [two lists suffice for the last sixty comparisons](patterns/end0DDV/README.md#verification).
+
+The [combined replay](patterns/end0DDV/README.md#combined-replay) covers 410 comparisons and 45,347 regional tests per mode after the single-digit theorem. Adding the argument for 330 gives [442 comparisons and 49,313 tests](patterns/end0DDV/check.txt). These counts overlap with the earlier argument at 250. The branch where 112, 250 and 270 are all odd remains open.
 
 #### Consequences used only in the contradiction for even 270
 

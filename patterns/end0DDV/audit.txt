@@ -1,0 +1,6 @@
+placements 324
+cases 60 tests 6990
+addresses 1888320 cells 127440 unique 152
+fast (1488862161, '0DL91010')
+signed (1488862161, '0DL91010')
+PASS

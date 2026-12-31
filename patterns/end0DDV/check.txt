@@ -1,0 +1,18 @@
+block comparisons tests
+small250V 15 1808
+exterior60V 12 1344
+parity60V 12 1422
+quarter420DV 30 2289
+half112DV 60 6593
+even112DV 48 4526
+restore112DV 28 3357
+loc396DV 8 500
+slot336DV 4 488
+gain112DV 9 1179
+end3BCDV 12 1467
+end0BCDV 112 13384
+end0DDV 60 6990
+odd330X 32 3966
+total 442 49313
+remaining 0
+PASS

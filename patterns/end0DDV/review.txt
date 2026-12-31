@@ -1,0 +1,4 @@
+tests 6990 unique union types [(1, 23), (2, 53), (3, 23)]
+combined 1238 distinct 99 prices 51183 rounded excess [(0, 50485), (1, 698)]
+clipped 60 distinct 1 prices 517 rounded excess [(0, 370), (1, 147)]
+PASS
