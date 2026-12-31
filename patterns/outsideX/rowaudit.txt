@@ -1,0 +1,8 @@
+cases 39 tests 6051
+calls 1032
+extra_units 24
+orders 137
+prices 70829
+fast 1328898349
+signed 1328898349
+PASS
