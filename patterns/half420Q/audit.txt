@@ -1,0 +1,9 @@
+cases 28 tests 4360
+addresses 881216
+cells 51444
+fees 479700
+placements 288
+rates 36366
+fast (444553712, '0CL210119')
+signed (444553712, '0CL210119')
+PASS
