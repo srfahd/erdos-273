@@ -60,6 +60,7 @@ def table():
     head=cross(("0XL0","0XL2","3XL0"),"01")
     assert tags["third486X"]==head
     assert tags["exposed352X/joint"]==tags["exposed352X/private"]
+    assert tags["exposed352X/joint"]=={q+"XLB"+h+i+"S" for (q,i),h in product(("00","02","10","30"),"01")}
     assert tags["mark1008X"]==cross(("3XL01",),("L9","S0","S2","S4","S6"))
     raw=set()
     for prefix,s,r in product(head-{"3XL01"},"048C","0246"):

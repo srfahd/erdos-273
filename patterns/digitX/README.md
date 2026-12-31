@@ -10,7 +10,7 @@ Assume [the frame and estimates for the location of 240](../loc240X/README.md#co
 
 ## The three contrary hypotheses
 
-By [the witness in the quarter of 40](../locate270T/quarter.md), the digits at 10, 30, 40 and 60 are distinct, and the fifth digit $F$ contains distinct lifts at 100 and 150 modulo 25. [240 lies in $R_0$](../loc240X/README.md) with a private point. The [two alternatives for 180](../place180X/README.md) are A in region 5 and D in $R_0$ on $H$. It has a [private point](../supportX60V/README.md). In $R_0$ either class would be covered by 10 or 30 if it shared that digit. On $K$ the same applies to 60.
+By [the witness in the quarter of 40](../locate270T/quarter.md), the digits at 10, 30, 40 and 60 are distinct, and the fifth digit $F$ contains distinct lifts at 100 and 150 modulo 25. [240 lies in the progression of 30](../loc240X/README.md) with a private point. The [two alternatives for 180](../place180X/README.md) are A in region 5 and D in $R_0$ on $H$. It has a [private point](../supportX60V/README.md). In $R_0$ either class would be covered by 10 or 30 if it shared that digit. On $K$ the same applies to 60.
 
 Keep the [normalization of the two thirds, 112 and 352](../loc240X/README.md#proof). Let $q,i,h$ be the quarter of 88, eighth of 112 and half of 396. Take all three pairs $(q,i)=(0,0),(0,2),(3,0)$ and both halves. Include 352 as a physical mark only when $(q,i,h)=(3,0,1)$, fixing its sixteenth as before. In D take the third of 180 to be 0 in $R_0$.
 
@@ -40,7 +40,7 @@ Every deletion preserves the physical union. No deletion meets quarter 1 of $R_0
 
 The affected lengths are 608, 648 and 808 thousandths. At 808 on $K$ use the ordinary bound with 70 omitted there. At 808 on $H$ we are in F at the intersection with 180. The [selected mass](../endD/README.md#when-180-and-270-meet) is at most $192/(1000-d)$. As $d<800$, the event for 70 can be enlarged to the whole selected space with capacity $200/(1000-d)$. For the high bound retain the coefficient at 800, zero at rank zero of 5. For the pure coefficient use the ordinary coefficient at 800 multiplied by $192/200$. This counts one extra target at 7 on the whole selected space. Neither argument requires the digit of 180 to be different from that of 70.
 
-Keep [both marks and the intersection credit in $R_1$](../thirdX/README.md#counting-the-fifth-individual-condition-at-7). Add both regional credits with one downward rounding after weighting. All 102 margins are positive, proving the claims.
+Keep [both marks and the intersection credit in region 1](../thirdX/README.md#counting-the-fifth-individual-condition-at-7). Add both regional credits with one downward rounding after weighting. All 102 margins are positive, proving the claims.
 
 ## Verification
 

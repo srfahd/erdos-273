@@ -1,0 +1,2 @@
+Counter({'privacy': 9792, 'lifts': 4224, 'outside 40/60': 2688, 'coincidence': 768, 'third': 576, 'remaining': 576, 'cut': 384, 'A excluded': 96})
+[(3, 14), (3, 19), (3, 24), (7, 14), (7, 19), (7, 24)]

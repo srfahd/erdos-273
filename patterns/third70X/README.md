@@ -12,7 +12,7 @@ Assume [the frame and estimates of the two-digit theorem](../digitX/README.md#co
 
 By [the two-digit theorem](../digitX/README.md), 180 in $R_0$ lies on $H$ and uses one of the digits of 40 and 60. Suppose it uses the digit of 60. We treat all six eighths of 240 without restricting its digit.
 
-Use [the same normalization](../loc240X/README.md#proof) with the third of 180 numbered 0 within $R_0$. Write $q,i,h$ for the quarter of 88, eighth of 112 and half of 396. Take $(q,i)=(0,0),(0,2),(3,0)$ and $h=0,1$. Mark 352 in sixteenth 3 when $(q,i,h)=(3,0,1)$. For the eighth $e$ of 240 use $0,2,3,4,6,7$. Its transformed residue is 0 modulo 6 and $2e$ modulo 16. The tags `qXLihDe` give 36 cases. Keep [the comparison in $R_1$](../digitX/README.md#overlap-on-the-same-physical-cell), with the two pairs in different thirds and the eighth of 336 left free.
+Use [the same normalization](../loc240X/README.md#proof) with the third of 180 numbered 0 within $R_0$. Write $q,i,h$ for the quarter of 88, eighth of 112 and half of 396. Take $(q,i)=(0,0),(0,2),(3,0)$ and $h=0,1$. Mark 352 in sixteenth 3 when $(q,i,h)=(3,0,1)$. For the eighth $e$ of 240 use $0,2,3,4,6,7$. Its transformed residue is 0 modulo 6 and $2e$ modulo 16. The tags `qXLihDe` give 36 cases. Keep [the comparison in region 1](../digitX/README.md#overlap-on-the-same-physical-cell), with the two pairs in different thirds and the eighth of 336 left free.
 
 ## The support that remains in $R_0$
 
@@ -59,4 +59,10 @@ After the [previous 341 comparisons](../loc240X/README.md#combined-replay), the 
 ~~~sh
 python3 -B replay.py | diff -u check.txt -
 python3 -B replay.py --parallel 4 --full "$NOTE25" "$UPDATE"
+~~~
+
+The [finite implication check](chain.py) also starts from the signed and fast comparison tables and [enumerates](chain.txt) 96 choices of quarter, eighth, half, sixteenth of 352 and eighth of 336 before grouping. It checks all placements of 180 and 240 left by the preceding results and enumerates the possible residues modulo 25 at 250 in the progression of 30.
+
+~~~sh
+python3 -B chain.py | diff -u chain.txt -
 ~~~
