@@ -1,0 +1,10 @@
+S area 1026 pure fees 27 fine blocks 31 capped blocks 12
+G area 1728 pure fees 27 fine blocks 33 capped blocks 12
+F area 2538 pure fees 27 fine blocks 35 capped blocks 12
+cases 39 tests 5719
+addresses 1227408
+cells 107514
+clipped 219
+fast active 39
+signed active 39
+PASS
