@@ -1,0 +1,9 @@
+cases 72 tests 8850
+addresses 2265984
+cells 107640
+fees 1234728
+placements 576
+rates 27094
+fast (21036262510, '0DL21011H')
+signed (21036262511, '0DL21011H')
+PASS

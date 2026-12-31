@@ -106,6 +106,10 @@ By the two coincidences, [180 cannot lie in the progression of 42 on the half of
 
 **[The common third of 126 and 378 differs from the common third of 198 and 396](patterns/common0Q/README.md)**. The position of 180 yields [56 comparisons](patterns/common0Q/audit.txt) excluding 30 of the 66 positions, leaving at most 36. For each of the three pairs, the twelve positions still under consideration consist of four in B, four in C and two each in D and F.
 
+### Quarter 0 of 88
+
+In this quarter **352 lies in the same quarter as 88 and differs from it modulo 11**. This follows for [eighth 0](patterns/match352DV/README.md) and [eighth 2](patterns/second352DV/README.md) at 112 without using the separation of the two pairs. By that separation **[240 cannot lie in the progression of 42](patterns/right240Q/README.md)** for these 24 positions. By [its parity and private point](patterns/right240X/README.md), it lies in the progression of 30, since 6 already covers the third odd progression.
+
 ### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).
