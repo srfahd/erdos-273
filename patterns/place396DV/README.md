@@ -10,7 +10,7 @@ Assume [the frame and estimates used for the four placements](../fourOddDV/READM
 
 ## The 116 comparisons
 
-Suppose 396 is absent or outside $R_1$. Then [462 lies in $R_1$](../need462DV/README.md). Use the same price domains as in that proof except that 462 now has transformed residue 4 modulo 6. In particular 280 is restricted only to even transformed parity, and 336, 352 and 400 have no added restrictions. Keep the credits and clipping in $R_0$.
+Suppose 396 is absent or outside $R_1$. Then [462 lies in the progression of 42](../need462DV/README.md). Use the same price domains as in that proof except that 462 now has transformed residue 4 modulo 6. In particular 280 is restricted only to even transformed parity, and 336, 352 and 400 have no added restrictions. Keep the credits and clipping in $R_0$.
 
 Use the [sixteen normalized prefixes](../fourOddDV/README.md#proof) `qdLi` with quarter $q$ of 88 and eighth $i$ of 112. In $R_1$ write $x=2t$ and $x\equiv1+3j\bmod27$ in transformed coordinates with 126 on third 0. Append `yu` for the third $y$ of 198 and ninth $u$ of 378.
 
@@ -21,7 +21,7 @@ Use the [sixteen normalized prefixes](../fourOddDV/README.md#proof) `qdLi` with 
 | D | Outside | 0, 1 | 0, 1, 2 | 5 |
 | F | Outside | 0, 1 | 0, 1, 2 | 5 |
 
-In B, D and F omit `02`. Indeed one can exchange thirds 1 and 2, carrying all descendants, to put $y$ in $\{0,1\}$. If $y=0$ one may still exchange these thirds to put $u$ outside third 2. In every case use sibling permutations within the third of 378, fixing the ninth of 270 whenever present. The displaced ninth in that same third gives the extra value 3 in B or 4 in C. The four pairs $(q,i)$ thus require $4(7+12+5+5)=116$ comparisons.
+In B, D and F omit `02`. Indeed one can exchange thirds 1 and 2, carrying all descendants, to put $y$ in $\lbrace 0,1\rbrace$. If $y=0$ one may still exchange these thirds to put $u$ outside third 2. In every case use sibling permutations within the third of 378, fixing the ninth of 270 whenever present. The displaced ninth in that same third gives the extra value 3 in B or 4 in C. The four pairs $(q,i)$ thus require $4(7+12+5+5)=116$ comparisons.
 
 Use the physical counts in $R_1$
 
