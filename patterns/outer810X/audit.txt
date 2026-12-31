@@ -1,0 +1,12 @@
+digit 0 0 0 0 0 0 0 0 0
+digit 1 0 0 0 0 0 0 0 0
+digit 2 25 0 25 0 25 0 25 25
+digit 3 25 0 25 0 25 0 25 0
+digit 4 19 14 19 14 19 14 19 14
+cases 17 tests 2625
+addresses 535024
+cells 46998
+transports 48
+fast minimum 2180095
+signed minimum 2180096
+PASS
