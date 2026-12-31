@@ -112,6 +112,12 @@ By the two coincidences, [180 cannot lie in the progression of 42 on the half of
 
 If 88 lies in quarter 0 then **352 lies in the same quarter as 88 and differs from it modulo 11**. This follows for [eighth 0](patterns/match352DV/README.md) and [eighth 2](patterns/second352DV/README.md) at 112 without using the separation of the two pairs. The [five blocks](patterns/right3240Q/check.txt) starting at the separation give 374 comparisons with 50,785 tests per mode.
 
+### Overlap of 270 with 126 and 378
+
+**[270 differs from 126 modulo 18](patterns/double126Q/README.md)**. For 270 in the progression of 42 on the third of 126, retaining the overlap in the [rank-zero discount](patterns/discount126Q/README.md#an-increment-before-sorting) forces 378 and 270 to agree modulo 54 for [quarter 0](patterns/discount126Q/README.md) and [quarter 3](patterns/discount3126Q/README.md) of 88. Keeping two nested indicators excludes this last possibility. If 270 is with 30 it already differs from 126 modulo 6.
+
+**When 88 lies on the half of 28, [420 lies with 30 on that same half](patterns/other420Q/README.md)**. This follows by [the first half](patterns/half420Q/README.md) and [the opposite half](patterns/other420Q/README.md#the-42-comparisons) of the progression of 42. The [five blocks](patterns/other420Q/README.md#combined-replay) give 91 comparisons and 13,945 tests per mode. The [remaining 24 positions](patterns/other420Q/check.txt) consist of eight each for `00`, `02` and `30`.
+
 ### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).

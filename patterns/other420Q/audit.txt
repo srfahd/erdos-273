@@ -1,0 +1,9 @@
+cases 42 tests 6690
+addresses 1321824
+cells 78624
+fees 719470
+placements 1152
+rates 58976
+fast (30932657, '0DL0101190')
+signed (30932657, '0DL0101190')
+PASS
