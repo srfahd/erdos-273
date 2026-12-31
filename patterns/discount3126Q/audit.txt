@@ -1,0 +1,10 @@
+cases 11 tests 1517
+addresses 346192
+binary 2112
+cells 20466
+fees 188575
+overlaps 414
+rates 21508
+fast (2766131348, '3BL01311439')
+signed (2766131348, '3BL01311439')
+PASS
