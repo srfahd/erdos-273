@@ -1,0 +1,12 @@
+block comparisons tests
+freeQ1DV 172 34169
+parity400Q 688 68043
+active180Q 196 19080
+meet198DV 108 14058
+meet378DV 42 6033
+meet02DV 108 15313
+total 1314 156696
+remaining 00 22
+remaining 02 64
+remaining 30 172
+PASS

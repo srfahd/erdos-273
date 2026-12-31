@@ -1,0 +1,9 @@
+cases 196 tests 19080
+addresses 6168512
+cells 320472
+fees 3361204
+placements 1376
+rates 38760
+fast (1162412638, '3DL01201R')
+signed (1162412638, '3DL01201R')
+PASS
