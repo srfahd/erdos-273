@@ -1,0 +1,6 @@
+placements 216 tags [('0378', 54), ('0H336', 54), ('1378', 27), ('1H336', 27), ('3378', 27), ('3H336', 27)]
+fast (8081138721, '3H336')
+signed (8081138721, '3H336')
+residues 188832 cells 16866 physical 176
+records Counter({'D': 1133, 'p': 781, 'H': 771, 'eq': 612}) support Counter({1: 182, 0: 159})
+PASS
