@@ -1,0 +1,8 @@
+residues 251776 physical 143 rank 353
+averages 0 exact 0 rounded up by one 0
+distinct grouped 183 split prices 94611 direct depths [2, 3, 4]
+270 3 tests 389 grouped 119
+250 5 tests 672 grouped 186
+fast minimum positive (1925570892, '2503L')
+signed minimum positive (1925570892, '2503L')
+PASS
