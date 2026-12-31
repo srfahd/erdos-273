@@ -1,0 +1,6 @@
+block comparisons tests minimum-fast minimum-signed
+quarterUWU 100 13480 1786780222 1786780223
+armsUWU 50 8136 177495934 177495935
+endUWU 56 9028 1092476631 1092476631
+blocks 3 comparisons 206 tests 30644
+PASS
