@@ -1,0 +1,6 @@
+placements 108 tags [('0', 54), ('1', 27), ('3', 27)]
+fast (55244048219, '3')
+signed (55244048220, '3')
+residues 94416 cells 9108 physical 122
+records Counter({'D': 541, 'p': 444, 'H': 359, 'eq': 308}) support Counter({1: 111, 0: 107})
+PASS
