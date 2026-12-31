@@ -18,7 +18,7 @@ If a class in the following table lies in one of the two small regions, the entr
 
 **Every listed label placed in region 3 has transformed address 3 modulo 9. If 180 is in region 5, its private points occupy at least 21 rows modulo 243. Thus an active 108 meeting the grid in that region must have a different address modulo 9 from 180.** The table concerns all private points in the full covering, before any deletion.
 
-The [separate proof locating 198](../loc198X/README.md) rules out either small region for that class. The estimates here use only the earlier eight lists.
+The [separate proof locating 198](../loc198X/README.md) rules out either small region for that class. The estimates here use only the earlier eight lists. A [further comparison](row396.md) forces 108 to have a private point if 180 or 396 is in region 5.
 
 ## Proof
 

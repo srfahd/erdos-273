@@ -1,0 +1,10 @@
+cases 12 tests 1155
+addresses 377664
+cells 26082
+clipped 96
+extra_units 26
+orders 36
+prices 18612
+fast 7459896015
+signed 7459896015
+PASS
