@@ -1,0 +1,5 @@
+raw positions 3072 cases 62
+tests 5443 projections 1951264 cells 99324 coefficient checks 385
+fast (669656161, '0DL01490')
+signed (669656161, '0DL01490')
+PASS

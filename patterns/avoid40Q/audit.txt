@@ -1,0 +1,4 @@
+cases 8 tests 550 projections 251776 cells 12276 coefficient checks 115
+fast (90933151040, '0DL2')
+signed (90933151041, '0DL2')
+PASS
