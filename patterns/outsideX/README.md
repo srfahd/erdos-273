@@ -48,3 +48,12 @@ done
 python3 -B audit.py | diff -u audit.txt -
 python3 -B review.py "$NOTE25" "$UPDATE" --signed | diff -u review.txt -
 ~~~
+
+## Combined replay
+
+After [the fourteen-label theorem](../supportX60V/README.md), the [replay](replay.py) checks [246 comparisons and 36,421 regional tests per mode](check.txt) with multiplicity. It starts at the location of 198 and ends with the twenty-row bound, including [the location of 336](../half336X/README.md). The optional full run reconstructs the signed support table first, then compares each transcript byte for byte in a separate process. It requires the [external inputs and compiled evaluators](../grouped40V/README.md#verification).
+
+~~~sh
+python3 -B replay.py | diff -u check.txt -
+python3 -B replay.py --parallel 4 --full "$NOTE25" "$UPDATE"
+~~~
