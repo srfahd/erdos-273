@@ -1,0 +1,11 @@
+block comparisons tests
+common0Q 56 7033
+right240Q 72 8850
+right3240Q 70 7569
+match352DV 44 6497
+second352DV 132 20836
+total 374 50785
+remaining 00 12
+remaining 02 12
+remaining 30 12
+PASS
