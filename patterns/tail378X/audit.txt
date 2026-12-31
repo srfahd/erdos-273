@@ -1,0 +1,9 @@
+cases 122 tests 14640
+addresses 3839584
+cells 177822
+fees 7564
+placements 480
+subsets 19840
+fast (1073880115, '0DL211006')
+signed (1073880115, '0DL211006')
+PASS

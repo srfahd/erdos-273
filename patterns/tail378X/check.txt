@@ -1,0 +1,6 @@
+block comparisons tests
+five378X 46 5784
+pair378X 194 23488
+tail378X 122 14640
+total 362 43912
+PASS
