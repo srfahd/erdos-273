@@ -20,7 +20,7 @@ In $R_1$ use the same [individual marks and deductions](../cross3Q/README.md#hig
 
 ## The 93 comparisons
 
-The following rows specify $i,f,e,d$ for both groups except where indicated. Here 9 always leaves that index free within its known domain. In a row using $f$ from the set $L=\{0,1,2,3,4,6,7\}$ the exchange of sibling eighths 1 and 5 still preserves all prescribed positions.
+The following rows specify $i,f,e,d$ for both groups except where indicated. Here 9 always leaves that index free within its known domain. In a row using $f$ from the set $L$ of eighths 0, 1, 2, 3, 4, 6 and 7 the exchange of sibling eighths 1 and 5 still preserves all prescribed positions.
 
 | Group | $w$ | $i$ | $f$ | $e$ | $d$ |
 |---|---|---|---|---|---|
