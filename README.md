@@ -120,6 +120,10 @@ If 88 lies in quarter 0 then **352 lies in the same quarter as 88 and differs fr
 
 **When 88 lies on the half of 28, [420 lies with 30 on that same half](patterns/other420Q/README.md)**. This follows by [the first half](patterns/half420Q/README.md) and [the opposite half](patterns/other420Q/README.md#the-42-comparisons) of the progression of 42. The [five blocks](patterns/other420Q/README.md#combined-replay) give 91 comparisons and 13,945 tests per mode. The [remaining 24 positions](patterns/other420Q/check.txt) consist of eight each for `00`, `02` and `30`.
 
+### Quarter 0 is impossible
+
+**[88 and 352 lie in quarter 3](patterns/end0CQ/README.md#quarter-0-is-impossible)**. In quarter 0 the [110 comparisons for D and F](patterns/close02Q/README.md) exclude 270 in the progression of 30. The [32 comparisons for C](patterns/end0CQ/README.md) exclude the remaining possibility in the progression of 42 after B. The [combined replay](patterns/end0CQ/README.md#combined-replay) includes the position of 352 and lists [the eight remaining tuples](patterns/end0CQ/check.txt), four in C and two in each of D and F.
+
 ### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).

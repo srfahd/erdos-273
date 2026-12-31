@@ -1,0 +1,10 @@
+cases 32 tests 4380
+addresses 1007104
+cells 44676
+fees 548248
+overlaps 1132
+placements 768
+rates 36594
+fast (97810350, '0CL0202139')
+signed (97810350, '0CL0202139')
+PASS
