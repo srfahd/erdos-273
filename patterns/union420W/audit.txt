@@ -1,0 +1,5 @@
+tests 137 projections 31472 cells 2628
+event profiles 20 endpoints 200
+fast (14831452971, 'T30')
+signed (14831452973, 'T30')
+PASS
