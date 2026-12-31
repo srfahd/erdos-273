@@ -1,0 +1,11 @@
+cases 13 tests 1945
+addresses 409136
+cells 34290
+transports 48
+fast 3 (4127044812, '3XL0174')
+fast 4 (9715268370, '0XL2099')
+fast 5 (410993118, '3XL0174')
+signed 3 (4127044812, '3XL0174')
+signed 4 (9715268370, '0XL2099')
+signed 5 (410993118, '3XL0174')
+PASS
