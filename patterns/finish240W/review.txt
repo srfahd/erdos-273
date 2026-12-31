@@ -1,0 +1,5 @@
+tests by case [('J', 117), ('V', 39)]
+distinct requests 130
+tests 156 prices 80652
+rounded excess [(0, 79688), (1, 964)]
+PASS

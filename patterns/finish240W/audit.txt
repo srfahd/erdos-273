@@ -1,0 +1,5 @@
+placements 256 [('J0', 32), ('J2', 64), ('J4', 32), ('V9', 128)]
+tests 530 projections 125888 cells 10260
+fast (1146424796, 'J4')
+signed (1146424799, 'J4')
+PASS

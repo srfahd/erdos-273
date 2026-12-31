@@ -1,0 +1,4 @@
+mode --signed union tests 116 distinct 74
+rates 38258 rounding [(0, 27646), (1, 9857), (2, 755)]
+profiles 40 endpoints 464
+PASS
