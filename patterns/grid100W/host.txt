@@ -1,0 +1,5 @@
+synthetic 135347 PASS
+table domains decisions residual cpu-ms rank-ms
+compact.json 53 18641628 7693977 91.595 57.259
+sum 18641628 7693977 91.595 57.259
+PASS

@@ -6,7 +6,14 @@
 
 ## Batched CPU and GPU checks
 
-The [two new experiments on orientation `101`](patterns/rank100W/README.md) screen eight coordinates jointly for one of 35 relative placements. Removing individually rejected choices and grouping equal gains reduces 150,994,944 nominal tuples to 445,392 representatives. The 92,300 undecided representatives expand to the same 2,388,992 undecided tuples as the original tables. **These are experimental filters.** The driver checks every result against integer CPU arithmetic. Use Python 3.10 or later with NumPy and select the command for your device.
+The [screen for all 35 relative placements of UWU and FWF](patterns/grid100W/README.md) reduces 5,284,823,040 projected tuples to 18,641,628 representatives. On an M2 Max the reduced screen took 10.8–11.8 ms on Metal and 72–73 ms on the CPU. Preparing the tables and validating all decisions are separate costs. Use either command below. The CUDA target awaits hardware testing.
+
+~~~sh
+sh patterns/grid100W/run.sh metal
+sh patterns/grid100W/run.sh cuda
+~~~
+
+The [two pilot experiments on orientation `101`](patterns/rank100W/README.md) screen eight coordinates jointly for one of 35 relative placements. Removing individually rejected choices and grouping equal gains reduces 150,994,944 nominal tuples to 445,392 representatives. The 92,300 undecided representatives expand to the same 2,388,992 undecided tuples as the original tables. **These are experimental filters.** The driver checks every result against integer CPU arithmetic. Use Python 3.10 or later with NumPy and select the command for your device.
 
 ~~~sh
 sh patterns/rank100W/run.sh metal
