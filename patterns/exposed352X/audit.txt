@@ -1,0 +1,3 @@
+tests 1298 physical cells with multiplicity 22320
+residue capacities 126720
+PASS
