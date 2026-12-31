@@ -18,18 +18,18 @@ Keep the [physical counts and prices](../quarterX/README.md#the-eighteen-compari
 
 ```math
 \begin{aligned}
-b&=\min\{4,1+[t\equiv0\bmod2]+[t\equiv i\bmod8]+[j\equiv0\bmod3]+[j=0]\},\\
+b&=\min\{4,1+[t\equiv0\bmod2]+[t\equiv i\bmod8]+[j\equiv0\bmod3]+[j=0]\},\\[2pt]
 c&=2+[t\equiv q\bmod4]+[j\equiv y\bmod3](1+[t\equiv h\bmod2]).
 \end{aligned}
 ```
 
-Here $b,c$ are the individual counts at 7 and 11 before the marks of 70, 210 and 330. Where all five individual conditions at 7 meet, omit 378 from this count only. This weakens the physical bounds by monotonicity. Use the same reduced count in the [mixed intersection saving](../end3FS0/README.md#a-mixed-intersection-saving-in-region-1), with $b\le4$ and $c\le5$. Retain the rectangle of 462, the full mixed prices of 126, 378, 198 and 396, and the [clipping in quarter 1 of $R_0$](../small280V/README.md#clipping-on-quarter-1-of-region-0). Both small regions remain available to 270.
+Here $b,c$ are the individual counts at 7 and 11 before the marks of 70, 210 and 330. Where all five individual conditions at 7 meet, omit 378 from this count only. This weakens the physical bounds by monotonicity. Use the same reduced count in the [mixed intersection saving](../end3FS0/README.md#a-mixed-intersection-saving-in-region-1), with $b\le4$ and $c\le5$. Retain the rectangle of 462, the full mixed prices of 126, 378, 198 and 396, and the [clipping in quarter 1 of region 0](../small280V/README.md#clipping-on-quarter-1-of-region-0). Both small regions remain available to 270.
 
 Use [six lists of integer weights](weights.gz), one for each triple $(q,i,h)$, recalculating the coefficients for each $y$. Nine comparisons have negative base margins. After adding the separately rounded lower bound on the intersection saving, all eighteen margins are strictly positive. This excludes every address outside $R_1\cap H$.
 
 ## Exchanging 112 and 336
 
-Apply [the exchange of 112 and 336](../same112DV/exchange.md) with the present hypotheses. The class at 112 is already [on $H$](../parity60V/README.md). Because $112\mid336$ and 336 has a private point, the two classes are disjoint.
+Apply [the exchange of 112 and 336](../same112DV/exchange.md) with the present hypotheses. The class at 112 is already [on the half of 28](../parity60V/README.md). Because $112\mid336$ and 336 has a private point, the two classes are disjoint.
 
 Suppose 112 has no private point in $R_1$. Put 112 on the projection of the old class of 336. Put 336 on the old class of 112 restricted to $R_0$, a single class since $\operatorname{lcm}(112,6)=336$. The new 112 covers the old 336. On $R_1$, every old point of 112 had an unchanged covering label. The remaining odd progression is covered by 6. This preserves the frame, word, geometry, orientation, the placements of 150 and 210 and the parity of 270. Applying the result just proved forces the new 336 into $R_1$, a contradiction.
 

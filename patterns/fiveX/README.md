@@ -10,7 +10,7 @@ Assume [the frame and estimates for the quarter comparison](../quarterX/README.m
 
 ## Proof
 
-Use [the placement of both classes in $R_1$](../nextX/README.md#conditional-theorem) and [the exclusion of quarter 1 at 88](../quarterX/README.md). Write $q$ for the quarter of 88 and $i$ for the eighth of 112. By [the large-side symmetries](../markX60V/README.md#proof) the remaining pairs $(q,i)$ are $(0,0),(0,2),(3,0)$. Write $h$ for the half of 396, whose transformed residue modulo 4 is $2h$. Both halves occur in the comparison for each of the first two pairs. For $(3,0)$ this proof treats only $h=0$.
+Use [the placement of both classes in region 1](../nextX/README.md#conditional-theorem) and [the exclusion of quarter 1 at 88](../quarterX/README.md). Write $q$ for the quarter of 88 and $i$ for the eighth of 112. By [the large-side symmetries](../markX60V/README.md#proof) the remaining pairs $(q,i)$ are $(0,0),(0,2),(3,0)$. Write $h$ for the half of 396, whose transformed residue modulo 4 is $2h$. Both halves occur in the comparison for each of the first two pairs. For $(3,0)$ this proof treats only $h=0$.
 
 Normalize the third of 126 to 0 in $R_1$. Let $y,w$ denote the thirds of 198 and 396, respectively. Their transformed residues modulo 9 are $1+3y,1+3w$. Suppose $y\ne w$. Each row in the table uses all six ordered pairs of distinct thirds, with tag `qXLihyw`. Counts of tests in the table are per ordered pair. Margins are the minima over those six choices in units of $10^{-15}$.
 
