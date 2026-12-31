@@ -1,0 +1,4 @@
+clipped 197 distinct 39
+prices 20163 rounded excess [(0, 14733), (1, 5430)]
+support of 70 [((), 450), ((0,), 19), ((1,), 764)]
+PASS

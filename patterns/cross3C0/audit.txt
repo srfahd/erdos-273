@@ -1,0 +1,11 @@
+cases 31 tests 4817
+addresses 975632
+cells 52650
+fees 531013
+pending 48
+placements 13776
+rates 31616
+thirds 93
+fast (150154097, '3CL0202199327K0')
+signed (150154097, '3CL0202199327K0')
+PASS

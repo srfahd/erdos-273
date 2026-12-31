@@ -33,7 +33,7 @@ Keep the [marks in the progression of 42](../right3420C/README.md#the-positions)
 
 Write $D,S,F$ for the digits of 40, 60 and 100. In $R_0$ neither [180](../inside180Q/README.md#position-of-180) nor [240](../right240X/README.md) can have the digit of 10 or 30 by privacy. Thus [the five distinct digits](../locate270T/quarter.md) leave only $D,S,F$. On $K$ the digit $S$ is also impossible for 240 by containment in 60, and on quarter 1 the digit $D$ is impossible by containment in 40.
 
-Mark 180 on $H$ throughout its third. All ninths in $R_0$ otherwise have the same counts, so we may use $j=0,3,6$ in this region. This is a histogram identity for every choice of the third. Keep [the individual deletion credit and the bounds on $H$](../cross3Q/README.md#counts-in-the-progression-of-30) with the following changes. Lengths are in thousandths.
+Mark 180 on $H$ throughout its third. All ninths in $R_0$ otherwise have the same counts, so we may use $j=0,3,6$ in this region. This is a histogram identity for every choice of the third. Keep [the individual deletion credit and the bounds on the half of 28](../cross3Q/README.md#counts-in-the-progression-of-30) with the following changes. Lengths are in thousandths.
 
 * `G` tests digit $F$ at 180. Remove the 40 of 150 wherever 180 is active. `T` tests digit $S$ at 180. Omit 70 there. Leave 240 unmarked in both cases. This forces digit $D$ at 180.
 * With 240 on $H$, add its 200 on its eighth. For its digit $F$ use `F` and delete the 40 of 150 on that eighth. For $S$ use `S` and omit 70 there. For $D$ use `E` and delete the 200 of 180 on their intersection.
