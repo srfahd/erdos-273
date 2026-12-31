@@ -1,0 +1,9 @@
+cases 36 tests 4969
+addresses 1132992
+cells 80622
+clipped 306
+interpolations 939
+omitted 768
+fast 131049704
+signed 131049705
+PASS
