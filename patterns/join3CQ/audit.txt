@@ -1,0 +1,10 @@
+cases 10 tests 1573
+addresses 314720
+cells 16434
+fees 171290
+overlaps 391
+placements 384
+rates 20102
+fast (1725484144, '3CL01011929')
+signed (1725484144, '3CL01011929')
+PASS

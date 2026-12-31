@@ -1,0 +1,10 @@
+increments 34998
+cases 26 tests 4420
+addresses 818272
+cells 48996
+charges 445338
+overlaps 1107
+placements 1152
+fast (5868236983, '3CL02021129')
+signed (5868236983, '3CL02021129')
+PASS
