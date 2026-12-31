@@ -1,0 +1,4 @@
+cases 49 labels 292
+cells in R0 65664 in R1 54576
+integrals 8132 address minima 839076
+PASS

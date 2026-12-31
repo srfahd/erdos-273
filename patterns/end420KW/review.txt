@@ -1,0 +1,4 @@
+tests 4184 distinct 420
+prices 92026 one unit upward 1402
+integration [('largest difference', 3), ('mode 0', 52217), ('mode 1', 20680), ('mode 2', 52217), ('prices', 92026), ('selected', 4184), ('upward', 1402)]
+PASS
