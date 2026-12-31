@@ -1,0 +1,7 @@
+placements 216 tags [('0B', 18), ('0C', 36), ('0L', 54), ('1B', 9), ('1C', 18), ('1L', 27), ('3B', 9), ('3C', 18), ('3L', 27)]
+projections 283248 physical cells with multiplicity 22824
+records [('D', 1374), ('H', 1041), ('eq', 904), ('p', 1044)]
+support [((0, (1,)), 170), ((1, (1,)), 227)]
+fast (21403395933, '3L')
+signed (21403395934, '3L')
+PASS

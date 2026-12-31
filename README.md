@@ -19,7 +19,7 @@ sh patterns/rankScreen/run.sh cuda --repeat 7
 
 With [the twelve-pair frame of case 389](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T` and orientation `101`. Suppose 150 lies with 30 and 210 with 42 modulo 6.
 
-**[70 and 210 agree modulo 5 and differ modulo 7](patterns/agree101W/README.md).** The common digit at 5 [differs from those of 10, 30, 40 and 60](patterns/left60W/README.md). The argument allows both sets of witnessing quarters to vary. The two remaining possibilities are the digit of 150 and the unique digit outside those of 10, 30, 60 and 150.
+**[70 and 210 agree modulo 5 and differ modulo 7](patterns/agree101W/README.md).** The common digit at 5 [differs from those of 10, 30, 40 and 60](patterns/left60W/README.md). The argument allows both sets of witnessing quarters to vary. The two remaining possibilities are the digit of 150 and the unique digit outside those of 10, 30, 60 and 150. In addition, [40 and 100 differ modulo 5](patterns/cross40W/README.md), even if the quarter of 40 is missing from the first witness set.
 
 The [24 comparison blocks](patterns/agree101W/README.md#verification) use [318 comparisons and 48,452 regional tests per arithmetic mode](patterns/agree101W/check.txt) plus a support calculation. A separate [orbit check](patterns/agree101W/README.md#joint-enumeration) accounts for 26,542,080 nominal placements in the last six blocks.
 
