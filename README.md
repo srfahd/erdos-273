@@ -53,9 +53,9 @@ Assuming 240 is even or absent gives [four placements](patterns/small240X/README
 
 Including the placements, the [combined replay](patterns/right240X/README.md#combined-replay) adds [751 comparisons and 98,440 regional tests per mode](patterns/right240X/check.txt).
 
-### Three further classes in the progression of 42
+### Four further classes in the progression of 42
 
-In this same family **[198](patterns/place198DV/README.md), [378](patterns/tail378X/README.md) and [462](patterns/tripleDV/README.md) coincide with 42 modulo 6 and have private points**. The following comparisons use the odd residues of 112, 240, 250 and 270 and the placement of 330.
+In this same family **[198](patterns/place198DV/README.md), [378](patterns/tail378X/README.md), [396](patterns/place396DV/README.md) and [462](patterns/tripleDV/README.md) coincide with 42 modulo 6 and have private points**. The following comparisons use the odd residues of 112, 240, 250 and 270 and the placement of 330.
 
 | Hypothesis excluded | Main steps | Comparisons | Regional tests per mode |
 |---|---|---:|---:|
@@ -63,6 +63,7 @@ In this same family **[198](patterns/place198DV/README.md), [378](patterns/tail3
 | 378 absent or elsewhere | [Five placements](patterns/five378X/README.md), [thirty survivors](patterns/pair378X/README.md#surviving-positions), [combined replay](patterns/tail378X/README.md#combined-replay) | 362 | 43,912 |
 | 462 absent or elsewhere, 396 absent or elsewhere | [Without the rectangle](patterns/need462DV/README.md) | 16 | 1,082 |
 | 462 absent or elsewhere, 396 with 42 | [Two unions without the rectangle](patterns/tripleDV/README.md#the-688-positions) | 688 | 64,806 |
+| 396 absent or elsewhere | [Three simultaneous charges at 11](patterns/place396DV/README.md#three-charges-on-nested-binary-partitions) | 116 | 12,057 |
 
 The [38 exposed rows](patterns/height55DV/README.md) and [restriction on 240](patterns/avoid40Q/README.md) were derived under the excluded assumption on 198. The shorter proof of its placement bypasses both.
 

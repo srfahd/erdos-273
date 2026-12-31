@@ -1,0 +1,9 @@
+cases 116 tests 12057
+addresses 3650752
+cells 203562
+fees 6032
+placements 432
+subsets 7536
+fast (2332388509, '1CL010')
+signed (2332388509, '1CL010')
+PASS
