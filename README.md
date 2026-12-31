@@ -42,7 +42,7 @@ In particular, when 270 has even residue, [all four classes](patterns/ninthX/REA
 | 126 and 378 | 9 | 7 |
 | 198 and 396 | 9 | 11 |
 
-If the two pairs occupy different thirds of that progression, [removing seven classes](patterns/ninthX/exchangeX.md) exposes at least nine residues modulo 8316. [112 and 336](patterns/half336X/README.md) both have private points in this progression on the half of 28.
+**[The two pairs must occupy different thirds of that progression](patterns/thirdX/README.md).** Thus all four classes are pairwise disjoint and [removing seven classes](patterns/ninthX/exchangeX.md) exposes at least nine residues modulo 8316. [112 and 336](patterns/half336X/README.md) both have private points in this progression on the half of 28.
 
 **If 270 is even, [270 lies in transformed region 5 and 540 lies outside region 3](patterns/outsideX/README.md).** On removing 108, 162, 486 and 270, [a single column contains at least twenty exposed rows](patterns/outsideX/columns.md). In particular 108, 162 and 270 have pairwise distinct residues modulo 27. The [combined replay](patterns/outsideX/README.md#combined-replay) covers 246 comparisons and 36,421 regional tests per mode after the fourteen-label theorem.
 
