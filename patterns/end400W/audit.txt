@@ -1,0 +1,7 @@
+placements 352 [('i039', 128), ('i079', 128), ('i233', 16), ('i237', 16), ('i273', 16), ('i277', 16), ('i433', 8), ('i437', 8), ('i473', 8), ('i477', 8)]
+tests 1649 projections 314720 cells 27396
+event profiles 76 endpoints 1016
+subset inequalities 5504 fees 1080
+fast (637881770, 'i237')
+signed (637881774, 'i237')
+PASS
