@@ -1,0 +1,3 @@
+clipped prices 10857 rounding [(0, 7938), (1, 2919)]
+grouped [('distinct', 22), ('prices', 11374), ('tests', 26)]
+PASS

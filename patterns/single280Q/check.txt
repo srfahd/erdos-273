@@ -1,0 +1,9 @@
+block comparisons tests
+cross3C0 31 4817
+cross3C 32 5272
+single280Q 18 2913
+total 81 13002
+R0 placements 13824 after first table 48 after 280 0
+R1 placements 13824 after first table 16 after 280 0
+remaining 0
+PASS

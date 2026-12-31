@@ -1,0 +1,10 @@
+cases 18 tests 2913
+addresses 566496
+cells 32490
+fees 308268
+placements 30
+rates 17556
+thirds 54
+fast (917033851, '3CL0202104317K0F')
+signed (917033851, '3CL0202104317K0F')
+PASS
