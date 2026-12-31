@@ -30,7 +30,13 @@ c&=1+[t\bmod4=q]+z(1+[j\bmod3=y]).
 \end{aligned}
 ```
 
-At cap $d/1000$ take the singleton saving $((a+r-d)_+-(a-d)_+)/(1000-d)$. Mark 70 throughout, group it with 210 in region 1 and mark 330 there. The classes at 70 and 210 [differ modulo 7](../agree101W/README.md) as required for the group. On $D=1$ the whole row of 70 is forbidden by 270. Take four excluded lifts in the [shortening of the first event](../share100T/README.md#shortening-the-first-event), leaving one fifth of the usual unsuppressed width. Elsewhere use one excluded lift on odd quarters with the original 100, and zero otherwise.
+At cap $d/1000$ take the singleton saving
+
+```math
+\frac{(a+r-d)_+-(a-d)_+}{1000-d}.
+```
+
+Mark 70 throughout, group it with 210 in region 1 and mark 330 there. The classes at 70 and 210 [differ modulo 7](../agree101W/README.md) as required for the group. On $D=1$ the whole row of 70 is forbidden by 270. Take four excluded lifts in the [shortening of the first event](../share100T/README.md#shortening-the-first-event), leaving one fifth of the usual unsuppressed width. Elsewhere use one excluded lift on odd quarters with the original 100, and zero otherwise.
 
 Mark 420 when $z=v$ and $t\bmod2=w$, using the [extra mark comparison](../cut100W/README.md#the-first-interval-and-the-extra-marks). This uses no agreement or distinction of its digit from any other. In particular it works after the local replacement, where there is only one initial mark at 7 from 70. The counts before marking satisfy $b,c\le4$. When all seven columns are counted at 7, omit the increment of 420 for the high and pure terms and retain it in the mixed credit. All comparisons have strictly positive margins. This excludes every $q$ other than 3.
 
