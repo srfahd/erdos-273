@@ -14,3 +14,10 @@ sh ../rankScreen/run.sh "$backend" --input compact.json --repeat 21 --save "$tmp
 "$py" -Bu verify.py --raw "$tmp/full.bin" --compact "$tmp/small.bin" > "$tmp/result.txt"
 diff -u verify.txt "$tmp/result.txt"
 cat "$tmp/result.txt"
+"$py" -B boxes.py --compact "$tmp/small.bin" --save "$tmp/boxes.json" > "$tmp/boxes.txt"
+cmp "$tmp/boxes.json" boxes.json
+diff -u boxes.txt "$tmp/boxes.txt"
+cat "$tmp/boxes.txt"
+"$py" -B four.py > "$tmp/four.txt"
+diff -u four.txt "$tmp/four.txt"
+cat "$tmp/four.txt"

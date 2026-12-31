@@ -71,3 +71,20 @@ python3 -B verify.py | diff -u verify.txt -
 ~~~
 
 To apply the same reduction to another rank table, pass its path and a new output directory to `compact.py`. If every domain was resolved by individual tests the resulting table is empty and no further screen is needed.
+
+## Disjoint products of original addresses
+
+[The partition](boxes.py) represents the undecided set by **four boxes for UWU and 156 for FWF**. Each [box](boxes.json) is a Cartesian product of lists of original addresses. Thus a new additive inequality can be tested on a whole box using just the minimum gain on each axis. If the base plus the sum of those minima is positive, the entire box is excluded. If the test fails, individual addresses may still be eliminated.
+
+To produce the boxes, take an axis of the Boolean array of undecided tuples. Two choices with identical slices admit the same continuations. Merge them while retaining their original labels. For each distinct slice recurse on the remaining axes. An empty slice produces no box and an all-true slice produces one box. At a split, lift every child box by the entire class of choices producing that slice. The classes partition the axis, so induction gives a disjoint partition of the undecided set. The implementation tries different axis orders at each step and caches repeated subproblems.
+
+To check the resulting partition, maximize each row on each box by taking its maximum on every axis. The sum plus the base must be nonpositive. Then mark the original tuples of each box, checking disjointness and comparing the union with direct integer additions on every original tuple. See [the counts](boxes.txt).
+
+For UWU the number four is minimal even allowing overlapping Cartesian products. [Four explicit points](four.py) each pass all six inequalities. For every pair, choose on each axis the larger of the two gains for the row labelled `spare`. The resulting tuple lies in every box containing the pair and [violates the inequality](four.txt). Thus every box within the undecided set contains at most one of the four points. We have no such minimality result for FWF.
+
+~~~sh
+python3 -B boxes.py | diff -u boxes.txt -
+python3 -B four.py | diff -u four.txt -
+~~~
+
+Use `--save` with a new filename to write the boxes. The driver also passes the compact output from the selected backend to `boxes.py` for verification.
