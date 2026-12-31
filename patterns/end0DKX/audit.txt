@@ -1,0 +1,9 @@
+cases 39 tests 4968
+addresses 1227408
+cells 61542
+prefix 40 117
+transport addresses 755328
+transports 384
+fast (96627232, '0XL2106102')
+signed (96627232, '0XL2106102')
+PASS
