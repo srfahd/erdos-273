@@ -1,0 +1,5 @@
+S area 1026 pure fees 27 fine blocks 31 capped blocks 12
+W area 1674 pure fees 27 fine blocks 33 capped blocks 12
+M area 2491 pure fees 27 fine blocks 35 capped blocks 12
+cases 28 tests 3357 projections 881216 cells 74196 distinct coefficients 185
+PASS

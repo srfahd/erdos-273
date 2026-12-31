@@ -28,7 +28,12 @@ The earlier [three-list screen](patterns/blendDV/README.md) left 1,408,846 of 71
 
 ### Remaining possibilities for 270 and 112
 
-In this same subfamily [270 is indispensable](patterns/supportX60V/README.md). If its residue is even, [fourteen restrictions](patterns/supportX60V/signed.txt) apply. Independently, [112 has a private point](patterns/half112DV/README.md) and its residue is even or it occupies the half of 28. If 112 has even residue, [eight further placements](patterns/even112DV/README.md) follow.
+Both [270](patterns/supportX60V/README.md) and [112](patterns/half112DV/README.md) are necessary. Their residues cannot both be even. **If either is even, 198 lies in the progression of 42 and has a private point there.** The [lift argument](patterns/loc198X/lifts.md) gives private points of 198 in both halves whenever 396 is absent or outside this progression.
+
+* If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). The [small-region comparison](patterns/smallX/README.md) also bounds the number of private cells of 180, 270, 396 and 540.
+* If 112 is even, [eight placements](patterns/even112DV/README.md) and [at least 1,470 private cells modulo 62208](patterns/restore112DV/README.md) are necessary. In this case 88 and 40 occupy different quarters.
+
+These two implications leave the possibility that both 112 and 270 have odd residues.
 
 ### How many of the small moduli are needed?
 
