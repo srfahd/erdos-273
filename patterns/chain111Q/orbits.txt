@@ -1,0 +1,43 @@
+raw 10368 representatives 688
+prefixes 688 tripleDV
+prefixes 688 half280Q
+prefixes 688 three336Q all296DV even336DV
+prefixes 688 parity400Q
+prefixes 172 freeQ1DV
+prefixes 172 active180Q
+prefixes 324 meet198DV meet02DV meet30DV
+prefixes 64 opposite180Q
+prefixes 126 meet378DV meet378twoDV meet378threeDV
+prefixes 44 opposite0180Q
+prefixes 44 active0180Q
+prefixes 44 second180Q inside180Q
+prefixes 44 match352DV second352DV
+prefixes 66 half180Q
+prefixes 22 outer180Q
+prefixes 22 inner180Q
+prefixes 30 common0Q
+prefixes 36 right240Q right3240Q
+prefixes 24 half420Q
+prefixes 24 other420Q
+prefixes 12 discount126Q discount3126Q double126Q
+prefixes 16 close02Q end0CQ
+prefixes 8 third352DV
+prefixes 4 even396Q
+prefixes 4 half3DFQ half3CQ
+prefixes 2 cross3Q
+prefixes 2 right3DFQ
+prefixes 2 right3420C
+prefixes 1 join3CQ
+prefixes 1 cross3C
+prefixes 1 cross3C0
+prefixes 1 single280Q
+D F placements 165888 remaining 0
+C thirds 1 420 0 slots 0
+C thirds 1 420 1 slots 0
+C thirds 1 420 2 slots 0
+C thirds 2 420 0 slots 2048
+C thirds 2 420 1 slots 2048
+C thirds 2 420 2 slots 0
+C final 0 placements 13824 pending 48 with digits 240 remaining 0
+C final 1 placements 13824 pending 16 with digits 80 remaining 0
+PASS

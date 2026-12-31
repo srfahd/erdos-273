@@ -6,6 +6,16 @@
 
 ## Latest results
 
+### Exclusion of `111` for one placement of 150 and 210
+
+Under [the twelve-pair frame of case 389](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100` and geometry `555T`. Suppose 150 lies with 30 and 210 with 42 modulo 6.
+
+**[At least one of 40, 60 and 100 must agree with 28 modulo 4](patterns/chain111Q/README.md).** Thus orientation `111` is excluded for these hypotheses, with no restriction on the sets of witnessing quarters. The earlier case `111-023-0123` is included. Other orientations, placements and geometries remain to be resolved.
+
+The [proof and dependency map](patterns/chain111Q/README.md#proof-by-contradiction) gives the argument from the digit of 70 to the last position of 280. An [independent enumeration](patterns/chain111Q/orbits.txt) recovers the 688 representatives and checks the final subdivisions. The [22-stage replay](patterns/chain111Q/README.md#verification) covers [9,168 comparisons and 1,156,823 regional tests per arithmetic mode](patterns/chain111Q/check.txt) with multiplicity. Earlier lemmas have separate verifiers.
+
+The following sections record intermediate implications under the assumption of a covering in this orientation.
+
 ### Agreement of 70 and 210 in `555T`, orientation `111`
 
 Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T` and orientation `111`. Suppose 150 lies in the progression of 30 modulo 6 and 210 in the progression of 42.
@@ -15,7 +25,7 @@ Under [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and
 * [The agreement argument](patterns/common111V/README.md) and [the exclusion of the digit of 40](patterns/leftCommon40V/README.md) leave only the digits of 60 and 100. Removing [thirty specified divisors of 25200](patterns/leftCommon40V/free.md) exposes at least **77** residues modulo 25200.
 * Assuming the digit of 100, [270 has a private point in one of the two progressions](patterns/exteriorFV/README.md). The [comparison for the progression of 42](patterns/markRightFV/README.md) uses 77 simultaneous placement restrictions. In the progression of 30 the [location of 240](patterns/digitLeftFV/README.md) and [the final fourteen comparisons](patterns/markLeftFV/README.md#the-intersection-of-240-and-270) exclude all remaining placements.
 
-The [combined replay](patterns/markLeftFV/README.md#combined-replay) lists [255 comparisons and 39,524 regional tests](patterns/markLeftFV/check.txt) including multiplicity. The case of agreement with 60 remains open. The placement restrictions obtained by assuming agreement with 100 apply only in that argument.
+The [combined replay](patterns/markLeftFV/README.md#combined-replay) lists [255 comparisons and 39,524 regional tests](patterns/markLeftFV/check.txt) including multiplicity. The rest of the argument deals with agreement with 60. The placement restrictions obtained by assuming agreement with 100 apply only in that argument.
 
 ### An odd class at 250 is necessary
 
@@ -42,7 +52,7 @@ The [combined replay](patterns/end0DDV/README.md#combined-replay) covers 410 com
 
 ### An odd class at 240 is necessary
 
-Still in the same family, **[240 occurs with odd residue and has a private point](patterns/right240X/README.md)**. The five classes at 112, 240, 250, 270 and 330 must therefore all occur with odd residues. This leaves their joint positions to resolve.
+Still in the same family, **[240 occurs with odd residue and has a private point](patterns/right240X/README.md)**. The five classes at 112, 240, 250, 270 and 330 must therefore all occur with odd residues. Their joint positions are treated below.
 
 Assuming 240 is even or absent gives [four placements](patterns/small240X/README.md) and then [three more](patterns/zone240X/README.md). These are intermediate results under the excluded assumption. They enable two simultaneous unions and a split at 352 in nine configurations.
 
@@ -136,7 +146,9 @@ If 88 lies in quarter 0 then **352 lies in the same quarter as 88 and differs fr
 | 1 | 270 |
 | 2 | 198 and 396 |
 
-This is a necessary condition in the stated subfamily. Other normalized families and other profiles of the original covering problem remain.
+### The final position of 280
+
+In `3CL02021`, placing 420 [with 30](patterns/cross3C0/README.md) or [with 42](patterns/cross3C/README.md) forces 180 to use the digit of 40. With 352 on sixteenth 3, the eighths of 336, 400 and 240 reduce to `217` or `417` in the first case and `417` in the second. For each of these three possibilities, the two quarters of 280 and all five digits modulo 5 are covered by [eighteen final inequalities](patterns/single280Q/README.md). [No placement remains](patterns/single280Q/check.txt).
 
 ### Consequences used only in the contradiction for even 270
 
@@ -191,7 +203,7 @@ For the [36,700,160 assignments of the seventeen divisors](patterns/massV/README
 
 Assume [the twelve-pair frame](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md). Work in `0100100`, geometry `555T`, orientation `111`, with 150 in the progression of 30 and 210 in the progression of 42 modulo 6.
 
-**[150 has a first witness in each of the four odd quarters](patterns/fullA111V/README.md).** In particular it has a private point in each odd residue modulo 8. This excludes every proper first witness set. The case where the first witness set is full remains open.
+**[150 has a first witness in each of the four odd quarters](patterns/fullA111V/README.md).** In particular it has a private point in each odd residue modulo 8. This excludes every proper first witness set. The [subsequent exclusion of this orientation](patterns/chain111Q/README.md) also covers a full first witness set.
 
 * [The two branches for 270](patterns/fullA111V/README.md#proof) exclude all 48 representatives in the last projection. Together they use 174 comparisons and 21,950 regional tests. See [the replay](patterns/fullA111V/README.md#reproduction).
 * On the four fibres [seven classes have at least 32 private residues modulo 4200](patterns/private32V/README.md). An isolated grid example attains 32. [Removing thirty divisors of 25200](patterns/private32V/exchange.md) exposes at least 70 residues modulo 25200.
@@ -269,7 +281,7 @@ Now suppose 150 lies in $R_0$ and 210 lies in $R_1$. A quarter is one of the fou
 * The [opposite half](patterns/close13/README.md) and [one quarter on each side](patterns/closeCross/README.md#proof) complete the twelve choices across both orientations. If $A$ misses one quarter, [420 must be odd](patterns/full420/README.md) and [280 has a private point](patterns/closeCross/README.md#consequences).
 * In **all eight orientations** with the same placement of 150 and 210, [40 has private points in both regions](patterns/spot40/README.md). In the progression of 30 they occupy [both lifts modulo 16](patterns/spot240/README.md), forcing 240 to occur with a private point.
 
-The [consequences for other moduli](patterns/afterThree/README.md) use additions and deletions preserving the frame. The [aggregate check](patterns/afterThree/check.txt) separates 352 positive comparisons with 42,307 regional tests per arithmetic mode from eight unsuccessful diagnostics. See [replay instructions](patterns/afterThree/README.md#verification-and-limits) to verify the inequalities. [Two local examples](patterns/local023/README.md) explain why the grid tests alone still allow `023/0123`. Both orientations and the full problem remain open.
+The [consequences for other moduli](patterns/afterThree/README.md) use additions and deletions preserving the frame. The [aggregate check](patterns/afterThree/check.txt) separates 352 positive comparisons with 42,307 regional tests per arithmetic mode from eight unsuccessful diagnostics. See [replay instructions](patterns/afterThree/README.md#verification-and-limits) to verify the inequalities. [Two local examples](patterns/local023/README.md) explain why the grid tests alone still allow `023/0123`. Orientation `101` and the full problem remain open.
 
 ### Earlier reductions for this placement
 
@@ -282,7 +294,7 @@ The [full-set proof](patterns/oneFull/README.md) eliminated all 32 ordered pairs
 | Any orientation | [At least two of 250, 280 and 420 are odd](patterns/twoOdd/README.md). |
 | `101` or `111`, with 70 and 210 different modulo 5 | [250](patterns/union250/README.md), [270, 280 and 420](patterns/unionOdd/README.md) are odd. [198](patterns/union198/README.md) and [330, 378 and 396](patterns/unionThree/README.md) lie with 42. |
 
-The earlier [index](patterns/sixQuarters/index.txt) checks 266 positive comparisons using 28,374 regional tests per arithmetic mode across fifteen tables. These prove separate implications. Both orientations remain open. The [older diagnostic for three quarters on each side](patterns/trySix/README.md) records an unsuccessful choice of weights for a case [now excluded](patterns/right420/README.md).
+The earlier [index](patterns/sixQuarters/index.txt) checks 266 positive comparisons using 28,374 regional tests per arithmetic mode across fifteen tables. These prove separate implications. The later [exclusion of `111`](patterns/chain111Q/README.md) leaves `101` open for this placement. The [older diagnostic for three quarters on each side](patterns/trySix/README.md) records an unsuccessful choice of weights for a case [now excluded](patterns/right420/README.md).
 
 Run `python3 -B patterns/oneFull/cases.py` from the repository root to check the earlier partition and both sets of transcripts. Use `python3 -B patterns/sixQuarters/index.py --audits` for the earlier tables. The individual proof directories give the replay commands for the weighted inequalities.
 
