@@ -1,0 +1,21 @@
+cases 45 tests 6674
+addresses 1416240
+cells 112122
+interpolations 340
+lift counts 36000
+prefix 240 136
+prefix 40 250
+transports 48
+fast 0 17 2322 (893453933, '3XL017019')
+fast 1 28 4352 (7824214688, '0XL219109')
+fast left19 (8733482451, '3XL017')
+fast right19 (11710403313, '3XL017')
+fast quarter (47952496830, '0XL219')
+fast four-columns (2085907723, '3XL017')
+signed 0 17 2322 (893453933, '3XL017019')
+signed 1 28 4352 (7824214689, '0XL219109')
+signed left19 (8733482452, '3XL017')
+signed right19 (11710403314, '3XL017')
+signed quarter (47952496830, '0XL219')
+signed four-columns (2085907723, '3XL017')
+PASS
