@@ -1,0 +1,9 @@
+increments 41382
+cases 44 tests 6497
+addresses 1384768
+cells 78138
+charges 754336
+placements 704
+fast (1074645635, '0CL0101099')
+signed (1074645635, '0CL0101099')
+PASS

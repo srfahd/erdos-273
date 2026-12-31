@@ -1,0 +1,9 @@
+increments 71782
+cases 132 tests 20836
+addresses 4154304
+cells 252342
+charges 2263008
+placements 704
+fast (2823904227, '0DL210106N')
+signed (2823904227, '0DL210106N')
+PASS
