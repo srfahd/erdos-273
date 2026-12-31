@@ -1,0 +1,7 @@
+block comparisons tests
+need462DV 16 1082
+place396DV 116 12057
+tripleDV 688 64806
+half280Q 688 71612
+total 1508 149557
+PASS

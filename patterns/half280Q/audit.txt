@@ -1,0 +1,7 @@
+cases 688 tests 71612
+addresses 21652736
+cells 1010448
+placements 2592
+fast (949376809, '3DL01010')
+signed (949376810, '3DL01010')
+PASS
