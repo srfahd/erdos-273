@@ -16,13 +16,13 @@ Append `yeh` for the third $y$ of 198, third $e$ of 396 and half $h$ of 396. For
 
 Use [the last comparison of the five placements](../five378X/README.md#fifth-placement) with its price restrictions. Put 400 at even transformed parity and 396 at $4+6h$ modulo 12. At 198 take the full price maximum in $R_1$. At 378 take the maximum outside $R_1$, which also allows absence. Add one physical condition at 11 in the third of 198 and one on the intersection of the third and half of 396. Thus the individual counts at 7 and 11 before the mixed marks are
 
-~~~math
+```math
 \begin{aligned}
-b&=1+[t\equiv0\bmod2]+[t\equiv i\bmod8]+[j\equiv0\bmod3],\\
+b&=1+[t\equiv0\bmod2]+[t\equiv i\bmod8]+[j\equiv0\bmod3],\\[2pt]
 c&=2+[t\equiv q\bmod4]+[j\equiv y\bmod3]
 +[j\equiv e\bmod3][t\equiv h\bmod2].
 \end{aligned}
-~~~
+```
 
 Here $b\le4$ and $c\le5$. Keep the compulsory length at 5, at most 648 thousandths, including the contribution of 270 in B and C. Keep the rectangle at 462, the mark at 330 and the mixed intersection saving with 70, 210 and 330. Apply [the six additional deductions](../end240DX/README.md#six-additional-deductions) at 490, 660, 990, 1050, 1470 and 4950 exactly as there. The proof uses the actual lengths and counts on the physical cells, and is valid up to 648 since the remaining width is at least 200 thousandths and the length $W$ is computed separately on each cell. The clipped prices in $R_0$ are unchanged.
 
