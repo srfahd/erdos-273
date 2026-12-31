@@ -10,7 +10,7 @@ Assume [the same hypotheses as for the placement of 240](../zone240W/README.md#c
 
 ## The five digits
 
-Use the [seven candidate triples](../choices101W/README.md#proof). Write $d_m$ for the residue of the class at modulus $m$ reduced modulo 5. The four digits $d_{10},d_{30},W=d_{60},F=d_{150}$ are distinct. Denote the fifth by $U$. Since $d_{40}=F$, the only possible triple $(G,d_{40},d_{100})$, where $G=d_{70}=d_{210}$, is $(U,F,W)$. Indeed $G$ differs from $F$, and quarter 1 is missing from the first witness set because 40 covers 150 there. Thus [100 avoids the digit of 70](../end100W/README.md), as well as [the digit of 40](../cross40W/README.md) and [the digits of 10 and 30](../close111/README.md). Also [270 uses $G$](../left150W/README.md).
+Use the [seven candidate triples](../choices101W/README.md#proof). Write $d_m$ for the residue of the class at modulus $m$ reduced modulo 5. The four digits $d_{10},d_{30},W=d_{60},F=d_{150}$ are distinct. Denote the fifth by $U$. Since $d_{40}=F$, the only possible triple $(G,d_{40},d_{100})$, where $G=d_{70}=d_{210}$, is $(U,F,W)$. Indeed $G$ differs from $F$, and quarter 1 is missing from the first witness set because 40 covers 150 there. Thus [100 avoids the digit of 70](../end100W/README.md), as well as [the digit of 40](../cross40W/README.md) and [the digits of 10 and 30](../close111/README.md). Also [270 uses the common digit](../left150W/README.md).
 
 By [the placement of 240](../zone240W/README.md), 240 has a private point in $R_0$. Its digit differs from those of 10 and 30. Suppose $d_{240}\ne G$. Use $x=2t$ in [transformed coordinates](../routes389/README.md#proof), with 28 on the even half of $t$ and 40 on quarter 1. On the eighth of 240 we can remove one additional lift modulo 25 in $R_0$.
 
