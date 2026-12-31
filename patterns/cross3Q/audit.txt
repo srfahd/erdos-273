@@ -1,0 +1,10 @@
+cases 68 tests 10287
+addresses 2140096
+cells 110124
+fees 1164736
+placements 55296
+rates 15542
+thirds 204
+fast (510535840, '3DL0101194317K0')
+signed (510535840, '3DL0101194317K0')
+PASS
