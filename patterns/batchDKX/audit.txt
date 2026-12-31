@@ -1,0 +1,9 @@
+comparisons 62
+cells 153108
+prefix 240 160
+prefix 40 310
+tests 9653
+PASS
+clipped 470 distinct 92
+prices 47564 rounded excess [(0, 35368), (1, 12196)]
+PASS
