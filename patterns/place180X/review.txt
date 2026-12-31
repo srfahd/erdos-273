@@ -1,0 +1,3 @@
+clipped 334 distinct 55
+prices 28435 rounded excess [(0, 21395), (1, 7040)]
+PASS
