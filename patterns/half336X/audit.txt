@@ -1,0 +1,7 @@
+cases 18 tests 2622
+addresses 566496
+cells 44442
+clipped 138
+fast 1147838532
+signed 1147838533
+PASS
