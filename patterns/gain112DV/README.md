@@ -16,7 +16,7 @@ Use stage S of [the restoration comparison](../restore112DV/README.md#three-comp
 
 On $R_1$ write $x=2t$ with $x\equiv1+3j\bmod27$. Normalize the eighth of 336 to 0 by exchanging the two even quarters if necessary and then exchanging their two sibling eighths in quarter 0 if necessary. Transport all descendants together. These exchanges fix quarters 1 and 3 of 40 and 88, preserve the two halves and do not act on the small parity. Restrict 336 to $x\equiv0\bmod16$ in $R_1$. Let $h$ be the third of 198 and let $u$ be the third of 378. Within third $u$ permute the ninths so that 378 occupies $j=u$. This preserves the thirds, including that of 126, and all placements in $R_0$. For 198 and 378 the prices may still use all their allowed addresses in $R_1$.
 
-Append $h,u\in\{0,1,2\}$ to the tag. Mark 336, 378 and 198 in the individual counts at 7 and 11. Thus
+Append $h,u\in\lbrace0,1,2\rbrace$ to the tag. Mark 336, 378 and 198 in the individual counts at 7 and 11. Thus
 
 ```math
 \begin{aligned}

@@ -1,0 +1,7 @@
+cases 112 tests 13384
+addresses 3524864
+cells 236880
+placements 324
+fast (3417612643, '0CL91010')
+signed (3417612643, '0CL91010')
+PASS
