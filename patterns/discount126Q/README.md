@@ -39,10 +39,10 @@ In the physical comparison **before compression**, condition on those fixed labe
 In [the sorting argument](../loss0100/README.md#sorting-the-discount), write the mixed upper comparison at the cell as
 
 ```math
-(G-D_* C)+(D_*-D)C,\qquad D_*=1-V_5.
+(G-D_{\max} C)+(D_{\max}-D)C,\qquad D_{\max}=1-V_5.
 ```
 
-Here $G$ is the usual comparison without the discount. The first term has the usual compression bound. For the second term separate off $\tau(D_*-D)I$ and compress only $(D_*-D)C'$. This works by the same level-set argument, since $D_*-D\ge0$ and $C'$ is increasing, nonnegative and supermodular on the conditioned lists. The fixed labels remain active under compression as each occupies the full test.
+Here $G$ is the usual comparison without the discount. The first term has the usual compression bound. For the second term separate off $\tau(D_{\max}-D)I$ and compress only $(D_{\max}-D)C'$. This works by the same level-set argument, since $D_{\max}-D\ge0$ and $C'$ is increasing, nonnegative and supermodular on the conditioned lists. The fixed labels remain active under compression as each occupies the full test.
 
 The ordinary sorted expression includes the modular contribution with $I$ supported on the first three ninths, and discounts sorted increasingly. On each row first sort the discounts in the binary direction. The sorted values for ninth 0 dominate those for an ordinary ninth at every binary position. Hence after ternary sorting the first three ninths all have the ordinary profile. Before compression the third of 126 contains ninth 0 and two ordinary ninths. The modular contribution in the ordinary sorted bound therefore exceeds its physical value by
 

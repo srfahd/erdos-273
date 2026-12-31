@@ -30,7 +30,7 @@ C'=C-\tau_1 I-\tau_2 J
 
 is increasing. Indeed, between two comparable lists, insert 126 before 378 if both must be added. Inserting 126 increases $C$ by at least $\tau_1$. When 378 is inserted, 126 is already present, so the increase is at least $\tau_2$ by increasing differences. Other insertions cannot decrease $C$. Starting with the fixed list gives nonnegativity. The subtracted terms are modular, so $C'$ remains supermodular.
 
-Apply [the modular comparison](../discount126Q/README.md#keeping-the-modular-contribution) to $(D_*-D)C'$. Binary and ternary compression preserve $J\le I$, since maxima and minima preserve the relation. In the sorted comparison $I$ occupies the first three ninths and $J$ the first ninth. Both thus see ordinary discounts. In the physical comparison both indicators cover the exceptional ninth 0, each over its full binary width. The combined deduction is therefore
+Apply [the modular comparison](../discount126Q/README.md#keeping-the-modular-contribution) to $(D_{\max}-D)C'$. Binary and ternary compression preserve $J\le I$, since maxima and minima preserve the relation. In the sorted comparison $I$ occupies the first three ninths and $J$ the first ninth. Both thus see ordinary discounts. In the physical comparison both indicators cover the exceptional ninth 0, each over its full binary width. The combined deduction is therefore
 
 ```math
 \frac{\tau_1+\tau_2}{864}\sum_{t\in T}\big(D(t,0)-D(t,1)\big).
