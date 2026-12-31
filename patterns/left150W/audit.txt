@@ -1,0 +1,6 @@
+placements 216 tags [('0F', 54), ('0W', 54), ('1F', 27), ('1W', 27), ('3F', 27), ('3W', 27)]
+fast (23985052950, '1W')
+signed (23985052951, '1W')
+residues 188832 cells 20016 physical 167
+records Counter({'D': 868, 'p': 761, 'H': 669, 'eq': 599}) support Counter({1: 205, 0: 134})
+PASS
