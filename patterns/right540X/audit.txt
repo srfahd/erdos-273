@@ -1,0 +1,10 @@
+cases 42 tests 5142
+addresses 1321824
+cells 85968
+prefix 240 108
+prefix 40 189
+raw eighths and ninths 528
+transports 48
+fast (3884425210, '3XL01741')
+signed (3884425211, '3XL01741')
+PASS
