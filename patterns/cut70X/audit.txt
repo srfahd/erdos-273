@@ -1,0 +1,9 @@
+cases 66 tests 8390
+addresses 2077152
+cells 144630
+clipped 459
+interpolations 236
+omitted 1476
+fast 406299715
+signed 406299716
+PASS
