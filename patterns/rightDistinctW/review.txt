@@ -1,0 +1,4 @@
+profiles 86 pair patterns 344
+endpoint checks 948
+T > r 86 T < U 72
+PASS
