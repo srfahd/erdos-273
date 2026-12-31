@@ -1,0 +1,6 @@
+placements 108 comparisons 8
+projections 251776 physical cells with multiplicity 21852
+support [((0, 1), 142), ((0, 2), 170), ((1, 0), 180), ((1, 1), 154)]
+fast (2610717579, '3BX')
+signed (2610717580, '3BX')
+PASS
