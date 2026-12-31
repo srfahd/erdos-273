@@ -38,9 +38,22 @@ With the same hypotheses, **[112 has odd residue and agrees with 28 modulo 4](pa
 * Of the eight normalized cases, four in quarter 3 of 88 fall to [the eighth of 336](patterns/slot336DV/README.md), [an intersection bound for arbitrary powers](patterns/gain112DV/README.md) and [a joint comparison of 198, 336 and 396](patterns/end3BCDV/README.md).
 * In quarter 0, combine 126 with 378 and 198 with 396 on disjoint supports. If 270 is with 42, [a variable discount on one ninth](patterns/end0BCDV/README.md#where-the-excess-discount-goes) allows both unions at once. If 270 is with 30, [two lists suffice for the last sixty comparisons](patterns/end0DDV/README.md#verification).
 
-The [combined replay](patterns/end0DDV/README.md#combined-replay) covers 410 comparisons and 45,347 regional tests per mode after the single-digit theorem. Adding the argument for 330 gives [442 comparisons and 49,313 tests](patterns/end0DDV/check.txt). These counts overlap with the earlier argument at 250. The branch where 112, 250 and 270 are all odd remains open.
+The [combined replay](patterns/end0DDV/README.md#combined-replay) covers 410 comparisons and 45,347 regional tests per mode after the single-digit theorem. Adding the argument for 330 gives [442 comparisons and 49,313 tests](patterns/end0DDV/check.txt). These counts overlap with the earlier argument at 250.
 
-#### Consequences used only in the contradiction for even 270
+### An odd class at 240 is necessary
+
+Still in the same family, **[240 occurs with odd residue and has a private point](patterns/right240X/README.md)**. The five classes at 112, 240, 250, 270 and 330 must therefore all occur with odd residues. This leaves their joint positions to resolve.
+
+Assuming 240 is even or absent gives [four placements](patterns/small240X/README.md) and then [three more](patterns/zone240X/README.md). These are intermediate results under the excluded assumption. They enable two simultaneous unions and a split at 352 in nine configurations.
+
+| Position of 270 | Before splitting at 352 | Final comparisons |
+|---|---:|---:|
+| [With 30](patterns/end240DX/README.md) | 240 | 242 |
+| [With 42](patterns/right240X/README.md#from-448-possibilities-to-455-comparisons) | 448 | 455 |
+
+Including the placements, the [combined replay](patterns/right240X/README.md#combined-replay) adds [751 comparisons and 98,440 regional tests per mode](patterns/right240X/check.txt).
+
+### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).
 

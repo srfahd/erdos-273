@@ -1,0 +1,8 @@
+block comparisons tests
+small240X 26 3806
+zone240X 28 3528
+end240DX 242 37010
+right240X 455 54096
+total 751 98440
+remaining 0
+PASS

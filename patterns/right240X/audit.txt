@@ -1,0 +1,12 @@
+placements before refining 352 1296
+cases 455 tests 54096
+interval subsets 4864
+A 36
+I 7
+N 7
+U 405
+addresses 14319760
+cells 954252
+fast (604088137, '3BL01001A')
+signed (604088137, '3BL01001A')
+PASS
