@@ -1,0 +1,12 @@
+cases 11 tests 1150
+addresses 346192
+cells 18864
+clipped 27
+fine ranks 98
+high terms 9360
+pure fees 135
+raw placements 80
+traces 12288
+fast 1030857226
+signed 1030857227
+PASS
