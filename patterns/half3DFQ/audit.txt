@@ -1,0 +1,10 @@
+cases 6 tests 1080
+addresses 188832
+binary 512
+cells 13392
+fees 102762
+placements 18
+rates 7030
+fast (608450414, '3DL010109239')
+signed (608450415, '3DL010109239')
+PASS
