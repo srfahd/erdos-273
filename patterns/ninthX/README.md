@@ -15,7 +15,7 @@ a_{198}&\equiv a_{396}\pmod 9, & a_{198}&\not\equiv a_{396}\pmod {11}.
 \end{aligned}
 ```
 
-The two pairs may still occupy different thirds of $R_1$.
+The two pairs may still occupy different thirds of $R_1$. In that case [exchanges using three auxiliary labels](exchangeX.md) expose at least nine residues modulo 8316 when the seven classes are removed.
 
 ## Nineteen comparisons
 
