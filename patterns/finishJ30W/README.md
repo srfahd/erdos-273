@@ -10,7 +10,7 @@ Assume [the frame, estimates and T30 hypotheses](../narrow240W/README.md#conditi
 
 ## Proof
 
-By the [quarter restriction](../narrow240W/README.md), it suffices to exclude digit $J$ for 240, with 352 also on quarter 3. Use the same coordinates $x=2t$ on the large parity and $x\equiv z+3j\bmod27$ on $R_z$. Retain all placements in that comparison and the labels [198 and 396 in $R_1$](../unionThree/README.md). Normalize 112 to eighth 0 and 352 to sixteenth 3. The eighth $e$ of 240 is now 3 or 7. The exchange of sibling eighths 2 and 6 preserves these choices, so the eighth $k$ of 336 in $R_1$ can be taken to be 0, 2 or 4.
+By the [quarter restriction](../narrow240W/README.md), it suffices to exclude digit $J$ for 240, with 352 also on quarter 3. Use the same coordinates $x=2t$ on the large parity and $x\equiv z+3j\bmod27$ on $R_z$. Retain all placements in that comparison and the labels [198 and 396 in the progression of 42](../unionThree/README.md). Normalize 112 to eighth 0 and 352 to sixteenth 3. The eighth $e$ of 240 is now 3 or 7. The exchange of sibling eighths 2 and 6 preserves these choices, so the eighth $k$ of 336 in $R_1$ can be taken to be 0, 2 or 4.
 
 Keep 126 on third 0 of $R_1$ and 270 on ninth 0 of $R_0$. Where indicated, put 198 on third $y$ of $R_1$. The exchange of thirds 1 and 2, carrying descendants, reduces $y$ to 0 or 1. No other prescribed ternary address in these thirds is affected. For 396 let $h$ denote the half in $R_1$, using 0 for the half of 28. The value 9 leaves the corresponding coordinate unspecified.
 

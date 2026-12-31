@@ -10,7 +10,7 @@ Assume [the frame and estimates used to locate 270](../rightDistinctW/README.md#
 
 ## Proof
 
-Use [the common digit of 40 and 60](../avoid270W/README.md#the-common-digit-of-40-and-60) and [the separation of 150 and 270](../lift270W/README.md). Write $G,J$ for the distinct digits at 5 of 150 and 270 respectively. The digit of each of 70 and 100 belongs to $\{G,J\}$.
+Use [the common digit of 40 and 60](../avoid270W/README.md#the-common-digit-of-40-and-60) and [the separation of 150 and 270](../lift270W/README.md). Write $G,J$ for the distinct digits at 5 of 150 and 270 respectively. The digit of each of 70 and 100 belongs to $\lbrace G,J\rbrace$.
 
 Use [the normalized positions and four initial comparisons](../support101W/README.md#the-seven-comparisons) without marking the eighth of 336. In particular 600 remains unrestricted. Write $q,i$ for the quarter of 88 and the eighth of 112 in those coordinates, with 40 on quarter 1 and 28 on the half $H$ of even quarters. The opposite half $K$ contains 100. Put 270 on ninth 0 of $R_0$. As in [the placement of 240](../finish240W/README.md#proof), we can reduce the support of 70 in $R_0$ in two ways. The comparisons here leave the positions of 240 and 352 free in their original domains.
 
@@ -22,7 +22,7 @@ Keep the upper mass at 5 based on the retained individual length truncated at 80
 
 ## Verification
 
-The [verifier](check.py) uses [four lists](weights.gz) and one [previous list](../support101W/weights.gz) twice. The 885 regional tests in each mode give minimum floors in units of $10^{-15}$ of 2175988759 in [fast mode](fast.txt) and 2175988762 in [signed mode](signed.txt), at `F02`. The [audit](audit.py) checks [188,832 address projections, 17,190 physical cells and 774 endpoints](audit.txt). Direct integration verifies [53,251 prices](review.txt) for [F](review.py) and [66,176 prices](split.txt) with the [explicit cut at height $8/27$](split.py) in T and C.
+The [verifier](check.py) uses [four lists](weights.gz) and one [previous list](../support101W/weights.gz) twice. The 885 regional tests in each mode give minimum floors in units of $10^{-15}$ of 2175988759 in [fast mode](fast.txt) and 2175988762 in [signed mode](signed.txt), at `F02`. The [audit](audit.py) checks [188,832 address projections, 17,190 physical cells and 774 endpoints](audit.txt). Direct integration verifies [53,251 prices](review.txt) for [F](review.py) and [66,176 prices](split.txt) with the [explicit cut at height 8/27](split.py) in T and C.
 
 Use [the external inputs and evaluators](../batchDistinctV/README.md#verification).
 

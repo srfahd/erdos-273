@@ -13,7 +13,7 @@ x_{420}\bmod 12\in\{0,10\},\qquad
 x_{600}\bmod 24\in\{0,6,10,12,18,22\}.
 ```
 
-In addition $x_{180}\bmod12\in\{0,6,11\}$ for `02`. The [full inequalities](cuts.json) exclude 12,723,344 of the 21,356,544 projected address tuples in the four cases. This counts tuples of a projection. The undecided tuples need not extend to covers and these counts give no estimate of the fraction of the open problem settled.
+In addition $x_{180}\bmod12\in\lbrace0,6,11\rbrace$ for `02`. The [full inequalities](cuts.json) exclude 12,723,344 of the 21,356,544 projected address tuples in the four cases. This counts tuples of a projection. The undecided tuples need not extend to covers and these counts give no estimate of the fraction of the open problem settled.
 
 ## Proof
 

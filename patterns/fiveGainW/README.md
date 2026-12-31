@@ -50,7 +50,7 @@ Use the initial interval comparison at 5 for both pair bounds. The constant term
 (U-T)L(P)+(T-v)L(P^+)+\int_0^v L(P_s)\,ds.
 ```
 
-Thus the two nonnegative coefficients of the [union comparison](../unionR1L/README.md) apply unchanged. In $R_0$ the analogous expression is $(U-v)L(P)+\int_0^v L(P_s)\,ds$. These statements rely on upper lengths only, even when actual selected mass is less than $v$. Subtract the bounds on the full physical list before sorting and telescoping the original upper bound. With just the specified marks the saving is at least
+Thus the two nonnegative coefficients of the [union comparison](../unionR1L/README.md) apply unchanged. In $R_0$ the analogous expression is $(U-v)L(P)+\int_0^v L(P_s)\thinspace ds$. These statements rely on upper lengths only, even when actual selected mass is less than $v$. Subtract the bounds on the full physical list before sorting and telescoping the original upper bound. With just the specified marks the saving is at least
 
 ```math
 C(0)\big(U B(0)+T(B(1)-B(0))\big)+z B(0)v(C(1)-C(0)).
