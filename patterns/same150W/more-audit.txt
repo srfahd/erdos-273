@@ -1,0 +1,7 @@
+placements 432 tags 24
+projections 755328 physical cells with multiplicity 59364
+records [('D', 3918), ('H', 2594), ('eq', 2446), ('p', 2400)]
+support [(0, 654), (1, 862)]
+fast (5618522855, '0V396_1')
+signed (5618522855, '0V396_1')
+PASS
