@@ -1,0 +1,6 @@
+block comparisons tests
+fourOddDV 16 1238
+zone198DV 88 6443
+place198DV 16 766
+total 120 8447
+PASS

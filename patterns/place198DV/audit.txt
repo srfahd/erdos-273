@@ -1,0 +1,4 @@
+tests 766 projections 503552 cells 18396 coefficient checks 200
+fast (3461998732, '1DL0')
+signed (3461998732, '1DL0')
+PASS
