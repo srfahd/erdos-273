@@ -1,0 +1,7 @@
+uses 2160 cases [('L009', 432), ('L029', 432), ('L109', 432), ('L300', 108), ('L302', 216), ('L304', 108), ('L309', 432)]
+region 3 masks and rank pairs 72369 150
+tests 940 projections 220304 cells 16992
+event profiles 47 endpoints 618
+fast (1802643282, 448)
+signed (1802643284, 448)
+PASS
