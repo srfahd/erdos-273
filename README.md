@@ -102,6 +102,10 @@ In `30` the 175 comparisons account for 108 original positions, with [one split 
 
 By the two coincidences, [180 cannot lie in the progression of 42 on the half of 28](patterns/half180Q/README.md). In quarter 3, [the location of 352](patterns/outer180Q/README.md) and [the increase to 688 thousandths](patterns/inner180Q/README.md) also exclude the other half of that progression. The calculations for [eighth 2](patterns/second180Q/README.md) and [eighth 0](patterns/inside180Q/README.md) of 112 do the same for quarter 0. Thus **[180 lies with 30 on the half of 28](patterns/inside180Q/README.md#position-of-180)** throughout this family. The [second replay](patterns/inside180Q/README.md#combined-replay) verifies the last three blocks of the table and the remaining restrictions on 180, with [1,030 comparisons and 143,972 tests per mode](patterns/inside180Q/check.txt).
 
+### Distinct thirds
+
+**[The common third of 126 and 378 differs from the common third of 198 and 396](patterns/common0Q/README.md)**. The position of 180 yields [56 comparisons](patterns/common0Q/audit.txt) excluding 30 of the 66 positions, leaving at most 36. For each of the three pairs, the twelve positions still under consideration consist of four in B, four in C and two each in D and F.
+
 ### Consequences used only in the contradiction for even 270
 
 * If 270 is even, [nine comparisons locate 198](patterns/loc198X/README.md). [396 is also in the progression of 42](patterns/nextX/README.md). [Eighteen comparisons](patterns/quarterX/README.md) distinguish whether 198 and 396 agree modulo 9 to exclude the quarter of 40 for 88. The [five comparisons by placement](patterns/fiveX/README.md) and [two simultaneous unions](patterns/doubleX/README.md) lead to [two pairs of equal thirds](patterns/ninthX/README.md).
