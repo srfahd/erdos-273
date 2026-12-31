@@ -1,0 +1,3 @@
+clips [((88, True), 28)]
+prices 14476 rounded excess [(0, 10900), (1, 3576)]
+PASS
