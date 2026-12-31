@@ -1,0 +1,8 @@
+cases 64 tests 9296 remaining 48
+addresses 2014208
+cells 145440
+prefix 240 64
+prefix 40 200
+fast (110444192, '3XL01322')
+signed (110444192, '3XL01322')
+PASS
