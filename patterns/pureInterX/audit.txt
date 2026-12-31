@@ -1,0 +1,5 @@
+traces 1920 [(('C', 15), 288), (('C', 16), 576), (('P', 4), 1056)]
+cases 14 tests 2436 projections 440608
+fast 2425721954
+signed 2425721954
+PASS
