@@ -1,0 +1,6 @@
+disjoint third checks 72
+rank blocks 126 cells 19979136
+cases 16 tests 904 projections 503552 cells 22896 coefficient checks 163
+fast (75801581937, '0BL0')
+signed (75801581937, '0BL0')
+PASS

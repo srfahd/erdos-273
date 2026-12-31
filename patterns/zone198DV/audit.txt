@@ -1,0 +1,5 @@
+raw ninths 36 representatives 11
+cases 88 tests 6443 projections 2769536 cells 137322 coefficient checks 328
+fast (5621090777, '0DL0A1')
+signed (5621090777, '0DL0A1')
+PASS
