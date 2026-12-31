@@ -1,0 +1,7 @@
+placements 62208 tags 119
+projections 3745168 physical cells with multiplicity 272988
+records [('D', 21082), ('H', 15126), ('eq', 12185), ('p', 17489)]
+support [((0, ()), 1244), ((0, (1,)), 3571), ((0, (3,)), 300), ((1, (1,)), 4492)]
+fast (406079955, '0112090')
+signed (406079955, '0112090')
+PASS

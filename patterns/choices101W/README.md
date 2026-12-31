@@ -46,3 +46,7 @@ The seven-row table above is an intermediate step used in the proof of [the dist
 * If $A$ is proper and $d_{100}=G$, [270 lies in region 0](../proper100W/README.md). Apply the [six placements](../more100W/README.md), the [placement of 198](../place100W/README.md) and [the fifth digit theorem](../spare100W/README.md). Then $d_{40}=W$, $d_{270}=U$ and only FWF and UWU remain. The seven quarter pairs and five pairs for 378 and 198 give [35 relative placements](../place100W/README.md#representatives) for each row.
 
 [The experimental screen](../rank100W/README.md) starts from this last implication. No result of that screen is used to prove the digit restrictions.
+
+## When the first witness set is proper and 100 uses the common digit
+
+Under this additional hypothesis [UWU is excluded](../endUWU/README.md#exclusion-of-uwu-with-a-proper-first-witness-set), leaving **FWF**. In that case [420 lies on the half of 28](../halfFWF/README.md) and [88 lies in quarter 3](../quarterFWF/README.md). The [remaining 20 tags](../quarterFWF/orbits.txt) use both choices of region for 420. None of these further restrictions is asserted here for a full first witness set.
