@@ -6,11 +6,19 @@
 
 ## Latest results
 
-### Five digits in orientation `101`
+### Agreement of 70 and 210 in orientation `101`
+
+With [the twelve-pair frame of case 389](patterns/trim88/README.md#conditional-theorem) and [Pérez's external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T` and orientation `101`. Suppose 150 lies with 30 and 210 with 42 modulo 6.
+
+**[70 and 210 agree modulo 5 and differ modulo 7](patterns/agree101W/README.md).** The common digit at 5 differs from those of 10 and 30. The argument allows both sets of witnessing quarters to vary. It leaves the common-digit case open.
+
+The [24 comparison blocks](patterns/agree101W/README.md#verification) use [318 comparisons and 48,452 regional tests per arithmetic mode](patterns/agree101W/check.txt) plus a support calculation. A separate [orbit check](patterns/agree101W/README.md#joint-enumeration) accounts for 26,542,080 nominal placements in the last six blocks.
+
+### Intermediate digit table under the excluded assumption
 
 With the same [frame](patterns/trim88/README.md#conditional-theorem) and [external estimates](patterns/high389/README.md), take word `0100100`, geometry `555T` and orientation `101`. Suppose 150 lies with 30 and 210 with 42 modulo 6, and the residues of 70 and 210 differ modulo 5.
 
-**[The classes at 70, 270 and 280 agree modulo 5](patterns/chain101W/README.md).** The remaining four digits belong to 10, to 30, to the group 40, 60 and 240, and to 100 and 150. The last two have different lifts modulo 25. The class of 280 must have a private point in the progression of 30 modulo 6. The [18-stage replay](patterns/chain101W/README.md#verification) covers [206 comparisons and 29,504 tests per arithmetic mode](patterns/chain101W/check.txt). These necessary conditions leave the branch open.
+**[The classes at 70, 270 and 280 agree modulo 5](patterns/chain101W/README.md).** The remaining four digits belong to 10, to 30, to the group 40, 60 and 240, and to 100 and 150. The last two have different lifts modulo 25. The class of 280 must have a private point in the progression of 30 modulo 6. The [18-stage replay](patterns/chain101W/README.md#verification) covers [206 comparisons and 29,504 tests per arithmetic mode](patterns/chain101W/check.txt). The [last six blocks](patterns/agree101W/README.md#proof-by-contradiction) show that these conditions cannot hold together.
 
 The separate [nine-coordinate screen](patterns/batch101W/README.md#cpu-and-gpu) compares CPU, Metal and CUDA implementations on 21,356,544 projected addresses. Metal and the host build of the CUDA arithmetic were checked against CPU results. The CUDA device test remains pending.
 

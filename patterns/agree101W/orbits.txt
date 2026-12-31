@@ -1,0 +1,10 @@
+binary 2048 half and ternary 162 digits and location 80
+outside352W 10 23224320
+column420W 2 995328
+left420W 14 165888
+union420W 1 497664
+end420KW 49 331776
+end420HW 36 829440
+private point at 420 [('10', 165888), ('30', 165888), ('D', 165888)]
+tags 112 nominal placements 26542080
+PASS
