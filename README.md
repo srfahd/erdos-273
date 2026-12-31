@@ -4,6 +4,15 @@
 
 [The question](https://www.erdosproblems.com/273) asks whether finitely many residue classes can cover all integers with distinct moduli of the form $p-1$ for primes $p\ge5$. Existence remains open.
 
+## Batched CPU and GPU checks
+
+The [rank comparison](patterns/rankScreen/README.md) runs seven tables with a single build. It compares all 427,299,384 first-match decisions against exact integer bitsets. Two M2 Max runs gave 4.1 to 4.4 times the screening throughput of the CPU reference, including preparation of the ranks. The CUDA source targets the RTX 4090 and awaits device testing. These timings exclude the construction of the inequalities.
+
+~~~sh
+sh patterns/rankScreen/run.sh metal --repeat 7
+sh patterns/rankScreen/run.sh cuda --repeat 7
+~~~
+
 ## Latest results
 
 ### Agreement of 70 and 210 in orientation `101`
