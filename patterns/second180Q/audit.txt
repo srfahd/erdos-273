@@ -1,0 +1,8 @@
+cases 66 tests 9296
+addresses 2077152
+cells 118062
+fees 1131834
+rates 38380
+fast (871906437, '0DL210111')
+signed (871906437, '0DL210111')
+PASS
