@@ -1,0 +1,6 @@
+raw profiles 768 tags 96 cells 221184
+profile multiplicities [(4, 48), (12, 48)]
+R1 tests 3514
+fast 96 66323461
+signed 96 66323462
+PASS

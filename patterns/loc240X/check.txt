@@ -1,0 +1,12 @@
+block comparisons tests
+thirdX 42 5849
+meet5X 42 5835
+row486X 30 4347
+place180X 45 6172
+restoreX 39 5719
+pureInterX 14 2436
+inside352X 26 3689
+quarter352X 7 832
+loc240X 96 13589
+total 341 48468
+PASS
