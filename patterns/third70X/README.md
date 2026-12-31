@@ -49,3 +49,14 @@ do
     python3 -B "$script.py" "$NOTE25" "$UPDATE" --signed | diff -u "$script.txt" -
 done
 ~~~
+
+## Combined replay
+
+Under the stated hypotheses [180 is necessarily in the progression of 30 on the half of 28](../other486X/README.md). Hence the conclusion above holds whenever 270 has even residue. The [three lifts of 100, 150 and 250](../traces250X/README.md) are forced under those same hypotheses.
+
+After the [previous 341 comparisons](../loc240X/README.md#combined-replay), the [replay](replay.py) covers [266 comparisons and 35,489 regional tests](check.txt) per arithmetic mode, including the [separate bounds on multiples of 11](../exposed352X/README.md). These counts include multiplicity. The full command rebuilds the signed support table, runs each verification in a fresh process and checks the transcripts byte for byte.
+
+~~~sh
+python3 -B replay.py | diff -u check.txt -
+python3 -B replay.py --parallel 4 --full "$NOTE25" "$UPDATE"
+~~~

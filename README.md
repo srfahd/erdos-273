@@ -51,6 +51,21 @@ For even 270, **[240 lies in the progression of 30](patterns/loc240X/README.md)*
 * [180 lies either in the progression of 30 on the half of 28 or in region 5](patterns/place180X/README.md). In region 5 it [agrees with 270 modulo 9 and differs modulo 5](patterns/meet5X/README.md). Then [486 lies outside the ninth of 270](patterns/row486X/README.md), and [576 lies in region 3](patterns/pureInterX/README.md).
 * The [next replay](patterns/loc240X/README.md#combined-replay) adds 341 comparisons and 48,468 regional tests per mode. A separate [exchange argument](patterns/quarter352X/exchange352.md) applies to thirteen multiples of 11.
 
+### Three classes on each of two digits modulo 5
+
+Still assuming 270 has even residue, **[180 lies with 30 on the half of 28](patterns/other486X/README.md)**. The resulting placements are as follows.
+
+| Classes agreeing modulo 5 | Further restrictions |
+|---|---|
+| 40, 180 and 240 | [180 and 240](patterns/third70X/README.md) are on opposite halves in the progression of 30. The eighth of 240 is 3 or 7. |
+| 100, 150 and 250 | [Three distinct lifts modulo 25](patterns/traces250X/README.md) are needed. The private points of 250 occupy at least six residues modulo 6000 in the progression of 30 and at least two in the progression of 42. |
+| 60, 70 and 210 | [70 and 210 differ modulo 7](patterns/markLeftFV/README.md). |
+
+* Assuming 180 is in region 5 first [locates the third of 486](patterns/third486X/README.md). Removing four columns of 576 then excludes [one profile using 1008](patterns/mark1008X/README.md) and [the other five profiles](patterns/other486X/README.md). These intermediate restrictions on 486 and 576 apply only under the excluded assumption.
+* The [two-digit argument](patterns/digitX/README.md) and the two reductions of the support of 70 by [an eighth](patterns/cut70X/README.md) and by [a third](patterns/third70X/README.md) force the first row. The [next replay](patterns/third70X/README.md#combined-replay) adds 266 comparisons and 35,489 regional tests per mode. It includes a [bound of 141 exposed residues](patterns/exposed352X/README.md) after removing thirteen multiples of 11.
+
+The even case for 270 remains open, as do the other possible parities of 270 and 112.
+
 ### How many of the small moduli are needed?
 
 In [the twelve-pair family](patterns/finish1100/README.md#conditional-theorem) with [Pérez's external estimates](patterns/high389/README.md), **[at least 126 of 506 mixed moduli occur](patterns/massV/README.md)**. Among seventeen specified divisors of 25200 in that list, **at least nine occur**. Both bounds hold across all 35 geometries and eight orientations. These restrictions leave the family open.

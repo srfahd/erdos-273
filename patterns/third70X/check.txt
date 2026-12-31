@@ -1,0 +1,12 @@
+block comparisons tests
+exposed352X/joint 8 1298
+exposed352X/private 8 1298
+third486X 6 760
+mark1008X 5 533
+other486X 11 1150
+digitX 102 13744
+traces250X 24 3347
+cut70X 66 8390
+third70X 36 4969
+total 266 35489
+PASS
